@@ -1,0 +1,5 @@
+(a) S_k(q^(k-1) x) = Z_8(x) R_k(x), k = 2..8: max relative deviation 2.09e-40
+(b) m = 2..12, both roots: |sum_(k<=m) W_k(q^-m)| / max|W_k| <= 3.99e-40; pairing and W_(m+1) = 0 to 8.43e-40
+(c) (Sigma_Z) at torus point 1: relative deviation 4.06e-18 (truncation |u| <= 60 contributes ~|q|^30)
+(c) (Sigma_Z) at torus point 7: relative deviation 4.49e-19 (truncation |u| <= 60 contributes ~|q|^30)
+done

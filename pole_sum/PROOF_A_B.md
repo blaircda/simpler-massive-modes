@@ -10,7 +10,7 @@
 | **Lemma R** (the residues are S17's Fock spaces) | **proved** (§2.3). S17 had only a derivation sketch and a check for $k\le5$ | through Theorem A's checks |
 | **Lemma B** ($\mathrm{Res}\,\mathcal S_k=\frac{1-q^k}{1-q}c_kR_k$) | **proved** (§3) | `lemma_b_check.py`: class by class, $k\le16$, grade $\le18$ |
 | **Restriction identity** of Conjecture C | **reduced** (§4) to two SO(8)$'$ identities, (Z) and ($\Pi'_j$) | holds on the data to $n=40$ (`validate_heads.py`) |
-| (Z) the Regge limit of the conjectured uplift is S15's $Z_8$ | open; checked | `regge_limit_check.py`: signed classes, to grade 22 |
+| (Z) the Regge limit of the conjectured uplift is S15's $Z_8$ | **proved for every class except the singlet** ([`PROOF_Z.md`](PROOF_Z.md)); singlet line reduced to an explicit $q$-series identity ($\Sigma_Z$), unproved | `regge_limit_check.py`: signed classes, to grade 22; `z_proof_check.py` |
 | ($\Pi'_j$) a tail identity in $l_2$ | open; checked | `remainder_check.py`, to grade 20 |
 | The truncation $l_2\le N$ is BGG | **false** (§5) | `bgg_check.py` |
 
@@ -186,7 +186,7 @@ Use $\frac{1-qw}{(1-q^{1-k}w)(1-w)}=\frac{1-q}{1-q^{1-k}}\frac1{1-w}+\frac{1-q^k
 
 ### 4.3 The two open identities
 
-**(Z) The Regge limit of the conjectured uplift is $Z_8$.** Class by class, signed $l_5$:
+**(Z) The Regge limit of the conjectured uplift is $Z_8$.** (Update: proved for every class except the singlet; see [`PROOF_Z.md`](PROOF_Z.md).) Class by class, signed $l_5$:
 
 $$\delta_{\lambda_8,0}\frac q{1-q}+\sum_{k\ge2}(-1)^k\frac{q^{(k-1)l_2}}{1-q^{k-1}}\mathcal S_k(\lambda_8)=Z_8(\lambda_8),\qquad Z_8=q\prod_{k\ge2}\frac1{\det_{8_v}(1-q^kg)}\prod_{k\ge1}\det{}_{8_s}\big(1+q^{k+1/2}g\big).$$
 
