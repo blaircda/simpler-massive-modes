@@ -76,7 +76,8 @@ Before the run, `sk_fast.py` must agree class by class with `heads_band1.py`/`he
 - Conditions 1–3 hold at every level $n\le40$. At $n=40$ the pole sum gives 543 570 173 heads with up to 39 poles contributing, and the remainder is exactly 30 178 SO(9) singlets: $543\,570\,173+30\,178=543\,600\,351=N_{40}-N_{39}$.
 - This includes $n=34$–40, where the extremal-lift pattern (S11) and the cumulative route (S12) broke, and the low-spin region where up to 39 poles cancel.
 - Singlet heads, $n=1..40$: 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0, 4, 1, 4, 3, 10, 8, 20, 20, 41, 42, 78, 93, 166, 206, 331, 431, 676, 894, 1363, 1846, 2751, 3764, 5509, 7595, 10990, 15198, 21755, 30178.
-- So for every $n\le40$ the pole sum, plus a number of singlets read off from the data, is a non-negative uplift of $R^9_n$, obtained with no ILP and no choices. The only fitted input is the three chiralities ($n\le8$).
+- **The singlets are predicted too** (`singlet_line_fast.py`, `results/singlet_line_fast_n40.txt`, 50 min, reads no data): $1+\sum_k(-1)^k\,\mathrm{mult}_{\rm singlet}[q^n]\mathcal S_k$ equals the singlet count above at every $n\le40$. At $n=40$ that is 30 178, from an alternating sum over 39 poles.
+- So for every $n\le40$ the pole sum, plus a number of singlets read off from the data, is a non-negative uplift of $R^9_n$, obtained with no ILP and no choices; with the singlet line, Conjecture C (including $\delta_{N,0}$) reproduces the whole uplift from the formula alone. The only fitted input is the three chiralities ($n\le8$).
 
 What the pass does and does not show.
 - The restriction identity is a mathematical statement (Proposition A, Lemma B, the truncation). The pass verifies it numerically to $n=40$; it is not a proof.
