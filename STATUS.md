@@ -91,6 +91,11 @@ Pipeline `baseline_SO8_to_SO10.py` (runtime ~55 s, passes):
   - The letter has a finite SO(10) preimage, the D=10 pure-spinor numerator.
   - **Theorem (B5).** A graded SO(8) character lifts if and only if it is SO(9)-covariant at $x=1$ and twisted-covariant at $x=-1$. The string levels satisfy both: at $x=-1$, $(-1)^\nu$ acts as the $e_9$ reflection. So the graded lift exists at all levels.
 
+- [`pole_sum/`](pole_sum/STATUS.md): closed-form trajectory heads (from [`FABLE_ASSESSMENT_NOVEMBER.md`](FABLE_ASSESSMENT_NOVEMBER.md) §3, 2026-11-10). **Conjecture, unproved.**
+  - Claim: the heads of a Regge induction are an alternating sum over the Regge poles $k\ge2$ of explicit SO(8)$'$ Fock-type characters $\mathcal S_k$, truncated to dominant classes. These are the SO(10) lifts of the residues of S17.
+  - **Pre-registered test passed at every $n\le40$ (2026-11-26).** At every spin $N\ge\tfrac12$ the pole sum is non-negative and restricts exactly to $\rho_n$, leaving only SO(9) singlets. So for $n\le40$ it gives a non-negative uplift with no ILP and no choices. The only fitted input is three spinor chiralities ($n\le8$).
+  - Open: a proof of the restriction identity, and of positivity; positivity beyond $n=40$ (the pole sums read no data, so this can be scanned).
+
 ## Open / next
 
 - No all-orders argument yet (see `uplift_structure/STATUS.md` for ideas).

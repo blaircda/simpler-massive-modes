@@ -1,0 +1,89 @@
+# pole_sum — closed-form trajectory heads from the Regge poles
+
+Started 2026-11-10 as the computational part of [`../FABLE_ASSESSMENT_NOVEMBER.md`](../FABLE_ASSESSMENT_NOVEMBER.md). That file has the derivation and the reading; this one records what was run.
+
+Status: **conjecture, validated on all data ($n\le40$)** by a pre-registered test (2026-11-26, below). Unproved. Listed in the root `STATUS.md` as a research direction; not yet adopted as the main line.
+
+## Claim under test
+
+Classes $(N;\lambda_8)$, $N=l_1$, $\lambda_8=(l_2,\dots,l_5)$ an SO(8)$'$ weight, $l_2\le N$. Heads $E_n$ of a Regge induction $A_n=T(A_{n-1})+E_n$:
+
+$$E_n(N;\lambda_8)=\delta_{N,0}+\sum_{k\ge2}(-1)^k\,\mathrm{mult}_{\lambda_8}\,[q^{\,n-kN}]\,\mathcal S_k ,$$
+
+$$\mathcal S_k=q^{\lfloor k/2\rfloor+1}\,\frac{(1-q^{k-1})(1-q^k)}{1-q}\prod_{j\ge1,\ j\ne k}\frac{1}{\det_{8_v}(1-q^jg)}\;\Phi_k,$$
+
+$$\Phi_k=\prod_{1\le m<k/2}\det{}_{8_c}\big(1+q^{k/2-m}g\big)\cdot\big[8_v+8_s\big]_{k\ \mathrm{even}}\cdot\prod_{i\ge1}\det{}_{8_s}\big(1+q^{k/2+i}g\big).$$
+
+$\mathcal S_k$ is the SO(8)$'$ lift of $\frac{1-q^k}{1-q}\,c_kR_k$, with $R_k$ the residue of `../uplift_structure/` S17 at the $\alpha^+_{-k}$ pole.
+
+## Scripts
+
+All of them build $\mathcal S_k$ from the formula. They read $r^9$ (`../uplift_structure/data/r9_to40.json`) only to run the induction and to assert $\mathrm{Res}\,A_n=R^9_n$. They import no baseline files and no stored uplifts.
+
+| script | what | output |
+|---|---|---|
+| `heads_band1.py` | pole 2 only; heads forced for $3N\ge n-1$ (`--extra 1`: $3N\ge n-\tfrac32$) | `results/heads_band1_*.txt` |
+| `heads_band2.py` | poles 2, 3; heads forced for $4N\ge n-2$, $N\ge\tfrac12$ (`--c 1`: one step wider) | `results/heads_band2_*.txt` |
+| `heads_all_poles.py` | all poles, every $N\ge\tfrac12$; `--kmax K` uses poles $\le K$ and forces only where pole $K+1$ cannot contribute | `results/heads_all_poles_*.txt`, `results/heads_k4_*.txt` |
+| `singlet_line.py` | $N=0$: singlet coefficient of $\sum_k(-1)^k[q^n]\mathcal S_k$; reads no data | `results/singlet_line_n20.txt` |
+| `sk_fast.py` | library: dominant-weight construction of every $\mathcal S_k$ (2026-11-26) | — |
+| `check_sk_fast.py` | `sk_fast.py` against `heads_all_poles.S_k`, class by class | stdout |
+| `validate_heads.py` | the pre-registered test below; no ILP | `results/validate_heads_n40.txt` |
+| `singlet_line_fast.py` | $N=0$ prediction to $n=40$ with `sk_fast.py`; reads no data | `results/singlet_line_fast_n40.txt` |
+
+"Forced" means the heads in the region are set equal to the formula before the ILP sees the level. Each output line reports the number of forced heads, the number of other heads, the number of weights of the remainder that lie at forced spins (must be 0), and the number of ILP heads there (must be 0).
+
+## Results (2026-11-10)
+
+| poles | forced region | range | result |
+|---|---|---|---|
+| 2 | $3N\ge n-1$; also $3N\ge n-\tfrac32$ | $n\le40$ | pass, for either ground-state chirality |
+| 2, 3 | $4N\ge n-2$ | $n\le40$ | pass with ground states $8_v+8_s$; $8_v+8_c$ fails at $n=6$ |
+| 2, 3 | one step wider | — | fails at $n=5$ (pole 4 needed): the region is sharp |
+| 2, 3, 4 | $5N>n-3$ | $n\le40$ | pass (16 358 661 of the 543 600 351 heads at $n=40$) |
+| all | $N\ge\tfrac12$ | $n\le20$ | pass; the ILP is left only SO(10) singlets |
+| all | $N=0$ | $n\le20$ | singlet heads $=1+{}$pole sum (`results/singlet_line_n20.txt`) |
+
+- Chirality variants of $\Phi_k$ (ground, low, high), all poles: `scs` passes to $n=20$; `sss` fails at $n=8$; `ssc` and `scc` fail at $n=6$.
+- Singlet heads, $n=1..20$: 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0, 4, 1, 4, 3, 10, 8, 20, 20.
+- Head counts match the invariant of `../uplift_structure/` S1 at every level (e.g. $24\,122+20=N_{20}-N_{19}$).
+
+## Not done
+
+- ~~All poles beyond $n=20$~~ Done (2026-11-26): passes to $n=40$, see below.
+- Positivity beyond the data, $n>40$. The pole sums read no data, so this needs only $\mathcal S_k$ at larger depth.
+- A direct check of the SO(9) pole expansion against `../uplift_structure/data/q_spin_D22.json`.
+- Any proof: of the restriction identity, or of positivity.
+- A derivation of the three chiralities, which are fitted at $n\le8$.
+
+## Pre-registered test: all poles, every spin $N\ge\tfrac12$, $n\le40$ (written 2026-11-26, before running)
+
+Script `validate_heads.py` (new). It builds every $\mathcal S_k$ by a dominant-weight implementation (`sk_fast.py`), with the chiralities fixed at `scs`, which were fitted at $n\le8$ and are not re-fitted. It uses no ILP. At each level $n=1,\dots,40$ (data `r9_to40.json`):
+
+1. Every SO(10) class $(N;\lambda_8)$, $N\ge\tfrac12$, of the truncated pole sum is $\ge0$.
+2. $\rho_n-\mathrm{Res}(\text{those heads})\ge0$ at every SO(9) weight.
+3. That remainder vanishes at every SO(9) weight except the singlet. Its singlet multiplicity is then the number of SO(10) singlet heads.
+4. $\mathrm{Res}\,A_n=R^9_n$, asserted.
+
+**Pass**: 1–3 hold at every $n\le40$. **Stop at the first failure** and record which condition failed, where, and by how much. The $N=0$ formula ("$1+{}$pole sum") is not part of the criterion: if 1–3 pass, the singlet heads are whatever the remainder says, which is all existence needs. The singlet counts are recorded and compared with `singlet_line.py` where available.
+
+Before the run, `sk_fast.py` must agree class by class with `heads_band1.py`/`heads_all_poles.py` on $\mathcal S_k$ for $k\le6$ at low grade.
+
+### Result (2026-11-26): **pass at every $n\le40$**
+
+`results/validate_heads_n40.txt`; 20 min, almost all of it building $\mathcal S_k$ for $k=2..39$.
+- `check_sk_fast.py 10 7`: `sk_fast.py` agrees class by class with the original construction ($k=2..7$, every doubled grade to $20-k$); the dimension of every grade is also checked against an independent scalar recurrence inside `sk_fast.py`.
+- Conditions 1–3 hold at every level $n\le40$. At $n=40$ the pole sum gives 543 570 173 heads with up to 39 poles contributing, and the remainder is exactly 30 178 SO(9) singlets: $543\,570\,173+30\,178=543\,600\,351=N_{40}-N_{39}$.
+- This includes $n=34$–40, where the extremal-lift pattern (S11) and the cumulative route (S12) broke, and the low-spin region where up to 39 poles cancel.
+- Singlet heads, $n=1..40$: 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0, 4, 1, 4, 3, 10, 8, 20, 20, 41, 42, 78, 93, 166, 206, 331, 431, 676, 894, 1363, 1846, 2751, 3764, 5509, 7595, 10990, 15198, 21755, 30178.
+- So for every $n\le40$ the pole sum, plus a number of singlets read off from the data, is a non-negative uplift of $R^9_n$, obtained with no ILP and no choices. The only fitted input is the three chiralities ($n\le8$).
+
+What the pass does and does not show.
+- The restriction identity is a mathematical statement (Proposition A, Lemma B, the truncation). The pass verifies it numerically to $n=40$; it is not a proof.
+- The substantive new evidence is positivity: every truncated pole sum is $\ge0$ at every $N\ge\tfrac12$, $n\le40$, including where the alternating series has heavy cancellation.
+- Nothing here is evidence beyond $n=40$. The project has seen a pattern hold to $n=33$ and break at 34.
+
+## Code notes
+
+- `heads_band1.py` holds the shared helpers (weight arithmetic, D4 decomposition); the other scripts import from it.
+- The scripts print to stdout; the files in `results/` are captured output.

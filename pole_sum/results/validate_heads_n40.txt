@@ -1,0 +1,81 @@
+  S_2: depth 74, 5309 classes kept
+  S_3: depth 73, 3813 classes kept
+  S_4: depth 70, 2505 classes kept
+  S_5: depth 69, 1666 classes kept
+  S_6: depth 66, 1170 classes kept
+  S_7: depth 65, 846 classes kept
+  S_8: depth 62, 638 classes kept
+  S_9: depth 61, 492 classes kept
+  S_10: depth 58, 388 classes kept
+  S_11: depth 57, 314 classes kept
+  S_12: depth 54, 259 classes kept
+  S_13: depth 53, 215 classes kept
+  S_14: depth 50, 177 classes kept
+  S_15: depth 49, 148 classes kept
+  S_16: depth 46, 129 classes kept
+  S_17: depth 45, 114 classes kept
+  S_18: depth 42, 97 classes kept
+  S_19: depth 41, 85 classes kept
+  S_20: depth 38, 75 classes kept
+  S_21: depth 37, 68 classes kept
+  S_22: depth 34, 59 classes kept
+  S_23: depth 33, 52 classes kept
+  S_24: depth 30, 43 classes kept
+  S_25: depth 29, 36 classes kept
+  S_26: depth 26, 28 classes kept
+  S_27: depth 25, 26 classes kept
+  S_28: depth 22, 23 classes kept
+  S_29: depth 21, 22 classes kept
+  S_30: depth 18, 19 classes kept
+  S_31: depth 17, 18 classes kept
+  S_32: depth 14, 15 classes kept
+  S_33: depth 13, 14 classes kept
+  S_34: depth 10, 11 classes kept
+  S_35: depth 9, 10 classes kept
+  S_36: depth 6, 7 classes kept
+  S_37: depth 5, 6 classes kept
+  S_38: depth 2, 3 classes kept
+  S_39: depth 1, 2 classes kept
+built S_k for k = 2..39 [1197s]
+n=1: pass; 0 heads from the pole sum (poles up to k=0), 1 singlet heads; 1 classes in A_n [1198s]
+n=2: pass; 0 heads from the pole sum (poles up to k=0), 0 singlet heads; 1 classes in A_n [1198s]
+n=3: pass; 1 heads from the pole sum (poles up to k=2), 0 singlet heads; 2 classes in A_n [1198s]
+n=4: pass; 1 heads from the pole sum (poles up to k=3), 0 singlet heads; 3 classes in A_n [1198s]
+n=5: pass; 2 heads from the pole sum (poles up to k=4), 1 singlet heads; 6 classes in A_n [1198s]
+n=6: pass; 5 heads from the pole sum (poles up to k=5), 0 singlet heads; 11 classes in A_n [1198s]
+n=7: pass; 10 heads from the pole sum (poles up to k=6), 0 singlet heads; 18 classes in A_n [1198s]
+n=8: pass; 18 heads from the pole sum (poles up to k=7), 0 singlet heads; 29 classes in A_n [1198s]
+n=9: pass; 35 heads from the pole sum (poles up to k=8), 1 singlet heads; 42 classes in A_n [1198s]
+n=10: pass; 66 heads from the pole sum (poles up to k=9), 0 singlet heads; 59 classes in A_n [1198s]
+n=11: pass; 124 heads from the pole sum (poles up to k=10), 1 singlet heads; 77 classes in A_n [1198s]
+n=12: pass; 229 heads from the pole sum (poles up to k=11), 0 singlet heads; 100 classes in A_n [1198s]
+n=13: pass; 422 heads from the pole sum (poles up to k=12), 4 singlet heads; 129 classes in A_n [1198s]
+n=14: pass; 766 heads from the pole sum (poles up to k=13), 1 singlet heads; 160 classes in A_n [1198s]
+n=15: pass; 1394 heads from the pole sum (poles up to k=14), 4 singlet heads; 199 classes in A_n [1198s]
+n=16: pass; 2498 heads from the pole sum (poles up to k=15), 3 singlet heads; 242 classes in A_n [1198s]
+n=17: pass; 4451 heads from the pole sum (poles up to k=16), 10 singlet heads; 292 classes in A_n [1198s]
+n=18: pass; 7869 heads from the pole sum (poles up to k=17), 8 singlet heads; 351 classes in A_n [1198s]
+n=19: pass; 13834 heads from the pole sum (poles up to k=18), 20 singlet heads; 417 classes in A_n [1198s]
+n=20: pass; 24122 heads from the pole sum (poles up to k=19), 20 singlet heads; 490 classes in A_n [1198s]
+n=21: pass; 41842 heads from the pole sum (poles up to k=20), 41 singlet heads; 576 classes in A_n [1198s]
+n=22: pass; 72058 heads from the pole sum (poles up to k=21), 42 singlet heads; 671 classes in A_n [1198s]
+n=23: pass; 123418 heads from the pole sum (poles up to k=22), 78 singlet heads; 774 classes in A_n [1198s]
+n=24: pass; 210086 heads from the pole sum (poles up to k=23), 93 singlet heads; 894 classes in A_n [1198s]
+n=25: pass; 355711 heads from the pole sum (poles up to k=24), 166 singlet heads; 1026 classes in A_n [1198s]
+n=26: pass; 598847 heads from the pole sum (poles up to k=25), 206 singlet heads; 1168 classes in A_n [1198s]
+n=27: pass; 1003141 heads from the pole sum (poles up to k=26), 331 singlet heads; 1330 classes in A_n [1198s]
+n=28: pass; 1671598 heads from the pole sum (poles up to k=27), 431 singlet heads; 1507 classes in A_n [1198s]
+n=29: pass; 2772118 heads from the pole sum (poles up to k=28), 676 singlet heads; 1697 classes in A_n [1198s]
+n=30: pass; 4575013 heads from the pole sum (poles up to k=29), 894 singlet heads; 1911 classes in A_n [1198s]
+n=31: pass; 7516181 heads from the pole sum (poles up to k=30), 1363 singlet heads; 2144 classes in A_n [1198s]
+n=32: pass; 12292328 heads from the pole sum (poles up to k=31), 1846 singlet heads; 2392 classes in A_n [1198s]
+n=33: pass; 20017346 heads from the pole sum (poles up to k=32), 2751 singlet heads; 2667 classes in A_n [1198s]
+n=34: pass; 32458861 heads from the pole sum (poles up to k=33), 3764 singlet heads; 2966 classes in A_n [1198s]
+n=35: pass; 52419470 heads from the pole sum (poles up to k=34), 5509 singlet heads; 3285 classes in A_n [1198s]
+n=36: pass; 84317111 heads from the pole sum (poles up to k=35), 7595 singlet heads; 3635 classes in A_n [1198s]
+n=37: pass; 135102723 heads from the pole sum (poles up to k=36), 10990 singlet heads; 4013 classes in A_n [1199s]
+n=38: pass; 215660893 heads from the pole sum (poles up to k=37), 15198 singlet heads; 4414 classes in A_n [1199s]
+n=39: pass; 342997319 heads from the pole sum (poles up to k=38), 21755 singlet heads; 4851 classes in A_n [1199s]
+n=40: pass; 543570173 heads from the pole sum (poles up to k=39), 30178 singlet heads; 5321 classes in A_n [1199s]
+PASS: (1)-(3) hold for every n <= 40; Res A_n = R9_n asserted at every level
+singlet heads n=1..40: [1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0, 4, 1, 4, 3, 10, 8, 20, 20, 41, 42, 78, 93, 166, 206, 331, 431, 676, 894, 1363, 1846, 2751, 3764, 5509, 7595, 10990, 15198, 21755, 30178]
