@@ -31,6 +31,7 @@ All scripts here only *read* `so10_uplift/data/*.json` and reuse `so10_uplift/up
 | `transition_region.py` | S14: spectrum profile; negative region and excess band of the all-full lift; edges over $n$ | `results/transition_region*.txt` | ~1 min |
 | `super_pl.py` | S7: super-plethystic log of the SO(9) spectrum | `results/super_pl.txt` | ~5 s (degree 7) |
 | `regge_step2.py` | S5 step 2: optimal duals at low weights; singlet margins; Regge monotonicity; $W$ factorisation | `results/regge_step2_*.txt` | ~30 s total |
+| `regge_wpieri.py` | S19: $W_d$ to $d=39$; Pieri and stable Pieri for $1,9,16$; negative-part contribution; singlet start from the decomposition | `results/regge_wpieri.txt` | ~1 min |
 
 Notation: an uplift is $c=(c_\lambda)$ over D5 conjugation classes $\lambda=(l_1,\dots,l_5)$, $l_5\ge0$, with $\sum_\lambda c_\lambda\,V_\lambda|_{B4}=R^9_n=\sum_\mu m_n(\mu)V_\mu$. Branching is interlacing: $l_1\ge\mu_1\ge l_2\ge\mu_2\ge l_3\ge\mu_3\ge l_4\ge\mu_4\ge|l_5|$.
 
@@ -779,6 +780,56 @@ The proof rests on standard facts: the light-cone character, $F_n=256\otimes r^9
 - everywhere for $n\le40$ (data).
 
 What remains is low spin, $\nu_1<(n-1)/3$, at $n>40$. In the next band, $(n-2)/4\le\nu_1<(n-1)/3$, the starts are $\hat Q_{n-2N}-\sum_{j\ge1}\hat O_{n-3N-j}$ (S17, exact for $D\le22$). There positivity is an inequality between two explicit positive Fock spaces.
+
+### S19. Theorem: Regge monotonicity at all weights follows from $W_d\ge0$ for $d\ge8$ (2026-11-26) (`regge_wpieri.py`)
+
+Origin: the stable Pieri lemma of the earlier `wiser-massive-modes` project (TK6B.5d), combined with S5's $W$ and S6's crystal lemma; see [`../IDEAS_FROM_WISER_MASSIVE_MODES.md`](../IDEAS_FROM_WISER_MASSIVE_MODES.md) §3.1. Neither project had stated it.
+
+**Theorem.** If $W_d\ge0$ for every $d\ge8$, then per-level Regge monotonicity $r^9_n(\lambda+e_1)\ge r^9_{n-1}(\lambda)$ holds for every $n\ge2$ and every dominant $\lambda$, including the singlet. By S6(i), half (a) of the Regge induction then holds at all orders, for any rule choosing the heads.
+
+Here $W=Z_m\,\mathrm{PE}[-q\cdot9]$ (S5), i.e. $W_d=\sum_{k=0}^{9}(-1)^k\Lambda^k9\otimes r^9_{d+1-k}$. Unconditionally, $W_d\ge0$ for $8\le d\le39$ (all the data).
+
+**Proof.**
+1. *Decomposition.* $Z_m=\mathrm{PE}[q\cdot9]\,W$ gives $r^9_n=\sum_{d=0}^{n-1}\mathrm{Sym}^{n-1-d}(9)\otimes W_d$, so the start $s_n(\lambda)=r^9_n(\lambda+e_1)-r^9_{n-1}(\lambda)$ is
+
+   $$s_n(\lambda)=\sum_{d=0}^{n-2}\sum_X W_d(X)\,\Delta^\lambda_{n-2-d}(X)+W_{n-1}(\lambda+e_1),$$
+
+   $$\Delta^\lambda_k(X)=[\lambda+e_1:\mathrm{Sym}^{k+1}9\otimes X]-[\lambda:\mathrm{Sym}^k9\otimes X].$$
+
+2. *$\Delta\ge0$.* $\mathrm{Sym}^k9=\bigoplus_jH_{k-2j}$ is Regge-monotone (with equality), so $\Delta^\lambda_k(X)\ge0$ for every irrep $X$ by the crystal lemma S6(iii). Hence every term with $W_d(X)>0$ is $\ge0$.
+3. *The negative entries.* $W_d$ has negative entries only at $d=2,3,4,7$: one each, $-[0,0,0,0]$, $-[0,0,0,1]=-16$, $-[1,0,0,0]=-9$, $-[0,0,0,0]$. For these three irreps $\Delta$ is computed exactly from the classical Pieri rules
+
+   $$9\otimes H_m=H_{m+1}+V_{(m,1,0,0)}+H_{m-1},\qquad 16\otimes H_m=V_{(m+\frac12,\frac12,\frac12,\frac12)}+V_{(m-\frac12,\frac12,\frac12,\frac12)}$$
+
+   (orthogonal coordinates; terms with $m-1<0$ absent):
+   - $X=1$: $\Delta^\lambda_k(1)=0$ for all $\lambda$, trivially.
+   - $X=16$: only spinorial $\lambda=(a+\frac12,\frac12,\frac12,\frac12)$ couple. Both multiplicities equal $[a\le k,\ a\equiv k]+[a\le k-1,\ a\equiv k-1]$, so $\Delta=0$.
+   - $X=9$: $\Delta^\lambda_k(9)=0$ for every $\lambda\ne0$. At $\lambda=0$, $\Delta^0_k(9)=[k\text{ odd}]$.
+
+   These are the cases $\mu=0,9,16$ of stable Pieri: $\Delta^\lambda_k(X)=0$ whenever $\lambda_1\ge\mu_1(X)$. So the four negative entries contribute exactly $-[\lambda=0]\,[n\text{ odd},\ n\ge7]$, from the $-9$ in $W_4$.
+4. *The top term.* $W_{n-1}(\lambda+e_1)\ge0$ for $n-1\ge8$ by hypothesis. For $n-1\in\{2,3,4,7\}$ it can be negative only if $\lambda+e_1$ is a negative irrep of $W_{n-1}$, which happens only for $\lambda=0$ at $n=5$ ($W_4(9)=-1$).
+5. *So for $\lambda\ne0$, every term is $\ge0$.*
+6. *The singlet, $n\ge7$.* Two fixed positive terms beat the $-1$:
+   - $W_3=9+\Lambda^29-16$ contributes $\Delta^0_k(9)+\Delta^0_k(\Lambda^29)=[k\text{ odd}]+[k\text{ even}]=1$ for every $k=n-5\ge0$;
+   - $W_5\ni H_2+V_{(2,1,0,0)}$ contributes $[k\text{ even}]+[k\text{ odd}]=1$ for every $k=n-7\ge0$.
+
+   So $s_n(0)\ge-1+1+1>0$ for $n\ge7$.
+7. *The singlet, $n\le6$* is in the data: $s_n(0)=0,0,1,0,1$ for $n=2,\dots,6$. $\square$
+
+**Checks** (`regge_wpieri.py`, all on `r9_to40.json`, about 1 min):
+- $W_d\ge0$ for $8\le d\le39$. The negative entries for $d\le39$ are exactly the four above. $W_d$ is listed in full for $d\le8$.
+- The two Pieri rules hold (Klimyk) for $m\le45$, and $\dim\bigoplus_jH_{k-2j}=\binom{k+8}{8}$ for $k\le45$.
+- Stable Pieri for $X\in\{1,9,16\}$, all dominant $\lambda$, $R\le44$: no violation with $\lambda_1\ge\mu_1$. The only exception is $\lambda=0$, $X=9$, difference $+1$ at odd $R$.
+- The negative-part contribution $\sum W_d^-(X)\Delta$, all $\lambda$, $n\le40$, is non-zero exactly at $\lambda=0$ for odd $n\ge7$, where it is $-1$.
+- The decomposition of step 1, evaluated at $\lambda=0$ with Klimyk tensors, reproduces $s_n(0)=r^9_n(9)-r^9_{n-1}(1)$ from the data at every $n\le40$. That is an end-to-end check of the bookkeeping. The $d\le8$ contributions at $\lambda=0$ are $\{3{:}1,4{:}-1,5{:}1,6{:}1,7{:}2,8{:}2\}$ for odd $n\ge11$ and $\{3{:}1,5{:}1,7{:}3,8{:}2\}$ for even $n\ge10$.
+- The conclusion, per-level monotonicity at all $\lambda$, holds on the data for $n\le40$ (0 violations).
+- Byproduct: the cumulative core $\widehat G_d=\sum_{j\le d}W_j$ (wiser TK6B.6e) is $\ge0$ for $d\le39$.
+
+**What this changes.**
+- Half (a) at all orders is now equivalent, up to finite data, to a *positivity* statement, $W_d\ge0$ for $d\ge8$, for a single series at all weights. Before, it was a *difference* statement whose low-spin part (S18) was open. The hypothesis is not proved. Every check of it so far is finite.
+- The two routes are complementary. S18 proves monotonicity at high spin unconditionally, and S19 needs $W\ge0$ at all spins. A proof of $W\ge0$ only at the weights $X$ that couple to low-spin $\lambda$ would suffice, together with S18.
+- Interpretation: $W\ge0$ from degree 8 says that, character-wise, the per-level massive spectrum is free over $\mathrm{Sym}(q\cdot9)$, the mode-1 vector oscillators, up to the four low-degree defects. The bosonic analogue (S6(ii)) is a genuine injectivity statement. S6(iv) shows that dividing by the whole bosonic arc-space algebra fails, whereas dividing by the mode-1 vector alone appears to work. An injectivity proof (multiplication by the mode-1 vector, from degree 8, on an SO(9)-covariant model) would prove the hypothesis.
+- Under Conjecture C (`../pole_sum/`), half (a) is automatic. S19 matters if the pole-sum route stalls at positivity, and as a theorem about $r^9_n$ in its own right.
 
 ## Open / next ideas
 

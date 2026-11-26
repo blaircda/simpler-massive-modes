@@ -1,0 +1,66 @@
+data: r9_to40.json, levels 1..40
+
+1. W_d = sum_k (-1)^k Lambda^k(9) (x) r9_{d+1-k}, d <= 39
+  W_0 = +1[0, 0, 0, 0]
+  W_1 = 0
+  W_2 = -1[0, 0, 0, 0] +1[0, 0, 0, 1]
+  W_3 = -1[0, 0, 0, 1] +1[0, 1, 0, 0] +1[1, 0, 0, 0]
+  W_4 = +1[0, 0, 0, 1] -1[1, 0, 0, 0] +1[1, 0, 0, 1]
+  W_5 = +1[0, 0, 0, 0] +1[0, 0, 0, 2] +1[1, 1, 0, 0] +1[2, 0, 0, 0]
+  W_6 = +1[0, 0, 0, 0] +1[0, 0, 1, 0] +1[0, 1, 0, 1] +1[1, 0, 0, 0] +1[1, 0, 0, 1] +1[2, 0, 0, 1]
+  W_7 = -1[0, 0, 0, 0] +1[0, 0, 0, 1] +1[0, 0, 1, 0] +1[0, 1, 0, 0] +1[0, 1, 0, 1] +1[1, 0, 0, 0] +1[1, 0, 0, 1] +1[1, 0, 0, 2] +1[1, 0, 1, 0] +1[1, 1, 0, 0] +1[2, 1, 0, 0] +1[3, 0, 0, 0]
+  W_8 = +2[0, 0, 0, 1] +1[0, 0, 0, 2] +1[0, 0, 1, 0] +1[0, 0, 1, 1] +1[0, 1, 0, 0] +1[0, 1, 0, 1] +1[0, 2, 0, 0] +1[1, 0, 0, 0] +2[1, 0, 0, 1] +1[1, 0, 0, 2] +1[1, 0, 1, 0] +1[1, 1, 0, 0] +1[1, 1, 0, 1] +1[2, 0, 0, 0] +2[2, 0, 0, 1] +1[3, 0, 0, 1]
+  negative entries in W_2: -1x[0, 0, 0, 0]
+  negative entries in W_3: -1x[0, 0, 0, 1]
+  negative entries in W_4: -1x[1, 0, 0, 0]
+  negative entries in W_7: -1x[0, 0, 0, 0]
+  W_d >= 0 for all 8 <= d <= 39: True
+  irreps occurring negatively: [[0, 0, 0, 0], [0, 0, 0, 1], [1, 0, 0, 0]]
+  cumulative core Ghat_d = sum_{j<=d} W_j >= 0 for all d <= 39: True
+  [56s]
+
+2. Pieri rules (Klimyk), m <= 45
+  9 (x) H_m = H_(m+1) + [m-1,1,0,0] + H_(m-1):        True
+  16 (x) H_m = [m,0,0,1] + [m-1,0,0,1]:                True
+  dim sum_j H_(k-2j) = C(k+8,8) (Sym^k 9), k <= 45:   True
+
+3. Stable Pieri for X in {1, 9, 16}, R <= 44
+  X=[0, 0, 0, 0]: violations with lam_1 >= mu_1: 0; exceptions (lam_1 < mu_1): none
+  X=[1, 0, 0, 0]: violations with lam_1 >= mu_1: 0; exceptions (lam_1 < mu_1): lam=[0, 0, 0, 0]: diff [1] at R odd
+  X=[0, 0, 0, 1]: violations with lam_1 >= mu_1: 0; exceptions (lam_1 < mu_1): none
+
+4. Negative-part contribution C^-_n(lam), 2 <= n <= 40, all dominant lam
+  non-zero entries: n=7: [0, 0, 0, 0]:-1; n=9: [0, 0, 0, 0]:-1; n=11: [0, 0, 0, 0]:-1; n=13: [0, 0, 0, 0]:-1; n=15: [0, 0, 0, 0]:-1; n=17: [0, 0, 0, 0]:-1; n=19: [0, 0, 0, 0]:-1; n=21: [0, 0, 0, 0]:-1; n=23: [0, 0, 0, 0]:-1; n=25: [0, 0, 0, 0]:-1; n=27: [0, 0, 0, 0]:-1; n=29: [0, 0, 0, 0]:-1; n=31: [0, 0, 0, 0]:-1; n=33: [0, 0, 0, 0]:-1; n=35: [0, 0, 0, 0]:-1; n=37: [0, 0, 0, 0]:-1; n=39: [0, 0, 0, 0]:-1
+
+5. Singlet start s_n(0) = r9_n(9) - r9_(n-1)(1) from the decomposition, n <= 40
+  decomposition reproduces the data at every n <= 40: True
+  n= 2: s_n(0)=         0  contributions d<=8: {}  top W_(n-1)(9)=0
+  n= 3: s_n(0)=         0  contributions d<=8: {}  top W_(n-1)(9)=0
+  n= 4: s_n(0)=         1  contributions d<=8: {}  top W_(n-1)(9)=1
+  n= 5: s_n(0)=         0  contributions d<=8: {3: 1}  top W_(n-1)(9)=-1
+  n= 6: s_n(0)=         1  contributions d<=8: {3: 1}  top W_(n-1)(9)=0
+  n= 7: s_n(0)=         2  contributions d<=8: {3: 1, 4: -1, 5: 1}  top W_(n-1)(9)=1
+  n= 8: s_n(0)=         3  contributions d<=8: {3: 1, 5: 1}  top W_(n-1)(9)=1
+  n= 9: s_n(0)=         4  contributions d<=8: {3: 1, 4: -1, 5: 1, 6: 1, 7: 1}  top W_(n-1)(9)=1
+  n=10: s_n(0)=         9  contributions d<=8: {3: 1, 5: 1, 7: 3, 8: 2}  top W_(n-1)(9)=2
+  n=11: s_n(0)=        12  contributions d<=8: {3: 1, 4: -1, 5: 1, 6: 1, 7: 2, 8: 2}  top W_(n-1)(9)=2
+  n=12: s_n(0)=        22  contributions d<=8: {3: 1, 5: 1, 7: 3, 8: 2}  top W_(n-1)(9)=4
+  n=13: s_n(0)=        33  contributions d<=8: {3: 1, 4: -1, 5: 1, 6: 1, 7: 2, 8: 2}  top W_(n-1)(9)=5
+  n=14: s_n(0)=        58  contributions d<=8: {3: 1, 5: 1, 7: 3, 8: 2}  top W_(n-1)(9)=9
+  n=15: s_n(0)=        87  contributions d<=8: {3: 1, 4: -1, 5: 1, 6: 1, 7: 2, 8: 2}  top W_(n-1)(9)=13
+  n=16: s_n(0)=       149  contributions d<=8: {3: 1, 5: 1, 7: 3, 8: 2}  top W_(n-1)(9)=22
+  n=17: s_n(0)=       225  contributions d<=8: {3: 1, 4: -1, 5: 1, 6: 1, 7: 2, 8: 2}  top W_(n-1)(9)=29
+  n=19: s_n(0)=       572  contributions d<=8: {3: 1, 4: -1, 5: 1, 6: 1, 7: 2, 8: 2}  top W_(n-1)(9)=68
+  n=21: s_n(0)=      1414  contributions d<=8: {3: 1, 4: -1, 5: 1, 6: 1, 7: 2, 8: 2}  top W_(n-1)(9)=153
+  n=23: s_n(0)=      3438  contributions d<=8: {3: 1, 4: -1, 5: 1, 6: 1, 7: 2, 8: 2}  top W_(n-1)(9)=338
+  n=25: s_n(0)=      8222  contributions d<=8: {3: 1, 4: -1, 5: 1, 6: 1, 7: 2, 8: 2}  top W_(n-1)(9)=740
+  n=27: s_n(0)=     19349  contributions d<=8: {3: 1, 4: -1, 5: 1, 6: 1, 7: 2, 8: 2}  top W_(n-1)(9)=1598
+  n=29: s_n(0)=     44882  contributions d<=8: {3: 1, 4: -1, 5: 1, 6: 1, 7: 2, 8: 2}  top W_(n-1)(9)=3410
+  n=31: s_n(0)=    102724  contributions d<=8: {3: 1, 4: -1, 5: 1, 6: 1, 7: 2, 8: 2}  top W_(n-1)(9)=7207
+  n=33: s_n(0)=    232083  contributions d<=8: {3: 1, 4: -1, 5: 1, 6: 1, 7: 2, 8: 2}  top W_(n-1)(9)=15063
+  n=35: s_n(0)=    518100  contributions d<=8: {3: 1, 4: -1, 5: 1, 6: 1, 7: 2, 8: 2}  top W_(n-1)(9)=31193
+  n=37: s_n(0)=   1143498  contributions d<=8: {3: 1, 4: -1, 5: 1, 6: 1, 7: 2, 8: 2}  top W_(n-1)(9)=64013
+  n=39: s_n(0)=   2496598  contributions d<=8: {3: 1, 4: -1, 5: 1, 6: 1, 7: 2, 8: 2}  top W_(n-1)(9)=130215
+
+6. Per-level Regge monotonicity on the data, all lam, n <= 40: violations 0
+[57s]
