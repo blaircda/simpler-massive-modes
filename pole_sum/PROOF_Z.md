@@ -6,6 +6,7 @@
 
 - **Theorem Z (proved):** (Z) holds for every SO(8)$'$ class with $l_2\ge\tfrac12$, that is, for every class except the singlet. The Regge limit of the conjectured uplift agrees with $Z_8$ there.
 - **The singlet line** ($l_2=0$) is reduced (§6) to one explicit $q$-series identity ($\Sigma_Z$) in SO(6) characters. It holds to 28 digits at random torus points. It is not proved.
+- **($\Sigma_Z$), sharpened (§7.1):** it is the $\prod y=1$ case of an identity ($S_4$) in four free variables. ($S_4$) is the top member of a family ($S_r$); ($S_1$) is the $q$-binomial theorem. It is equivalent to an $s$-weighted Bailey ${}_6\psi_6$ evaluation at $a=1$, and by induction on $r$ it reduces to one annihilator identity (Ann$_4$). Unproved.
 - Consequence for the restriction identity: its Regge part (part 2 of `PROOF_A_B.md` §4.2) now holds for every SO(7) weight $\mu\ne0$. At $\mu=0$ it is equivalent to the singlet line. The tail identity ($\Pi'_j$) is untouched.
 
 The proof runs the contour argument of Theorem A again, now in the fugacity $x$ of $l_2$. The poles are matched by a finite antisymmetry (Lemma Z3).
@@ -146,6 +147,58 @@ Here $\pi_0$ is the average over $y\to\pm y$. Only the SO(6)-singlet part of ($\
 - The Abel step is sketched. It needs the geometric convergence $a_{2k+s,k}\to\alpha_s$ with summable tails in $s$. This follows from the same estimates but is not written out.
 - ($\Sigma_Z$) is unproved. Its shape suggests a denominator identity: fermions in $4\otimes(w+w^{-1})$, the $(4,2)$ of SU(4)$\times$SU(2), against the bosonic product $\prod\det_{8_v}(1-q^jg)|_{x=1}$, with $\sum_u(-1)^uu\,q^{u^2/2}$ weights. That suggests the denominator identities of affine Lie superalgebras (Kac–Wakimoto) as a place to look. This is a guess; I have not searched the literature.
 
+### 7.1 Attack on ($\Sigma_Z$) (2026-11-26)
+
+Notation: $E(t)=\prod_{y\in4}(1+yt)$, $F(w)=\prod_{n\ge1}E(q^nw)E(q^n/w)$ (the product in ($\Sigma_Z$)), $\varphi_n=[w^n]F$. The linear functional is
+
+$$\Lambda[G]=\sum_{p\in\mathbb Z}(-1)^p\,q^{-p(p+1)/2}\,[w^{2p}]G .$$
+
+**Step 1 (proved): ($\Sigma_Z$) is a statement about $\Lambda[F]$.**
+- Let $A(c)=\sum_u(-1)^u\,u\,q^{u^2/2+cu/2}$, a derivative of the Jacobi theta function. At its zeros, $A(2m+1)=(-1)^mq^{-m(m+1)/2}(q;q)_\infty^3$.
+- An odd power of $w$ in $F$ comes with odd degree in $y$, so $\pi_0$ removes it.
+- $\varphi_{-2p}=\varphi_{2p}$.
+
+Exchanging the two sums is allowed: $|\varphi_{2p}|\asymp|q|^{p^2/2+p}$ against the $|q|^{-p^2/2}$ growth of the $u$-sum. So the left side of ($\Sigma_Z$) is
+
+$$\sum_p\varphi_{2p}\big[A(2p+1)-A(2p-1)\big]=(q;q)^3_\infty\sum_p(-1)^pq^{-p(p+1)/2}(1+q^p)\varphi_{2p}=2(q;q)_\infty^3\,\Lambda[F],$$
+
+and ($\Sigma_Z$) reads $\Lambda[F]=\prod_{n\ge1}\det_6(1-q^ng)/(q;q)_\infty$.
+
+**Step 2 (conjecture, strong evidence): a family of identities in free variables.** For $r$ species $y_1,\dots,y_r$, unconstrained, let $F_r=\prod_{n\ge1}\prod_{i}(1+y_iq^nw)(1+y_iq^n/w)$. Then:
+
+$$(S_r)\qquad \Lambda[F_r]=\prod_{n\ge1}\prod_{i<j}(1-q^ny_iy_j)\quad(r\le3),\qquad \Lambda[F_4]=\prod_{n\ge1}\frac{\prod_{i<j}(1-q^ny_iy_j)}{1-q^n\,y_1y_2y_3y_4}.$$
+
+($\Sigma_Z$) is ($S_4$) at $y_1y_2y_3y_4=1$, since then $\prod_{i<j}(1-q^ny_iy_j)=\det_6(1-q^ng)$ and $1/(1-q^n)$ gives $1/(q;q)_\infty$.
+- ($S_1$), ($S_2$), ($S_3$) hold exactly in $q$, with formal $y$, to $q^{10}$, $q^8$, $q^7$.
+- ($S_4$) holds at generic complex $y$ (off the torus, $\prod y\ne1$) to 30–40 digits (`sigma_z_check.py`).
+- *($S_1$) is the $q$-binomial theorem.* The $y^{2m}$ coefficient of $\Lambda[F_1]$ is $q^{m^2+m}/(q;q)_{2m}$ times $\sum_{p=-m}^{m}(-1)^pq^{p(p-1)/2}\left[{2m\atop m+p}\right]_q$. The latter is $(z;q)_{2m}$ at $z=q^{-m}$ up to a monomial, which vanishes for $m\ge1$.
+
+**Step 3 (structure): ($S_4$) is a weighted Bailey ${}_6\psi_6$ at its balancing point.**
+- *The $u$-sum splits into two bilateral series.* Since $F(qw)=F(w)\prod_i(1+y_i/w)/(1+y_iqw)$, the sample values $F(q^{u/2})$ are $F(1)$ or $F(q^{1/2})$ times well-poised $q$-hypergeometric terms. With $b_i=-1/y_i$ and $Y=y_1y_2y_3y_4$, the sampling sum $2(q;q)^3\Lambda[F]$ becomes $\pi_0[-2F(1)T_e+F(q^{1/2})T_o]$, where
+
+  $$T_e=\sum_{s\in\mathbb Z}s\,(1-q^{2s})(qY)^s\prod_i\frac{(b_i;q)_s}{(q/b_i;q)_s},\qquad T_o=\sum_{s\in\mathbb Z}(2s+1)(1-q^{2s+1})(qY)^s\prod_i\frac{(q^{1/2}b_i;q)_s}{(q^{3/2}/b_i;q)_s}.$$
+
+- *Both sit at Bailey's balancing point.* These are Bailey's very-well-poised ${}_6\psi_6$ summands at $a=1$ and at $a=q$, at exactly the argument $a^2q/(b_1b_2b_3b_4)$ where Bailey's sum applies, but weighted by $s$ and $2s+1$.
+- *The unweighted sums give nothing or the target.* At $a=q$ Bailey's right side vanishes (factor $(q/a;q)_\infty$). At $a=1$ the unweighted sum with $(1-q^{2s})$ vanishes. And Bailey's right side at $a=1$, times $F(1)=\prod_i(-qy_i;q)_\infty^2$, is exactly $(q;q)_\infty^3$ times the right side of ($S_4$) (checked to 41 digits).
+- *So:* ($S_4$) states that the parity-averaged, $s$-weighted balanced sums equal $F(1)$ times Bailey's ${}_6\psi_6$ value at $a=1$. The weights are those of a derivative at $a=1$. That points to differentiating Bailey's ${}_6\psi_6$ through $a=1$, as Andrews–Lewis–Liu and Chu do for Lambert-series identities (references from memory, not checked).
+- *What is not done.* Along the path $b_i$ fixed, the $a$-derivative produces extra Lambert-type terms from the $(aq/b_i;q)_s$. These must cancel against the odd half, and I have not shown that they do.
+
+**Step 4 (reduction): induction on $r$ via one annihilator.** Since $F_r(w;y_1/q)=F_r(w;y_1)(1+y_1w)(1+y_1/w)$, ($S_r$) follows from ($S_{r-1}$) together with
+
+$$(\mathrm{Ann}_r)\qquad \Lambda\Big[\big((1-e_4)(w+w^{-1})+e_1-e_3\big)F_r\Big]=0,$$
+
+where $e_k$ are the elementary symmetric functions of $y_1,\dots,y_r$ ($e_k=0$ for $k>r$).
+- (Ann$_r$) gives the $q$-difference equation $L(y_1/q)=c(y_1)L(y_1)$ for $L=\Lambda[F_r]$, with the same $c$ as the product side.
+- So $L/\text{product}$ is $q$-periodic in $y_1$ and analytic at $y_1=0$, hence constant. At $y_1=0$ it is ($S_{r-1}$).
+- Equivalently, (Ann$_r$) is $\Lambda\big[F_r\,(w^{-2}E(w)-w^2E(1/w))/(w^{-1}-w)\big]=0$.
+- (Ann$_r$) is in turn implied by ($S_r$). So it carries the whole content, and it is the lemma to prove.
+
+**Status.** ($\Sigma_Z$) is reduced to ($S_4$), and ($S_4$) to (Ann$_4$) plus ($S_3$). Neither (Ann$_4$) nor ($S_2$), ($S_3$) is proved; only ($S_1$) is. Two routes look promising:
+- (i) the $a$-derivative of Bailey's ${}_6\psi_6$ (Step 3);
+- (ii) a direct proof of the annihilators, e.g. by finite $q$-binomial sums degree by degree in $y$, as for ($S_1$).
+
+A literature search for ($S_r$), which looks like it may be classical, is the cheapest next step.
+
 ## 8. What this does to the restriction identity
 
 `PROOF_A_B.md` §4: given Theorem A and Lemmas R and B, the restriction identity is equivalent to the Regge part plus ($\Pi_j$).
@@ -162,3 +215,5 @@ So the restriction identity of Conjecture C now rests on ($\Pi'_j$) and ($\Sigma
 - (c) ($\Sigma_Z$) at two torus points.
 
 The class-level statement of Theorem Z is also covered by `regge_limit_check.py` (signed classes, grade $\le22$).
+
+`sigma_z_check.py` (`results/sigma_z_check.txt`) checks the family ($S_r$) of §7.1: exactly in $q$ for $r\le3$, and at generic complex $y$ for $r=4$.

@@ -6,7 +6,7 @@ Status: **conjecture, validated on all data ($n\le40$)** by a pre-registered tes
 
 **Proof progress (2026-11-26, [`PROOF_A_B.md`](PROOF_A_B.md)).** Proposition A (the SO(9) pole expansion) and Lemma B are now proved, together with S17's residue formula. A corollary is a closed formula for every $r^9_n(N,\mu)$, checked against all 645 308 multiplicities in the data. Given these, the restriction identity of Conjecture C is equivalent to two SO(8)$'$ identities in the $l_2$-graded $\mathcal S_k$, independent of $n$: (Z), the Regge limit of the uplift is exactly S15's $Z_8$, and ($\Pi'_j$), a tail identity. Both are checked to grade 20–22. The truncation $l_2\le N$ is *not* the BGG rule (contrary to the assessment's §3.6). Positivity is untouched.
 
-**(Z) proved except on the singlet line (2026-11-26, [`PROOF_Z.md`](PROOF_Z.md)).** The method is a contour argument in the fugacity of $l_2$. The residues cancel in pairs under $k\leftrightarrow m+1-k$. The singlet line ($l_2=0$) is a conditionally convergent boundary term. It reduces to one explicit $q$-series identity ($\Sigma_Z$), which holds to 28 digits and is unproved. So the restriction identity now rests on ($\Pi'_j$) and ($\Sigma_Z$).
+**(Z) proved except on the singlet line (2026-11-26, [`PROOF_Z.md`](PROOF_Z.md)).** The method is a contour argument in the fugacity of $l_2$. The residues cancel in pairs under $k\leftrightarrow m+1-k$. The singlet line ($l_2=0$) is a conditionally convergent boundary term. It reduces to one explicit $q$-series identity ($\Sigma_Z$), which holds to 28 digits and is unproved. So the restriction identity now rests on ($\Pi'_j$) and ($\Sigma_Z$). ($\Sigma_Z$) is the $\prod y=1$ case of an identity ($S_4$) in four free variables (§7.1, checked to 30–40 digits). Its rank-1 analogue is the $q$-binomial theorem, and it reduces by induction to one annihilator identity. Unproved.
 
 ## Claim under test
 
@@ -41,6 +41,7 @@ All of them build $\mathcal S_k$ from the formula. They read $r^9$ (`../uplift_s
 | `regge_limit_check.py` | (Z): Regge limit of the uplift $=Z_8$; reads no data | `results/regge_limit_check_G44.txt` |
 | `remainder_check.py` | ($\Pi_j$), ($\Pi'_j$); reads no data | `results/remainder_check_G40.txt` |
 | `z_proof_check.py` | steps of `PROOF_Z.md` (Lemmas Z1, Z3, identity $\Sigma_Z$), as convergent products at numerical $q$; reads no data | `results/z_proof_check.txt` |
+| `sigma_z_check.py` | the family ($S_r$) behind ($\Sigma_Z$) (`PROOF_Z.md` §7.1): exact for $r\le3$, generic $y$ for $r=4$; reads no data | `results/sigma_z_check.txt` |
 
 "Forced" means the heads in the region are set equal to the formula before the ILP sees the level. Each output line reports the number of forced heads, the number of other heads, the number of weights of the remainder that lie at forced spins (must be 0), and the number of ILP heads there (must be 0).
 

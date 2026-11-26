@@ -1,0 +1,5 @@
+(a) (S_1) exact to q^10: holds
+(a) (S_2) exact to q^8: holds
+(a) (S_3) exact to q^7: holds
+(b) (S_4) at generic y (seed 5): relative deviation 5.18e-30
+(b) (S_4) at generic y (seed 11): relative deviation 1.32e-39

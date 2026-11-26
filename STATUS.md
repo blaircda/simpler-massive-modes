@@ -101,7 +101,7 @@ Pipeline `baseline_SO8_to_SO10.py` (runtime ~55 s, passes):
   - **Proof progress (2026-11-26, [`pole_sum/PROOF_A_B.md`](pole_sum/PROOF_A_B.md)).**
     - Proved: the SO(9) pole expansion (Proposition A) and Lemma B, and with them S17's residue formula. A corollary is a closed formula for every $r^9_n(N,\mu)$ as an alternating sum of S17's Fock spaces; it matches all 645 308 multiplicities in the data.
     - The restriction identity then reduces to two SO(8)$'$ identities, independent of $n$. One is (Z): the Regge limit of the conjectured uplift is exactly S15's $Z_8$. The other is a tail identity. Both are checked to grade 20–22.
-    - **(Z) is proved for every SO(8)$'$ class except the singlet** ([`pole_sum/PROOF_Z.md`](pole_sum/PROOF_Z.md)). The singlet line reduces to one explicit $q$-series identity, which holds numerically to 28 digits and is unproved.
+    - **(Z) is proved for every SO(8)$'$ class except the singlet** ([`pole_sum/PROOF_Z.md`](pole_sum/PROOF_Z.md)). The singlet line reduces to one explicit $q$-series identity. That identity is the special case of a clean identity ($S_4$) in four free variables, related to Bailey's ${}_6\psi_6$; it is checked numerically and unproved.
     - The truncation $l_2\le N$ is not the BGG rule.
   - Open: the singlet line of (Z) and the tail identity; positivity, and positivity beyond $n=40$ (the pole sums read no data, so this can be scanned).
 
