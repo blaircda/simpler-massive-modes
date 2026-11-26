@@ -4,6 +4,8 @@ Started 2026-11-10 as the computational part of [`../FABLE_ASSESSMENT_NOVEMBER.m
 
 Status: **conjecture, validated on all data ($n\le40$)** by a pre-registered test (2026-11-26, below). Unproved. Listed in the root `STATUS.md` as a research direction; not yet adopted as the main line.
 
+**Proof progress (2026-11-26, [`PROOF_A_B.md`](PROOF_A_B.md)).** Proposition A (the SO(9) pole expansion) and Lemma B are now proved, together with S17's residue formula. A corollary is a closed formula for every $r^9_n(N,\mu)$, checked against all 645 308 multiplicities in the data. Given these, the restriction identity of Conjecture C is equivalent to two SO(8)$'$ identities in the $l_2$-graded $\mathcal S_k$, independent of $n$: (Z), the Regge limit of the uplift is exactly S15's $Z_8$, and ($\Pi'_j$), a tail identity. Both are checked to grade 20–22 and unproved. The truncation $l_2\le N$ is *not* the BGG rule (contrary to the assessment's §3.6). Positivity is untouched.
+
 ## Claim under test
 
 Classes $(N;\lambda_8)$, $N=l_1$, $\lambda_8=(l_2,\dots,l_5)$ an SO(8)$'$ weight, $l_2\le N$. Heads $E_n$ of a Regge induction $A_n=T(A_{n-1})+E_n$:
@@ -30,6 +32,12 @@ All of them build $\mathcal S_k$ from the formula. They read $r^9$ (`../uplift_s
 | `check_sk_fast.py` | `sk_fast.py` against `heads_all_poles.S_k`, class by class | stdout |
 | `validate_heads.py` | the pre-registered test below; no ILP | `results/validate_heads_n40.txt` |
 | `singlet_line_fast.py` | $N=0$ prediction to $n=40$ with `sk_fast.py`; reads no data | `results/singlet_line_fast_n40.txt` |
+| `prop_a_check.py` | Theorem A of `PROOF_A_B.md` (SO(9) pole expansion): starts in `q_spin_D22.json` and in the data, and every multiplicity in the data | `results/prop_a_check_n40.txt` |
+| `lemma_b_check.py` | Lemma B, class by class | `results/lemma_b_check_k16.txt` |
+| `bgg_check.py` | is the truncation the BGG rule? (no) | `results/bgg_check_n14.txt` |
+| `boundary_check.py` | boundary identity for starts, total and per pole; reads no data | `results/boundary_check_n20.txt` |
+| `regge_limit_check.py` | (Z): Regge limit of the uplift $=Z_8$; reads no data | `results/regge_limit_check_G44.txt` |
+| `remainder_check.py` | ($\Pi_j$), ($\Pi'_j$); reads no data | `results/remainder_check_G40.txt` |
 
 "Forced" means the heads in the region are set equal to the formula before the ILP sees the level. Each output line reports the number of forced heads, the number of other heads, the number of weights of the remainder that lie at forced spins (must be 0), and the number of ILP heads there (must be 0).
 
@@ -52,8 +60,9 @@ All of them build $\mathcal S_k$ from the formula. They read $r^9$ (`../uplift_s
 
 - ~~All poles beyond $n=20$~~ Done (2026-11-26): passes to $n=40$, see below.
 - Positivity beyond the data, $n>40$. The pole sums read no data, so this needs only $\mathcal S_k$ at larger depth.
-- A direct check of the SO(9) pole expansion against `../uplift_structure/data/q_spin_D22.json`.
-- Any proof: of the restriction identity, or of positivity.
+- ~~A direct check of the SO(9) pole expansion against `q_spin_D22.json`~~ Done, and proved (2026-11-26, `PROOF_A_B.md`).
+- The restriction identity: reduced to (Z) and ($\Pi'_j$) (`PROOF_A_B.md` §4); these are unproved.
+- Any proof of positivity.
 - A derivation of the three chiralities, which are fitted at $n\le8$.
 
 ## Pre-registered test: all poles, every spin $N\ge\tfrac12$, $n\le40$ (written 2026-11-26, before running)

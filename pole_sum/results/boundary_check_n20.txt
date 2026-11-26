@@ -1,0 +1,4 @@
+built L_k restrictions, k = 2..39 [77s]
+(b) per pole: k=2: 472 failures, first (10, 2, (0, 0, 0), 4, 3); k=3: 1420 failures, first (8, 2, (0, 0, 0), 2, 1); k=4: 1421 failures, first (10, 2, (0, 0, 0), 4, 3); k=5: 1236 failures, first (10, 2, (0, 0, 0), 2, 1); k=6: 1143 failures, first (12, 2, (0, 0, 0), 4, 3); k=7: 967 failures, first (12, 2, (0, 0, 0), 2, 1)
+(a) total: X = 0 at every n <= 20  [79s]
+done

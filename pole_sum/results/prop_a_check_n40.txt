@@ -1,0 +1,6 @@
+built c_k R_k for k = 1..79 (doubled grades <= 78); dimensions checked
+(1) q_spin_D22 (D <= 22, every level): 156888 starts compared (4382 non-zero): all agree
+(2) data starts, n <= 40: 599564 compared (14002 non-zero): all agree
+(3) r9_n(N, mu) at every dominant weight, n <= 40: 645308 compared (32756 non-zero, 3210 of them on the edge N = mu_1): all agree
+[252s]
+done

@@ -1,0 +1,3 @@
+(1) (Pi_j) to doubled grade 40: 1351 non-zero (j, grade, mu) entries compared; all agree
+(2) (Pi'_j) tail form to doubled grade 40: 852 non-zero (j, grade, lower part) entries; all agree
+done

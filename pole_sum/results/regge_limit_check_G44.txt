@@ -1,0 +1,5 @@
+(1) A_inf to doubled grade 44: 1704 (grade, class) entries; all >= 0
+(2) Res A_inf = Z_Regge: agree
+(3) A_inf vs Z_8 with 8_s: signed classes agree; conjugation classes agree
+(3) A_inf vs Z_8 with 8_c: signed classes differ; conjugation classes agree
+done

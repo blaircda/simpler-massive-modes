@@ -1,0 +1,16 @@
+k=2: doubled grades <= 36, 1189 (grade, SO(7) class) entries: agree
+k=3: doubled grades <= 36, 1382 (grade, SO(7) class) entries: agree
+k=4: doubled grades <= 36, 1418 (grade, SO(7) class) entries: agree
+k=5: doubled grades <= 36, 1261 (grade, SO(7) class) entries: agree
+k=6: doubled grades <= 36, 1215 (grade, SO(7) class) entries: agree
+k=7: doubled grades <= 36, 1041 (grade, SO(7) class) entries: agree
+k=8: doubled grades <= 36, 995 (grade, SO(7) class) entries: agree
+k=9: doubled grades <= 36, 845 (grade, SO(7) class) entries: agree
+k=10: doubled grades <= 36, 806 (grade, SO(7) class) entries: agree
+k=11: doubled grades <= 36, 676 (grade, SO(7) class) entries: agree
+k=12: doubled grades <= 36, 643 (grade, SO(7) class) entries: agree
+k=13: doubled grades <= 36, 533 (grade, SO(7) class) entries: agree
+k=14: doubled grades <= 36, 505 (grade, SO(7) class) entries: agree
+k=15: doubled grades <= 36, 413 (grade, SO(7) class) entries: agree
+k=16: doubled grades <= 36, 390 (grade, SO(7) class) entries: agree
+Lemma B: agree
