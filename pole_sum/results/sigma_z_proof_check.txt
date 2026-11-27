@@ -1,0 +1,7 @@
+r=1 (y-degree <= 12, q^16; lowest q-power in mu_0 = 0): (a) reflection ok; (b) q-shift ok; (c) Ann_1 ok; (d) q-difference ok; (e) (S_1) ok
+r=2 (y-degree <= 12, q^16; lowest q-power in mu_0 = 0): (a) reflection ok; (b) q-shift ok; (c) Ann_2 ok; (d) q-difference ok; (e) (S_2) ok
+r=3 (y-degree <= 12, q^16; lowest q-power in mu_0 = 0): (a) reflection ok; (b) q-shift ok; (c) Ann_3 ok; (d) q-difference ok; (e) (S_3) ok
+     controls: product without 1/(1-q^n Y) differs: True; Ann_4 without e_4 term fails: True
+r=4 (y-degree <= 12, q^16; lowest q-power in mu_0 = 0): (a) reflection ok; (b) q-shift ok; (c) Ann_4 ok; (d) q-difference ok; (e) (S_4) ok
+all steps hold
+exit 0

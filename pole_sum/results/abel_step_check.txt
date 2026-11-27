@@ -1,0 +1,22 @@
+(1) closed form of zeta_m W_k(q^-m) vs products, 2 <= m <= 14, both roots: max deviation relative to the largest term of the row 4.21e-40
+(2) max over 2 <= m <= 64, 1 <= k <= m of |a_(m,k)| |q|^(-|m-2k|/2) = 26.004
+(3) |b_(k,s) - alpha_s| for k = 5, 10, 20, 30:
+    s =  -6: alpha_s = (0.089534 - 0.217489j); deviations ['0.000354', '5.91e-11', '9.86e-18']
+    s =  -3: alpha_s = (0.432172 + 1.48629j); deviations ['0.0611', '2.53e-5', '4.22e-12', '7.04e-19']
+    s =  -2: alpha_s = (-0.854725 - 1.37892j); deviations ['0.0172', '7.06e-6', '1.18e-12', '1.96e-19']
+    s =   0: alpha_s = (0.854725 + 1.37892j); deviations ['0.00363', '1.48e-6', '2.47e-13', '4.12e-20']
+    s =   1: alpha_s = (-0.432172 - 1.48629j); deviations ['0.00273', '1.12e-6', '1.86e-13', '3.11e-20']
+    s =   4: alpha_s = (-0.089534 + 0.217489j); deviations ['0.000354', '1.45e-7', '2.41e-14', '4.03e-21']
+    antisymmetry alpha_(-s-2) = -alpha_s: max deviation 0.0; alpha_(-1) = 0.0
+(4) sum_(s>=0) (s+1) alpha_s = (0.243476006327 + 0.0965363708293j);  q/(1-q) = (0.243476006327 + 0.0965363708293j);  difference 1.07e-25
+    K =  2: sum_(k<=K) c_k = (0.219603179906 + 0.0411775205796j)  |minus limit| = 0.0603; |sum - (Sigma_A - Sigma_B)| = 9.08e-41; max_m |sum_k a_(m,k)| = 5.74e-41
+    K =  4: sum_(k<=K) c_k = (0.242066702477 + 0.0828549755143j)  |minus limit| = 0.0138; |sum - (Sigma_A - Sigma_B)| = 5.4e-40; max_m |sum_k a_(m,k)| = 2.14e-40
+    K =  8: sum_(k<=K) c_k = (0.243776768783 + 0.0959929200014j)  |minus limit| = 0.000621; |sum - (Sigma_A - Sigma_B)| = 1.16e-39; max_m |sum_k a_(m,k)| = 3.01e-40
+    K = 12: sum_(k<=K) c_k = (0.243500513715 + 0.0965240931605j)  |minus limit| = 2.74e-5; |sum - (Sigma_A - Sigma_B)| = 2.29e-39; max_m |sum_k a_(m,k)| = 3.47e-40
+    K = 16: sum_(k<=K) c_k = (0.243477204079 + 0.0965365342714j)  |minus limit| = 1.21e-6; |sum - (Sigma_A - Sigma_B)| = 3.2e-39; max_m |sum_k a_(m,k)| = 3.47e-40
+    K = 20: sum_(k<=K) c_k = (0.24347605322 + 0.0965363928607j)  |minus limit| = 5.18e-8; |sum - (Sigma_A - Sigma_B)| = 4.24e-39; max_m |sum_k a_(m,k)| = 3.47e-40
+done
+
+real	2m58.987s
+user	2m54.934s
+sys	0m0.374s

@@ -2,11 +2,26 @@
 
 Started 2026-11-10 as the computational part of [`../FABLE_ASSESSMENT_NOVEMBER.md`](../FABLE_ASSESSMENT_NOVEMBER.md). That file has the derivation and the reading; this one records what was run.
 
-Status: **conjecture, validated on all data ($n\le40$)** by a pre-registered test (2026-11-26, below). Unproved. Listed in the root `STATUS.md` as a research direction; not yet adopted as the main line.
+Status: **restriction half proved (2026-11-27); positivity half validated on all data ($n\le40$)** by a pre-registered test (2026-11-26, below), unproved beyond. Listed in the root `STATUS.md` as a research direction; not yet adopted as the main line.
 
 **Proof progress (2026-11-26, [`PROOF_A_B.md`](PROOF_A_B.md)).** Proposition A (the SO(9) pole expansion) and Lemma B are now proved, together with S17's residue formula. A corollary is a closed formula for every $r^9_n(N,\mu)$, checked against all 645 308 multiplicities in the data. Given these, the restriction identity of Conjecture C is equivalent to two SO(8)$'$ identities in the $l_2$-graded $\mathcal S_k$, independent of $n$: (Z), the Regge limit of the uplift is exactly S15's $Z_8$, and ($\Pi'_j$), a tail identity. Both are checked to grade 20–22. The truncation $l_2\le N$ is *not* the BGG rule (contrary to the assessment's §3.6). Positivity is untouched.
 
-**(Z) proved except on the singlet line (2026-11-26, [`PROOF_Z.md`](PROOF_Z.md)).** The method is a contour argument in the fugacity of $l_2$. The residues cancel in pairs under $k\leftrightarrow m+1-k$. The singlet line ($l_2=0$) is a conditionally convergent boundary term. It reduces to one explicit $q$-series identity ($\Sigma_Z$), which holds to 28 digits and is unproved. So the restriction identity now rests on ($\Pi'_j$) and ($\Sigma_Z$). ($\Sigma_Z$) is the $\prod y=1$ case of an identity ($S_4$) in four free variables (§7.1, checked to 30–40 digits). Its rank-1 analogue is the $q$-binomial theorem, and it reduces by induction to one annihilator identity. Unproved.
+**Restriction identity proved (2026-11-27).** The three open items of 2026-11-26 are closed:
+- **($\Sigma_Z$)** is proved ([`PROOF_Z.md`](PROOF_Z.md) §7.3, Theorem 7.3). The family ($S_r$), $r\le4$, holds as formal series in $y$ and, for $r=4$, analytically on $|q\,y_1y_2y_3y_4|<1$.
+  - The functional $\Lambda$ has two elementary relations, a reflection and a $q$-shift (Lemma 7.2). Applied to $F_r$, they give (Ann$_r$) directly.
+  - (Ann$_r$) gives a first-order $q$-difference equation in $y_1$, and uniqueness of its solution finishes the proof.
+  - $r=4$ is exactly the last case in which the argument closes. No literature input was needed; the Bailey ${}_6\psi_6$ route is now only a remark.
+  - Check: `sigma_z_proof_check.py`.
+- **The Abel step** is written out (`PROOF_Z.md` §7.0–7.1). It needs no Abel summation: a closed form of the terms (Lemma 7.0) gives the uniform bound $|b_{k,s}|\le C|q|^{|s|/2}$, with $b_{k,s}\to\alpha_s$. Comparing the exhaustions $\{k\le K\}$ and $\{m\le2K\}$ then gives $D(0)=-\sum_{s\ge0}(s+1)\alpha_s$ by dominated convergence. Check: `abel_step_check.py`.
+- **($\Pi'_j$)** is proved for every $j>-1$ ([`PROOF_A_B.md`](PROOF_A_B.md) §4.5).
+  - Lemma Z2 turns the $l_2$-tails into residue sums with weights $q^{m(j+1)}/\big((1-q^k)(1-q^{m+1-k})\big)$.
+  - These weights are symmetric under $k\leftrightarrow m+1-k$, so Lemma Z3's antisymmetry kills every row.
+  - The bound $j>-1$ is sharp: at $j=-1$ the tail contains the singlet line, and the function-level identity fails there numerically, as it must.
+  - Check: `tail_proof_check.py`.
+- With Theorem A and Lemmas R and B, this proves the restriction identity $\mathrm{Res}\,A_n=R^9_n$ at every level ([`PROOF_A_B.md`](PROOF_A_B.md) §4.6). I re-derived the generating-function translation (I) of §4.1 and its partial-fraction split (§4.2) by hand. The factor $\frac1{1-q}$ is the cumulation.
+- **What is left of Conjecture C is positivity** (half (a)) and the derivation of the three fitted chiralities.
+
+**(Z) proved except on the singlet line (2026-11-26, [`PROOF_Z.md`](PROOF_Z.md)); the open items of this paragraph were closed 2026-11-27, above.** The method is a contour argument in the fugacity of $l_2$. The residues cancel in pairs under $k\leftrightarrow m+1-k$. The singlet line ($l_2=0$) is a conditionally convergent boundary term. It reduces to one explicit $q$-series identity ($\Sigma_Z$), which holds to 28 digits and is unproved. So the restriction identity now rests on ($\Pi'_j$) and ($\Sigma_Z$). ($\Sigma_Z$) is the $\prod y=1$ case of an identity ($S_4$) in four free variables (§7.1, checked to 30–40 digits). Its rank-1 analogue is the $q$-binomial theorem, and it reduces by induction to one annihilator identity. Unproved.
 
 ## Claim under test
 
@@ -41,7 +56,10 @@ All of them build $\mathcal S_k$ from the formula. They read $r^9$ (`../uplift_s
 | `regge_limit_check.py` | (Z): Regge limit of the uplift $=Z_8$; reads no data | `results/regge_limit_check_G44.txt` |
 | `remainder_check.py` | ($\Pi_j$), ($\Pi'_j$); reads no data | `results/remainder_check_G40.txt` |
 | `z_proof_check.py` | steps of `PROOF_Z.md` (Lemmas Z1, Z3, identity $\Sigma_Z$), as convergent products at numerical $q$; reads no data | `results/z_proof_check.txt` |
-| `sigma_z_check.py` | the family ($S_r$) behind ($\Sigma_Z$) (`PROOF_Z.md` §7.1): exact for $r\le3$, generic $y$ for $r=4$; reads no data | `results/sigma_z_check.txt` |
+| `sigma_z_check.py` | the family ($S_r$) behind ($\Sigma_Z$) (`PROOF_Z.md` §7.3): exact for $r\le3$, generic $y$ for $r=4$ (numerical, pre-proof); reads no data | `results/sigma_z_check.txt` |
+| `sigma_z_proof_check.py` | every step of the proof of ($S_r$), $r\le4$ (`PROOF_Z.md` §7.3), exact in $q$ with formal $y$, plus two negative controls; reads no data | `results/sigma_z_proof_check.txt` |
+| `abel_step_check.py` | the singlet limit (`PROOF_Z.md` §7.0–7.1): closed form, bound, limit, region decomposition, partial sums $\to q/(1-q)$; reads no data | `results/abel_step_check.txt` |
+| `tail_proof_check.py` | the proof of ($\Pi'_j$) (`PROOF_A_B.md` §4.5): residue expansion of tails, row identity, ($\Pi'_j$) as functions on the torus, $j=-1..2$, negative control; reads no data | `results/tail_proof_check.txt` |
 
 "Forced" means the heads in the region are set equal to the formula before the ILP sees the level. Each output line reports the number of forced heads, the number of other heads, the number of weights of the remainder that lie at forced spins (must be 0), and the number of ILP heads there (must be 0).
 
@@ -65,7 +83,7 @@ All of them build $\mathcal S_k$ from the formula. They read $r^9$ (`../uplift_s
 - ~~All poles beyond $n=20$~~ Done (2026-11-26): passes to $n=40$, see below.
 - Positivity beyond the data, $n>40$. The pole sums read no data, so this needs only $\mathcal S_k$ at larger depth.
 - ~~A direct check of the SO(9) pole expansion against `q_spin_D22.json`~~ Done, and proved (2026-11-26, `PROOF_A_B.md`).
-- The restriction identity: reduced to (Z) and ($\Pi'_j$) (`PROOF_A_B.md` §4). (Z) is proved except on the singlet line, which reduces to ($\Sigma_Z$) (`PROOF_Z.md`). Open: ($\Sigma_Z$), the Abel step written out, and ($\Pi'_j$).
+- ~~The restriction identity~~ Done (2026-11-27): proved, `PROOF_A_B.md` §4.6 with `PROOF_Z.md` §7.
 - Any proof of positivity.
 - A derivation of the three chiralities, which are fitted at $n\le8$.
 

@@ -4,10 +4,16 @@
 
 ## 0. Summary
 
-- **Theorem Z (proved):** (Z) holds for every SO(8)$'$ class with $l_2\ge\tfrac12$, that is, for every class except the singlet. The Regge limit of the conjectured uplift agrees with $Z_8$ there.
-- **The singlet line** ($l_2=0$) is reduced (§6) to one explicit $q$-series identity ($\Sigma_Z$) in SO(6) characters. It holds to 28 digits at random torus points. It is not proved.
-- **($\Sigma_Z$), sharpened (§7.1):** it is the $\prod y=1$ case of an identity ($S_4$) in four free variables. ($S_4$) is the top member of a family ($S_r$); ($S_1$) is the $q$-binomial theorem. It is equivalent to an $s$-weighted Bailey ${}_6\psi_6$ evaluation at $a=1$, and by induction on $r$ it reduces to one annihilator identity (Ann$_4$). Unproved.
-- Consequence for the restriction identity: its Regge part (part 2 of `PROOF_A_B.md` §4.2) now holds for every SO(7) weight $\mu\ne0$. At $\mu=0$ it is equivalent to the singlet line. The tail identity ($\Pi'_j$) is untouched.
+- **Theorem Z:** (Z) holds for every SO(8)$'$ class. The Regge limit of the conjectured uplift is exactly $Z_8$.
+  - The classes with $l_2\ge\tfrac12$ were proved 2026-11-26 (§6).
+  - The singlet line ($l_2=0$) was completed 2026-11-27 (§7).
+- **The singlet line** is a conditionally convergent double series. Proposition 7.1 evaluates the difference between the two orders of summation exactly. This is the "Abel step" of the first version, now written out as a partial-sum argument with explicit bounds (Lemma 7.0, Corollary 7.0). The result is equivalent to the $q$-series identity ($\Sigma_Z$) (§7.2).
+- **($\Sigma_Z$) is proved (§7.3).** It is the $\prod y=1$ case of the family ($S_r$), $r\le4$ (Theorem 7.3). The proof is elementary:
+  - the functional $\Lambda$ satisfies a reflection and a $q$-shift relation (Lemma 7.2);
+  - applied to $F_r$, these give the annihilator (Ann$_r$) in two lines;
+  - (Ann$_r$) gives a first-order $q$-difference equation in $y_1$, whose solution is unique.
+  - $r=4$ is exactly the last case in which the argument closes.
+- Consequence: with `PROOF_A_B.md` §4.5 (the tail identity ($\Pi'_j$), proved by the same residue cancellation), **the restriction identity of Conjecture C is proved** (`PROOF_A_B.md` §4.6).
 
 The proof runs the contour argument of Theorem A again, now in the fugacity $x$ of $l_2$. The poles are matched by a finite antisymmetry (Lemma Z3).
 
@@ -127,85 +133,186 @@ So $|a_{m,k}|\le C'$ uniformly. These exponents match the numerics.
 
 *Regrouping.* For $\mathrm{Re}\,l>0$ the double series converges absolutely, since $\sum_m m|q|^{m\,\mathrm{Re}\,l}<\infty$. So it may be summed over $k$ first at fixed $m$, and Lemma Z3 gives $D(l,\nu)=0$, for every SO(6) weight $\nu$. The identity holds for $q$ in a punctured disc, hence as formal series. Every class with $l_2\ge\tfrac12$ is a dominant $(l,\nu)$ with $l>0$. $\square$
 
-## 7. The singlet line
+## 7. The singlet line (proved 2026-11-27)
 
-At $l=0$ the terms $a_{m,k}$ are bounded but do not decay. The region $k\approx m/2$ contributes $O(1)$ for every $m$. The double series is only conditionally convergent, and (Z) sums it over $m$ first at fixed $k$ (that is what the coefficients of the separate $T_k$ are). Summing over $k$ first would give 0. The difference is the $\delta$ term.
+At $l=0$ the terms $a_{m,k}$ are bounded but do not decay. The region $k\approx m/2$ contributes $O(1)$ for every $m$, so the double series converges only conditionally.
+- (Z) sums it over $m$ first at fixed $k$: that is what the coefficients of the separate $T_k$ are.
+- Summing over $k$ first would give 0.
+- The difference is the $\delta$ term.
 
-**Reduction.** Abel-regularize: $D(0)=-\lim_{\lambda\to0^+}\sum_k\sum_m(1-q^{m\lambda})a_{m,k}$, since the regularized sum vanishes for $\lambda>0$. Fixed $k$ contributes nothing in the limit.
-- The central terms converge: $a_{2k+s,k}\to\alpha_s$ as $k\to\infty$, geometrically, by the same product estimates. Lemma Z3 gives $\alpha_{-s-2}=-\alpha_s$ and $\alpha_{-1}=0$, so $\sum_s\alpha_s=0$.
-- The limit then becomes $D(0)=-\tfrac12\sum_s s\,\alpha_s$. Taking the limit $k\to\infty$ in the explicit products,
+§7.1 evaluates the difference exactly (this was "the Abel step", sketched in the first version of this note). §7.2 reduces the result to ($\Sigma_Z$), and §7.3 proves ($\Sigma_Z$).
 
-  $$\alpha_s=\frac{(-1)^{s+1}\big(q^{(s^2+3s+4)/2}-q^{(s^2+s+2)/2}\big)}{(1-q)\,(q;q)_\infty^2\prod_{j\ge1}\det_6(1-q^jg)}\ \pi_0\!\prod_y\big(-yq^{(1-s)/2};q\big)_\infty\big(-yq^{(3+s)/2};q\big)_\infty .$$
+Only $\nu=0$ occurs at $l=0$, since $(0,\nu)$ is dominant only for $\nu=0$. Below, $a_{m,k}=\pi_0(\zeta_mW_k(q^{-m}))$ is treated as a function on the SO(6) torus, and $\chi_0$ is projected out at the end. Write $s=m-2k$ and $b_{k,s}=a_{2k+s,k}$, defined for $k\ge1$, $s\ge-k$, $2k+s\ge2$.
 
-With $u=s+1$, the singlet line of (Z) becomes the identity
+### 7.0 Lemma 7.0 (closed form of the terms)
+
+For $m\ge2$, $1\le k\le m$, $s=m-2k$, $\epsilon=\pm1$, at $v=\epsilon q^{-m/2}$:
+
+$$\zeta_mW_k(q^{-m})=(-1)^{s+1}\frac{q^{(s^2+3s+4)/2}-q^{(s^2+s+2)/2}}{(1-q)\,(q;q)_{m-2}\,(q;q)_\infty\,(q^{m+2};q)_\infty\prod_{j\ge1}\det_6(1-q^jg)}\cdot\frac{(1-q^k)(1-q^{m+1-k})}{(1-q^m)(1-q^{m-1})}$$
+
+$$\times\ \det{}_6(1-q^kg)\,\det{}_6(1-q^{m+1-k}g)\prod_{y\in4}\big(-\epsilon y\,q^{(1-s)/2};q\big)_\infty\,\big(-\epsilon y\,q^{(s+3)/2};q\big)_{k-1}\prod_{i\ge1}\big(1+\epsilon\,q^{i+(m+1)/2}y^{-1}\big).$$
+
+*Proof.* Multiply the products for $\zeta_m$ (from $Z_8$) and $W_k$ (Lemma Z1) at $x=q^{-m}$, factor by factor.
+- *$x$-bosons.* They give $(-1)^mq^{(m-2)(m-1)/2}/\big((q;q)_{m-2}(q;q)_\infty(q^{m+2};q)_\infty\big)$.
+- *Fermions.* $Z_8$'s low fermions $\prod_{i\ge1}\prod_y(1+q^{i+1/2}vy)$ divided by $H_k$ leave $\prod_y(-\epsilon yq^{k+1/2-m/2};q)_\infty$, and $k+\tfrac12-\tfrac m2=\tfrac{1-s}2$.
+- *$G_k$.* Its exponents are $e=i+\tfrac12-\tfrac m2$, $0\le i\le k-2$. Write $1+q^e\epsilon y^{-1}=q^e\epsilon y^{-1}(1+q^{-e}\epsilon y)$ and use $\prod_y\epsilon y^{-1}=1$. This gives $q^{4\sum e}=q^{-2(k-1)(k+s+1)}\prod_y(-\epsilon yq^{(s+3)/2};q)_{k-1}$.
+- *Scalar factor of $W_k$.* Write $1-q^{-n}=-q^{-n}(1-q^n)$ in $(1-q^{k-1-m})$, $(1-q^{-m})$ and $(1-q^{1-m})$. This gives $-q^{k+m-2}(1-q^{-s-1})(1-q^{m+1-k})/\big((1-q^m)(1-q^{m-1})\big)$.
+- *Powers of $q$.* $1+\tfrac{(m-2)(m-1)}2+(k+m-2)-2(k-1)(k+s+1)=\tfrac{s^2+3s+4}2$, for every $k$. Then $(1-q^{-s-1})\,q^{(s^2+3s+4)/2}$ is the stated difference.
+- *Sign.* $(-1)^m\cdot(-1)=(-1)^{s+1}$. $\square$
+
+(Checked against the products of `z_proof_check.py` to $4\times10^{-40}$: `abel_step_check.py` (1).)
+
+**Corollary 7.0.** Fix a compact set $Q$ in $0<|q|<1$. There is a constant $C$ such that, for all $q\in Q$, $g$ on the torus, $k\ge1$ and $s\ge-k$:
+- (i) $|b_{k,s}|\le C|q|^{|s|/2}$, and $b_{k,-1}=0$;
+- (ii) for fixed $s$, $b_{k,s}\to\alpha_s$ as $k\to\infty$, uniformly on $Q\times$torus, where
+
+$$\alpha_s=\frac{(-1)^{s+1}\big(q^{(s^2+3s+4)/2}-q^{(s^2+s+2)/2}\big)}{(1-q)\,(q;q)_\infty^2\prod_{j\ge1}\det_6(1-q^jg)}\ \pi_0\!\prod_y\big(-yq^{(1-s)/2};q\big)_\infty\big(-yq^{(3+s)/2};q\big)_\infty ;$$
+
+- (iii) $\alpha_{-s-2}=-\alpha_s$ and $\alpha_{-1}=0$.
+
+*Proof.*
+- (ii): in Lemma 7.0 only the factors $(q;q)_{m-2}$, $(q^{m+2};q)_\infty$, the ratio $\frac{(1-q^k)(1-q^{m+1-k})}{(1-q^m)(1-q^{m-1})}$, the two $\det_6$, the finite product $(\cdot)_{k-1}$ and the last product depend on $k$ at fixed $s$. Each converges uniformly ($m+1-k=k+s+1$).
+- (iii): this is Lemma Z3 in the limit. Also, $(1-q^{-s-1})$ vanishes at $s=-1$, and at $s=-1$ Lemma Z3 gives $b_{k,-1}=0$ exactly.
+- (i), case $s\ge0$. Use $|1+q^eu|\le|q|^{\min(e,0)}(1+|q|^{|e|})$ for $|u|=1$; products of $1+|q|^{|e|}$ over distinct $|e|\in\frac12\mathbb Z_{>0}$ are bounded. The only unbounded factor is $\prod_y(-\epsilon yq^{(1-s)/2};q)_\infty$. Its negative exponents $e\in\frac{1-s}2+\mathbb N$, $e<0$, contribute $|q|^{4\sum e}=|q|^{-s^2/2}$ ($s$ even) or $|q|^{-(s^2-1)/2}$ ($s$ odd). Against the prefactor $|q|^{(s^2+s+2)/2}$ (the smaller of the two powers) this leaves $|q|^{1+s/2}$ or $|q|^{3/2+s/2}$. The other factors are bounded above uniformly; the denominators are bounded below by $(|q|;|q|)_\infty^3(1-|q|)^3\prod_j(1-|q|^j)^6$.
+- (i), case $s\le-2$. Use $b_{k,s}=-b_{k',s'}$ with $k'=m+1-k\ge1$, $s'=-s-2\ge0$ (Lemma Z3); then $|q|^{1+s'/2}=|q|^{|s|/2}$. $\square$
+
+Corollary 7.0(i) is the estimate the proof of Theorem Z uses: there it is quoted as a bound for each factor, $|\zeta_m|\le C|q|^{m/2}$ and $|W_k(q^{-m})|\le C|q|^{1-\min(k,m+1-k)}$. Here it is written out for the product, which is all that is needed. It also gives $|a_{m,k}|\le C$ uniformly, used in Theorem Z and in `PROOF_A_B.md` §4.5.
+
+### 7.1 Proposition 7.1 (the singlet limit)
+
+**Proposition 7.1.** Let $c_k=\sum_{m\ge\max(k,2)}a_{m,k}$; this is $-[x^0]_{A_k}T_k$ by Lemma Z2. Then $\sum_kc_k$ converges, locally uniformly in $q$, and
+
+$$\sum_{k\ge1}c_k=\sum_{s\ge0}(s+1)\,\alpha_s=\tfrac12\sum_{s\in\mathbb Z}s\,\alpha_s,\qquad\text{so}\qquad D(0)=-\tfrac12\sum_ss\,\alpha_s .$$
+
+*Proof.* No Abel summation is needed: compare two exhaustions of the index set $\{(m,k):m\ge\max(k,2),\ k\ge1\}$ directly.
+- For fixed $k$, $|a_{m,k}|\le C_k|q|^{m/2}$, so each $c_k$ converges absolutely.
+- Let $R_K=\{k\le K\}$ and $S_K=\{m\le2K\}$. Lemma Z3 gives $\sum_{k\le m}a_{m,k}=0$ for every $m\ge2$, so the sum over $S_K$ vanishes, and
+
+$$\sum_{k\le K}c_k=\Sigma_A-\Sigma_B,\qquad A=R_K\setminus S_K=\{k\le K,\ m>2K\},\quad B=S_K\setminus R_K=\{K<k\le m\le2K\}.$$
+
+- On $A$ put $k=K-j$ ($j\ge0$); then $s=m-2k>2j$. On $B$ put $k=K+i$ ($i\ge1$); then $s\le-2i$.
+- By Corollary 7.0(i) both sums are dominated, uniformly in $K$, by the convergent sums $\sum_{j\ge0,\ s>2j}C|q|^{s/2}$ and $\sum_{i\ge1,\ s\le-2i}C|q|^{|s|/2}$.
+- For fixed $(j,s)$ or $(i,s)$ the terms converge to $\alpha_s$ as $K\to\infty$ (Corollary 7.0(ii)).
+- By dominated convergence,
+
+$$\lim_{K\to\infty}\sum_{k\le K}c_k=\sum_{s\ge1}\Big\lceil\frac s2\Big\rceil\alpha_s-\sum_{s\le-2}\Big\lfloor\frac{|s|}2\Big\rfloor\alpha_s .$$
+
+- Substitute $s=-t-2$ in the second sum and use $\alpha_{-t-2}=-\alpha_t$. The coefficient of $\alpha_s$, $s\ge0$, becomes $\lceil s/2\rceil+\lfloor s/2\rfloor+1=s+1$.
+- The same antisymmetry gives $\tfrac12\sum_ss\alpha_s=\sum_{s\ge0}(s+1)\alpha_s$.
+- Uniformity: the partial sums are analytic in $q$ and bounded on compacts uniformly in $K$ (by the same dominating sums), and they converge pointwise. So by Vitali's theorem the convergence is locally uniform and the limit is analytic.
+- Hence the Laurent coefficients of the limit are the (finite) sums of those of the $c_k$. That is the formal statement (Z) at the singlet class, after projecting onto $\chi_0$. $\square$
+
+(Checked by `abel_step_check.py` (2)–(5):
+- the bound;
+- the convergence $b_{k,s}\to\alpha_s$;
+- the exact identity $\sum_{k\le K}c_k=\Sigma_A-\Sigma_B$;
+- convergence of the partial sums to $\sum_{s\ge0}(s+1)\alpha_s$, and that this equals $q/(1-q)$, which is ($\Sigma_Z$) in the form of §7.2.)
+
+### 7.2 Reduction to ($\Sigma_Z$)
+
+With $u=s+1$, $q^{(s^2+3s+4)/2}-q^{(s^2+s+2)/2}=q\cdot q^{u^2/2}(q^{u/2}-q^{-u/2})$ and $(-1)^{s+1}=(-1)^u$. Since $\sum_u\alpha_{u-1}=0$,
+
+$$\tfrac12\sum_ss\,\alpha_s=\frac{q}{2(1-q)(q;q)^2_\infty\prod_j\det_6(1-q^jg)}\sum_{u\in\mathbb Z}(-1)^u\,u\,q^{u^2/2}\big(q^{u/2}-q^{-u/2}\big)\,\pi_0\prod_{y\in4}\big(-yq^{1+u/2};q\big)_\infty\big(-yq^{1-u/2};q\big)_\infty .$$
+
+So $D(0)=-\frac q{1-q}$, which is the singlet line of (Z), is equivalent to
 
 $$\sum_{u\in\mathbb Z}(-1)^u\,u\,q^{u^2/2}\big(q^{u/2}-q^{-u/2}\big)\,\pi_0\prod_{y\in4}\big(-yq^{1+u/2};q\big)_\infty\big(-yq^{1-u/2};q\big)_\infty=2\,(q;q)_\infty^2\prod_{j\ge1}\det{}_6(1-q^jg).\qquad(\Sigma_Z)$$
 
-Here $\pi_0$ is the average over $y\to\pm y$. Only the SO(6)-singlet part of ($\Sigma_Z$) is needed. Numerically it holds as an identity of functions on the torus: relative error $4\times10^{-28}$ with $|u|\le90$, decreasing like $|q|^{|u|/2}$ as the truncation grows (`z_proof_check.py` (c), and a scratch run to $|u|\le90$).
+Here $\pi_0$ is the average over $y\to\pm y$. ($\Sigma_Z$) holds as an identity of functions on the torus (§7.3), which is more than the $\chi_0$ projection needed.
 
-**Status.**
-- The Abel step is sketched. It needs the geometric convergence $a_{2k+s,k}\to\alpha_s$ with summable tails in $s$. This follows from the same estimates but is not written out.
-- ($\Sigma_Z$) is unproved. Its shape suggests a denominator identity: fermions in $4\otimes(w+w^{-1})$, the $(4,2)$ of SU(4)$\times$SU(2), against the bosonic product $\prod\det_{8_v}(1-q^jg)|_{x=1}$, with $\sum_u(-1)^uu\,q^{u^2/2}$ weights. That suggests the denominator identities of affine Lie superalgebras (Kac–Wakimoto) as a place to look. This is a guess; I have not searched the literature.
-
-### 7.1 Attack on ($\Sigma_Z$) (2026-11-26)
+### 7.3 Proof of ($\Sigma_Z$)
 
 Notation: $E(t)=\prod_{y\in4}(1+yt)$, $F(w)=\prod_{n\ge1}E(q^nw)E(q^n/w)$ (the product in ($\Sigma_Z$)), $\varphi_n=[w^n]F$. The linear functional is
 
 $$\Lambda[G]=\sum_{p\in\mathbb Z}(-1)^p\,q^{-p(p+1)/2}\,[w^{2p}]G .$$
 
-**Step 1 (proved): ($\Sigma_Z$) is a statement about $\Lambda[F]$.**
+**Step 1: ($\Sigma_Z$) is a statement about $\Lambda[F]$.** (Proved in the first version.)
 - Let $A(c)=\sum_u(-1)^u\,u\,q^{u^2/2+cu/2}$, a derivative of the Jacobi theta function. At its zeros, $A(2m+1)=(-1)^mq^{-m(m+1)/2}(q;q)_\infty^3$.
 - An odd power of $w$ in $F$ comes with odd degree in $y$, so $\pi_0$ removes it.
 - $\varphi_{-2p}=\varphi_{2p}$.
 
-Exchanging the two sums is allowed: $|\varphi_{2p}|\asymp|q|^{p^2/2+p}$ against the $|q|^{-p^2/2}$ growth of the $u$-sum. So the left side of ($\Sigma_Z$) is
+The two sums may be exchanged, since $|\varphi_{2p}|\asymp|q|^{p^2/2+p}$ against the $|q|^{-p^2/2}$ growth of the $u$-sum. So the left side of ($\Sigma_Z$) is
 
 $$\sum_p\varphi_{2p}\big[A(2p+1)-A(2p-1)\big]=(q;q)^3_\infty\sum_p(-1)^pq^{-p(p+1)/2}(1+q^p)\varphi_{2p}=2(q;q)_\infty^3\,\Lambda[F],$$
 
 and ($\Sigma_Z$) reads $\Lambda[F]=\prod_{n\ge1}\det_6(1-q^ng)/(q;q)_\infty$.
 
-**Step 2 (conjecture, strong evidence): a family of identities in free variables.** For $r$ species $y_1,\dots,y_r$, unconstrained, let $F_r=\prod_{n\ge1}\prod_{i}(1+y_iq^nw)(1+y_iq^n/w)$. Then:
+**Step 2: the family ($S_r$).** For $r$ species $y_1,\dots,y_r$ (unconstrained) let
 
-$$(S_r)\qquad \Lambda[F_r]=\prod_{n\ge1}\prod_{i<j}(1-q^ny_iy_j)\quad(r\le3),\qquad \Lambda[F_4]=\prod_{n\ge1}\frac{\prod_{i<j}(1-q^ny_iy_j)}{1-q^n\,y_1y_2y_3y_4}.$$
+$$F_r(w)=\prod_{n\ge1}\prod_{i=1}^r(1+y_iq^nw)(1+y_iq^n/w),\qquad P_r=\prod_{n\ge1}\frac{\prod_{i<j}(1-q^ny_iy_j)}{1-q^n\,e_4},$$
 
-($\Sigma_Z$) is ($S_4$) at $y_1y_2y_3y_4=1$, since then $\prod_{i<j}(1-q^ny_iy_j)=\det_6(1-q^ng)$ and $1/(1-q^n)$ gives $1/(q;q)_\infty$.
-- ($S_1$), ($S_2$), ($S_3$) hold exactly in $q$, with formal $y$, to $q^{10}$, $q^8$, $q^7$.
-- ($S_4$) holds at generic complex $y$ (off the torus, $\prod y\ne1$) to 30–40 digits (`sigma_z_check.py`).
-- *($S_1$) is the $q$-binomial theorem.* The $y^{2m}$ coefficient of $\Lambda[F_1]$ is $q^{m^2+m}/(q;q)_{2m}$ times $\sum_{p=-m}^{m}(-1)^pq^{p(p-1)/2}\left[{2m\atop m+p}\right]_q$. The latter is $(z;q)_{2m}$ at $z=q^{-m}$ up to a monomial, which vanishes for $m\ge1$.
+with $e_k$ the elementary symmetric functions of $y_1,\dots,y_r$ ($e_k=0$ for $k>r$).
 
-**Step 3 (structure): ($S_4$) is a weighted Bailey ${}_6\psi_6$ at its balancing point.**
-- *The $u$-sum splits into two bilateral series.* Since $F(qw)=F(w)\prod_i(1+y_i/w)/(1+y_iqw)$, the sample values $F(q^{u/2})$ are $F(1)$ or $F(q^{1/2})$ times well-poised $q$-hypergeometric terms. With $b_i=-1/y_i$ and $Y=y_1y_2y_3y_4$, the sampling sum $2(q;q)^3\Lambda[F]$ becomes $\pi_0[-2F(1)T_e+F(q^{1/2})T_o]$, where
+**Theorem 7.3.** For $r\le4$, $\Lambda[F_r]=P_r$:
+- as formal power series in $y_1,\dots,y_r$ with coefficients in $\mathbb Z((q))$;
+- for $r=4$, also as analytic functions on $\{y\in\mathbb C^4:|q\,y_1y_2y_3y_4|<1\}$, for each fixed $0<|q|<1$.
 
-  $$T_e=\sum_{s\in\mathbb Z}s\,(1-q^{2s})(qY)^s\prod_i\frac{(b_i;q)_s}{(q/b_i;q)_s},\qquad T_o=\sum_{s\in\mathbb Z}(2s+1)(1-q^{2s+1})(qY)^s\prod_i\frac{(q^{1/2}b_i;q)_s}{(q^{3/2}/b_i;q)_s}.$$
+At $y_1y_2y_3y_4=1$, $y$ on the SO(6) torus, $P_4=\prod_n\det_6(1-q^ng)/(1-q^n)$. So Theorem 7.3 with Step 1 proves ($\Sigma_Z$), and with §7.1–7.2 the singlet line of (Z).
 
-- *Both sit at Bailey's balancing point.* These are Bailey's very-well-poised ${}_6\psi_6$ summands at $a=1$ and at $a=q$, at exactly the argument $a^2q/(b_1b_2b_3b_4)$ where Bailey's sum applies, but weighted by $s$ and $2s+1$.
-- *The unweighted sums give nothing or the target.* At $a=q$ Bailey's right side vanishes (factor $(q/a;q)_\infty$). At $a=1$ the unweighted sum with $(1-q^{2s})$ vanishes. And Bailey's right side at $a=1$, times $F(1)=\prod_i(-qy_i;q)_\infty^2$, is exactly $(q;q)_\infty^3$ times the right side of ($S_4$) (checked to 41 digits).
-- *So:* ($S_4$) states that the parity-averaged, $s$-weighted balanced sums equal $F(1)$ times Bailey's ${}_6\psi_6$ value at $a=1$. The weights are those of a derivative at $a=1$. That points to differentiating Bailey's ${}_6\psi_6$ through $a=1$, as Andrews–Lewis–Liu and Chu do for Lambert-series identities (references from memory, not checked).
-- *What is not done.* Along the path $b_i$ fixed, the $a$-derivative produces extra Lambert-type terms from the $(aq/b_i;q)_s$. These must cancel against the odd half, and I have not shown that they do.
+*The formal setting.* For fixed $y$-degree $d$, $[y^d]F_r$ is a Laurent polynomial in $w$ (degree $\le|d|$) with coefficients in $\mathbb Z[[q]]$ (expand each $(-qy_iw;q)_\infty$ by Euler). So $\mu_k:=\Lambda[w^kF_r]$ is a well-defined element of $\mathbb Z((q))[[y]]$ for every $k\in\mathbb Z$, with a finite sum for each $y$-monomial. There is no convergence question.
 
-**Step 4 (reduction): induction on $r$ via one annihilator.** Since $F_r(w;y_1/q)=F_r(w;y_1)(1+y_1w)(1+y_1/w)$, ($S_r$) follows from ($S_{r-1}$) together with
+**Lemma 7.2.** For every $G$ in $\mathbb Z((q))[[y]][w,w^{-1}]$:
+- (i) $\Lambda[G(w^{-1})]=-\Lambda[w^{-2}G(w)]$;
+- (ii) $\Lambda[G(qw)]=q\,\Lambda[w^{-4}G(w)]$.
 
-$$(\mathrm{Ann}_r)\qquad \Lambda\Big[\big((1-e_4)(w+w^{-1})+e_1-e_3\big)F_r\Big]=0,$$
+*Proof.* By linearity it suffices to take $G=w^{2p}$; odd powers give 0 on both sides.
+- (i): $(-1)^pq^{-p(p-1)/2}=-(-1)^{p-1}q^{-(p-1)p/2}$.
+- (ii): $q^{2p}(-1)^pq^{-p(p+1)/2}=q(-1)^{p-2}q^{-(p-2)(p-1)/2}$, since both exponents equal $(3p-p^2)/2$. $\square$
 
-where $e_k$ are the elementary symmetric functions of $y_1,\dots,y_r$ ($e_k=0$ for $k>r$).
-- (Ann$_r$) gives the $q$-difference equation $L(y_1/q)=c(y_1)L(y_1)$ for $L=\Lambda[F_r]$, with the same $c$ as the product side.
-- So $L/\text{product}$ is $q$-periodic in $y_1$ and analytic at $y_1=0$, hence constant. At $y_1=0$ it is ($S_{r-1}$).
-- Equivalently, (Ann$_r$) is $\Lambda\big[F_r\,(w^{-2}E(w)-w^2E(1/w))/(w^{-1}-w)\big]=0$.
-- (Ann$_r$) is in turn implied by ($S_r$). So it carries the whole content, and it is the lemma to prove.
+*Proof of Theorem 7.3 (formal).* $F=F_r$ has two properties: $F(w^{-1})=F(w)$, and
 
-**Status.** ($\Sigma_Z$) is reduced to ($S_4$), and ($S_4$) to (Ann$_4$) plus ($S_3$). Neither (Ann$_4$) nor ($S_2$), ($S_3$) is proved; only ($S_1$) is. Two routes look promising:
-- (i) the $a$-derivative of Bailey's ${}_6\psi_6$ (Step 3);
-- (ii) a direct proof of the annihilators, e.g. by finite $q$-binomial sums degree by degree in $y$, as for ($S_1$).
+$$F(qw)\prod_i(1+qy_iw)=F(w)\prod_i(1+y_i/w).$$
 
-A literature search for ($S_r$), which looks like it may be classical, is the cheapest next step.
+1. *Reflection.* Lemma 7.2(i) with $G=w^kF$ gives $\mu_{-k}=-\mu_{k-2}$. In particular $\mu_{-1}=0$, $\mu_{-2}=-\mu_0$, $\mu_{-3}=-\mu_1$.
+2. *Shift.* Take $G=w\prod_i(1+y_iw)F$. Then $G(qw)=q\,w\prod_i(1+y_i/w)F(w)$. Lemma 7.2(ii), with $\prod_i(1+y_i/w)=\sum_ke_kw^{-k}$ and $\prod_i(1+y_iw)=\sum_ke_kw^k$, gives
+
+   $$\sum_ke_k\,\mu_{1-k}=\sum_ke_k\,\mu_{k-3}.$$
+
+   By step 1, $\mu_{k-3}=-\mu_{1-k}$. So both sides vanish:
+
+   $$\Lambda\Big[w\prod_i(1+y_i/w)\,F_r\Big]=\sum_{k=0}^re_k\,\mu_{1-k}=0\qquad\text{for every }r.$$
+
+3. *Annihilator.* For $r\le4$ the indices $1-k$ stay in $\{1,0,-1,-2,-3\}$, and step 1 turns this into
+
+   $$(\mathrm{Ann}_r)\qquad(1-e_4)\,\mu_1+(e_1-e_3)\,\mu_0=0 .$$
+
+   This is the annihilator of the first version of this note (there written $\Lambda[((1-e_4)(w+w^{-1})+e_1-e_3)F_r]=0$, the same thing since $\mu_{-1}=0$).
+4. *$q$-difference in $y_1$.* $F_r(w;y_1/q)=(1+y_1w)(1+y_1/w)F_r(w;y_1)$. So $L:=\mu_0$ satisfies $L(y_1/q)=(1+y_1^2)\mu_0+y_1\mu_1$. By (Ann$_r$),
+
+   $$L(y_1/q)=\frac{(1+y_1^2)(1-e_4)-y_1(e_1-e_3)}{1-e_4}\,L(y_1)=\frac{\prod_{j\ge2}(1-y_1y_j)}{1-e_4}\,L(y_1).$$
+
+   The numerator identity uses $e_1=y_1+\sigma_1$, $e_3=y_1\sigma_2+\sigma_3$, $e_4=y_1\sigma_3$, with $\sigma$ the elementary symmetric functions of $y_2,\dots,y_r$.
+5. *Uniqueness.* $P_r$ satisfies the same equation: its $n=1$ factors produce exactly $\prod_{j\ge2}(1-y_1y_j)/(1-e_4)$.
+   - $P_r$ is invertible in $\mathbb Z((q))[[y]]$ (constant term 1). So $R=L/P_r$ satisfies $R(y_1/q)=R(y_1)$.
+   - Writing $R=\sum_nR_ny_1^n$, this says $(q^{-n}-1)R_n=0$, so $R=R_0=R|_{y_1=0}$.
+   - At $y_1=0$, $F_r$ becomes $F_{r-1}$ in $y_2,\dots,y_r$ and $P_r$ becomes $P_{r-1}$. Induction on $r$, from $\Lambda[F_0]=\Lambda[1]=1=P_0$, gives $R=1$. $\square$
+
+*Analytic continuation ($r=4$).* Expand $(-qy_iw;q)_\infty=\sum_aq^{a(a+1)/2}(y_iw)^a/(q;q)_a$. Then $\Lambda[F_4]$ is the multiple series over $a,b\in\mathbb N^4$ with $A=\sum a_i$, $B=\sum b_i$, $A-B=2p$ even:
+
+$$\sum(-1)^pq^{E}\prod_i\frac{y_i^{a_i+b_i}}{(q;q)_{a_i}(q;q)_{b_i}},\qquad E=\frac{AB}4+\frac{|\alpha|^2+|\beta|^2}2+\frac A4+\frac{3B}4,$$
+
+where $\alpha_i=a_i-A/4$ and $\beta_i=b_i-B/4$. The formula for $E$ is a direct computation from $\sum_i[a_i(a_i+1)+b_i(b_i+1)]/2-p(p+1)/2$.
+- Near a point of $D=\{|qy_1y_2y_3y_4|<1\}$, choose $\rho_i>0$ with $|y_i|\le\rho_i$ and $|q|\rho_1\rho_2\rho_3\rho_4<1$.
+- Then $\prod|y_i|^{a_i+b_i}\le(\prod\rho_i)^{(A+B)/4}\prod_i\rho_i^{\alpha_i+\beta_i}$.
+- The Gaussian sums $\sum_{t\in c+\mathbb Z}\rho^t|q|^{t^2/2}$ are bounded uniformly in the shift $c$.
+- So the series is dominated by $C\sum_{A,B\ge0}(|q|\prod\rho_i)^{A/4}(|q|^3\prod\rho_i)^{B/4}<\infty$.
+
+Hence it converges absolutely and locally uniformly on $D$. Grouped by $p$ it is $\sum_p(-1)^pq^{-p(p+1)/2}\varphi_{2p}$, the number $\Lambda[F_4]$ of Step 1. Grouped by $y$-monomials it is the formal series. $P_4$ is analytic on $D$ ($|q^ne_4|<1$). Both sides agree near $y=0$, and $D$ is connected (star-shaped), so they agree on $D$. The torus with $\prod y=1$ lies in $D$. $\square$
+
+(Checked: `sigma_z_proof_check.py` computes every step exactly in $q$ with formal $y$: reflection, the shift relations, (Ann$_r$), the $q$-difference equation and ($S_r$), for $r\le4$, $y$-degree $\le12$, to $q^{16}$. Negative controls: dropping the factor $1/(1-q^ne_4)$, or the $e_4$ term of (Ann$_4$), makes the check fail. The earlier numerical checks, `sigma_z_check.py` and `z_proof_check.py` (c), are consistent with this.)
+
+*Remarks.*
+- *Why $r\le4$.* The identity $\sum_ke_k\mu_{1-k}=0$ holds for every $r$. For $r\ge5$ it involves $\mu_2,\mu_3,\dots$, which reflection does not reduce to $\mu_0,\mu_1$, so the argument does not close. Analytically, $r=4$ is also the last case in which the quadratic part of $E$ is positive semidefinite on the cone $a,b\ge0$: along the ray $a_i=t$ it is $rt^2(4-r)/8$. ($\Sigma_Z$) needs exactly this critical case, and at $\prod y=1$ the factor $1/(1-q^ne_4)$ becomes the $1/(q;q)_\infty$ of its right side.
+- *The Bailey route* (first version, Step 3) is no longer needed. The sampling sum is a parity-averaged, $s$-weighted pair of Bailey ${}_6\psi_6$ sums at the balancing point ($a=1$ and $a=q$), and Theorem 7.3 therefore evaluates that weighted combination. I have not looked for this evaluation in the literature.
+- *The proof is elementary:* a functional equation of $\Lambda$ (Lemma 7.2) plus uniqueness of solutions of a first-order $q$-difference equation, as in the standard proof of the $q$-binomial theorem. ($S_1$) is the $q$-binomial case.
 
 ## 8. What this does to the restriction identity
 
 `PROOF_A_B.md` §4: given Theorem A and Lemmas R and B, the restriction identity is equivalent to the Regge part plus ($\Pi_j$).
-- The Regge part at $\mu$ is $\mathrm{Res}_\mu A_\infty=Z_{\rm Regge}(\mu)$. By Theorem Z, $A_\infty$ and $Z_8$ differ at most in the singlet class, which restricts only to $\mu=0$. Since $\mathrm{Res}\,Z_8=Z_{\rm Regge}$ (S15), the Regge part holds for every $\mu\ne0$.
-- At $\mu=0$ the Regge part is equivalent to the singlet line, hence to ($\Sigma_Z$) given the Abel step.
+- The Regge part at $\mu$ is $\mathrm{Res}_\mu A_\infty=Z_{\rm Regge}(\mu)$. By Theorem Z and §7, $A_\infty=Z_8$ at every class. Since $\mathrm{Res}\,Z_8=Z_{\rm Regge}$ (S15), the Regge part holds for every $\mu$, including $\mu=0$.
+- ($\Pi_j$) follows from ($\Pi'_j$), which is proved in `PROOF_A_B.md` §4.5 by the residue expansion of §4 and the antisymmetry of Lemma Z3.
 
-So the restriction identity of Conjecture C now rests on ($\Pi'_j$) and ($\Sigma_Z$).
+So the restriction identity of Conjecture C holds (`PROOF_A_B.md` §4.6). Positivity of the truncated pole sums is not addressed.
 
 ## 9. Checks
 
@@ -216,4 +323,20 @@ So the restriction identity of Conjecture C now rests on ($\Pi'_j$) and ($\Sigma
 
 The class-level statement of Theorem Z is also covered by `regge_limit_check.py` (signed classes, grade $\le22$).
 
-`sigma_z_check.py` (`results/sigma_z_check.txt`) checks the family ($S_r$) of §7.1: exactly in $q$ for $r\le3$, and at generic complex $y$ for $r=4$.
+`sigma_z_check.py` (`results/sigma_z_check.txt`) checks the family ($S_r$) of §7.3 numerically: exactly in $q$ for $r\le3$, and at generic complex $y$ for $r=4$. It was written before the proof and is kept as an independent check.
+
+`sigma_z_proof_check.py` (`results/sigma_z_proof_check.txt`) executes each step of the proof of Theorem 7.3 exactly in $q$ with formal $y$, for $r\le4$, $y$-degree $\le12$, to $q^{16}$:
+- the reflection $\mu_{-k}=-\mu_{k-2}$;
+- the shift relations;
+- (Ann$_r$);
+- the $q$-difference equation;
+- ($S_r$).
+
+Two negative controls must fail, and do.
+
+`abel_step_check.py` (`results/abel_step_check.txt`) checks §7.0–7.1 at $|q|=0.21$ and a torus point:
+- the closed form of Lemma 7.0 against the products;
+- the bound of Corollary 7.0;
+- $b_{k,s}	olpha_s$;
+- the region decomposition;
+- convergence of the partial sums $\sum_{k\le K}c_k$ to $\sum_{s\ge0}(s+1)lpha_s=q/(1-q)$.

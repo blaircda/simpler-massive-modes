@@ -95,21 +95,26 @@ Pipeline `baseline_SO8_to_SO10.py` (runtime ~55 s, passes):
   - The letter has a finite SO(10) preimage, the D=10 pure-spinor numerator.
   - **Theorem (B5).** A graded SO(8) character lifts if and only if it is SO(9)-covariant at $x=1$ and twisted-covariant at $x=-1$. The string levels satisfy both: at $x=-1$, $(-1)^\nu$ acts as the $e_9$ reflection. So the graded lift exists at all levels.
 
-- [`pole_sum/`](pole_sum/STATUS.md): closed-form trajectory heads (from [`FABLE_ASSESSMENT_NOVEMBER.md`](FABLE_ASSESSMENT_NOVEMBER.md) §3, 2026-11-10). **Conjecture, unproved.**
+- [`pole_sum/`](pole_sum/STATUS.md): closed-form trajectory heads (from [`FABLE_ASSESSMENT_NOVEMBER.md`](FABLE_ASSESSMENT_NOVEMBER.md) §3, 2026-11-10). **Restriction half proved at all levels (2026-11-27); positivity open beyond $n=40$.**
   - Claim: the heads of a Regge induction are an alternating sum over the Regge poles $k\ge2$ of explicit SO(8)$'$ Fock-type characters $\mathcal S_k$, truncated to dominant classes. These are the SO(10) lifts of the residues of S17.
   - **Pre-registered test passed at every $n\le40$ (2026-11-26).** At every spin $N\ge\tfrac12$ the pole sum is non-negative and restricts exactly to $\rho_n$, leaving only SO(9) singlets. So for $n\le40$ it gives a non-negative uplift with no ILP and no choices. The only fitted input is three spinor chiralities ($n\le8$).
   - **Proof progress (2026-11-26, [`pole_sum/PROOF_A_B.md`](pole_sum/PROOF_A_B.md)).**
     - Proved: the SO(9) pole expansion (Proposition A) and Lemma B, and with them S17's residue formula. A corollary is a closed formula for every $r^9_n(N,\mu)$ as an alternating sum of S17's Fock spaces; it matches all 645 308 multiplicities in the data.
     - The restriction identity then reduces to two SO(8)$'$ identities, independent of $n$. One is (Z): the Regge limit of the conjectured uplift is exactly S15's $Z_8$. The other is a tail identity. Both are checked to grade 20–22.
-    - **(Z) is proved for every SO(8)$'$ class except the singlet** ([`pole_sum/PROOF_Z.md`](pole_sum/PROOF_Z.md)). The singlet line reduces to one explicit $q$-series identity. That identity is a special case of a family ($S_r$) of identities in $r$ free variables ($r=4$ is the case needed), related to Bailey's ${}_6\psi_6$. It is checked exactly for $r\le3$ and at generic $y$ for $r=4$ (`pole_sum/results/sigma_z_check.txt`), and unproved.
+    - **(Z) is proved for every SO(8)$'$ class except the singlet** ([`pole_sum/PROOF_Z.md`](pole_sum/PROOF_Z.md)). The singlet line reduces to one explicit $q$-series identity ($\Sigma_Z$), a special case of a family ($S_r$) in $r$ free variables ($r=4$ is the case needed).
     - The truncation $l_2\le N$ is not the BGG rule.
-  - Open: the singlet line of (Z) and the tail identity; positivity, and positivity beyond $n=40$ (the pole sums read no data, so this can be scanned).
+  - **Theorem (2026-11-27): the restriction identity $\mathrm{Res}\,A_n=R^9_n$ of Conjecture C holds at every level $n$** ([`pole_sum/PROOF_A_B.md`](pole_sum/PROOF_A_B.md) §4.6). The three remaining pieces are closed:
+    - **($\Sigma_Z$)** (`PROOF_Z.md` §7.3). $(S_r)$ is proved for $r\le4$, elementarily. The sampling functional $\Lambda$ has a reflection relation and a $q$-shift relation. These give an annihilator (Ann$_r$), and so a first-order $q$-difference equation in $y_1$ whose solution is unique, as in the proof of the $q$-binomial theorem. $r=4$ is exactly the last case where the argument closes. Absolute convergence carries the result to the SO(6) torus.
+    - **The singlet limit** (§7.0–7.1). A closed form for the terms gives a uniform bound, and dominated convergence then evaluates the conditionally convergent double sum. No Abel summation is needed.
+    - **($\Pi'_j$)** (`PROOF_A_B.md` §4.5), for all $j>-1$. The tails are residue sums whose weights are symmetric under $k\leftrightarrow m+1-k$, so Lemma Z3's antisymmetry cancels every row.
+    - Checks: `sigma_z_proof_check.py`, `abel_step_check.py` and `tail_proof_check.py` all read no data, include negative controls, and were re-run independently by the orchestrator.
+  - So the pole sum is an explicit virtual uplift at every level. **What Conjecture C still needs is positivity** of the truncated pole sums: verified for $n\le40$, unproved beyond. The three spinor chiralities are fitted at $n\le8$, not derived.
 
 ## Open / next
 
 No all-orders argument yet. Open threads, in rough priority order (updated 2026-11-27):
 
-1. **Pole sum (main candidate).** Prove ($\Sigma_Z$), i.e. the family ($S_r$), and ($\Pi'_j$); write out the Abel step ([`pole_sum/STATUS.md`](pole_sum/STATUS.md)). Separately, the pole sums read no data, so positivity beyond $n=40$ can be scanned.
+1. **Pole sum: positivity (main candidate).** Restriction is proved (2026-11-27), so existence at all orders would now follow from non-negativity of the truncated pole sums at spin $N\ge\tfrac12$, together with the singlet line. A scan beyond $n=40$ is running in [`pole_sum/positivity_scan/`](pole_sum/positivity_scan/). After that comes a positivity proof, and a derivation of the fitted chiralities.
 2. **Half (a) fallback.** Prove $W_d\ge0$ for $d\ge8$ (uplift_structure S19), e.g. by an injectivity argument like the bosonic one in S6(ii).
 3. **$\mathrm{PE}(q\cdot10)$ tower.** A pre-registered test to $n=40$ of wiser's second closed-form candidate ([`IDEAS_FROM_WISER_MASSIVE_MODES.md`](IDEAS_FROM_WISER_MASSIVE_MODES.md) §3.3). Low priority.
 4. **Parked: unimodularity/Farkas route** (proposed 2026-10-11 and superseded by the Regge induction; not recorded until now).

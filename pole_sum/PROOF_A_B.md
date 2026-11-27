@@ -9,9 +9,9 @@
 | **Theorem A** (SO(9) pole expansion): every $r^9_n(N,\mu)$ is a finite alternating sum of the Fock spaces $R_k$ over the Regge poles $k\ge1$ | **proved** (§2) | `prop_a_check.py`: every start of `q_spin_D22.json` (156 888, all levels, $D\le22$); every start in the data (599 564, $n\le40$); every multiplicity in the data (645 308, $n\le40$, of which 32 756 non-zero, 3 210 non-zero edge values) |
 | **Lemma R** (the residues are S17's Fock spaces) | **proved** (§2.3). S17 had only a derivation sketch and a check for $k\le5$ | through Theorem A's checks |
 | **Lemma B** ($\mathrm{Res}\,\mathcal S_k=\frac{1-q^k}{1-q}c_kR_k$) | **proved** (§3) | `lemma_b_check.py`: class by class, $k\le16$, grade $\le18$ |
-| **Restriction identity** of Conjecture C | **reduced** (§4) to two SO(8)$'$ identities, (Z) and ($\Pi'_j$) | holds on the data to $n=40$ (`validate_heads.py`) |
-| (Z) the Regge limit of the conjectured uplift is S15's $Z_8$ | **proved for every class except the singlet** ([`PROOF_Z.md`](PROOF_Z.md)); singlet line reduced to an explicit $q$-series identity ($\Sigma_Z$), unproved | `regge_limit_check.py`: signed classes, to grade 22; `z_proof_check.py` |
-| ($\Pi'_j$) a tail identity in $l_2$ | open; checked | `remainder_check.py`, to grade 20 |
+| **Restriction identity** of Conjecture C | **proved** (2026-11-27, §4.6): reduced (§4) to (Z) and ($\Pi'_j$), both now proved | holds on the data to $n=40$ (`validate_heads.py`) |
+| (Z) the Regge limit of the conjectured uplift is S15's $Z_8$ | **proved for every class** ([`PROOF_Z.md`](PROOF_Z.md)); the singlet line via ($\Sigma_Z$), proved 2026-11-27 (`PROOF_Z.md` §7) | `regge_limit_check.py`: signed classes, to grade 22; `z_proof_check.py`, `sigma_z_proof_check.py`, `abel_step_check.py` |
+| ($\Pi'_j$) a tail identity in $l_2$ | **proved** (2026-11-27, §4.5), for every $j>-1$ | `remainder_check.py`, to grade 20; `tail_proof_check.py` (the proof's steps) |
 | The truncation $l_2\le N$ is BGG | **false** (§5) | `bgg_check.py` |
 
 Positivity of the truncated pole sums (half (a) of the conjecture) is not addressed here.
@@ -186,7 +186,7 @@ Use $\frac{1-qw}{(1-q^{1-k}w)(1-w)}=\frac{1-q}{1-q^{1-k}}\frac1{1-w}+\frac{1-q^k
 
 ### 4.3 The two open identities
 
-**(Z) The Regge limit of the conjectured uplift is $Z_8$.** (Update: proved for every class except the singlet; see [`PROOF_Z.md`](PROOF_Z.md).) Class by class, signed $l_5$:
+**(Z) The Regge limit of the conjectured uplift is $Z_8$.** (Update 2026-11-27: proved for every class, see [`PROOF_Z.md`](PROOF_Z.md).) Class by class, signed $l_5$:
 
 $$\delta_{\lambda_8,0}\frac q{1-q}+\sum_{k\ge2}(-1)^k\frac{q^{(k-1)l_2}}{1-q^{k-1}}\mathcal S_k(\lambda_8)=Z_8(\lambda_8),\qquad Z_8=q\prod_{k\ge2}\frac1{\det_{8_v}(1-q^kg)}\prod_{k\ge1}\det{}_{8_s}\big(1+q^{k+1/2}g\big).$$
 
@@ -195,7 +195,7 @@ $$\delta_{\lambda_8,0}\frac q{1-q}+\sum_{k\ge2}(-1)^k\frac{q^{(k-1)l_2}}{1-q^{k-
 - (Z) also answers a question S15 left open: of the many SO(8) lifts of the Regge slices, the pole-sum uplift selects exactly the Fock space $Z_8$ in the limit.
 - It is an alternating sum of Fock spaces equal to a positive one, evaluated at the $l_2$-dependent point $w=q^{k-1}$.
 
-**($\Pi'_j$).** Checked to grade 20 (`remainder_check.py`, test 2; test 1 checks the restricted form ($\Pi_j$)).
+**($\Pi'_j$).** Checked to grade 20 (`remainder_check.py`, test 2; test 1 checks the restricted form ($\Pi_j$)). (Update 2026-11-27: proved, §4.5.)
 
 So, given Theorem A, Lemma R and Lemma B, **the restriction identity of Conjecture C is equivalent to (Z)'s restriction plus ($\Pi_j$), and is implied by (Z) plus ($\Pi'_j$).** Both are identities about the $l_2$-graded characters $\mathcal S_k$, independent of $n$.
 - The data confirm the restriction identity to $n=40$ (`validate_heads.py`). With the three lemmas proved, this is equivalent to (Z)'s restriction and ($\Pi_j$) at the corresponding orders.
@@ -206,6 +206,62 @@ A second, equivalent form of part 3 (the boundary identity for starts at spin $M
 ### 4.4 Where a proof might come from
 
 Theorem A is a contour argument on the SO(2)$_{12}$ variable $z$. In (Z) and ($\Pi'_j$), the poles are instead evaluated at points $w=q^{k-1}$ that depend on $l_2$, the first SO(8)$'$ coordinate. That suggests the same kind of argument one rank up: a function on the SO(10) torus whose expansion in $z$ and in $x_2=e^{l_2}$ are related by the Weyl reflection $z\leftrightarrow x_2$ ($s_1$ of $D_5$). Its residues would be the $\mathcal S_k$, and its expansion at $z\to\infty$ would give the tails. Nothing here constructs that function. §5 shows it cannot be one whose $K_{10}$ transform is the untruncated pole sum.
+
+### 4.5 Proof of ($\Pi'_j$) (2026-11-27)
+
+**Theorem $\Pi'$.** ($\Pi'_j$) holds for every $j\in\tfrac12\mathbb Z$ with $j>-1$ and every lower part $(l_3,l_4,l_5)$ with $l_3\le j$. In fact it holds as an identity of functions on the SO(6) torus, separately in each conjugation class $2l_2\bmod 2$.
+
+The proof reuses the residue expansion of `PROOF_Z.md` (Lemmas Z1–Z3). Notation from there: $\widehat{\mathcal S}_k=\mathcal S_k/(1-q^{k-1})$, $\widehat{\mathcal S}_1=Z_8$, $K_8(\chi)=\det_6(1-x^{-1}g)\chi$, $T_k(x)=(-1)^k\det_6(1-q^{1-k}x^{-1}g)\,\widehat{\mathcal S}_k(q^{k-1}x)$, and
+
+$$a^{(l)}_{m,k}=\pi_{2l}\big(\zeta_m\,W_k(q^{-m})\big),\qquad m\ge2,\ 1\le k\le m .$$
+
+*Step 1 (tails as residue sums).* For a dominant class $(l,\nu)$, the multiplicity in a character $\chi$ is $[x^l\chi_\nu]K_8(\chi)$. In ($\Pi'_j$) every class has $l_2>j\ge l_3=\nu_1$, so it is dominant. Since $l_2\equiv l_3\equiv j$ (the interlacing of §4.2), $l_2$ runs over $j+1,j+2,\dots$. By §2 of `PROOF_Z.md`, $[x^l]K_8(\widehat{\mathcal S}_k)=(-1)^kq^{-(k-1)l}[x^l]_{A_k}T_k$. Lemma Z2 then gives, for every $l>-\tfrac12$ and $k\ge1$:
+
+$$[x^l]K_8(\widehat{\mathcal S}_k)=(-1)^{k+1}\sum_{m\ge \max(k,2)}q^{(m+1-k)l}\,a^{(l)}_{m,k}.$$
+
+All $l$ in the tail have the same parity, so $a^{(l)}_{m,k}=:a_{m,k}$ does not depend on $l$. Summing the geometric series over $l=j+1,j+2,\dots$ (allowed by Step 3) gives
+
+$$\sum_{l>j}[x^l]K_8(\widehat{\mathcal S}_k)=(-1)^{k+1}\sum_{m}\frac{q^{(m+1-k)(j+1)}}{1-q^{m+1-k}}\,a_{m,k}.$$
+
+*Step 2 (the identity).* Write ($\Pi'_j$) as
+
+$$\sum_{l_2>j}Z_8=(1-q)\sum_{k\ge2}\frac{(-1)^kq^{(k-1)(j+1)}}{1-q^k}\sum_{l_2>j}\widehat{\mathcal S}_k ,$$
+
+and insert Step 1 on both sides.
+- The left side is the case $k=1$: $\sum_m q^{m(j+1)}a_{m,1}/(1-q^m)$.
+- The $k$-th term on the right is $-(1-q)\sum_mq^{m(j+1)}a_{m,k}/\big((1-q^k)(1-q^{m+1-k})\big)$.
+
+At $k=1$ the right-side weight $(1-q)/\big((1-q^k)(1-q^{m+1-k})\big)$ reduces to $1/(1-q^m)$, the left-side weight. So ($\Pi'_j$) is equivalent to
+
+$$\sum_{m\ge2}q^{m(j+1)}\sum_{k=1}^{m}\frac{a_{m,k}}{(1-q^k)(1-q^{m+1-k})}=0 .$$
+
+The weight is symmetric under $k\leftrightarrow m+1-k$, and $a_{m,m+1-k}=-a_{m,k}$ by Lemma Z3. So every inner sum vanishes. $\square$
+
+*Step 3 (convergence).* By the estimates of Theorem Z, made explicit in `PROOF_Z.md` Lemma 7.0 and Corollary 7.0(i), $|a_{m,k}|\le C$ uniformly in $m$ and $k$, for $q$ in a compact subset of the punctured disc and $g$ on the torus. The bound holds for each root $v=\pm q^{-m/2}$ separately, hence for either parity projection $\pi_{2l}$.
+- Since $j+1>0$, the double series $\sum_{m,k}|q|^{m(j+1)}|a_{m,k}|/|(1-q^k)(1-q^{m+1-k})|\le C'\sum_m m|q|^{m(j+1)}$ converges.
+- So does the sum over $l$ and $m$ in Step 1 at fixed $k$, and every rearrangement above is justified.
+- The identity therefore holds for $q$ in the punctured disc, uniformly on circles. As in Theorem A, step 8, it then holds as formal series, and its $\chi_\nu$ coefficient is ($\Pi'_j$) for the lower part $\nu$.
+
+*Remarks.*
+- The condition $j>-1$ is sharp for this argument. At $j=-1$ the tail contains $l_2=0$, where $q^{m(j+1)}=1$ and the double series converges only conditionally. That is the singlet line of (Z), which needs the separate argument of `PROOF_Z.md` §7. `tail_proof_check.py` confirms that the function-level identity holds at $j=-\tfrac12,0,\dots,2$ (to $10^{-11}$–$10^{-15}$) and fails at $j=-1$.
+- The proof is the cancellation of Theorem Z, with the weights $q^{ml}$ replaced by $q^{m(j+1)}/\big((1-q^k)(1-q^{m+1-k})\big)$. The factor $(1-q)/(1-q^k)$ in ($\Pi'_j$) is exactly what makes the weight symmetric.
+
+### 4.6 The restriction identity is proved
+
+The chain of implications:
+1. Theorem A, Lemma R and Lemma B give part 1 of §4.2.
+2. (Z) at every class gives part 2, since $\mathrm{Res}\,Z_8=Z_{\rm Regge}$ (S15). (Z) is Theorem Z of `PROOF_Z.md`, completed on the singlet line by `PROOF_Z.md` §7.
+3. ($\Pi'_j$) (§4.5) implies ($\Pi_j$) by summing over the lower parts that interlace with $\mu$. For $l_2>j\ge\mu_1$ the branching coefficient does not depend on $l_2$, and every such lower part has $l_3\le\mu_1\le j$.
+4. Given parts 1 and 2, the coefficient of $z^j$ in (I) is equivalent to ($\Pi_j$) for $j\ge\mu_1$. For $j<\mu_1$ both sides vanish, since $b(\lambda_8,\mu)=0$ for $l_2<\mu_1$. In detail:
+   - Use part 1 to replace $\widetilde M_k$, $k\ge2$, on the left of (I). The $\frac1{1-w}$ pieces then cancel, except for the classes with $l_2>j$.
+   - Subtract $q^j$ times part 2 from the $\frac1{1-q^{1-k}w}$ pieces and from $\widetilde M_1q^j$.
+   - Rewrite $\frac{1-q}{(1-q^k)(1-q^{1-k})}=-q^{k-1}\frac{1-q}{(1-q^k)(1-q^{k-1})}$ and use (Z) on the classes with $l_2>j$. What is left is $-q^j$ times ($\Pi_j$).
+5. (I) is the generating-function form of $\mathrm{Res}\,A_n=R^9_n$ (§4.1). I re-derived the uplift side and found $\sum_{n,M}q^nz^M\,\mathrm{Res}A_n(M,\mu)=\frac1{1-q}\times$ (right side of (I)).
+   - The pole-$k$ term is $(-1)^kS_kw_k^{l_2}(1-qw_k)/\big((1-q^k)(1-q)(1-w_k)(1-qz)\big)$. This uses $(1-w_k)(1-qz)-z(1-q^k)(1-q)=(1-z)(1-qw_k)$.
+   - The singlet line gives $\frac{q}{(1-q)^2(1-qz)}$.
+   - The extra $\frac1{1-q}$ is the cumulation $R^9_n=\sum_{m\le n}r^9_m$. It matches the left side, which Corollary A1 gives for $r^9$.
+
+**So the restriction half of Conjecture C holds at every level $n$.** For every $n\ge1$, the Regge induction with heads $E_n$ restricts exactly to $R^9_n$, as virtual characters. Half (a) is not proved: the positivity of the truncated pole sums, which is what makes $A_n$ an actual (non-negative) uplift.
 
 ## 5. Negative results
 
@@ -225,5 +281,6 @@ Theorem A is a contour argument on the SO(2)$_{12}$ variable $z$. In (Z) and ($\
 | `boundary_check.py` | boundary identity, total and per pole | `results/boundary_check_n20.txt` |
 | `regge_limit_check.py` | (Z), its restriction, positivity of $A_\infty$ | `results/regge_limit_check_G44.txt` |
 | `remainder_check.py` | ($\Pi_j$) and ($\Pi'_j$) | `results/remainder_check_G40.txt` |
+| `tail_proof_check.py` | the steps of §4.5: residue expansion of the tails, the row identity, ($\Pi'_j$) as functions on the torus, $j=-1,\dots,2$, with a negative control | `results/tail_proof_check.txt` |
 
 None of these reads stored uplifts. `prop_a_check.py` reads $r^9$ data and `q_spin_D22.json` only to compare. The others read no data.

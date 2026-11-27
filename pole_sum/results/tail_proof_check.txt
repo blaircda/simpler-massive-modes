@@ -1,0 +1,14 @@
+(1) tail_j(S^_k) = residue expansion, k = 2..6, j = 0, 1/2, 1: max relative deviation 3.27e-14
+(2) sum_k pi(zeta_m W_k(q^-m)) / ((1-q^k)(1-q^(m+1-k))) = 0, m = 2..29, both parities: max |sum| / max|term| = 1.39e-15
+(3) j = -1.0: tail_j(Z_8) = 0.208570845051+0.079196449571j; |LHS - RHS| / |LHS| = 9.41e-01; control (1-q^(k-1)) off by 8.87e-01
+(3) j = -0.5: tail_j(Z_8) = 0.030984820927+0.057812112253j; |LHS - RHS| / |LHS| = 3.18e-15; control (1-q^(k-1)) off by 2.60e-01
+(3) j =  0.0: tail_j(Z_8) = 0.006048093870+0.019186105078j; |LHS - RHS| / |LHS| = 2.04e-14; control (1-q^(k-1)) off by 2.35e-01
+(3) j =  0.5: tail_j(Z_8) = -0.000984598099+0.004308399863j; |LHS - RHS| / |LHS| = 6.53e-14; control (1-q^(k-1)) off by 2.26e-01
+(3) j =  1.0: tail_j(Z_8) = -0.000402831361+0.000953817296j; |LHS - RHS| / |LHS| = 5.30e-13; control (1-q^(k-1)) off by 2.15e-01
+(3) j =  1.5: tail_j(Z_8) = -0.000161745690+0.000135006647j; |LHS - RHS| / |LHS| = 1.86e-12; control (1-q^(k-1)) off by 2.13e-01
+(3) j =  2.0: tail_j(Z_8) = -0.000040172978+0.000024077418j; |LHS - RHS| / |LHS| = 9.86e-12; control (1-q^(k-1)) off by 2.11e-01
+done
+
+real	0m44.640s
+user	0m34.329s
+sys	0m0.130s
