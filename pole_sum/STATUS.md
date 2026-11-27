@@ -81,7 +81,7 @@ All of them build $\mathcal S_k$ from the formula. They read $r^9$ (`../uplift_s
 ## Not done
 
 - ~~All poles beyond $n=20$~~ Done (2026-11-26): passes to $n=40$, see below.
-- Positivity beyond the data, $n>40$. The pole sums read no data, so this needs only $\mathcal S_k$ at larger depth.
+- ~~Positivity beyond the data, $n>40$~~ Done (2026-11-27): a pre-registered scan passes at every $n\le70$, and restriction is checked against the closed-form $r^9_n$ to $n=60$, with no data read ([`positivity_scan/STATUS.md`](positivity_scan/STATUS.md)). The tightest classes are the $N=\tfrac12$ spinor $(\tfrac12,\tfrac12,\tfrac12,\tfrac12)$ and the singlet line, both sums over every pole. Their cancellation margin shrinks like $n^{-4}$.
 - ~~A direct check of the SO(9) pole expansion against `q_spin_D22.json`~~ Done, and proved (2026-11-26, `PROOF_A_B.md`).
 - ~~The restriction identity~~ Done (2026-11-27): proved, `PROOF_A_B.md` §4.6 with `PROOF_Z.md` §7.
 - Any proof of positivity.

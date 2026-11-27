@@ -95,7 +95,7 @@ Pipeline `baseline_SO8_to_SO10.py` (runtime ~55 s, passes):
   - The letter has a finite SO(10) preimage, the D=10 pure-spinor numerator.
   - **Theorem (B5).** A graded SO(8) character lifts if and only if it is SO(9)-covariant at $x=1$ and twisted-covariant at $x=-1$. The string levels satisfy both: at $x=-1$, $(-1)^\nu$ acts as the $e_9$ reflection. So the graded lift exists at all levels.
 
-- [`pole_sum/`](pole_sum/STATUS.md): closed-form trajectory heads (from [`FABLE_ASSESSMENT_NOVEMBER.md`](FABLE_ASSESSMENT_NOVEMBER.md) §3, 2026-11-10). **Restriction half proved at all levels (2026-11-27); positivity open beyond $n=40$.**
+- [`pole_sum/`](pole_sum/STATUS.md): closed-form trajectory heads (from [`FABLE_ASSESSMENT_NOVEMBER.md`](FABLE_ASSESSMENT_NOVEMBER.md) §3, 2026-11-10). **Restriction half proved at all levels (2026-11-27); positivity verified to $n=70$, unproved.**
   - Claim: the heads of a Regge induction are an alternating sum over the Regge poles $k\ge2$ of explicit SO(8)$'$ Fock-type characters $\mathcal S_k$, truncated to dominant classes. These are the SO(10) lifts of the residues of S17.
   - **Pre-registered test passed at every $n\le40$ (2026-11-26).** At every spin $N\ge\tfrac12$ the pole sum is non-negative and restricts exactly to $\rho_n$, leaving only SO(9) singlets. So for $n\le40$ it gives a non-negative uplift with no ILP and no choices. The only fitted input is three spinor chiralities ($n\le8$).
   - **Proof progress (2026-11-26, [`pole_sum/PROOF_A_B.md`](pole_sum/PROOF_A_B.md)).**
@@ -108,13 +108,19 @@ Pipeline `baseline_SO8_to_SO10.py` (runtime ~55 s, passes):
     - **The singlet limit** (§7.0–7.1). A closed form for the terms gives a uniform bound, and dominated convergence then evaluates the conditionally convergent double sum. No Abel summation is needed.
     - **($\Pi'_j$)** (`PROOF_A_B.md` §4.5), for all $j>-1$. The tails are residue sums whose weights are symmetric under $k\leftrightarrow m+1-k$, so Lemma Z3's antisymmetry cancels every row.
     - Checks: `sigma_z_proof_check.py`, `abel_step_check.py` and `tail_proof_check.py` all read no data, include negative controls, and were re-run independently by the orchestrator.
-  - So the pole sum is an explicit virtual uplift at every level. **What Conjecture C still needs is positivity** of the truncated pole sums: verified for $n\le40$, unproved beyond. The three spinor chiralities are fitted at $n\le8$, not derived.
+  - So the pole sum is an explicit virtual uplift at every level. **What Conjecture C still needs is positivity** of the truncated pole sums. The three spinor chiralities are fitted at $n\le8$, not derived.
+  - **Positivity scan (2026-11-27, [`pole_sum/positivity_scan/`](pole_sum/positivity_scan/STATUS.md)).** A pre-registered test with no data read passes at every $n\le70$:
+    - no negative class with $N\ge\tfrac12$, merged or signed; the minimum is exactly 1 at every level;
+    - the singlet line is $\ge0$ throughout;
+    - restriction to the closed-form $R^9_n$ holds for $n\le60$.
+
+    So non-negative uplifts exist for all $n\le70$, in closed form and with no choices; the previous bound was $n\le40$. The tight spots are the $N=\tfrac12$ spinor class and the singlet line, both alternating sums over all poles. Their margin $E/\max_k|t_k|$ decays like a power law, about $n^{-4}$, while $E$ itself grows about $1.37\times$ per level. A positivity proof has to handle these two sums.
 
 ## Open / next
 
 No all-orders argument yet. Open threads, in rough priority order (updated 2026-11-27):
 
-1. **Pole sum: positivity (main candidate).** Restriction is proved (2026-11-27), so existence at all orders would now follow from non-negativity of the truncated pole sums at spin $N\ge\tfrac12$, together with the singlet line. A scan beyond $n=40$ is running in [`pole_sum/positivity_scan/`](pole_sum/positivity_scan/). After that comes a positivity proof, and a derivation of the fitted chiralities.
+1. **Pole sum: positivity (main candidate).** Restriction is proved (2026-11-27), so existence at all orders would now follow from non-negativity of the truncated pole sums at spin $N\ge\tfrac12$, together with the singlet line. Positivity is verified to $n=70$ (`pole_sum/positivity_scan/`). Next: a positivity proof, starting with the two all-pole sums, the $N=\tfrac12$ spinor class and the singlet line. Also open: a derivation of the fitted chiralities. Going beyond $n=70$ computationally would need $\mathcal S_k$ built one grade at a time, since about 5 GB is needed at $n=80$.
 2. **Half (a) fallback.** Prove $W_d\ge0$ for $d\ge8$ (uplift_structure S19), e.g. by an injectivity argument like the bosonic one in S6(ii).
 3. **$\mathrm{PE}(q\cdot10)$ tower.** A pre-registered test to $n=40$ of wiser's second closed-form candidate ([`IDEAS_FROM_WISER_MASSIVE_MODES.md`](IDEAS_FROM_WISER_MASSIVE_MODES.md) §3.3). Low priority.
 4. **Parked: unimodularity/Farkas route** (proposed 2026-10-11 and superseded by the Regge induction; not recorded until now).

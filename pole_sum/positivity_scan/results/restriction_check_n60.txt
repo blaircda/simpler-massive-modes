@@ -1,0 +1,18 @@
+S_k from cache cache/S60.json (nmax 60)
+built c_k R_k for k = 1..119 (doubled grades <= 118); dimensions checked mod 2^64 and mod P; CRT
+[4459s]
+n=48: Res A_n = R9_n (5859 SO(9) weights, 10440 classes in A_n, min class 1, r9_n negative at 0 weights) [4513s]
+n=49: Res A_n = R9_n (6272 SO(9) weights, 11283 classes in A_n, min class 1, r9_n negative at 0 weights) [4517s]
+n=50: Res A_n = R9_n (6714 SO(9) weights, 12172 classes in A_n, min class 1, r9_n negative at 0 weights) [4521s]
+n=51: Res A_n = R9_n (7173 SO(9) weights, 13121 classes in A_n, min class 1, r9_n negative at 0 weights) [4526s]
+n=52: Res A_n = R9_n (7652 SO(9) weights, 14125 classes in A_n, min class 1, r9_n negative at 0 weights) [4530s]
+n=53: Res A_n = R9_n (8162 SO(9) weights, 15182 classes in A_n, min class 1, r9_n negative at 0 weights) [4535s]
+n=54: Res A_n = R9_n (8692 SO(9) weights, 16306 classes in A_n, min class 1, r9_n negative at 0 weights) [4539s]
+n=55: Res A_n = R9_n (9244 SO(9) weights, 17494 classes in A_n, min class 1, r9_n negative at 0 weights) [4544s]
+n=56: Res A_n = R9_n (9830 SO(9) weights, 18741 classes in A_n, min class 1, r9_n negative at 0 weights) [4550s]
+n=57: Res A_n = R9_n (10437 SO(9) weights, 20063 classes in A_n, min class 1, r9_n negative at 0 weights) [4555s]
+n=58: Res A_n = R9_n (11068 SO(9) weights, 21456 classes in A_n, min class 1, r9_n negative at 0 weights) [4561s]
+n=59: Res A_n = R9_n (11736 SO(9) weights, 22917 classes in A_n, min class 1, r9_n negative at 0 weights) [4567s]
+n=60: Res A_n = R9_n (12428 SO(9) weights, 24461 classes in A_n, min class 1, r9_n negative at 0 weights) [4573s]
+PASS: Res A_n = R9_n (closed form) for every n <= 60
+EXIT 0
