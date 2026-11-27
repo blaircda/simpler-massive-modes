@@ -1,0 +1,34 @@
+table G=30 cmax=14: 11250 entries [0s]
+(a) support of Psi_l
+  2l=1: 2 dominant nu all >= 0, 18 non-dominant nu (nu_1 <= 3.0) all exactly 0: OK
+  2l=2: 5 dominant nu all >= 0, 25 non-dominant nu (nu_1 <= 3.0) all exactly 0: OK
+  2l=3: 8 dominant nu all >= 0, 12 non-dominant nu (nu_1 <= 3.0) all exactly 0: OK
+  2l=4: 14 dominant nu all >= 0, 16 non-dominant nu (nu_1 <= 3.0) all exactly 0: OK
+(b) groupings keeping one removed boson mode fixed
+  2l=1 nu=(1, 1, 1) fixed k: first negative block 1 at (doubled grade, value) (9, -1)
+  2l=1 nu=(1, 1, 1) fixed k': first negative block 3 at (doubled grade, value) (7, -1)
+  2l=1 nu=(1, 1, -1) fixed k: first negative block 1 at (doubled grade, value) (13, -2)
+  2l=1 nu=(1, 1, -1) fixed k': first negative block 3 at (doubled grade, value) (7, -1)
+  2l=2 nu=(0, 0, 0) fixed k: first negative block 1 at (doubled grade, value) (12, -1)
+  2l=2 nu=(0, 0, 0) fixed k': first negative block 3 at (doubled grade, value) (10, -2)
+  2l=2 nu=(2, 0, 0) fixed k: first negative block 1 at (doubled grade, value) (14, -2)
+  2l=2 nu=(2, 0, 0) fixed k': first negative block 3 at (doubled grade, value) (10, -1)
+  2l=3 nu=(1, 1, 1) fixed k: first negative block 1 at (doubled grade, value) (25, -4)
+  2l=3 nu=(1, 1, 1) fixed k': first negative block 3 at (doubled grade, value) (13, -1)
+  2l=3 nu=(3, 1, 1) fixed k: first negative block 1 at (doubled grade, value) (23, -2)
+  2l=3 nu=(3, 1, 1) fixed k': first negative block 3 at (doubled grade, value) (15, -1)
+  2l=4 nu=(0, 0, 0) fixed k: all blocks >= 0
+  2l=4 nu=(0, 0, 0) fixed k': first negative block 3 at (doubled grade, value) (16, -2)
+(c) spinor nu=(1,1,1), 2l=1: per-(m,k) contributions at the first grades
+  doubled grade 5: total 1  {(2, 1): 1}
+  doubled grade 7: total 0  {(2, 1): 1, (3, 1): -1}
+  doubled grade 9: total 0  {(2, 1): 2, (3, 1): -4, (4, 1): 1, (4, 2): 1}
+  doubled grade 11: total 0  {(2, 1): 5, (3, 1): -11, (4, 1): 5, (4, 2): 3, (5, 1): -1, (5, 2): -1}
+  doubled grade 13: total 1  {(2, 1): 12, (3, 1): -27, (4, 1): 17, (4, 2): 7, (5, 1): -5, (5, 2): -6, (6, 1): 1, (6, 2): 1, (6, 3): 1}
+  doubled grade 15: total 1  {(2, 1): 25, (3, 1): -63, (4, 1): 48, (4, 2): 19, (5, 1): -18, (5, 2): -22, (6, 1): 5, (6, 2): 7, (6, 3): 3, (7, 1): -1, (7, 2): -1, (7, 3): -1}
+(d) F_nu(X) * (-X q^(1/2); q)_inf^r: negative coefficients with m + d <= G + 1
+  nu=(1, 1, 1): r=0..4 -> [49, 42, 23, 19, 3]
+  nu=(1, 1, -1): r=0..4 -> [49, 49, 72, 74, 67]
+  nu=(0, 0, 0): r=0..4 -> [49, 91, 91, 91, 91]
+  nu=(2, 0, 0): r=0..4 -> [49, 91, 91, 91, 91]
+RESULT: (a) PASS [1s]

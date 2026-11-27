@@ -9,6 +9,11 @@
 
 Four natural routes to positivity are ruled out by explicit counterexamples (§4).
 
+A follow-up session (§7) searched for a sign-reversing involution for Corollary 4. None was found.
+- *Ruled out:* involutions that keep a removed mode fixed, and block-local involutions.
+- *Proved (Proposition 5):* the alternating sum $\Psi_l$, as a full SO(6) character, equals the edge heads at dominant $\nu$ and $\pm$ the untruncated pole sum outside the truncation elsewhere.
+- *Observed:* a new sign rule (S), $G_N(\lambda)\le0$ for $l_3>N$, which any involution proof would have to prove too.
+
 Notation:
 - A class is $\lambda=(l_2;\nu)$, where $l=l_2$ is the $x$-weight and $\nu$ is the SO(6) part, as in `PROOF_Z.md` §2.
 - $N\ge l$ is the SO(10) spin, $\delta=N-l\in\mathbb Z_{\ge0}$, and $D=n-N$.
@@ -133,9 +138,86 @@ Each item is a route that would have given positivity if a simple domination hel
 - The spinor series ($1,0,0,1,1,1,2,3,5,7,10,15,25,\dots$ from $n=3$) has no product form: its Euler exponents turn negative at order 34 (`euler.py`).
 - No exact identity between the two was found.
 
-## 6. Most promising next step
+## 6. Next step as stated on 2026-11-27 (first session)
 
-**Corollary 4 turns edge positivity into a combinatorial statement.** $\sum_m(-1)^mq^{ml}V_m\ge0$, where every $V_m$ is an explicit product of Fock factors: SO(6) bosons with two modes removed, $4$ and $\bar4$ fermions on explicit mode sets, and scalar $1/(1-q^j)$ with explicit omissions.
-- A sign-reversing involution would prove positivity of every edge head with $l>0$. It would match the states of $V_{m}$ and $V_{m\pm1}$, whose mode sets differ by shifting $k$ or $s$ by one. Edge positivity is necessary for existence, and it covers the spinor.
-- The analogous statement for $\delta\ge1$ needs the sign of $f_\delta(k)-f_\delta(m+1-k)$, which is mixed. Proposition 1 offers a fallback for existence: only $H_{l+\delta+1}\ge0$ is needed, which is a sum of heads.
-- The singlet line needs the $l\to0$ limit of the same expansion, presumably via the diagonal regrouping of `PROOF_Z.md` §7.1.
+A sign-reversing involution for Corollary 4, matching states of $V_m$ and $V_{m\pm1}$. It was attempted in a follow-up session (§7). The current next step is in §8.
+
+## 7. The search for a sign-reversing involution (follow-up, 2026-11-27)
+
+**Outcome.** No involution was found.
+- What was ruled out: every involution that keeps one of the two removed boson modes fixed (§7.3), and every involution that is local in the block index $(m,k)$ (§7.4).
+- What was found: $\Psi_l$, the whole alternating sum taken as an SO(6) character, is an SO(6) character that is non-negative (numerically, at every weight tested). Its components off the heads are, by parabolic BGG, minus the untruncated pole sum outside the truncation (§7.1–7.2). So equivariance gives no obstruction. But a proof by involution must also prove a second sign rule (S), which is new and is not implied by head positivity.
+
+Notation: $V_m^{\rm full}=\pi_{2l}\sum_{k\le m/2}q^{k-1}(1-q^{s+1})|b(m,k)|$, the SO(6) character before $[\chi_\nu]$, and
+
+$$\Psi_l=\sum_{m\ge2}(-1)^mq^{ml}\,V_m^{\rm full}=\sum_\nu\Psi_l(\nu)\,\chi_\nu .$$
+
+### 7.1 Proposition 5 (what $\Psi_l$ is, at every SO(6) weight)
+
+For $l>0$ and every dominant SO(6) weight $\nu$ of the parity of $l$:
+- if $\nu_1\le l$, then $\Psi_l(\nu)=E(l;l,\nu)$, the edge head (Proposition 2, Corollary 4);
+- if $\nu_1>l$, then $\Psi_l(\nu)=\epsilon(w)\,G_l(\lambda')$, where $\lambda'+\rho_8=w^{-1}\big((l,\nu)+\rho_8\big)$ is the dominant $D_4$ rearrangement. If that rearrangement is singular, $\Psi_l(\nu)=0$.
+
+*Proof.* Proposition 2's derivation never used $\nu_1\le l$. It computes $[x^l\chi_\nu]K_8\big(\sum_k(-1)^kq^{(k-1)l}\mathcal S_k\big)$ for every $\nu$. For an SO(8) character $\chi$ and non-dominant $(l,\nu)$, Kostant's parabolic BGG formula $K_8\chi_\lambda=\sum_{w\in W^P}\epsilon(w)\,x^{(w\cdot\lambda)_1}\chi_{(w\cdot\lambda)'}$ gives $[x^l\chi_\nu]K_8\chi=\epsilon(w)\,m_{\lambda'}(\chi)$, with exactly one $w$ when $(l,\nu)+\rho_8$ is regular. Here $m_{\lambda'}$ of the alternating sum at exponent $l$ is $G_l(\lambda')$. $\square$
+
+When $\nu_1\ge l+2$ and $\nu_2+1<l+3$, the rearrangement is $\lambda'=(\nu_1-1;\,l+1,\nu_2,\nu_3)$ with $\epsilon=-1$. So $l_2(\lambda')>l$ and $l_3(\lambda')=l+1$: $\lambda'$ is outside the truncation, with $N=l<l_3$.
+
+Check: `probe_bgg.py 18 18` → `results/probe_bgg_G18.txt`. For $2l=1,2,3$ and every non-dominant $\nu$ with $\nu_1\le5$, the residue-side $\Psi_l(\nu)$ equals $\epsilon(w)G_l(\lambda')$, computed from the $\mathcal S_k$ cache in its exact region, at every doubled grade $\le18$: **216 of 216 agree**. Examples: $2l=1$, $\nu=(\tfrac72,\tfrac12,\pm\tfrac12)$ and $(\tfrac92,\tfrac12,\tfrac12)$ are non-zero ($1,2$ at doubled grades 15, 17).
+
+### 7.2 Observed sign rule (S) outside the truncation, and the support of $\Psi_l$
+
+**(S), observed.** The untruncated pole sum is never positive on classes with $l_3(\lambda)>N$:
+
+$$G_N(\lambda)\le0\qquad\text{whenever } l_3(\lambda)>N,\ 2N\ge1.\qquad(\mathrm S)$$
+
+- `probe_l3.py 70 30` (`results/probe_l3_n30.txt`): for $n\le30$ and every $(n,N,\lambda)$ whose coefficients all lie in the exact region of the cache, there are 2 915 cases. Of these, 1 819 are negative, **0 positive**, and the rest 0.
+- For comparison, on $l_3\le N<l_2$ (also outside the truncation) the sum has both signs: 8 789 positive, 318 negative.
+- By Proposition 5, (S) is equivalent to $\Psi_l(\nu)\ge0$ at the non-dominant $\nu$ whose partner has $l_3=l+1$.
+- So **$\Psi_l$ is non-negative in full** wherever tested. A weight-level, SO(6)-equivariant sign-reversing involution is therefore not excluded by any sign.
+- But its fixed points would also carry the out-of-truncation part $-G_l(\lambda')$. **An involution proof would prove head positivity and (S) together.**
+- (The first version of `probe_l3.py` read classes with $l_2>N$ outside the cache's exact region and reported non-zero values of both signs. That was a region artifact; the script now filters to the exact region.)
+
+**Vanishing in a strip.** For $l<\nu_1\le l+2$ the partner has $l_2(\lambda')=l_3(\lambda')=l+1$ or is singular, and there $\Psi_l(\nu)=0$ exactly.
+- `involution_check.py 30 14` (a) checks this for $2l=1..4$, every non-dominant $\nu$ with $\nu_1\le3$ (71 weights), at every doubled grade $\le30$. It also checks that all 29 dominant $\nu$ give $\Psi_l\ge0$.
+- Beyond the strip $\Psi_l$ is non-zero (§7.1). So the strip vanishing is the statement $G_N(\lambda)=0$ on $l_2=l_3=N+1$, not a general support property.
+
+### 7.3 Involutions that keep one removed boson mode fixed are impossible
+
+Changing $m$ by one changes $k+k'=m+1$ by one, where $k'=k+s+1$. The two canonical toggles each keep one removed mode fixed:
+- (i) $k$ fixed, $k'\to k'\pm1$ (i.e. $s\to s\pm1$);
+- (ii) $k'$ fixed, $k\to k\pm1$.
+
+An involution of type (i) needs every fixed-$k$ block $\sum_{s\ge0}(-1)^sq^{(2k+s)l+k-1}(1-q^{s+1})|b_{k,s}|(\nu)$ to be $\ge0$; type (ii) needs the same for fixed-$k'$ blocks. Both fail, `involution_check.py 30 14` (b):
+
+| class | fixed $k$: first negative block (doubled grade, value) | fixed $k'$ |
+|---|---|---|
+| spinor $(\tfrac12;\tfrac12,\tfrac12,\tfrac12)$ | $k=1$: (9, −1) | $k'=3$: (7, −1) |
+| spinor $(\tfrac12;\tfrac12,\tfrac12,-\tfrac12)$ | $k=1$: (13, −2) | $k'=3$: (7, −1) |
+| $(1;0,0,0)$ | $k=1$: (12, −1) | $k'=3$: (10, −2) |
+| $(1;1,0,0)$ | $k=1$: (14, −2) | $k'=3$: (10, −1) |
+| $(\tfrac32;\tfrac12,\tfrac12,\tfrac12)$ | $k=1$: (25, −4) | $k'=3$: (13, −1) |
+| $(\tfrac32;\tfrac32,\tfrac12,\tfrac12)$ | $k=1$: (23, −2) | $k'=3$: (15, −1) |
+| $(2;0,0,0)$ | none to grade 30 | $k'=3$: (16, −2) |
+
+So type (i) fails for six of the seven classes, and type (ii) fails for all seven.
+
+### 7.4 Any involution must be non-local in $(m,k)$
+
+`involution_check.py` (c) lists the spinor $\nu=(\tfrac12,\tfrac12,\tfrac12)$ block by block. At doubled grade 9 ($n=5$, head 0) the contributions are $(2,1){:}\,2$, $(3,1){:}\,-4$, $(4,1){:}\,1$, $(4,2){:}\,1$.
+- The four negative states, all from block $(3,1)$ ($k=1$, $k'=3$), must be matched with $(2,1)$ ($k'$ moves down), with $(4,1)$ ($k'$ moves up) and with $(4,2)$ ($k$ moves up, $k'$ fixed).
+- So the matching uses both toggle types inside a single block, chosen state by state.
+- At higher grades the column sums over $k$ form a unimodal profile in $m$, e.g. $364,-1264,1997,-1951,1357,-728,311,-106,23,-5$ at doubled grade 23. This is $(1-1)^N$-like cancellation spread over all $m$.
+
+**Product factorization in $X$ (ruled out).** With $X$ counting $m$, $F_\nu(X)=\sum_m(-X)^mV_m(\nu)$. Multiplying by $(-Xq^{1/2};q)_\infty^4$ removed every negative coefficient for $\nu=(\tfrac12,\tfrac12,\tfrac12)$ up to doubled grade 24. At grade 30 three negatives appear, and other $\nu$ never worked (`involution_check.py` (d)). Not pursued.
+
+### 7.5 What this means
+
+- The cancellation in Corollary 4 is not a local sign-reversing involution compatible with the product structure.
+- It is an Euler-characteristic-type cancellation: $\Psi_l$ is the $x^l$-slice of $K_8$ (a parabolic BGG transform) applied to the alternating pole sum.
+- The natural framework is therefore cohomological: a complex whose terms are the products $V_m^{\rm full}$, whose Euler characteristic is $\Psi_l$, and whose cohomology sits in one degree. That would give head positivity and (S) at once. Nothing here constructs it.
+
+## 8. Most promising next step (after §7)
+
+1. **Prove or break (S) further out.** (S) is a single-sign statement on an explicit region. Check it to $n=70$ with a cache whose exact region covers $l_2>N$; `positivity_scan/sk_region.py` would need the region widened. A counterexample would also rule out every involution or cohomology proof of the kind in §7.5, because the fixed points must carry $-G_l(\lambda')$.
+2. **Look for the complex.** The $V_m^{\rm full}$ are products of Koszul-type factors: removed bosons and fermion windows. A Koszul or BGG complex on the SO(8) side whose $x^l$-slice reproduces $\sum_m(-1)^mq^{ml}V_m^{\rm full}$ would be the right object. `PROOF_A_B.md` §4.4 already suggested a rank-up contour argument with an SO(10) Weyl reflection.
+3. The singlet line ($l\to0$) and the heads with $\delta\ge1$ were **not attempted**, since the brief made them conditional on step 1 succeeding.

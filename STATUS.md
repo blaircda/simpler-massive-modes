@@ -124,12 +124,20 @@ Pipeline `baseline_SO8_to_SO10.py` (runtime ~55 s, passes):
       - concavity along trajectories;
       - freeness over $\mathrm{Sym}(q\cdot10)$, the SO(10) analogue of S19, which has negative singlet entries.
     - Both checks (`reform_check.py`, `residue_check.py`) were re-run independently by the orchestrator.
+  - **Involution search (2026-11-27, same folder): no sign-reversing involution found.**
+    - Ruled out, with explicit negative blocks: involutions that keep one removed boson mode fixed; involutions local in the block index $(m,k)$; and a product factorization in the residue index.
+    - Prop. 5 (parabolic BGG): the full alternating sum $\Psi_l$ is the heads at $\nu_1\le l$. At other weights it is $\epsilon(w)$ times the untruncated pole sum at classes outside the truncation.
+    - Observed (S): $G_N(\lambda)\le0$ whenever $l_3(\lambda)>N$ (2 915 cases at $n\le30$, none positive). So $\Psi_l$ is non-negative in full, and any involution or cohomology proof must prove (S) together with positivity.
+    - The cancellation looks like an Euler characteristic, not a local matching.
+    - Checks `involution_check.py`, `probe_bgg.py` and `probe_l3.py` were re-run by the orchestrator and match exactly.
 
 ## Open / next
 
 No all-orders argument yet. Open threads, in rough priority order (updated 2026-11-27):
 
-1. **Pole sum: positivity (main candidate).** Restriction is proved (2026-11-27), so existence at all orders would now follow from non-negativity of the truncated pole sums at spin $N\ge\tfrac12$, together with the singlet line. Positivity is verified to $n=70$ (`pole_sum/positivity_scan/`). Next: a positivity proof for the two all-pole sums, the $N=\tfrac12$ spinor class and the singlet line. The most promising route is a sign-reversing involution on the Fock states of the $V_m$ of Cor. 4 (`pole_sum/positivity_proof/`), changing $m$ by one with fixed points only at even $m$. The singlet line needs the $l_2\to0$ version of Cor. 4, via the regrouping of `PROOF_Z.md` §7.1. Also open: a derivation of the fitted chiralities. Going beyond $n=70$ computationally would need $\mathcal S_k$ built one grade at a time, since about 5 GB is needed at $n=80$.
+1. **Pole sum: positivity (main candidate).** Restriction is proved (2026-11-27), so existence at all orders would now follow from non-negativity of the truncated pole sums at spin $N\ge\tfrac12$, together with the singlet line. Positivity is verified to $n=70$ (`pole_sum/positivity_scan/`). Next: a positivity proof for the two all-pole sums, the $N=\tfrac12$ spinor class and the singlet line. Local sign-reversing involutions are ruled out (`pole_sum/positivity_proof/` §7). The current leads are:
+   - test the sign rule (S) to $n=70$, which needs `sk_region.py` widened to $l_2>N$; a counterexample would kill the whole involution/cohomology approach;
+   - look for a Koszul/BGG complex whose Euler characteristic is $\Psi_l$, with cohomology in one degree, cf. the rank-up contour idea of `PROOF_A_B.md` §4.4. The singlet line needs the $l_2\to0$ version of Cor. 4, via the regrouping of `PROOF_Z.md` §7.1. Also open: a derivation of the fitted chiralities. Going beyond $n=70$ computationally would need $\mathcal S_k$ built one grade at a time, since about 5 GB is needed at $n=80$.
 2. **Half (a) fallback.** Prove $W_d\ge0$ for $d\ge8$ (uplift_structure S19), e.g. by an injectivity argument like the bosonic one in S6(ii).
 3. **$\mathrm{PE}(q\cdot10)$ tower.** A pre-registered test to $n=40$ of wiser's second closed-form candidate ([`IDEAS_FROM_WISER_MASSIVE_MODES.md`](IDEAS_FROM_WISER_MASSIVE_MODES.md) §3.3). Low priority.
 4. **Parked: unimodularity/Farkas route** (proposed 2026-10-11 and superseded by the Regge induction; not recorded until now).

@@ -4,6 +4,8 @@ Started 2026-11-27 as a side session of the orchestrator. Parent: [`../STATUS.md
 
 **Status: positivity is not proved.** Two exact reformulations are proved and checked. They reduce the tight cases to explicit alternating sums of manifestly positive Fock-type products. Four natural routes to positivity are ruled out by explicit counterexamples.
 
+The follow-up search for a sign-reversing involution did not find one (section below). It rules out involutions that keep a removed mode fixed, and block-local involutions. It proves Prop. 5 (what the alternating sum is at every SO(6) weight), and finds a new sign rule (S) that any such proof would also have to establish.
+
 ## Proved (with the check that was run)
 
 | statement | content | check | result |
@@ -30,23 +32,40 @@ Bookkeeping consequences of Prop. 1:
 4. **Line 3, freeness over $\mathrm{Sym}(q\cdot10)$** (the SO(10) analogue of wiser's $W$ / S19). $W^{10}=(\sum q^nA_n)\,\mathrm{PE}[-q\cdot10]$ restricts to $W^9$, but has negative entries at every $d=3..23$. They include chirality-independent singlet entries that grow, reaching $-27$ at $d=23$. Record: `w10_check.py`, `results/w10_check_d23.txt`.
 5. **Line 3, spinor ↔ singlet.** No exact relation was found. Their ratio grows roughly linearly in $n$ (9.98 at $n=30$, 14.03 at $n=70$), so they share the exponential growth. The spinor series has no product form: Euler exponents turn negative at order 34 (`euler.py`).
 
+## Follow-up 2026-11-27: the search for a sign-reversing involution (`PROOF_POS.md` §7)
+
+**No involution was found.** Head positivity is still unproved.
+
+Proved:
+- **Prop. 5.** The full alternating sum $\Psi_l=\sum_m(-1)^mq^{ml}V_m^{\rm full}$, taken as an SO(6) character, has two kinds of component.
+  - At dominant $\nu$ ($\nu_1\le l$) it equals the edge heads.
+  - At every other $\nu$ it equals, by parabolic BGG, $\epsilon(w)\,G_l(\lambda')$. Here $G_l(\lambda')$ is the untruncated pole sum at a class $\lambda'$ outside the truncation ($l_3(\lambda')\ge l+1$), and $\epsilon(w)=-1$ in the main case.
+  - Check: `probe_bgg.py 18 18`, 216 of 216 non-dominant $(l,\nu)$ agree to doubled grade 18 (`results/probe_bgg_G18.txt`).
+
+Observed:
+- **Sign rule (S): $G_N(\lambda)\le0$ whenever $l_3(\lambda)>N$.** For $n\le30$, in the exact region of the cache, 1 819 cases are negative, 0 positive, and 1 096 zero (`probe_l3.py 70 30`, `results/probe_l3_n30.txt`).
+  - So $\Psi_l$ is a non-negative SO(6) character in full, and equivariance does not forbid an involution.
+  - But the fixed points of any involution would also carry $-G_l(\lambda')$. **A proof by involution or cohomology would have to prove (S) as well.** (S) is new and is not implied by head positivity.
+- **Strip vanishing.** $\Psi_l(\nu)=0$ exactly for $l<\nu_1\le l+2$, and $\Psi_l\ge0$ at all 29 dominant $\nu$ ($2l\le4$, $\nu_1\le3$, doubled grade $\le30$; `involution_check.py 30 14` (a)). The vanishing does not extend beyond the strip.
+
+Ruled out:
+- **Involutions that keep one removed boson mode fixed** ($k$ fixed with $k'=k+s+1$ toggled, or $k'$ fixed with $k$ toggled). The fixed-$k$ blocks go negative for 6 of 7 edge classes tested, the fixed-$k'$ blocks for all 7.
+  - Spinor: block $k=1$ is negative at doubled grade 9 (value −1), and block $k'=3$ at doubled grade 7 (value −1). Full table in `PROOF_POS.md` §7.3; check `involution_check.py` (b).
+- **Block-local involutions.** At doubled grade 9 for the spinor, the 4 negative states of block $(m,k)=(3,1)$ must be matched with $(2,1)$, $(4,1)$ and $(4,2)$, using both toggle types (`involution_check.py` (c)). The cancellation is spread over all $m$, like $(1-1)^N$.
+- **Product factorization in $X$.** $F_\nu(X)\,(-Xq^{1/2};q)_\infty^4$ had no negative coefficient for $\nu=(\tfrac12,\tfrac12,\tfrac12)$ up to grade 24. At grade 30 it has 3, and it never worked for other $\nu$ (`involution_check.py` (d)).
+- Per the brief, the singlet line and $\delta\ge1$ were not attempted, since they were conditional on an involution.
+
 ## Most promising next step
 
-**A sign-reversing involution for Cor. 4.** Each $V_m$ is an explicit product of Fock factors:
-- SO(6) bosons with the modes $k$ and $m+1-k$ removed;
-- $4$ fermions on modes $\ge\frac{1-s}2$ (negative modes reflected to $\bar4$) and on $\frac{s+3}2,\dots,\frac{m-1}2$;
-- $\bar4$ fermions on modes $\ge\frac{m+3}2$;
-- scalar $1/(1-q^j)$ with explicit omissions.
-
-An involution on $\bigsqcup_m\{\text{states of }V_m\}$ that changes $m$ by one, with fixed points only at even $m$, would prove every edge head with $l_2>0$. That covers the spinor, which is necessary for existence.
-- For $\delta\ge1$, Prop. 1 says existence needs only $H_{l+\delta+1}\ge0$, a sum of heads, which is weaker. The signs of $f_\delta(k)-f_\delta(m+1-k)$ are mixed there, so this needs separate work.
-- The singlet line needs the $l\to0$ version of Prop. 2, through the diagonal regrouping of `PROOF_Z.md` §7.1.
+1. **Test (S) further out.** This needs an $\mathcal S_k$ cache whose exact region covers $l_2>N$ (widen `positivity_scan/sk_region.py`'s region). A counterexample to (S) would rule out every involution or cohomology proof of Cor. 4 that respects SO(6).
+2. **Look for the complex.** $\Psi_l$ is the $x^l$-slice of a parabolic BGG transform of the alternating pole sum. The cancellation looks like an Euler characteristic, not a local matching. A complex with terms $V_m^{\rm full}$ and cohomology in one degree would prove head positivity and (S) at once; compare the rank-up idea of `PROOF_A_B.md` §4.4.
+3. Fallback for existence: Prop. 1 needs only $H_j\ge0$. This is a sum of heads, but it is equal to the head at the tight edge classes.
 
 ## Files
 
 | file | what |
 |---|---|
-| `PROOF_POS.md` | statements and proofs (Prop. 1, Prop. 2, Lemma 3, Cor. 4), obstructions, next step |
+| `PROOF_POS.md` | statements and proofs (Prop. 1, Prop. 2, Lemma 3, Cor. 4, Prop. 5), obstructions, the involution search (§7), next step (§8) |
 | `so6ser.py` | library: SO(6)-character power series in $q^{1/2}$ (dense weight arrays, exactness radius documented) |
 | `residue.py` | library: $b(m,k)$ from Lemma 7.0 and $U_m^{(\delta)}$ |
 | `explore_load.py` | loads the scan's own $\mathcal S_k$ cache (no data) |
@@ -56,3 +75,7 @@ An involution on $\bigsqcup_m\{\text{states of }V_m\}$ that changes $m$ by one, 
 | `explore1.py`, `euler.py` | tight-class series to $n=70$ (`results/tight_series_n70.json`) and their Euler exponents |
 | `explore_leibniz.py`, `explore_concav.py`, `w10_check.py` | obstructions 2, 3, 4 → `results/leibniz_n70.txt`, `results/concavity_n40.txt`, `results/w10_check_d23.txt` |
 | `explore_s.py` | exploration of the $s$-grouping (superseded by `residue_check.py` (3)) |
+| `vtable.py` | library: table of $[\chi_\nu]\pi\,b(m,k)$ and $V_m(\nu)$; pickled in `cache/` (regenerable, about 1 MB each; no need to commit) |
+| `involution_check.py` | follow-up checks: strip vanishing, fixed-$k$ and fixed-$k'$ blocks, block table, $X$-factorization → `results/involution_check_G30.txt` |
+| `probe_bgg.py` | Prop. 5 at non-dominant $\nu$ against the untruncated pole sum → `results/probe_bgg_G18.txt` |
+| `probe_l3.py` | sign rule (S), exact region only → `results/probe_l3_n30.txt` |
