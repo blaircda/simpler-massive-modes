@@ -84,7 +84,11 @@ All of them build $\mathcal S_k$ from the formula. They read $r^9$ (`../uplift_s
 - ~~Positivity beyond the data, $n>40$~~ Done (2026-11-27): a pre-registered scan passes at every $n\le70$, and restriction is checked against the closed-form $r^9_n$ to $n=60$, with no data read ([`positivity_scan/STATUS.md`](positivity_scan/STATUS.md)). The tightest classes are the $N=\tfrac12$ spinor $(\tfrac12,\tfrac12,\tfrac12,\tfrac12)$ and the singlet line, both sums over every pole. Their cancellation margin shrinks like $n^{-4}$.
 - ~~A direct check of the SO(9) pole expansion against `q_spin_D22.json`~~ Done, and proved (2026-11-26, `PROOF_A_B.md`).
 - ~~The restriction identity~~ Done (2026-11-27): proved, `PROOF_A_B.md` §4.6 with `PROOF_Z.md` §7.
-- Any proof of positivity.
+- Any proof of positivity. First attempt 2026-11-27 ([`positivity_proof/STATUS.md`](positivity_proof/STATUS.md)), not proved.
+  - Proved: existence needs only $A_n=[q^{n-N}]H_{N+1}\ge0$, which is weaker than head positivity, though the two coincide at the edge $N=l_2$, where both tight classes sit (Prop. 1).
+  - Proved: every edge head with $l_2>0$ is $\sum_m(-1)^mq^{ml}V_m$ with each $V_m$ a manifestly positive Fock product (Cor. 4).
+  - Ruled out: termwise or paired positivity; band domination, which fails on a small-spin core at every $n$; concavity along trajectories; and freeness over $\mathrm{Sym}(q\cdot10)$.
+  - Next: a sign-reversing involution on the states of the $V_m$.
 - A derivation of the three chiralities, which are fitted at $n\le8$.
 
 ## Pre-registered test: all poles, every spin $N\ge\tfrac12$, $n\le40$ (written 2026-11-26, before running)

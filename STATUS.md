@@ -115,12 +115,21 @@ Pipeline `baseline_SO8_to_SO10.py` (runtime ~55 s, passes):
     - restriction to the closed-form $R^9_n$ holds for $n\le60$.
 
     So non-negative uplifts exist for all $n\le70$, in closed form and with no choices; the previous bound was $n\le40$. The tight spots are the $N=\tfrac12$ spinor class and the singlet line, both alternating sums over all poles. Their margin $E/\max_k|t_k|$ decays like a power law, about $n^{-4}$, while $E$ itself grows about $1.37\times$ per level. A positivity proof has to handle these two sums.
+  - **First positivity attempt (2026-11-27, [`pole_sum/positivity_proof/`](pole_sum/positivity_proof/STATUS.md)): not proved; two exact reformulations and four routes ruled out.**
+    - Prop. 1: with $H_j=Z_8-\sum_{k\ge2}(-1)^kq^{(k-1)j}\widehat{\mathcal S}_k$, the uplift is $A_n(N;\lambda)=[q^{n-N}]H_{N+1}(\lambda)$ and the heads are $H_{N+1}-H_N$. So existence needs only $H_j\ge0$, which is weaker than head positivity. The two coincide at the edge $N=l_2$, which is where both tight classes sit.
+    - Cor. 4: every edge head with $l_2>0$, the $N=\tfrac12$ spinor included, is an exactly alternating sum $\sum_m(-1)^mq^{ml}V_m$ of manifestly positive Fock products, from the residues of `PROOF_Z.md` Lemma 7.0.
+    - Ruled out, each with a counterexample:
+      - termwise or paired positivity in either alternation;
+      - band domination in the pole index, which fails on a small-spin core ($2N\le11$ at $n=70$);
+      - concavity along trajectories;
+      - freeness over $\mathrm{Sym}(q\cdot10)$, the SO(10) analogue of S19, which has negative singlet entries.
+    - Both checks (`reform_check.py`, `residue_check.py`) were re-run independently by the orchestrator.
 
 ## Open / next
 
 No all-orders argument yet. Open threads, in rough priority order (updated 2026-11-27):
 
-1. **Pole sum: positivity (main candidate).** Restriction is proved (2026-11-27), so existence at all orders would now follow from non-negativity of the truncated pole sums at spin $N\ge\tfrac12$, together with the singlet line. Positivity is verified to $n=70$ (`pole_sum/positivity_scan/`). Next: a positivity proof, starting with the two all-pole sums, the $N=\tfrac12$ spinor class and the singlet line. Also open: a derivation of the fitted chiralities. Going beyond $n=70$ computationally would need $\mathcal S_k$ built one grade at a time, since about 5 GB is needed at $n=80$.
+1. **Pole sum: positivity (main candidate).** Restriction is proved (2026-11-27), so existence at all orders would now follow from non-negativity of the truncated pole sums at spin $N\ge\tfrac12$, together with the singlet line. Positivity is verified to $n=70$ (`pole_sum/positivity_scan/`). Next: a positivity proof for the two all-pole sums, the $N=\tfrac12$ spinor class and the singlet line. The most promising route is a sign-reversing involution on the Fock states of the $V_m$ of Cor. 4 (`pole_sum/positivity_proof/`), changing $m$ by one with fixed points only at even $m$. The singlet line needs the $l_2\to0$ version of Cor. 4, via the regrouping of `PROOF_Z.md` §7.1. Also open: a derivation of the fitted chiralities. Going beyond $n=70$ computationally would need $\mathcal S_k$ built one grade at a time, since about 5 GB is needed at $n=80$.
 2. **Half (a) fallback.** Prove $W_d\ge0$ for $d\ge8$ (uplift_structure S19), e.g. by an injectivity argument like the bosonic one in S6(ii).
 3. **$\mathrm{PE}(q\cdot10)$ tower.** A pre-registered test to $n=40$ of wiser's second closed-form candidate ([`IDEAS_FROM_WISER_MASSIVE_MODES.md`](IDEAS_FROM_WISER_MASSIVE_MODES.md) §3.3). Low priority.
 4. **Parked: unimodularity/Farkas route** (proposed 2026-10-11 and superseded by the Regge induction; not recorded until now).

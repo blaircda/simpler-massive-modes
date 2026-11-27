@@ -1,0 +1,23 @@
+4 max 2N with a non-Leibniz class: 0  non-Leibniz classes: 0 of 2
+7 max 2N with a non-Leibniz class: 2  (n-1)/2N=6.00 non-Leibniz classes: 2 of 12
+10 max 2N with a non-Leibniz class: 2  (n-1)/2N=9.00 non-Leibniz classes: 6 of 33
+13 max 2N with a non-Leibniz class: 3  (n-1)/2N=8.00 non-Leibniz classes: 9 of 69
+16 max 2N with a non-Leibniz class: 4  (n-1)/2N=7.50 non-Leibniz classes: 14 of 131
+19 max 2N with a non-Leibniz class: 4  (n-1)/2N=9.00 non-Leibniz classes: 23 of 222
+22 max 2N with a non-Leibniz class: 5  (n-1)/2N=8.40 non-Leibniz classes: 27 of 357
+25 max 2N with a non-Leibniz class: 5  (n-1)/2N=9.60 non-Leibniz classes: 37 of 542
+28 max 2N with a non-Leibniz class: 6  (n-1)/2N=9.00 non-Leibniz classes: 42 of 795
+31 max 2N with a non-Leibniz class: 6  (n-1)/2N=10.00 non-Leibniz classes: 63 of 1126
+34 max 2N with a non-Leibniz class: 6  (n-1)/2N=11.00 non-Leibniz classes: 74 of 1555
+37 max 2N with a non-Leibniz class: 7  (n-1)/2N=10.29 non-Leibniz classes: 80 of 2097
+40 max 2N with a non-Leibniz class: 7  (n-1)/2N=11.14 non-Leibniz classes: 100 of 2775
+43 max 2N with a non-Leibniz class: 7  (n-1)/2N=12.00 non-Leibniz classes: 109 of 3609
+46 max 2N with a non-Leibniz class: 8  (n-1)/2N=11.25 non-Leibniz classes: 128 of 4625
+49 max 2N with a non-Leibniz class: 8  (n-1)/2N=12.00 non-Leibniz classes: 167 of 5850
+52 max 2N with a non-Leibniz class: 9  (n-1)/2N=11.33 non-Leibniz classes: 179 of 7310
+55 max 2N with a non-Leibniz class: 9  (n-1)/2N=12.00 non-Leibniz classes: 187 of 9043
+58 max 2N with a non-Leibniz class: 9  (n-1)/2N=12.67 non-Leibniz classes: 228 of 11073
+61 max 2N with a non-Leibniz class: 10  (n-1)/2N=12.00 non-Leibniz classes: 249 of 13450
+64 max 2N with a non-Leibniz class: 10  (n-1)/2N=12.60 non-Leibniz classes: 264 of 16196
+67 max 2N with a non-Leibniz class: 10  (n-1)/2N=13.20 non-Leibniz classes: 304 of 19374
+70 max 2N with a non-Leibniz class: 11  (n-1)/2N=12.55 non-Leibniz classes: 363 of 23005
