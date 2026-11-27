@@ -101,13 +101,22 @@ Pipeline `baseline_SO8_to_SO10.py` (runtime ~55 s, passes):
   - **Proof progress (2026-11-26, [`pole_sum/PROOF_A_B.md`](pole_sum/PROOF_A_B.md)).**
     - Proved: the SO(9) pole expansion (Proposition A) and Lemma B, and with them S17's residue formula. A corollary is a closed formula for every $r^9_n(N,\mu)$ as an alternating sum of S17's Fock spaces; it matches all 645 308 multiplicities in the data.
     - The restriction identity then reduces to two SO(8)$'$ identities, independent of $n$. One is (Z): the Regge limit of the conjectured uplift is exactly S15's $Z_8$. The other is a tail identity. Both are checked to grade 20–22.
-    - **(Z) is proved for every SO(8)$'$ class except the singlet** ([`pole_sum/PROOF_Z.md`](pole_sum/PROOF_Z.md)). The singlet line reduces to one explicit $q$-series identity. That identity is the special case of a clean identity ($S_4$) in four free variables, related to Bailey's ${}_6\psi_6$; it is checked numerically and unproved.
+    - **(Z) is proved for every SO(8)$'$ class except the singlet** ([`pole_sum/PROOF_Z.md`](pole_sum/PROOF_Z.md)). The singlet line reduces to one explicit $q$-series identity. That identity is a special case of a family ($S_r$) of identities in $r$ free variables ($r=4$ is the case needed), related to Bailey's ${}_6\psi_6$. It is checked exactly for $r\le3$ and at generic $y$ for $r=4$ (`pole_sum/results/sigma_z_check.txt`), and unproved.
     - The truncation $l_2\le N$ is not the BGG rule.
   - Open: the singlet line of (Z) and the tail identity; positivity, and positivity beyond $n=40$ (the pole sums read no data, so this can be scanned).
 
 ## Open / next
 
-- No all-orders argument yet (see `uplift_structure/STATUS.md` for ideas).
+No all-orders argument yet. Open threads, in rough priority order (updated 2026-11-27):
+
+1. **Pole sum (main candidate).** Prove ($\Sigma_Z$), i.e. the family ($S_r$), and ($\Pi'_j$); write out the Abel step ([`pole_sum/STATUS.md`](pole_sum/STATUS.md)). Separately, the pole sums read no data, so positivity beyond $n=40$ can be scanned.
+2. **Half (a) fallback.** Prove $W_d\ge0$ for $d\ge8$ (uplift_structure S19), e.g. by an injectivity argument like the bosonic one in S6(ii).
+3. **$\mathrm{PE}(q\cdot10)$ tower.** A pre-registered test to $n=40$ of wiser's second closed-form candidate ([`IDEAS_FROM_WISER_MASSIVE_MODES.md`](IDEAS_FROM_WISER_MASSIVE_MODES.md) §3.3). Low priority.
+4. **Parked: unimodularity/Farkas route** (proposed 2026-10-11 and superseded by the Regge induction; not recorded until now).
+   - If the interlacing incidence matrix $A$ (SO(9) irreps × candidate SO(10) classes) is unimodular, then a real non-negative uplift implies an integer one. Existence then becomes Farkas inequalities $\langle y,R^9_n\rangle\ge0$, which are linear in $R^9_n$ and so are $q$-series statements.
+   - $A$ is not totally unimodular: at $n=10$, $(6,0,0,0,0)$, $(5,2,0,0,0)$ and $(3,1,0,0,0)$ give an odd 3-cycle with a determinant-2 minor.
+   - Evidence for unimodularity is sampling only, from throwaway scripts: 300/300 random bases had $|\det|=1$ at $n=8$ and $10$, and 86/86 exact LP optima were integral for $n=8$–$16$.
+   - Caution: wiser's facet classification grew to 162 739 facets at level 13, which is the aggregating-refinements trap of `PREVIOUS_EFFORTS.md`. Revive this only with a structural reason for the facets.
 - First-pass literature search: [`LITERATURE_SEARCH.md`](LITERATURE_SEARCH.md). Key lead: Beisert–Bianchi–Morales–Samtleben (hep-th/0310292) independently observed the III.B partial-sum SO(10) structure. They give an SO(10)×SO(2)$_\Delta$ grading, and an SO(10,2) match to free N=4 SYM (Pólya counting) up to $\Delta=10$.
 - Ideas mined from the earlier `wiser-massive-modes` project (2026-11-26): [`IDEAS_FROM_WISER_MASSIVE_MODES.md`](IDEAS_FROM_WISER_MASSIVE_MODES.md). Main item, now checked and recorded as uplift_structure S19: wiser's stable Pieri lemma, combined with S5's $W$ and S6's crystal lemma, reduces half (a) at all weights to $W_d\ge0$ for $d\ge8$. Also there: the cumulative core $\widehat G=W/(1-q)$, a second closed-form candidate uplift ($\mathrm{PE}[q\cdot10]$ tower, tested only to level 13), and a list of wiser dead ends.
 
