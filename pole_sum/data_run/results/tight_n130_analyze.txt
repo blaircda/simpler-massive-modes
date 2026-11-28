@@ -1,0 +1,24 @@
+spinor: n = 1..130; vs tight_series_n70.json at 70 common levels: 0 differences []; negative values: []; largest |E| has 57 bits (modulus 93 bits)
+  n=40: E = 3.337140e+05, E_n/E_(n-1) = 1.4225, residue margin = 2.187e-06, local exponent over [n-10, n] = -6.38
+  n=50: E = 1.020415e+07, E_n/E_(n-1) = 1.3966, residue margin = 4.639e-07, local exponent over [n-10, n] = -6.95
+  n=60: E = 2.641271e+08, E_n/E_(n-1) = 1.3753, residue margin = 1.206e-07, local exponent over [n-10, n] = -7.39
+  n=70: E = 5.940392e+09, E_n/E_(n-1) = 1.3574, residue margin = 3.630e-08, local exponent over [n-10, n] = -7.79
+  n=80: E = 1.184071e+11, E_n/E_(n-1) = 1.3421, residue margin = 1.227e-08, local exponent over [n-10, n] = -8.12
+  n=90: E = 2.124134e+12, E_n/E_(n-1) = 1.3289, residue margin = 4.566e-09, local exponent over [n-10, n] = -8.39
+  n=100: E = 3.471708e+13, E_n/E_(n-1) = 1.3172, residue margin = 1.840e-09, local exponent over [n-10, n] = -8.62
+  n=110: E = 5.221253e+14, E_n/E_(n-1) = 1.3068, residue margin = 7.934e-10, local exponent over [n-10, n] = -8.83
+  n=120: E = 7.285133e+15, E_n/E_(n-1) = 1.2974, residue margin = 3.583e-10, local exponent over [n-10, n] = -9.14
+  n=130: E = 9.495435e+16, E_n/E_(n-1) = 1.2890, residue margin = 1.706e-10, local exponent over [n-10, n] = -9.27
+singlet: n = 1..100; vs tight_series_n70.json at 71 common levels: 0 differences []; negative values: []; largest |E| has 41 bits (modulus 93 bits)
+  n=40: E = 3.017800e+04, E_n/E_(n-1) = 1.3872, residue margin = 4.893e-08, local exponent over [n-10, n] = -6.69
+  n=50: E = 8.388280e+05, E_n/E_(n-1) = 1.3802, residue margin = 9.541e-09, local exponent over [n-10, n] = -7.33
+  n=60: E = 2.007843e+07, E_n/E_(n-1) = 1.3646, residue margin = 2.298e-09, local exponent over [n-10, n] = -7.81
+  n=70: E = 4.233838e+08, E_n/E_(n-1) = 1.3492, residue margin = 6.503e-10, local exponent over [n-10, n] = -8.19
+  n=80: E = 7.994762e+09, E_n/E_(n-1) = 1.3354, residue margin = 2.089e-10, local exponent over [n-10, n] = -8.51
+  n=90: E = 1.369470e+11, E_n/E_(n-1) = 1.3231, residue margin = 7.418e-11, local exponent over [n-10, n] = -8.79
+  n=100: E = 2.150466e+12, E_n/E_(n-1) = 1.3122, residue margin = 2.861e-11, local exponent over [n-10, n] = -9.04
+  spinor/singlet at n=30: 9.981
+  spinor/singlet at n=50: 12.165
+  spinor/singlet at n=70: 14.031
+  spinor/singlet at n=90: 15.511
+  spinor/singlet at n=100: 16.144

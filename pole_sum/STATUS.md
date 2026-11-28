@@ -92,7 +92,11 @@ All of them build $\mathcal S_k$ from the formula. They read $r^9$ (`../uplift_s
     - Ruled out: involutions that keep one removed mode fixed, and involutions local in $(m,k)$.
     - Proved (Prop. 5, via parabolic BGG): the full alternating sum $\Psi_l$ equals the heads at $\nu_1\le l$ and $\epsilon(w)G_l(\lambda')$ outside the truncation.
     - Observed: a new sign rule (S), $G_N(\lambda)\le0$ whenever $l_3(\lambda)>N$. It holds on 2 915 cases for $n\le30$, none positive. Any involution or cohomology proof must prove (S) as well.
-    - Next: test (S) to $n=70$, and look for a Koszul/BGG complex whose Euler characteristic is $\Psi_l$.
+  - Data run 2026-11-28 ([`data_run/STATUS.md`](data_run/STATUS.md)):
+    - **(S) is false.** First counterexample: $n=19$, $N=\tfrac12$, $\lambda=(\tfrac72,\tfrac72,\tfrac52,\tfrac12)$, $G=+2$.
+    - Prop. 5's sign is $\epsilon(w)=(-1)^j$, not always $-1$. **(S′), $\epsilon G\ge0$ on the BGG image**, has 0 violations: 100 929 cases with $n\le60$ (window) and 14 352 with $n\le30$ (full). It was found post hoc. It is what an involution or cohomology proof must establish.
+    - The tight series are non-negative and exact to $n=160$ (spinor) and $n=130$ (singlet). (P) and the singlet line are re-verified to $n=60$ by an independent streaming builder; $n=80$ is running.
+    - Next: correct the sign in `positivity_proof/PROOF_POS.md` Prop. 5, and look for a Koszul/BGG complex whose Euler characteristic is $\Psi_l$.
 - A derivation of the three chiralities, which are fitted at $n\le8$.
 
 ## Pre-registered test: all poles, every spin $N\ge\tfrac12$, $n\le40$ (written 2026-11-26, before running)

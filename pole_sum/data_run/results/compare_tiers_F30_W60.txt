@@ -1,0 +1,5 @@
+(a) Tier W (n <= 30) vs Tier F: 36940 W cases, 0 differ or absent in F []; 33158 F cases in the window, 0 absent from W []
+(b) ('2N>=1', 'l3<=N') (count, positive, negative) = [9179, 8789, 318]
+(b) ('2N>=1', 'l3>N') (count, positive, negative) = [2915, 0, 1819]
+expected from probe_l3_n30.txt: ('2N>=1','l3<=N') [9179, 8789, 318]; ('2N>=1','l3>N') [2915, 0, 1819]
+PASS

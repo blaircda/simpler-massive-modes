@@ -127,17 +127,35 @@ Pipeline `baseline_SO8_to_SO10.py` (runtime ~55 s, passes):
   - **Involution search (2026-11-27, same folder): no sign-reversing involution found.**
     - Ruled out, with explicit negative blocks: involutions that keep one removed boson mode fixed; involutions local in the block index $(m,k)$; and a product factorization in the residue index.
     - Prop. 5 (parabolic BGG): the full alternating sum $\Psi_l$ is the heads at $\nu_1\le l$. At other weights it is $\epsilon(w)$ times the untruncated pole sum at classes outside the truncation.
-    - Observed (S): $G_N(\lambda)\le0$ whenever $l_3(\lambda)>N$ (2 915 cases at $n\le30$, none positive). So $\Psi_l$ is non-negative in full, and any involution or cohomology proof must prove (S) together with positivity.
+    - Observed (S): $G_N(\lambda)\le0$ whenever $l_3(\lambda)>N$ (2 915 cases at $n\le30$, none positive). So $\Psi_l$ is non-negative in full, and any involution or cohomology proof must prove (S) together with positivity. *(Refuted 2026-11-28, see the next bullet.)*
     - The cancellation looks like an Euler characteristic, not a local matching.
     - Checks `involution_check.py`, `probe_bgg.py` and `probe_l3.py` were re-run by the orchestrator and match exactly.
+  - **Data run (2026-11-28, [`pole_sum/data_run/`](pole_sum/data_run/STATUS.md)); catalogue in [`data/MANIFEST.md`](data/MANIFEST.md).**
+    - **(S) is false** (pre-registered test). First counterexample: $n=19$, $N=\tfrac12$, $\lambda=(\tfrac72,\tfrac72,\tfrac52,\tfrac12)$, $G=+2$, recomputed with the committed `sk_fast.py`. The $N=0$ version fails at $n=14$. The old probe missed it because its cache region allowed only $l_2\le\tfrac32$ there.
+      - Cause: Prop. 5's sign is $\epsilon(w)=(-1)^j$, where $j=1,2,3$ according to whether $l_3=N+1$, $l_4=N+2$ or $|l_5|=N+3$. The proof note had assumed $\epsilon=-1$, but every positive case is a $j=2$ class (where $\epsilon=+1$) or lies outside the BGG image.
+    - **Corrected rule (S′): $\epsilon(w)\,G\ge0$ on the BGG image, i.e. $\Psi_l\ge0$ as a full SO(6) character.** It has 0 violations: 100 929 exact image cases with $n\le60$ (excess window $l_2-N\le8$) and 14 352 with $n\le30$ (all classes), for $2N\ge1$ and for $N=0$. It was found after the fact, not pre-registered. It is the statement an involution or cohomology proof of Cor. 4 needs.
+    - **Tight series stay positive:** from the residue form (no $\mathcal S_k$), the $N=\tfrac12$ spinor head is exact to $n=160$ and the singlet line to $n=130$. Both have no negatives and equal the $n\le70$ reference.
+      - The growth ratio keeps falling (1.42 at $n=40$, 1.274 at $n=150$), consistent with $\ln E\sim c\sqrt n$.
+      - The residue margin falls faster than any power of $n$, roughly like $e^{-c\sqrt n}$.
+    - **$r^9_n$ at every weight to $n=60$ from the closed form (Cor. A1):** no negative multiplicities. It equals `r9_to40.json` for $n\le40$ and passes the partition-function check at all 60 levels. The extension to $n=70$ is running.
+    - **GMSZ data converted** (Zenodo 21628613, CC-BY-4.0), with our own decoder and no code from the download run.
+      - Super tables cover $n\le226$ and ordinary tables $n\le201$, held as 1.2 GB of gzip TSV in the git-ignored `data/large/gmsz/`.
+      - Level offsets: their super key $L$ is our $n=L+1$; their ordinary key is our $n$.
+      - **Every cross-check passes with 0 mismatches:**
+        - dimensions against the partition function at every level;
+        - every irrep against `r9_to40` ($n\le40$);
+        - every irrep against our closed form ($41\le n\le60$, 146 256 entries);
+        - the top 40 depths at $n=201,226$ against the S15 Regge-limit Fock space.
+    - $(P)$ and the singlet line are re-verified to $n=60$ by a new streaming $\mathcal S_k$ builder (peak memory 1.1 GB at $n=80$). The $n=80$ positivity scan is still running overnight (deadline 2026-11-29 10:00).
+    - The orchestrator re-ran `verify_n0_case.py` (the $n=19$ case), `compare_scan.py`, `compare_tiers.py`, `analyze_S.py` and `verify_r9.py`, and compared the tight series with the reference. All match.
 
 ## Open / next
 
-No all-orders argument yet. Open threads, in rough priority order (updated 2026-11-27):
+No all-orders argument yet. Open threads, in rough priority order (updated 2026-11-28):
 
 1. **Pole sum: positivity (main candidate).** Restriction is proved (2026-11-27), so existence at all orders would now follow from non-negativity of the truncated pole sums at spin $N\ge\tfrac12$, together with the singlet line. Positivity is verified to $n=70$ (`pole_sum/positivity_scan/`). Next: a positivity proof for the two all-pole sums, the $N=\tfrac12$ spinor class and the singlet line. Local sign-reversing involutions are ruled out (`pole_sum/positivity_proof/` §7). The current leads are:
-   - test the sign rule (S) to $n=70$, which needs `sk_region.py` widened to $l_2>N$; a counterexample would kill the whole involution/cohomology approach;
-   - look for a Koszul/BGG complex whose Euler characteristic is $\Psi_l$, with cohomology in one degree, cf. the rank-up contour idea of `PROOF_A_B.md` §4.4. The singlet line needs the $l_2\to0$ version of Cor. 4, via the regrouping of `PROOF_Z.md` §7.1. Also open: a derivation of the fitted chiralities. Going beyond $n=70$ computationally would need $\mathcal S_k$ built one grade at a time, since about 5 GB is needed at $n=80$.
+   - the sign rule (S) is false, but the corrected rule (S′), $\epsilon(w)G\ge0$ with $\epsilon=(-1)^j$, holds on all 115 k cases tested (`pole_sum/data_run/`). So the involution/cohomology approach survives. What it must prove is $\Psi_l\ge0$ as a full SO(6) character, with Prop. 5's signs corrected in `PROOF_POS.md`;
+   - look for a Koszul/BGG complex whose Euler characteristic is $\Psi_l$, with cohomology in one degree, cf. the rank-up contour idea of `PROOF_A_B.md` §4.4. The singlet line needs the $l_2\to0$ version of Cor. 4, via the regrouping of `PROOF_Z.md` §7.1. Also open: a derivation of the fitted chiralities. Memory is no longer the limit beyond $n=70$ (the streaming builder peaks at 1.1 GB at $n=80$); time is, about 10–20 h at $n=80$.
 2. **Half (a) fallback.** Prove $W_d\ge0$ for $d\ge8$ (uplift_structure S19), e.g. by an injectivity argument like the bosonic one in S6(ii).
 3. **$\mathrm{PE}(q\cdot10)$ tower.** A pre-registered test to $n=40$ of wiser's second closed-form candidate ([`IDEAS_FROM_WISER_MASSIVE_MODES.md`](IDEAS_FROM_WISER_MASSIVE_MODES.md) §3.3). Low priority.
 4. **Parked: unimodularity/Farkas route** (proposed 2026-10-11 and superseded by the Regge induction; not recorded until now).

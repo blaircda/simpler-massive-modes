@@ -1,0 +1,542 @@
+[
+ {
+  "section": "Existing data (not moved)",
+  "path": "bbms_lift/data/bbms_graded.json",
+  "contents": "BBMS graded data (bbms_lift line)",
+  "format": "JSON",
+  "producer": "bbms_lift/ scripts",
+  "commit": "2100a25",
+  "date": "2026-10-05",
+  "notes": null
+ },
+ {
+  "section": "Existing data (not moved)",
+  "path": "bbms_lift/data/bbms_unitarity_g8.json",
+  "contents": "BBMS unitarity data, g = 8",
+  "format": "JSON",
+  "producer": "bbms_lift/ scripts",
+  "commit": "2100a25",
+  "date": "2026-10-05",
+  "notes": null
+ },
+ {
+  "section": "Existing data (not moved)",
+  "path": "bbms_lift/data/bbms_unitarity_min_g8.json",
+  "contents": "BBMS unitarity data, minimal, g = 8",
+  "format": "JSON",
+  "producer": "bbms_lift/ scripts",
+  "commit": "2b78f74",
+  "date": "2026-10-11",
+  "notes": null
+ },
+ {
+  "section": "Existing data (not moved)",
+  "path": "so10_uplift/data/R10.json",
+  "contents": "SO(10) uplift R10",
+  "format": "JSON",
+  "producer": "so10_uplift/ scripts",
+  "commit": "851d61b",
+  "date": "2026-09-30",
+  "notes": null
+ },
+ {
+  "section": "Existing data (not moved)",
+  "path": "so10_uplift/data/R10_all_uplifts.json",
+  "contents": "all SO(10) uplifts",
+  "format": "JSON",
+  "producer": "so10_uplift/ scripts",
+  "commit": "851d61b",
+  "date": "2026-09-30",
+  "notes": null
+ },
+ {
+  "section": "Existing data (not moved)",
+  "path": "so10_uplift/data/r9.json",
+  "contents": "light-cone r^9_n (early range)",
+  "format": "JSON",
+  "producer": "so10_uplift/ scripts",
+  "commit": "851d61b",
+  "date": "2026-09-30",
+  "notes": null
+ },
+ {
+  "section": "Existing data (not moved)",
+  "path": "uplift_structure/data/q_spin_D22.json",
+  "contents": "q-spin data to depth 22",
+  "format": "JSON",
+  "producer": "uplift_structure/ scripts",
+  "commit": "4b71ffa",
+  "date": "2026-10-13",
+  "notes": null
+ },
+ {
+  "section": "Existing data (not moved)",
+  "path": "uplift_structure/data/r9_to32.json",
+  "contents": "r^9_n, all SO(9) irreps, n <= 32",
+  "format": "JSON",
+  "producer": "uplift_structure/ scripts",
+  "commit": "deea9dd",
+  "date": "2026-10-11",
+  "notes": null
+ },
+ {
+  "section": "Existing data (not moved)",
+  "path": "uplift_structure/data/r9_to40.json",
+  "contents": "r^9_n, all SO(9) irreps, n <= 40 (the baseline for all r9 cross-checks)",
+  "format": "JSON",
+  "producer": "uplift_structure/ scripts",
+  "commit": "e3cd8fd",
+  "date": "2026-10-12",
+  "notes": null
+ },
+ {
+  "section": "Existing data (not moved)",
+  "path": "uplift_structure/data/regge_limit_D60.json",
+  "contents": "Regge-limit (S15) model to depth 60",
+  "format": "JSON",
+  "producer": "uplift_structure/ scripts",
+  "commit": "f88b3f6",
+  "date": "2026-10-12",
+  "notes": null
+ },
+ {
+  "section": "Existing data (not moved)",
+  "path": "pole_sum/positivity_scan/cache/S40.json",
+  "contents": "S_k class tables of the positivity scan (region-restricted, delta 0)",
+  "format": "JSON",
+  "producer": "pole_sum/positivity_scan/scan.py + sk_region.py",
+  "commit": "git-ignored (cache/), scripts 582dbea",
+  "date": "2026-11-27",
+  "notes": null
+ },
+ {
+  "section": "Existing data (not moved)",
+  "path": "pole_sum/positivity_scan/cache/S50.json",
+  "contents": "S_k class tables of the positivity scan (region-restricted, delta 0)",
+  "format": "JSON",
+  "producer": "pole_sum/positivity_scan/scan.py + sk_region.py",
+  "commit": "git-ignored (cache/), scripts 582dbea",
+  "date": "2026-11-27",
+  "notes": null
+ },
+ {
+  "section": "Existing data (not moved)",
+  "path": "pole_sum/positivity_scan/cache/S60.json",
+  "contents": "S_k class tables of the positivity scan (region-restricted, delta 0)",
+  "format": "JSON",
+  "producer": "pole_sum/positivity_scan/scan.py + sk_region.py",
+  "commit": "git-ignored (cache/), scripts 582dbea",
+  "date": "2026-11-27",
+  "notes": null
+ },
+ {
+  "section": "Existing data (not moved)",
+  "path": "pole_sum/positivity_scan/cache/S70.json",
+  "contents": "S_k class tables of the positivity scan (region-restricted, delta 0)",
+  "format": "JSON",
+  "producer": "pole_sum/positivity_scan/scan.py + sk_region.py",
+  "commit": "git-ignored (cache/), scripts 582dbea",
+  "date": "2026-11-27",
+  "notes": null
+ },
+ {
+  "section": "Existing data (not moved)",
+  "path": "pole_sum/positivity_scan/results/scan_n70.jsonl",
+  "contents": "(P) records n <= 70 (baseline of compare_scan.py)",
+  "format": "JSONL, one level per line",
+  "producer": "pole_sum/positivity_scan/scan.py",
+  "commit": "582dbea",
+  "date": "2026-11-27",
+  "notes": null
+ },
+ {
+  "section": "Existing data (not moved)",
+  "path": "pole_sum/positivity_proof/results/tight_series_n70.json",
+  "contents": "tight series (spinor head, N = 1/2) n <= 70",
+  "format": "JSON",
+  "producer": "pole_sum/positivity_proof/",
+  "commit": "6b6d479",
+  "date": "2026-11-27",
+  "notes": null
+ },
+ {
+  "section": "New small datasets (this session, in data/)",
+  "path": "data/tight_series_n100.json",
+  "contents": "tight series via the residue form: spinor head (N = 1/2, chirality-merged) and singlet line, exact integers, n <= 100; residue margins, growth ratios",
+  "format": "JSON",
+  "producer": "pole_sum/data_run/tight.py + tight_analyze.py (3 primes, CRT)",
+  "commit": "uncommitted (`pole_sum/data_run/`)",
+  "date": "2026-11-28",
+  "notes": null
+ },
+ {
+  "section": "New small datasets (this session, in data/)",
+  "path": "data/tight_series_n160.json",
+  "contents": "tight series via the residue form: spinor head n <= 160, singlet line n <= 130, exact integers; residue margins (null for n >= 137, CRT range exceeded)",
+  "format": "JSON",
+  "producer": "pole_sum/data_run/tight.py + tight_analyze.py (3 primes, CRT); margins >= 137 nulled",
+  "commit": "uncommitted (`pole_sum/data_run/`)",
+  "date": "2026-11-28",
+  "notes": null
+ },
+ {
+  "section": "New small datasets (this session, in data/)",
+  "path": "data/sk_tables/S30_full.json.gz",
+  "contents": "S_k class tables (chirality classes, exact integers) of the (S)/(P) builds; S60_d16 = Tier W (n <= 60, window 16), S30_full = Tier F (full ball, n <= 30); written by s_rule.py to data/large/sk_tables/ and moved here (< 20 MB)",
+  "format": "gzip JSON (s_rule.py cache format)",
+  "producer": "pole_sum/data_run/s_rule.py + sk_stream.py",
+  "commit": "uncommitted (`pole_sum/data_run/`)",
+  "date": "2026-11-28",
+  "notes": null
+ },
+ {
+  "section": "New small datasets (this session, in data/)",
+  "path": "data/sk_tables/S60_d16.json.gz",
+  "contents": "S_k class tables (chirality classes, exact integers) of the (S)/(P) builds; S60_d16 = Tier W (n <= 60, window 16), S30_full = Tier F (full ball, n <= 30); written by s_rule.py to data/large/sk_tables/ and moved here (< 20 MB)",
+  "format": "gzip JSON (s_rule.py cache format)",
+  "producer": "pole_sum/data_run/s_rule.py + sk_stream.py",
+  "commit": "uncommitted (`pole_sum/data_run/`)",
+  "date": "2026-11-28",
+  "notes": null
+ },
+ {
+  "section": "New small datasets (this session, in data/)",
+  "path": "pole_sum/data_run/results/F30_cases.tsv.gz",
+  "contents": "every exact case with l2 > N of the (S) build: n, 2N, c0..c3 (doubled), G, in-window flag",
+  "format": "gzip TSV",
+  "producer": "pole_sum/data_run/s_rule.py",
+  "commit": "uncommitted (`pole_sum/data_run/`)",
+  "date": "2026-11-28",
+  "notes": null
+ },
+ {
+  "section": "New small datasets (this session, in data/)",
+  "path": "pole_sum/data_run/results/W60_cases.tsv.gz",
+  "contents": "every exact case with l2 > N of the (S) build: n, 2N, c0..c3 (doubled), G, in-window flag",
+  "format": "gzip TSV",
+  "producer": "pole_sum/data_run/s_rule.py",
+  "commit": "uncommitted (`pole_sum/data_run/`)",
+  "date": "2026-11-28",
+  "notes": null
+ },
+ {
+  "section": "New large datasets (this session, data/large/, git-ignored)",
+  "path": "data/large/r9/r9_closed_n60.json.gz",
+  "contents": "r^9_n at every SO(9) irrep from the closed form (Corollary A1, ckrk_crt), Dynkin labels",
+  "format": "gzip JSON {nmax, r9_dynkin: {n: {'a,b,c,d': mult}}}",
+  "producer": "pole_sum/data_run/r9_closed.py",
+  "commit": "uncommitted (`pole_sum/data_run/`)",
+  "date": "2026-11-28",
+  "notes": "verified by verify_r9.py against r9_to40.json (n <= 40) and the partition function (all n)"
+ },
+ {
+  "section": "GMSZ (Zenodo 21628613, CC-BY-4.0) \u2014 raw and converted (data/large/gmsz/)",
+  "path": "data/large/gmsz/raw/small_zip/so9-partition-functions.zip",
+  "contents": "original download (untrusted; never executed)",
+  "format": "zip of Mathematica .m files",
+  "producer": "download from Zenodo",
+  "commit": "-",
+  "date": "2026-11-28",
+  "notes": "md5 8e7a476b6d3996bd076d0d03aab0bad7"
+ },
+ {
+  "section": "GMSZ (Zenodo 21628613, CC-BY-4.0) \u2014 raw and converted (data/large/gmsz/)",
+  "path": "data/large/gmsz/raw/bigdata_zip/DELETED.txt",
+  "contents": "record of the deleted BigDataFiles.zip (md5, entry list, verification)",
+  "format": "text",
+  "producer": "pole_sum/data_run/gmsz/",
+  "commit": "uncommitted (`pole_sum/data_run/`)",
+  "date": "2026-11-28",
+  "notes": null
+ },
+ {
+  "section": "GMSZ (Zenodo 21628613, CC-BY-4.0) \u2014 raw and converted (data/large/gmsz/)",
+  "path": "data/large/gmsz/converted_small/index.json",
+  "contents": "index of the 23 converted small-zip files (source/output sha256, type, length)",
+  "format": "JSON",
+  "producer": "pole_sum/data_run/gmsz/convert_small.py",
+  "commit": "uncommitted (`pole_sum/data_run/`)",
+  "date": "2026-11-28",
+  "notes": null
+ },
+ {
+  "section": "GMSZ (Zenodo 21628613, CC-BY-4.0) \u2014 raw and converted (data/large/gmsz/)",
+  "path": "data/large/gmsz/converted_small/Ordinary/coeff2list200.json.gz",
+  "contents": "converted small-zip file (per-rep series, coefficient lists, graphing data)",
+  "format": "gzip JSON (lists; associations as [[key...], value] pairs)",
+  "producer": "pole_sum/data_run/gmsz/convert_small.py",
+  "commit": "uncommitted (`pole_sum/data_run/`)",
+  "date": "2026-11-28",
+  "notes": null
+ },
+ {
+  "section": "GMSZ (Zenodo 21628613, CC-BY-4.0) \u2014 raw and converted (data/large/gmsz/)",
+  "path": "data/large/gmsz/converted_small/Ordinary/coeff3list150.json.gz",
+  "contents": "converted small-zip file (per-rep series, coefficient lists, graphing data)",
+  "format": "gzip JSON (lists; associations as [[key...], value] pairs)",
+  "producer": "pole_sum/data_run/gmsz/convert_small.py",
+  "commit": "uncommitted (`pole_sum/data_run/`)",
+  "date": "2026-11-28",
+  "notes": null
+ },
+ {
+  "section": "GMSZ (Zenodo 21628613, CC-BY-4.0) \u2014 raw and converted (data/large/gmsz/)",
+  "path": "data/large/gmsz/converted_small/Ordinary/coeff4list150.json.gz",
+  "contents": "converted small-zip file (per-rep series, coefficient lists, graphing data)",
+  "format": "gzip JSON (lists; associations as [[key...], value] pairs)",
+  "producer": "pole_sum/data_run/gmsz/convert_small.py",
+  "commit": "uncommitted (`pole_sum/data_run/`)",
+  "date": "2026-11-28",
+  "notes": null
+ },
+ {
+  "section": "GMSZ (Zenodo 21628613, CC-BY-4.0) \u2014 raw and converted (data/large/gmsz/)",
+  "path": "data/large/gmsz/converted_small/Ordinary/coeff5list50.json.gz",
+  "contents": "converted small-zip file (per-rep series, coefficient lists, graphing data)",
+  "format": "gzip JSON (lists; associations as [[key...], value] pairs)",
+  "producer": "pole_sum/data_run/gmsz/convert_small.py",
+  "commit": "uncommitted (`pole_sum/data_run/`)",
+  "date": "2026-11-28",
+  "notes": null
+ },
+ {
+  "section": "GMSZ (Zenodo 21628613, CC-BY-4.0) \u2014 raw and converted (data/large/gmsz/)",
+  "path": "data/large/gmsz/converted_small/Ordinary/coefflist150.json.gz",
+  "contents": "converted small-zip file (per-rep series, coefficient lists, graphing data)",
+  "format": "gzip JSON (lists; associations as [[key...], value] pairs)",
+  "producer": "pole_sum/data_run/gmsz/convert_small.py",
+  "commit": "uncommitted (`pole_sum/data_run/`)",
+  "date": "2026-11-28",
+  "notes": null
+ },
+ {
+  "section": "GMSZ (Zenodo 21628613, CC-BY-4.0) \u2014 raw and converted (data/large/gmsz/)",
+  "path": "data/large/gmsz/converted_small/Ordinary/level_1000_50low.json.gz",
+  "contents": "converted small-zip file (per-rep series, coefficient lists, graphing data)",
+  "format": "gzip JSON (lists; associations as [[key...], value] pairs)",
+  "producer": "pole_sum/data_run/gmsz/convert_small.py",
+  "commit": "uncommitted (`pole_sum/data_run/`)",
+  "date": "2026-11-28",
+  "notes": null
+ },
+ {
+  "section": "GMSZ (Zenodo 21628613, CC-BY-4.0) \u2014 raw and converted (data/large/gmsz/)",
+  "path": "data/large/gmsz/converted_small/Ordinary/t2functions.json.gz",
+  "contents": "converted small-zip file (per-rep series, coefficient lists, graphing data)",
+  "format": "gzip JSON (lists; associations as [[key...], value] pairs)",
+  "producer": "pole_sum/data_run/gmsz/convert_small.py",
+  "commit": "uncommitted (`pole_sum/data_run/`)",
+  "date": "2026-11-28",
+  "notes": null
+ },
+ {
+  "section": "GMSZ (Zenodo 21628613, CC-BY-4.0) \u2014 raw and converted (data/large/gmsz/)",
+  "path": "data/large/gmsz/converted_small/Ordinary/t3functions.json.gz",
+  "contents": "converted small-zip file (per-rep series, coefficient lists, graphing data)",
+  "format": "gzip JSON (lists; associations as [[key...], value] pairs)",
+  "producer": "pole_sum/data_run/gmsz/convert_small.py",
+  "commit": "uncommitted (`pole_sum/data_run/`)",
+  "date": "2026-11-28",
+  "notes": null
+ },
+ {
+  "section": "GMSZ (Zenodo 21628613, CC-BY-4.0) \u2014 raw and converted (data/large/gmsz/)",
+  "path": "data/large/gmsz/converted_small/Ordinary/t4functions.json.gz",
+  "contents": "converted small-zip file (per-rep series, coefficient lists, graphing data)",
+  "format": "gzip JSON (lists; associations as [[key...], value] pairs)",
+  "producer": "pole_sum/data_run/gmsz/convert_small.py",
+  "commit": "uncommitted (`pole_sum/data_run/`)",
+  "date": "2026-11-28",
+  "notes": null
+ },
+ {
+  "section": "GMSZ (Zenodo 21628613, CC-BY-4.0) \u2014 raw and converted (data/large/gmsz/)",
+  "path": "data/large/gmsz/converted_small/Ordinary/t5functions.json.gz",
+  "contents": "converted small-zip file (per-rep series, coefficient lists, graphing data)",
+  "format": "gzip JSON (lists; associations as [[key...], value] pairs)",
+  "producer": "pole_sum/data_run/gmsz/convert_small.py",
+  "commit": "uncommitted (`pole_sum/data_run/`)",
+  "date": "2026-11-28",
+  "notes": null
+ },
+ {
+  "section": "GMSZ (Zenodo 21628613, CC-BY-4.0) \u2014 raw and converted (data/large/gmsz/)",
+  "path": "data/large/gmsz/converted_small/Ordinary/tfunctions.json.gz",
+  "contents": "converted small-zip file (per-rep series, coefficient lists, graphing data)",
+  "format": "gzip JSON (lists; associations as [[key...], value] pairs)",
+  "producer": "pole_sum/data_run/gmsz/convert_small.py",
+  "commit": "uncommitted (`pole_sum/data_run/`)",
+  "date": "2026-11-28",
+  "notes": null
+ },
+ {
+  "section": "GMSZ (Zenodo 21628613, CC-BY-4.0) \u2014 raw and converted (data/large/gmsz/)",
+  "path": "data/large/gmsz/converted_small/Super/coeff1list.json.gz",
+  "contents": "converted small-zip file (per-rep series, coefficient lists, graphing data)",
+  "format": "gzip JSON (lists; associations as [[key...], value] pairs)",
+  "producer": "pole_sum/data_run/gmsz/convert_small.py",
+  "commit": "uncommitted (`pole_sum/data_run/`)",
+  "date": "2026-11-28",
+  "notes": null
+ },
+ {
+  "section": "GMSZ (Zenodo 21628613, CC-BY-4.0) \u2014 raw and converted (data/large/gmsz/)",
+  "path": "data/large/gmsz/converted_small/Super/coeff1list110.json.gz",
+  "contents": "converted small-zip file (per-rep series, coefficient lists, graphing data)",
+  "format": "gzip JSON (lists; associations as [[key...], value] pairs)",
+  "producer": "pole_sum/data_run/gmsz/convert_small.py",
+  "commit": "uncommitted (`pole_sum/data_run/`)",
+  "date": "2026-11-28",
+  "notes": null
+ },
+ {
+  "section": "GMSZ (Zenodo 21628613, CC-BY-4.0) \u2014 raw and converted (data/large/gmsz/)",
+  "path": "data/large/gmsz/converted_small/Super/coeff2list.json.gz",
+  "contents": "converted small-zip file (per-rep series, coefficient lists, graphing data)",
+  "format": "gzip JSON (lists; associations as [[key...], value] pairs)",
+  "producer": "pole_sum/data_run/gmsz/convert_small.py",
+  "commit": "uncommitted (`pole_sum/data_run/`)",
+  "date": "2026-11-28",
+  "notes": null
+ },
+ {
+  "section": "GMSZ (Zenodo 21628613, CC-BY-4.0) \u2014 raw and converted (data/large/gmsz/)",
+  "path": "data/large/gmsz/converted_small/Super/coeff3list.json.gz",
+  "contents": "converted small-zip file (per-rep series, coefficient lists, graphing data)",
+  "format": "gzip JSON (lists; associations as [[key...], value] pairs)",
+  "producer": "pole_sum/data_run/gmsz/convert_small.py",
+  "commit": "uncommitted (`pole_sum/data_run/`)",
+  "date": "2026-11-28",
+  "notes": null
+ },
+ {
+  "section": "GMSZ (Zenodo 21628613, CC-BY-4.0) \u2014 raw and converted (data/large/gmsz/)",
+  "path": "data/large/gmsz/converted_small/Super/coeff4list.json.gz",
+  "contents": "converted small-zip file (per-rep series, coefficient lists, graphing data)",
+  "format": "gzip JSON (lists; associations as [[key...], value] pairs)",
+  "producer": "pole_sum/data_run/gmsz/convert_small.py",
+  "commit": "uncommitted (`pole_sum/data_run/`)",
+  "date": "2026-11-28",
+  "notes": null
+ },
+ {
+  "section": "GMSZ (Zenodo 21628613, CC-BY-4.0) \u2014 raw and converted (data/large/gmsz/)",
+  "path": "data/large/gmsz/converted_small/Super/coeff5list.json.gz",
+  "contents": "converted small-zip file (per-rep series, coefficient lists, graphing data)",
+  "format": "gzip JSON (lists; associations as [[key...], value] pairs)",
+  "producer": "pole_sum/data_run/gmsz/convert_small.py",
+  "commit": "uncommitted (`pole_sum/data_run/`)",
+  "date": "2026-11-28",
+  "notes": null
+ },
+ {
+  "section": "GMSZ (Zenodo 21628613, CC-BY-4.0) \u2014 raw and converted (data/large/gmsz/)",
+  "path": "data/large/gmsz/converted_small/Super/graphing200.json.gz",
+  "contents": "converted small-zip file (per-rep series, coefficient lists, graphing data)",
+  "format": "gzip JSON (lists; associations as [[key...], value] pairs)",
+  "producer": "pole_sum/data_run/gmsz/convert_small.py",
+  "commit": "uncommitted (`pole_sum/data_run/`)",
+  "date": "2026-11-28",
+  "notes": null
+ },
+ {
+  "section": "GMSZ (Zenodo 21628613, CC-BY-4.0) \u2014 raw and converted (data/large/gmsz/)",
+  "path": "data/large/gmsz/converted_small/Super/graphing225.json.gz",
+  "contents": "converted small-zip file (per-rep series, coefficient lists, graphing data)",
+  "format": "gzip JSON (lists; associations as [[key...], value] pairs)",
+  "producer": "pole_sum/data_run/gmsz/convert_small.py",
+  "commit": "uncommitted (`pole_sum/data_run/`)",
+  "date": "2026-11-28",
+  "notes": null
+ },
+ {
+  "section": "GMSZ (Zenodo 21628613, CC-BY-4.0) \u2014 raw and converted (data/large/gmsz/)",
+  "path": "data/large/gmsz/converted_small/Super/rep_0_0_0_0_level_1000.json.gz",
+  "contents": "converted small-zip file (per-rep series, coefficient lists, graphing data)",
+  "format": "gzip JSON (lists; associations as [[key...], value] pairs)",
+  "producer": "pole_sum/data_run/gmsz/convert_small.py",
+  "commit": "uncommitted (`pole_sum/data_run/`)",
+  "date": "2026-11-28",
+  "notes": null
+ },
+ {
+  "section": "GMSZ (Zenodo 21628613, CC-BY-4.0) \u2014 raw and converted (data/large/gmsz/)",
+  "path": "data/large/gmsz/converted_small/Super/rep_2_0_0_0_level_1000.json.gz",
+  "contents": "converted small-zip file (per-rep series, coefficient lists, graphing data)",
+  "format": "gzip JSON (lists; associations as [[key...], value] pairs)",
+  "producer": "pole_sum/data_run/gmsz/convert_small.py",
+  "commit": "uncommitted (`pole_sum/data_run/`)",
+  "date": "2026-11-28",
+  "notes": null
+ },
+ {
+  "section": "GMSZ (Zenodo 21628613, CC-BY-4.0) \u2014 raw and converted (data/large/gmsz/)",
+  "path": "data/large/gmsz/converted_small/Super/rep_50lowest_level_500.json.gz",
+  "contents": "converted small-zip file (per-rep series, coefficient lists, graphing data)",
+  "format": "gzip JSON (lists; associations as [[key...], value] pairs)",
+  "producer": "pole_sum/data_run/gmsz/convert_small.py",
+  "commit": "uncommitted (`pole_sum/data_run/`)",
+  "date": "2026-11-28",
+  "notes": null
+ },
+ {
+  "section": "GMSZ (Zenodo 21628613, CC-BY-4.0) \u2014 raw and converted (data/large/gmsz/)",
+  "path": "data/large/gmsz/converted_small/Super/rep_fundamentals_1000.json.gz",
+  "contents": "converted small-zip file (per-rep series, coefficient lists, graphing data)",
+  "format": "gzip JSON (lists; associations as [[key...], value] pairs)",
+  "producer": "pole_sum/data_run/gmsz/convert_small.py",
+  "commit": "uncommitted (`pole_sum/data_run/`)",
+  "date": "2026-11-28",
+  "notes": null
+ },
+ {
+  "section": "GMSZ (Zenodo 21628613, CC-BY-4.0) \u2014 raw and converted (data/large/gmsz/)",
+  "path": "data/large/gmsz/converted_big/super_level_225.tsv.gz",
+  "contents": "GMSZ super tables to their level 225 (our n <= 226), every SO(9) irrep; level_200 is a verified prefix",
+  "format": "gzip TSV: L a b c d mult (Dynkin)",
+  "producer": "pole_sum/data_run/gmsz/gmsz_big.py (streaming)",
+  "commit": "uncommitted (`pole_sum/data_run/`)",
+  "date": "2026-11-28",
+  "notes": null
+ },
+ {
+  "section": "GMSZ (Zenodo 21628613, CC-BY-4.0) \u2014 raw and converted (data/large/gmsz/)",
+  "path": "data/large/gmsz/converted_big/ordinary_level_201.tsv.gz",
+  "contents": "GMSZ ordinary tables to level 201 (= r9_n x (44+84+128))",
+  "format": "gzip TSV: L a b c d mult",
+  "producer": "pole_sum/data_run/gmsz/gmsz_big.py",
+  "commit": "uncommitted (`pole_sum/data_run/`)",
+  "date": "2026-11-28",
+  "notes": null
+ },
+ {
+  "section": "GMSZ (Zenodo 21628613, CC-BY-4.0) \u2014 raw and converted (data/large/gmsz/)",
+  "path": "data/large/gmsz/converted_big/ordinary_level_201.summary.json",
+  "contents": "per-level entries / multiplicity sum / dimension sum, sha256 of the uncompressed TSV",
+  "format": "JSON",
+  "producer": "pole_sum/data_run/gmsz/gmsz_big.py",
+  "commit": "uncommitted (`pole_sum/data_run/`)",
+  "date": "2026-11-28",
+  "notes": null
+ },
+ {
+  "section": "GMSZ (Zenodo 21628613, CC-BY-4.0) \u2014 raw and converted (data/large/gmsz/)",
+  "path": "data/large/gmsz/converted_big/super_level_200.summary.json",
+  "contents": "per-level entries / multiplicity sum / dimension sum, sha256 of the uncompressed TSV",
+  "format": "JSON",
+  "producer": "pole_sum/data_run/gmsz/gmsz_big.py",
+  "commit": "uncommitted (`pole_sum/data_run/`)",
+  "date": "2026-11-28",
+  "notes": null
+ },
+ {
+  "section": "GMSZ (Zenodo 21628613, CC-BY-4.0) \u2014 raw and converted (data/large/gmsz/)",
+  "path": "data/large/gmsz/converted_big/super_level_225.summary.json",
+  "contents": "per-level entries / multiplicity sum / dimension sum, sha256 of the uncompressed TSV",
+  "format": "JSON",
+  "producer": "pole_sum/data_run/gmsz/gmsz_big.py",
+  "commit": "uncommitted (`pole_sum/data_run/`)",
+  "date": "2026-11-28",
+  "notes": null
+ }
+]

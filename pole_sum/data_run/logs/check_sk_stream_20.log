@@ -1,0 +1,4 @@
+(1) delta=0 vs sk_region, nmax=20: 38 k, 2487 classes, mismatching k: [] [20.5s vs 31.9s]
+(2) full vs sk_fast (untruncated), nmax=20: 50251 classes, mismatching k: [] [26.2s vs 30.7s]
+(3) delta=10 vs truncated full, nmax=20: 32082 classes, mismatching k: []
+ALL PASS

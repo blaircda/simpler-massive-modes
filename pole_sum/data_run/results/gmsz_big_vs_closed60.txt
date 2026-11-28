@@ -1,0 +1,2 @@
+data/large/gmsz/converted_big/super_level_225.tsv.gz vs closed form, 41 <= n <= 60: 146256 entries, 0 mismatches, 0 closed-form irreps missing
+PASS

@@ -1,0 +1,4 @@
+table: doubled radius 64, 66960 dominant weights, order by norm [0.4s, rss 44 MB]
+  S_2: depth 54, 12745 classes kept, 55 grades dim-checked [34.2s, rss 148 MB, peak 148 MB]
+  S_3: depth 53, 15826 classes kept, 54 grades dim-checked [18.2s, rss 158 MB, peak 158 MB]
+total 53s peak 158 MB

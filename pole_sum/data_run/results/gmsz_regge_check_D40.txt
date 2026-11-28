@@ -1,0 +1,4 @@
+R_1 = Z_Regge built to depth D = 40 [31s]
+super_level_225.tsv.gz level key 200 (n = 201), depth D <= 40: 5829 irreps compared with mult_mu [q^D] R_1, 0 differences
+super_level_225.tsv.gz level key 225 (n = 226), depth D <= 40: 5829 irreps compared with mult_mu [q^D] R_1, 0 differences
+PASS

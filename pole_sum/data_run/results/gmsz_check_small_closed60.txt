@@ -1,0 +1,10 @@
+(1,2) Super/rep_fundamentals_1000: offset 0 -> (154, 149, 4) ; offset 1 -> compared 146, mismatches 0, missing 0
+(1,2) Super/rep_0_0_0_0_level_1000: offset 0 -> (38, 36, 2) ; offset 1 -> compared 35, mismatches 0, missing 0
+(1,2) Super/rep_2_0_0_0_level_1000: offset 0 -> (39, 37, 1) ; offset 1 -> compared 37, mismatches 0, missing 0
+(1,2) Super/rep_50lowest_level_500: offset 0 -> (1741, 1711, 13) ; offset 1 -> compared 1677, mismatches 0, missing 0
+(4) Super/rep_fundamentals_1000 vs closed-form r9, 41 <= n <= 60: 80 compared, 0 mismatches []
+(4) Super/rep_0_0_0_0_level_1000 vs closed-form r9, 41 <= n <= 60: 20 compared, 0 mismatches []
+(4) Super/rep_2_0_0_0_level_1000 vs closed-form r9, 41 <= n <= 60: 20 compared, 0 mismatches []
+(4) Super/rep_50lowest_level_500 vs closed-form r9, 41 <= n <= 60: 1020 compared, 0 mismatches []
+(5) Ordinary/level_1000_50low vs r9_n x (44+84+128), n <= 40: offset L=n -> (1876, 0) ; offset L=n-1 -> (1881, 1869)
+PASS

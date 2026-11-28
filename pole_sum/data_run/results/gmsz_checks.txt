@@ -1,0 +1,19 @@
+# GMSZ conversion checks, 2026-11-28 (commands in pole_sum/data_run/gmsz/)
+(a) data/large/gmsz/converted_big/super_level_200.summary.json: 200 levels, sum mult*dim vs partition function (super): 200 equal, 0 differ
+PASS
+(a) data/large/gmsz/converted_big/super_level_225.summary.json: 225 levels, sum mult*dim vs partition function (super): 225 equal, 0 differ
+PASS
+(a) data/large/gmsz/converted_big/ordinary_level_201.summary.json: 201 levels, sum mult*dim vs partition function (ordinary): 201 equal, 0 differ
+PASS
+(b) /home/chris/Programming/Projects/simpler-massive-modes/data/large/gmsz/converted_big/super_level_200.tsv.gz is a prefix of /home/chris/Programming/Projects/simpler-massive-modes/data/large/gmsz/converted_big/super_level_225.tsv.gz: 42056676 lines identical (levels <= 200); next level in b: 201
+PASS
+(c) super_level_200 vs r9_to40 (n=L+1): 32755 entries at n <= 40, 0 mismatches, 0 r9 irreps missing  [check_big.py r9, run 10:21]
+Ordinary table vs r9_n x 256 (L = n), n <= 40: 58964 irreps compared, 0 differences  [check_ordinary.py]
+(3) per-rep files vs big Super/level_225 (L <= 225): 11163 entries compared, 0 mismatches, 0 entries in the big table missing from the per-rep files
+PASS
+Ordinary 50-lowest (small zip) vs big ordinary_level_201, L <= 201: 10087 entries, 0 mismatches, 0 big-table entries absent from the small file [] []
+
+[exited with code 0]
+super_level_200 {'entries': 42056676, 'levels': 200, 'declared_text_bytes': 1067889122, 'text_bytes': 1067889122, 'tsv_sha256_uncompressed': '7fee4dc81a5a01e85c50e7f7c2219e70c428661a4398a30920c61967886ba8ca', 'seconds': 227.2}
+super_level_225 {'entries': 73126890, 'levels': 225, 'declared_text_bytes': 1938598193, 'text_bytes': 1938598193, 'tsv_sha256_uncompressed': 'f773374276a4d02a52425bad9acec4f59a8ede75e79f441a9d8fcca2c679e69c', 'seconds': 477.4}
+ordinary_level_201 {'entries': 50523336, 'levels': 201, 'declared_text_bytes': 1346903963, 'text_bytes': 1346903963, 'tsv_sha256_uncompressed': '620c19c6aebd9150efa211fe9d71dd8ff3840dedce6a754d546779c77379d9d3', 'seconds': 519.7}
