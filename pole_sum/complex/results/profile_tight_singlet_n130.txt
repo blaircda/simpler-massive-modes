@@ -1,0 +1,6 @@
+CRT-trusted prefix: doubled grades 0..227 (untrusted beyond: values exceed the modulus)
+singlet n=130 Gt=227 primes=3; sign (-1)^m violations: 0 []
+grades with no admissible m0: 0 []
+m0 = 2 (resolution) fails at 0 grades; first []
+m0 = top fails at 94 grades; first [38, 42, 44, 46, 48, 50, 52, 54]
+min over M>=3 of tail_M / c_M (tightness of m0=2), worst 5: [(0.0809141017879813, 226), (0.08114406862910678, 224), (0.08137720058029488, 222), (0.08161357073810568, 220), (0.08185325474720614, 218)]

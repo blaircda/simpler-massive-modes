@@ -148,6 +148,16 @@ Pipeline `baseline_SO8_to_SO10.py` (runtime ~55 s, passes):
         - the top 40 depths at $n=201,226$ against the S15 Regge-limit Fock space.
     - **Positivity scan passes to $n=80$** (pre-registered (P80), new streaming $\mathcal S_k$ builder, 10.2 h, peak memory 1.1 GB). There is no negative class at any $n\le80$ (39 128 classes at $n=80$, min head 1), and the singlet line is $\ge0$. The records for $n\le70$ equal `scan_n70.jsonl` exactly. The singlet line equals the residue-form series at all 80 levels, a cross-check of two independent routes. So **closed-form non-negative uplifts exist for every $n\le80$**.
     - The orchestrator re-ran `verify_n0_case.py` (the $n=19$ case), `compare_scan.py` (W60 and P80), `compare_tiers.py`, `analyze_S.py` (W60 and P80) and `verify_r9.py`, and compared the tight series and the P80 singlet line with each other. All match.
+  - **Complex search (2026-11-29, [`pole_sum/complex/`](pole_sum/complex/STATUS.md)): no complex found; positivity still unproved.** Six candidates were tested against the terms $V_m$ of Cor. 4.
+    - **Survives every test:** cohomology concentrated at $m=2$, i.e. the head as a cokernel $\cdots	o V_3	o V_2$. It holds on 430/430 (class, grade) pairs, and on the two tight classes to doubled grade about 230. The higher partial sums keep a margin of about 9%; all the delicate cancellation is in the last step ($\Psi/c_2pprox5	imes10^{-6}$).
+    - **Ruled out:** cohomology in the top degree (spinor, doubled grade 11), and freeness over the x-bosons plus the $v\cdot4$ fermions (doubled grade 7).
+    - **Observed:** edge heads are free over the x-boson modes $m\ge2$ along half-integer chains. This does not help the tight base case, and it fails on the singlet chain.
+    - **Verified:** the rank-1 template is the Koszul complex of one x-boson, with an explicit differential and cohomology in degree 0 only.
+    - **Lead:** a GL(2)×SO(6) (i.e. $OG(2,10)$) Cousin/Kempf–BGG complex with open cell $V_2$.
+      - Each block $(m,k)$ is a double residue at the mode pair $(k,k')$, and Lemma Z3 is the Weyl swap.
+      - Prop. 1's $H_j$ are GL(2) Weyl numerators.
+      - The block factor $(1-q^{s+1})^2$ and the sign $(-1)^m$ match the tangent weights at Grassmannian fixed points. The remaining finite factors do not yet match.
+    - The orchestrator re-ran `toy_check.py`, `profile.py`, `xfree.py` and `profile_tight.py`. The outputs agree; the saved profiles are subsets of the re-run output.
 
 ## Open / next
 
@@ -155,7 +165,7 @@ No all-orders argument yet. Open threads, in rough priority order (updated 2026-
 
 1. **Pole sum: positivity (main candidate).** Restriction is proved (2026-11-27), so existence at all orders would now follow from non-negativity of the truncated pole sums at spin $N\ge\tfrac12$, together with the singlet line. Positivity is verified to $n=80$ (`pole_sum/positivity_scan/` to 70, `pole_sum/data_run/` to 80). Next: a positivity proof for the two all-pole sums, the $N=\tfrac12$ spinor class and the singlet line. Local sign-reversing involutions are ruled out (`pole_sum/positivity_proof/` §7). The current leads are:
    - the sign rule (S) is false, but the corrected rule (S′), $\epsilon(w)G\ge0$ with $\epsilon=(-1)^j$, holds on all 115 k cases tested (`pole_sum/data_run/`). So the involution/cohomology approach survives. What it must prove is $\Psi_l\ge0$ as a full SO(6) character, with Prop. 5's signs corrected in `PROOF_POS.md`;
-   - look for a Koszul/BGG complex whose Euler characteristic is $\Psi_l$, with cohomology in one degree, cf. the rank-up contour idea of `PROOF_A_B.md` §4.4. The singlet line needs the $l_2\to0$ version of Cor. 4, via the regrouping of `PROOF_Z.md` §7.1. Also open: a derivation of the fitted chiralities. Memory is no longer the limit beyond $n=70$ (the streaming builder peaks at 1.1 GB at $n=80$); time is (10.2 h at $n=80$).
+   - look for a Koszul/BGG complex whose Euler characteristic is $\Psi_l$, with cohomology in one degree. Concentration at $m=2$ is the only placement consistent with the data (`pole_sum/complex/`). The lead is a Cousin complex on $OG(2,10)$; the next step is to match the remaining finite block factors to a fixed-point formula (`pole_sum/complex/NOTE.md` §5). Cf. the rank-up contour idea of `PROOF_A_B.md` §4.4. The singlet line needs the $l_2\to0$ version of Cor. 4, via the regrouping of `PROOF_Z.md` §7.1. Also open: a derivation of the fitted chiralities. Memory is no longer the limit beyond $n=70$ (the streaming builder peaks at 1.1 GB at $n=80$); time is (10.2 h at $n=80$).
 2. **Half (a) fallback.** Prove $W_d\ge0$ for $d\ge8$ (uplift_structure S19), e.g. by an injectivity argument like the bosonic one in S6(ii).
 3. **$\mathrm{PE}(q\cdot10)$ tower.** A pre-registered test to $n=40$ of wiser's second closed-form candidate ([`IDEAS_FROM_WISER_MASSIVE_MODES.md`](IDEAS_FROM_WISER_MASSIVE_MODES.md) §3.3). Low priority.
 4. **Parked: unimodularity/Farkas route** (proposed 2026-10-11 and superseded by the Regge induction; not recorded until now).

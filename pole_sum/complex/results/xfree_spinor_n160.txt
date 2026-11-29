@@ -1,0 +1,23 @@
+spinor n=160: files ['tight_spinor_n160_p0.npz', 'tight_spinor_n160_p1.npz', 'tight_spinor_n160_p2.npz'], Gt=319, doubled l0=1, m=2..159, primes [2147483647, 2147483629, 2147483587]
+l=0.5: P first nonzero doubled grade 5, negatives 0 first []; min P/Psi on support 1.0
+l=1.5: P first nonzero doubled grade 11, negatives 0 first []; min P/Psi on support 0.0
+l=2.5: P first nonzero doubled grade 19, negatives 0 first []; min P/Psi on support 0.0
+l=3.5: P first nonzero doubled grade 29, negatives 0 first []; min P/Psi on support 0.0
+l=4.5: P first nonzero doubled grade 41, negatives 0 first []; min P/Psi on support 0.0
+l=5.5: P first nonzero doubled grade 55, negatives 0 first []; min P/Psi on support 0.0
+l=6.5: P first nonzero doubled grade 71, negatives 0 first []; min P/Psi on support 0.0
+l=7.5: P first nonzero doubled grade 89, negatives 0 first []; min P/Psi on support 0.0
+l=8.5: P first nonzero doubled grade 109, negatives 0 first []; min P/Psi on support 0.0
+l=9.5: P first nonzero doubled grade 131, negatives 0 first []; min P/Psi on support 0.0
+l=10.5: P first nonzero doubled grade 155, negatives 0 first []; min P/Psi on support 0.0
+l=11.5: P first nonzero doubled grade 181, negatives 0 first []; min P/Psi on support 0.0
+l=12.5: P first nonzero doubled grade 209, negatives 0 first []; min P/Psi on support 0.0
+l=13.5: P first nonzero doubled grade 239, negatives 0 first []; min P/Psi on support 0.0
+l=14.5: P first nonzero doubled grade 271, negatives 0 first []; min P/Psi on support 0.0
+l=15.5: P first nonzero doubled grade 305, negatives 0 first []; min P/Psi on support 0.0
+l=16.5: P first nonzero doubled grade None, negatives 0 first []; min P/Psi on support 0.0
+l=17.5: P first nonzero doubled grade None, negatives 0 first []; min P/Psi on support 0.0
+l=18.5: P first nonzero doubled grade None, negatives 0 first []; min P/Psi on support 0.0
+l=19.5: P first nonzero doubled grade None, negatives 0 first []; min P/Psi on support 0.0
+l=20.5: P first nonzero doubled grade None, negatives 0 first []; min P/Psi on support 0.0
+CRT unstable entries: 269

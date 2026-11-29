@@ -1,0 +1,6 @@
+CRT-trusted prefix: doubled grades 0..234 (untrusted beyond: values exceed the modulus)
+spinor n=160 Gt=234 primes=3; sign (-1)^m violations: 0 []
+grades with no admissible m0: 0 []
+m0 = 2 (resolution) fails at 0 grades; first []
+m0 = top fails at 108 grades; first [11, 15, 19, 23, 27, 29, 31, 33]
+min over M>=3 of tail_M / c_M (tightness of m0=2), worst 5: [(0.09198418321663948, 233), (0.09227731977792683, 231), (0.0925745536844816, 229), (0.09287598019368108, 227), (0.09318169767503232, 225)]

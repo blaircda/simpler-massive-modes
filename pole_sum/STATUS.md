@@ -97,6 +97,7 @@ All of them build $\mathcal S_k$ from the formula. They read $r^9$ (`../uplift_s
     - Prop. 5's sign is $\epsilon(w)=(-1)^j$, not always $-1$. **(S′), $\epsilon G\ge0$ on the BGG image**, has 0 violations: 100 929 cases with $n\le60$ (window) and 14 352 with $n\le30$ (full). It was found post hoc. It is what an involution or cohomology proof must establish.
     - The tight series are non-negative and exact to $n=160$ (spinor) and $n=130$ (singlet). **The pre-registered positivity scan passes to $n=80$** (independent streaming builder; $n\le70$ records equal the committed scan; the singlet line equals the residue-form series at all 80 levels). $r^9_n$ from the closed form is verified to $n=70$, including against GMSZ.
     - Next: correct the sign in `positivity_proof/PROOF_POS.md` Prop. 5, and look for a Koszul/BGG complex whose Euler characteristic is $\Psi_l$.
+  - Complex search 2026-11-29 ([`complex/STATUS.md`](complex/STATUS.md)): no complex found. Concentration at $m=2$ survives every test; top-degree concentration and parabolic freeness are ruled out. The lead is a Cousin complex on $OG(2,10)$.
 - A derivation of the three chiralities, which are fitted at $n\le8$.
 
 ## Pre-registered test: all poles, every spin $N\ge\tfrac12$, $n\le40$ (written 2026-11-26, before running)
