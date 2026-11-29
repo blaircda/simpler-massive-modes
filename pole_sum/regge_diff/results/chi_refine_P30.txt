@@ -1,0 +1,6 @@
+== convention plus ==
+  (i) singular weights, chi_Q = 0: universal survivors 0, p*=10; per class p* (S = survives): Z:A+:10 Z:A-:12 Z:C:13 Z:E+:14 Z:E-:12
+  (ii) primary, signed chi_Q >= 0: universal survivors 0, p*=8; per class p* (S = survives): A+:16 A-:14 B:15 C:11 D+:22 D-:20 E+:10 E-:12 F+:22 F-:22 G+:vacuous G-:vacuous
+== convention hole ==
+  (i) singular weights, chi_Q = 0: universal survivors 0, p*=9; per class p* (S = survives): Z:A+:10 Z:A-:12 Z:C:11 Z:E+:14 Z:E-:12
+  (ii) primary, signed chi_Q >= 0: universal survivors 0, p*=8; per class p* (S = survives): A+:14 A-:14 B:15 C:11 D+:20 D-:20 E+:10 E-:12 F+:20 F-:20 G+:vacuous G-:vacuous

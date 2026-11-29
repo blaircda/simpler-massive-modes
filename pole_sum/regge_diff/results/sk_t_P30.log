@@ -1,0 +1,64 @@
+  hatS_1 [plus]: internal depth 28, f in [0, 8], 1068 (grade, f, class) entries
+  hatS_2 [plus]: internal depth 26, f in [0, 7], 2635 (grade, f, class) entries
+  hatS_3 [plus]: internal depth 26, f in [0, 13], 4417 (grade, f, class) entries
+  hatS_4 [plus]: internal depth 24, f in [0, 13], 4305 (grade, f, class) entries
+  hatS_5 [plus]: internal depth 24, f in [0, 16], 4609 (grade, f, class) entries
+  hatS_6 [plus]: internal depth 22, f in [0, 12], 3765 (grade, f, class) entries
+  hatS_7 [plus]: internal depth 22, f in [0, 14], 3565 (grade, f, class) entries
+  hatS_8 [plus]: internal depth 20, f in [0, 12], 2756 (grade, f, class) entries
+  hatS_9 [plus]: internal depth 20, f in [0, 13], 2556 (grade, f, class) entries
+  hatS_10 [plus]: internal depth 18, f in [0, 10], 1949 (grade, f, class) entries
+  hatS_11 [plus]: internal depth 18, f in [0, 12], 1781 (grade, f, class) entries
+  hatS_12 [plus]: internal depth 16, f in [0, 10], 1333 (grade, f, class) entries
+  hatS_13 [plus]: internal depth 16, f in [0, 11], 1199 (grade, f, class) entries
+  hatS_14 [plus]: internal depth 14, f in [0, 8], 879 (grade, f, class) entries
+  hatS_15 [plus]: internal depth 14, f in [0, 10], 769 (grade, f, class) entries
+  hatS_16 [plus]: internal depth 12, f in [0, 7], 553 (grade, f, class) entries
+  hatS_17 [plus]: internal depth 12, f in [0, 9], 470 (grade, f, class) entries
+  hatS_18 [plus]: internal depth 10, f in [0, 6], 326 (grade, f, class) entries
+  hatS_19 [plus]: internal depth 10, f in [0, 8], 265 (grade, f, class) entries
+  hatS_20 [plus]: internal depth 8, f in [0, 5], 179 (grade, f, class) entries
+  hatS_21 [plus]: internal depth 8, f in [0, 8], 135 (grade, f, class) entries
+  hatS_22 [plus]: internal depth 6, f in [0, 4], 87 (grade, f, class) entries
+  hatS_23 [plus]: internal depth 6, f in [0, 6], 58 (grade, f, class) entries
+  hatS_24 [plus]: internal depth 4, f in [0, 3], 37 (grade, f, class) entries
+  hatS_25 [plus]: internal depth 4, f in [0, 4], 20 (grade, f, class) entries
+  hatS_26 [plus]: internal depth 2, f in [0, 2], 12 (grade, f, class) entries
+  hatS_27 [plus]: internal depth 2, f in [0, 2], 5 (grade, f, class) entries
+  hatS_28 [plus]: internal depth 0, f in [0, 1], 2 (grade, f, class) entries
+  hatS_29 [plus]: internal depth 0, f in [0, 0], 1 (grade, f, class) entries
+wrote /home/chris/Programming/Projects/simpler-massive-modes/pole_sum/regge_diff/results/shat_t_plus_P30.json.gz [102s]
+  hatS_1 [hole]: internal depth 28, f in [0, 8], 1068 (grade, f, class) entries
+  hatS_2 [hole]: internal depth 26, f in [0, 7], 2635 (grade, f, class) entries
+  hatS_3 [hole]: internal depth 26, f in [-8, 5], 5188 (grade, f, class) entries
+  hatS_4 [hole]: internal depth 24, f in [-8, 5], 5203 (grade, f, class) entries
+  hatS_5 [hole]: internal depth 24, f in [-13, 3], 5165 (grade, f, class) entries
+  hatS_6 [hole]: internal depth 22, f in [-9, 3], 4229 (grade, f, class) entries
+  hatS_7 [hole]: internal depth 22, f in [-12, 2], 3744 (grade, f, class) entries
+  hatS_8 [hole]: internal depth 20, f in [-9, 3], 2969 (grade, f, class) entries
+  hatS_9 [hole]: internal depth 20, f in [-12, 1], 2609 (grade, f, class) entries
+  hatS_10 [hole]: internal depth 18, f in [-8, 2], 2059 (grade, f, class) entries
+  hatS_11 [hole]: internal depth 18, f in [-11, 1], 1796 (grade, f, class) entries
+  hatS_12 [hole]: internal depth 16, f in [-8, 2], 1392 (grade, f, class) entries
+  hatS_13 [hole]: internal depth 16, f in [-10, 1], 1200 (grade, f, class) entries
+  hatS_14 [hole]: internal depth 14, f in [-7, 1], 914 (grade, f, class) entries
+  hatS_15 [hole]: internal depth 14, f in [-10, 0], 769 (grade, f, class) entries
+  hatS_16 [hole]: internal depth 12, f in [-6, 1], 575 (grade, f, class) entries
+  hatS_17 [hole]: internal depth 12, f in [-9, 0], 470 (grade, f, class) entries
+  hatS_18 [hole]: internal depth 10, f in [-5, 1], 341 (grade, f, class) entries
+  hatS_19 [hole]: internal depth 10, f in [-8, 0], 265 (grade, f, class) entries
+  hatS_20 [hole]: internal depth 8, f in [-4, 1], 185 (grade, f, class) entries
+  hatS_21 [hole]: internal depth 8, f in [-8, 0], 135 (grade, f, class) entries
+  hatS_22 [hole]: internal depth 6, f in [-3, 1], 90 (grade, f, class) entries
+  hatS_23 [hole]: internal depth 6, f in [-6, 0], 58 (grade, f, class) entries
+  hatS_24 [hole]: internal depth 4, f in [-2, 1], 37 (grade, f, class) entries
+  hatS_25 [hole]: internal depth 4, f in [-4, 0], 20 (grade, f, class) entries
+  hatS_26 [hole]: internal depth 2, f in [-1, 1], 12 (grade, f, class) entries
+  hatS_27 [hole]: internal depth 2, f in [-2, 0], 5 (grade, f, class) entries
+  hatS_28 [hole]: internal depth 0, f in [0, 1], 2 (grade, f, class) entries
+  hatS_29 [hole]: internal depth 0, f in [0, 0], 1 (grade, f, class) entries
+wrote /home/chris/Programming/Projects/simpler-massive-modes/pole_sum/regge_diff/results/shat_t_hole_P30.json.gz [94s]
+
+real	3m16.446s
+user	3m10.362s
+sys	0m6.188s

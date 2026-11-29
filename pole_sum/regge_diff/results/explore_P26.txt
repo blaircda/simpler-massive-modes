@@ -1,0 +1,37 @@
+P=26, R=30; post-hoc charge conventions (window, high, ground); classes with content only
+  (-2,0,0): universal survivors 0, p*=8 | per-class p* (S = survives): A+:14 A-:16 B:19 C:15 D+:18 D-:20 E+:10 E-:12 F+:20 F-:20
+  (-2,0,1): universal survivors 0, p*=7 | per-class p* (S = survives): A+:12 A-:12 B:13 C:13 D+:14 D-:12 E+:10 E-:10 F+:18 F-:20
+  (-2,1,0): universal survivors 0, p*=7 | per-class p* (S = survives): A+:12 A-:12 B:13 C:11 D+:14 D-:12 E+:10 E-:10 F+:18 F-:20
+  (-2,1,1): universal survivors 0, p*=8 | per-class p* (S = survives): A+:14 A-:14 B:15 C:11 D+:18 D-:20 E+:10 E-:12 F+:20 F-:20
+  (-1,0,0): universal survivors 0, p*=8 | per-class p* (S = survives): A+:14 A-:16 B:19 C:15 D+:18 D-:20 E+:10 E-:12 F+:20 F-:20
+  (-1,0,1): universal survivors 0, p*=7 | per-class p* (S = survives): A+:12 A-:12 B:13 C:13 D+:14 D-:12 E+:10 E-:10 F+:20 F-:20
+  (-1,1,0): universal survivors 0, p*=7 | per-class p* (S = survives): A+:12 A-:12 B:13 C:11 D+:14 D-:12 E+:10 E-:10 F+:18 F-:20
+  (0,0,1): universal survivors 0, p*=7 | per-class p* (S = survives): A+:12 A-:12 B:13 C:13 D+:14 D-:12 E+:12 E-:10 F+:18 F-:22
+  (0,1,0): universal survivors 0, p*=7 | per-class p* (S = survives): A+:12 A-:12 B:13 C:11 D+:14 D-:12 E+:12 E-:10 F+:20 F-:20
+  (0,1,1): universal survivors 0, p*=10 | per-class p* (S = survives): A+:16 A-:14 B:15 C:11 D+:18 D-:20 E+:12 E-:12 F+:20 F-:20
+  (1,0,0): universal survivors 0, p*=8 | per-class p* (S = survives): A+:14 A-:16 B:19 C:15 D+:18 D-:20 E+:10 E-:12 F+:20 F-:20
+  (1,0,1): universal survivors 0, p*=7 | per-class p* (S = survives): A+:12 A-:12 B:13 C:13 D+:14 D-:12 E+:10 E-:10 F+:20 F-:20
+  (1,1,0): universal survivors 0, p*=7 | per-class p* (S = survives): A+:12 A-:12 B:13 C:11 D+:14 D-:12 E+:10 E-:10 F+:18 F-:20
+  (2,0,0): universal survivors 0, p*=8 | per-class p* (S = survives): A+:14 A-:16 B:19 C:15 D+:18 D-:20 E+:10 E-:12 F+:20 F-:20
+  (2,0,1): universal survivors 0, p*=7 | per-class p* (S = survives): A+:12 A-:12 B:13 C:13 D+:14 D-:12 E+:10 E-:10 F+:18 F-:20
+  (2,1,0): universal survivors 0, p*=7 | per-class p* (S = survives): A+:12 A-:12 B:13 C:11 D+:14 D-:12 E+:10 E-:10 F+:18 F-:20
+  (2,1,1): universal survivors 0, p*=8 | per-class p* (S = survives): A+:14 A-:14 B:15 C:11 D+:18 D-:20 E+:10 E-:12 F+:20 F-:20
+
+universal survivors at p* and their deaths at the next grade (mildest extension over new sectors):
+  (-2,0,0) p*=8 b={1: 0, 2: 0}: dies p2=9 class E+ Q=-36 [at d0 deg 1, deficit -1] piece {2: 1}
+  (-2,0,1) p*=7 b={1: 0, 2: -1}: dies p2=8 class C Q=-1 [at d0 deg 0, deficit -1] piece {1: 1}
+  (-2,1,0) p*=7 b={1: 0, 2: 1}: dies p2=8 class C Q=1 [at d0 deg 0, deficit -1] piece {1: 1}
+  (-2,1,1) p*=8 b={1: 0, 2: 0}: dies p2=9 class E+ Q=-36 [at d0 deg 1, deficit -1] piece {2: 1}
+  (-1,0,0) p*=8 b={1: 0, 2: 0}: dies p2=9 class E+ Q=-33 [at d0 deg 1, deficit -1] piece {2: 1}
+  (-1,0,1) p*=7 b={1: 0, 2: -1}: dies p2=8 class C Q=-1 [at d0 deg 0, deficit -1] piece {1: 1}
+  (-1,1,0) p*=7 b={1: 0, 2: 1}: dies p2=8 class C Q=1 [at d0 deg 0, deficit -1] piece {1: 1}
+  (0,0,1) p*=7 b={1: 0, 2: -1}: dies p2=8 class C Q=-1 [at d0 deg 0, deficit -1] piece {1: 1}
+  (0,1,0) p*=7 b={1: 0, 2: 1}: dies p2=8 class C Q=1 [at d0 deg 0, deficit -1] piece {1: 1}
+  (0,1,1) p*=10 b={1: 0, 2: 0, 3: 1}: dies p2=11 class E+ Q=1 [at d0 deg 1, deficit -1] piece {0: 2, 1: 4, 2: 3}
+  (1,0,0) p*=8 b={1: 0, 2: 0}: dies p2=9 class E+ Q=-27 [at d0 deg 1, deficit -1] piece {2: 1}
+  (1,0,1) p*=7 b={1: 0, 2: -1}: dies p2=8 class C Q=-1 [at d0 deg 0, deficit -1] piece {1: 1}
+  (1,1,0) p*=7 b={1: 0, 2: 1}: dies p2=8 class C Q=1 [at d0 deg 0, deficit -1] piece {1: 1}
+  (2,0,0) p*=8 b={1: 0, 2: 0}: dies p2=9 class E+ Q=-24 [at d0 deg 1, deficit -1] piece {2: 1}
+  (2,0,1) p*=7 b={1: 0, 2: -1}: dies p2=8 class C Q=-1 [at d0 deg 0, deficit -1] piece {1: 1}
+  (2,1,0) p*=7 b={1: 0, 2: 1}: dies p2=8 class C Q=1 [at d0 deg 0, deficit -1] piece {1: 1}
+  (2,1,1) p*=8 b={1: 0, 2: 0}: dies p2=9 class E+ Q=-24 [at d0 deg 1, deficit -1] piece {2: 1}

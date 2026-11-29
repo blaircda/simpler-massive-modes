@@ -1,0 +1,4 @@
+(1) t=1 vs sk_fast, k=2..8, D2<=24, both conventions: 350/350 grade tables agree
+(2) Theorem Z with product-formula Z_8, 193 signed classes, D2<=24: 4825/4825
+(3) t=-1: plus == hole: 208/208
+ALL PASS
