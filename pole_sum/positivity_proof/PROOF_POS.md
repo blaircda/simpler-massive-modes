@@ -11,8 +11,9 @@ Four natural routes to positivity are ruled out by explicit counterexamples (§4
 
 A follow-up session (§7) searched for a sign-reversing involution for Corollary 4. None was found.
 - *Ruled out:* involutions that keep a removed mode fixed, and block-local involutions.
-- *Proved (Proposition 5):* the alternating sum $\Psi_l$, as a full SO(6) character, equals the edge heads at dominant $\nu$ and $\pm$ the untruncated pole sum outside the truncation elsewhere.
-- *Observed:* a new sign rule (S), $G_N(\lambda)\le0$ for $l_3>N$, which any involution proof would have to prove too.
+- *Proved (Proposition 5):* the alternating sum $\Psi_l$, as a full SO(6) character, equals the edge heads at dominant $\nu$, and $\epsilon(w)=(-1)^j$ times the untruncated pole sum outside the truncation elsewhere. Here $j\in\{1,2,3\}$ is the position that the $x$-coordinate takes in the dominant rearrangement (corrected 2026-11-29; the first version had $\epsilon=-1$ throughout).
+- *Refuted:* the sign rule (S), $G_N(\lambda)\le0$ for $l_3>N$, fails at $n=19$ (data run, 2026-11-28).
+- *Observed, post hoc:* (S′), $\epsilon(w)G_N(\lambda')\ge0$ on the BGG image, i.e. $\Psi_l\ge0$ as a full SO(6) character. This, not (S), is what any involution or cohomology proof would have to prove as well.
 
 Notation:
 - A class is $\lambda=(l_2;\nu)$, where $l=l_2$ is the $x$-weight and $\nu$ is the SO(6) part, as in `PROOF_Z.md` §2.
@@ -146,7 +147,8 @@ A sign-reversing involution for Corollary 4, matching states of $V_m$ and $V_{m\
 
 **Outcome.** No involution was found.
 - What was ruled out: every involution that keeps one of the two removed boson modes fixed (§7.3), and every involution that is local in the block index $(m,k)$ (§7.4).
-- What was found: $\Psi_l$, the whole alternating sum taken as an SO(6) character, is an SO(6) character that is non-negative (numerically, at every weight tested). Its components off the heads are, by parabolic BGG, minus the untruncated pole sum outside the truncation (§7.1–7.2). So equivariance gives no obstruction. But a proof by involution must also prove a second sign rule (S), which is new and is not implied by head positivity.
+- What was found: $\Psi_l$, the whole alternating sum taken as an SO(6) character, is an SO(6) character that is non-negative (numerically, at every weight tested). Its components off the heads are, by parabolic BGG, $(-1)^j$ times the untruncated pole sum outside the truncation (§7.1–7.2). So equivariance gives no obstruction. But a proof by involution must also prove a second sign statement (S′), which is new and is not implied by head positivity.
+- Correction 2026-11-29: the first version of this section took $\epsilon(w)=-1$ and stated the sign rule as (S), $G_N\le0$ on $l_3>N$. (S) is false (§7.2). The sign is $\epsilon(w)=(-1)^j$ (§7.1), and the statement an involution needs is (S′).
 
 Notation: $V_m^{\rm full}=\pi_{2l}\sum_{k\le m/2}q^{k-1}(1-q^{s+1})|b(m,k)|$, the SO(6) character before $[\chi_\nu]$, and
 
@@ -154,28 +156,96 @@ $$\Psi_l=\sum_{m\ge2}(-1)^mq^{ml}\,V_m^{\rm full}=\sum_\nu\Psi_l(\nu)\,\chi_\nu 
 
 ### 7.1 Proposition 5 (what $\Psi_l$ is, at every SO(6) weight)
 
-For $l>0$ and every dominant SO(6) weight $\nu$ of the parity of $l$:
-- if $\nu_1\le l$, then $\Psi_l(\nu)=E(l;l,\nu)$, the edge head (Proposition 2, Corollary 4);
-- if $\nu_1>l$, then $\Psi_l(\nu)=\epsilon(w)\,G_l(\lambda')$, where $\lambda'+\rho_8=w^{-1}\big((l,\nu)+\rho_8\big)$ is the dominant $D_4$ rearrangement. If that rearrangement is singular, $\Psi_l(\nu)=0$.
+*Corrected 2026-11-29.* The first version stated $\epsilon(w)=-1$ "in the main case". That is the $j=1$ case below only. The sign is $\epsilon(w)=(-1)^j$.
 
-*Proof.* Proposition 2's derivation never used $\nu_1\le l$. It computes $[x^l\chi_\nu]K_8\big(\sum_k(-1)^kq^{(k-1)l}\mathcal S_k\big)$ for every $\nu$. For an SO(8) character $\chi$ and non-dominant $(l,\nu)$, Kostant's parabolic BGG formula $K_8\chi_\lambda=\sum_{w\in W^P}\epsilon(w)\,x^{(w\cdot\lambda)_1}\chi_{(w\cdot\lambda)'}$ gives $[x^l\chi_\nu]K_8\chi=\epsilon(w)\,m_{\lambda'}(\chi)$, with exactly one $w$ when $(l,\nu)+\rho_8$ is regular. Here $m_{\lambda'}$ of the alternating sum at exponent $l$ is $G_l(\lambda')$. $\square$
+For $l>0$ and a dominant SO(6) weight $\nu$ of the parity of $l$, put
 
-When $\nu_1\ge l+2$ and $\nu_2+1<l+3$, the rearrangement is $\lambda'=(\nu_1-1;\,l+1,\nu_2,\nu_3)$ with $\epsilon=-1$. So $l_2(\lambda')>l$ and $l_3(\lambda')=l+1$: $\lambda'$ is outside the truncation, with $N=l<l_3$.
+$$v=(l,\nu)+\rho_8=(l+3,\ \nu_1+2,\ \nu_2+1,\ \nu_3).$$
 
-Check: `probe_bgg.py 18 18` → `results/probe_bgg_G18.txt`. For $2l=1,2,3$ and every non-dominant $\nu$ with $\nu_1\le5$, the residue-side $\Psi_l(\nu)$ equals $\epsilon(w)G_l(\lambda')$, computed from the $\mathcal S_k$ cache in its exact region, at every doubled grade $\le18$: **216 of 216 agree**. Examples: $2l=1$, $\nu=(\tfrac72,\tfrac12,\pm\tfrac12)$ and $(\tfrac92,\tfrac12,\tfrac12)$ are non-zero ($1,2$ at doubled grades 15, 17).
+Since $\nu$ is dominant, $\nu_1+2>\nu_2+1>|\nu_3|$.
 
-### 7.2 Observed sign rule (S) outside the truncation, and the support of $\Psi_l$
+**Proposition 5.**
+1. If $\nu_1\le l$, then $\Psi_l(\nu)=E(l;l,\nu)$, the edge head (Proposition 2, Corollary 4).
+2. If $\nu_1>l$ and $l+3\in\{\nu_1+2,\ \nu_2+1,\ |\nu_3|\}$ ($v$ singular), then $\Psi_l(\nu)=0$.
+3. Otherwise there is exactly one $j\in\{1,2,3\}$ such that $l+3$ sits in position $j$ of the decreasing rearrangement of $|v|$:
+   - $j=1$: $\nu_1+2>l+3>\nu_2+1$;
+   - $j=2$: $\nu_2+1>l+3>|\nu_3|$;
+   - $j=3$: $|\nu_3|>l+3$.
 
-**(S), observed.** The untruncated pole sum is never positive on classes with $l_3(\lambda)>N$:
+   Then
+
+   $$\Psi_l(\nu)=(-1)^j\,G_l(\lambda'),$$
+
+   where $\lambda'+\rho_8$ is the dominant $W(D_4)$-rearrangement of $v$:
+   - $j=1$: $\lambda'=(\nu_1-1;\ l+1,\ \nu_2,\ \nu_3)$;
+   - $j=2$: $\lambda'=(\nu_1-1;\ \nu_2-1,\ l+2,\ \nu_3)$;
+   - $j=3$: $\lambda'=(\nu_1-1;\ \nu_2-1,\ |\nu_3|-1,\ \mathrm{sgn}(\nu_3)(l+3))$.
+4. The map $\nu\mapsto\lambda'$ is a bijection from the regular $\nu$ with $\nu_1>l$ onto the **BGG image**
+
+   $$I_l=\{\lambda':\ l_2'>l\ \text{and}\ (l_3'=l+1\ \text{or}\ l_4'=l+2\ \text{or}\ |l_5'|=l+3)\}.$$
+
+   Classes with $l_2'>l$ outside $I_l$, in particular every class with $l_3'\le l$, receive no component of $\Psi_l$.
+
+*Proof.*
+- *Step 1 (no dominance needed).* Proposition 2's derivation never used $\nu_1\le l$. For every $\nu$ it computes $\Psi_l(\nu)=[x^l\chi_\nu]\,K_8\,\mathcal G_l$, where
+
+  $$\mathcal G_l=\sum_{k\ge2}(-1)^kq^{(k-1)l}\mathcal S_k=\sum_{\lambda'}G_l(\lambda')\,\chi_{\lambda'},$$
+
+  the sum running over SO(8) dominant $\lambda'$. Part 1 is Corollary 4.
+- *Step 2 (Kostant).* By the parabolic BGG (Kostant) formula, for an SO(8) dominant $\lambda'$,
+
+  $$K_8\chi_{\lambda'}=\sum_{w\in W^P}\det(w)\,x^{(w(\lambda'+\rho_8)-\rho_8)_0}\,\chi^{(6)}_{(w(\lambda'+\rho_8)-\rho_8)'}.$$
+
+  Here $W^P$ is the set of $w\in W(D_4)$ for which $w(\lambda'+\rho_8)$ is $D_3$-dominant in coordinates $1,2,3$, and $\det(w)=(-1)^{\ell(w)}$.
+  - Since $\rho_8$ restricted to coordinates $1,2,3$ is $\rho_6=(2,1,0)$, the monomial $x^l\chi_\nu$ occurs in $K_8\chi_{\lambda'}$ iff $v=w(\lambda'+\rho_8)$ for some $w$. Its coefficient is then $\det(w)$.
+  - $W(D_4)$ acts simply transitively on the regular elements of an orbit. So if $v$ is regular, $\lambda'+\rho_8$ is the unique dominant element of $W(D_4)v$, and $w$ is unique.
+  - If $v$ is singular, no $\lambda'$ contributes. This is part 2. Otherwise $\Psi_l(\nu)=\det(w)\,G_l(\lambda')$.
+- *Step 3 (the sign).* $W(D_4)$ is the group of signed permutations of the four coordinates with an even number of sign changes. Its reflections are $s_{e_a-e_b}$ (a transposition, determinant $-1$) and $s_{e_a+e_b}$ (a transposition composed with negating both coordinates, determinant $-1$). Hence $\det(w)$ is the determinant of $w$ as a signed permutation matrix.
+  - Coordinates $0,1,2$ of $v$ are positive, and $|v_3|=|\nu_3|<\nu_2+1$. Making $v$ dominant means inserting $l+3$ into the decreasing sequence $(\nu_1+2,\nu_2+1,|\nu_3|)$ at position $j$.
+  - $j=1,2$: $w^{-1}$ is the $(j+1)$-cycle that moves coordinate 0 to position $j$ and shifts positions $1,\dots,j$ down by one. The last coordinate, $\nu_3$, is untouched and keeps its sign. Its determinant is $(-1)^j$.
+  - $j=3$: the 4-cycle gives $(\nu_1+2,\nu_2+1,\nu_3,l+3)$. If $\nu_3\ge0$ this is dominant. If $\nu_3<0$ it is not, since coordinate 2 is negative. One then composes with the sign change of coordinates 2 and 3, giving $(\nu_1+2,\nu_2+1,|\nu_3|,-(l+3))$. That sign change is $s_{e_2-e_3}s_{e_2+e_3}$, with determinant $+1$. Either way $\det(w)=(-1)^3=-1$.
+  - Subtracting $\rho_8=(3,2,1,0)$ gives the three formulas for $\lambda'$. This is part 3.
+- *Step 4 (the image).* Let $l_2'>l$ and $y=\lambda'+\rho_8$. Then $y_0=l_2'+3>l+3$, so $\lambda'$ comes from a non-dominant $\nu$ iff $l+3=|y_j|$ for some $j\in\{1,2,3\}$. That $j$ is unique, because $y_1>y_2>|y_3|$, and $\nu$ is recovered by inverting step 3.
+  - If $l_3'\le l$, then $|y_j|\le y_1=l_3'+2<l+3$ for every $j\ge1$, so $\lambda'\notin I_l$. This is part 4. $\square$
+
+**What the first version got wrong.** For $\nu_2+1<l+3$ (e.g. every $\nu$ with $\nu_2\le l+1$), the class is $j=1$ and $\epsilon=-1$. The text called this "the main case" and then used $\epsilon=-1$ for all $l_3'>l$, which led to (S) in §7.2. The check script `probe_bgg.py` computed the sign as the parity of the sorting permutation, ignoring paired sign changes. That is $\det(w)$, so its 216/216 agreement stands. All of its non-zero cases were $j=1$, which is why the slip went unnoticed. Its docstring says "$-G$"; the code uses $\det(w)$.
+
+**Checks.**
+- `probe_bgg.py 18 18` → `results/probe_bgg_G18.txt`. For $2l=1,2,3$ and every non-dominant $\nu$ with $\nu_1\le5$, the residue-side $\Psi_l(\nu)$ equals $\det(w)G_l(\lambda')$, computed from the $\mathcal S_k$ cache in its exact region, at every doubled grade $\le18$: **216 of 216 agree** (non-zero cases: $j=1$ only).
+- `check_bgg_sign.py` → `results/check_bgg_sign.txt` (2026-11-29). This covers every class $j=1,2,3$ at $2l=1,2,3$, with both signs of $\nu_3$ for $j=3$.
+  - It constructs $w$ explicitly as a signed permutation matrix and checks $\det(w)=(-1)^j$.
+  - It compares the residue route ($\Psi_l(\nu)$ from `../data_run/tight.py --which custom`, no $\mathcal S_k$) with the pole route ($G_l(\lambda')$ from the $\mathcal S_k$ builds of the data run and of F46) at every common level.
+  - Examples: $j=2$, $\Psi_{1/2}(\tfrac92,\tfrac92,\tfrac12)=2,6,14,28=+G$ at $n=19..22$; $j=3$, $\Psi_{1/2}(\tfrac{11}2,\tfrac{11}2,\tfrac{11}2)=1,6,12=-G(\tfrac92,\tfrac92,\tfrac92,\tfrac72)$ at $n=35..37$.
+
+### 7.2 The sign rule (S) is false; the corrected statement (S′)
+
+**(S), as first stated: refuted.** The first version of this section claimed
 
 $$G_N(\lambda)\le0\qquad\text{whenever } l_3(\lambda)>N,\ 2N\ge1.\qquad(\mathrm S)$$
 
-- `probe_l3.py 70 30` (`results/probe_l3_n30.txt`): for $n\le30$ and every $(n,N,\lambda)$ whose coefficients all lie in the exact region of the cache, there are 2 915 cases. Of these, 1 819 are negative, **0 positive**, and the rest 0.
-- For comparison, on $l_3\le N<l_2$ (also outside the truncation) the sum has both signs: 8 789 positive, 318 negative.
-- By Proposition 5, (S) is equivalent to $\Psi_l(\nu)\ge0$ at the non-dominant $\nu$ whose partner has $l_3=l+1$.
-- So **$\Psi_l$ is non-negative in full** wherever tested. A weight-level, SO(6)-equivariant sign-reversing involution is therefore not excluded by any sign.
-- But its fixed points would also carry the out-of-truncation part $-G_l(\lambda')$. **An involution proof would prove head positivity and (S) together.**
-- (The first version of `probe_l3.py` read classes with $l_2>N$ outside the cache's exact region and reported non-zero values of both signs. That was a region artifact; the script now filters to the exact region.)
+- Its evidence was `probe_l3.py 70 30` (`results/probe_l3_n30.txt`): 2 915 cases, 1 819 negative, 0 positive. All were in the exact region of the $n_{\max}=70$ cache. That region allows only small $l_2$ at given $N$; for $2N=1$ at $n=19$ it allows doubled $l_2\le3$.
+- **Counterexample** (data run 2026-11-28, pre-registered test, `../data_run/STATUS.md`): $n=19$, $N=\tfrac12$, $\lambda=(\tfrac72,\tfrac72,\tfrac52,\tfrac12)$, $G=+2$. Per pole, $k=2..7$: $+2,-42,+74,-44,+14,-2$. It was recomputed independently with `../sk_fast.py`.
+  - This $\lambda$ has $l_4=N+2$, so it is $j=2$. Proposition 5 gives $\Psi_{1/2}(\tfrac92,\tfrac92,\tfrac12)=+G=+2\ge0$, and the residue route gives the same value (`check_bgg_sign.py`).
+- **Why (S) was the wrong statement.** It was read off Proposition 5 with $\epsilon=-1$ throughout. With the correct sign, (S) lumps together three different things:
+  - on $j=1,3$ it is the sign $\Psi_l\ge0$ needs;
+  - on $j=2$ it is the opposite sign;
+  - on $l_3>N$ outside $I_N$ it constrains classes that do not enter $\Psi_l$ at all.
+
+  The data run found positives on $j=2$ (from $n=19$) and outside the image (from $n=20$).
+
+**(S′), post hoc** (data run 2026-11-28; pre-registered test on a new region in `STATUS.md`):
+
+$$(-1)^j\,G_N(\lambda')\ge0\qquad\text{for every }\lambda'\in I_N,\ 2N\ge1.\qquad(\mathrm S')$$
+
+- By Proposition 5, (S′) says exactly that $\Psi_l(\nu)\ge0$ at every non-dominant $\nu$. Together with head positivity, it says $\Psi_l\ge0$ as a full SO(6) character.
+- Evidence:
+  - data run Tier W ($n\le60$, $\Delta=16$): 0 violations among 100 929 exact image cases;
+  - data run Tier F ($n\le30$, full ball): 0 among 14 352;
+  - data run (P80) build, $\Delta=0$ region: 0 violations;
+  - pre-registered Tier F to $n=46$ (full ball, 2026-11-29): 0 violations among 68 354 image cases, 29 933 of them in a region not examined before. $j=3$ is non-trivial there for the first time: 246 negatives, 0 positives. Details are in `STATUS.md`.
+- So a weight-level, SO(6)-equivariant sign-reversing involution is not excluded by any sign. But its fixed points would also carry the out-of-truncation part $(-1)^jG_l(\lambda')$. **An involution or cohomology proof would prove head positivity and (S′) together.** (S′) is not implied by head positivity.
+- Classes with $l_2>N$ outside $I_N$ have both signs. They are irrelevant to Corollary 4.
+- The $N=0$ family ($l=0$, outside Propositions 2 and 5, which assume $l>0$) shows the same pattern in the data run: $(-1)^jG\ge0$ on its image, both signs outside it.
 
 **Vanishing in a strip.** For $l<\nu_1\le l+2$ the partner has $l_2(\lambda')=l_3(\lambda')=l+1$ or is singular, and there $\Psi_l(\nu)=0$ exactly.
 - `involution_check.py 30 14` (a) checks this for $2l=1..4$, every non-dominant $\nu$ with $\nu_1\le3$ (71 weights), at every doubled grade $\le30$. It also checks that all 29 dominant $\nu$ give $\Psi_l\ge0$.
@@ -214,10 +284,10 @@ So type (i) fails for six of the seven classes, and type (ii) fails for all seve
 
 - The cancellation in Corollary 4 is not a local sign-reversing involution compatible with the product structure.
 - It is an Euler-characteristic-type cancellation: $\Psi_l$ is the $x^l$-slice of $K_8$ (a parabolic BGG transform) applied to the alternating pole sum.
-- The natural framework is therefore cohomological: a complex whose terms are the products $V_m^{\rm full}$, whose Euler characteristic is $\Psi_l$, and whose cohomology sits in one degree. That would give head positivity and (S) at once. Nothing here constructs it.
+- The natural framework is therefore cohomological: a complex whose terms are the products $V_m^{\rm full}$, whose Euler characteristic is $\Psi_l$, and whose cohomology sits in one degree. That would give head positivity and (S′) at once. Nothing here constructs it.
 
 ## 8. Most promising next step (after §7)
 
-1. **Prove or break (S) further out.** (S) is a single-sign statement on an explicit region. Check it to $n=70$ with a cache whose exact region covers $l_2>N$; `positivity_scan/sk_region.py` would need the region widened. A counterexample would also rule out every involution or cohomology proof of the kind in §7.5, because the fixed points must carry $-G_l(\lambda')$.
+1. **(S) is settled; test (S′) further out.** (S) was refuted at $n=19$ by the data run (§7.2). The data run tested the corrected (S′) post hoc to $n=60$ ($\Delta=16$) and $n=30$ (full ball), and the pre-registered full-ball test to $n=46$ is in `STATUS.md`. A counterexample to (S′) would rule out every involution or cohomology proof of the kind in §7.5, because the fixed points must carry $(-1)^jG_l(\lambda')$. Status as of 2026-11-29 (after the corrected Prop. 5): this item is the record of what was done. The live next step is item 2.
 2. **Look for the complex.** The $V_m^{\rm full}$ are products of Koszul-type factors: removed bosons and fermion windows. A Koszul or BGG complex on the SO(8) side whose $x^l$-slice reproduces $\sum_m(-1)^mq^{ml}V_m^{\rm full}$ would be the right object. `PROOF_A_B.md` §4.4 already suggested a rank-up contour argument with an SO(10) Weyl reflection.
 3. The singlet line ($l\to0$) and the heads with $\delta\ge1$ were **not attempted**, since the brief made them conditional on step 1 succeeding.

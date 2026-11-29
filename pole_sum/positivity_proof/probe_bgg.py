@@ -1,5 +1,6 @@
 """Psi_l(nu) = sum_m (-1)^m q^(ml) V_m(nu) at non-dominant nu (nu_1 > l), against the parabolic-BGG
-prediction Psi_l(nu) = -G_l(lam'), lam' = dom((l,nu)+rho) - rho, G_N(lam) the untruncated pole sum from
+prediction Psi_l(nu) = det(w) G_l(lam'), lam' = dom((l,nu)+rho) - rho, det(w) = parity of the sorting
+permutation = (-1)^j (docstring corrected 2026-11-29; it used to say -G_l, the code always used det(w)), G_N(lam) the untruncated pole sum from
 the scan's S_k cache (exact region only).  Small grade, larger nu.  No data."""
 import itertools, sys
 import numpy as np
