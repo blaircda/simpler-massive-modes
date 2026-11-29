@@ -2,7 +2,16 @@
 
 Started 2026-11-29 as a side session of the orchestrator. Parent: [`../STATUS.md`](../STATUS.md) (Conjecture C). Input: [`../positivity_proof/PROOF_POS.md`](../positivity_proof/PROOF_POS.md) (Cor. 4, Lemma 3, Prop. 5, §7) and the (S′) rule of [`../data_run/STATUS.md`](../data_run/STATUS.md). The full write-up is [`NOTE.md`](NOTE.md). Files are written only in this folder, and nothing is committed.
 
-**Status: no complex constructed; positivity is still unproved.**
+**Status: no complex constructed; positivity is still unproved.** Second pass, 2026-11-29: the OG(2,10)/GL(2) lead is made concrete (exact fixed-point formula, flag variety $\mathrm{Fl}(1,2;V)$, a Bott rule for Regge complexes), and the obstruction is located (NOTE §6–§10).
+
+Second pass, in one paragraph:
+- **Exact formula.** Every block is a fixed-point formula: $b(m,k)=q^{1-(k-1)k'}\,\mathrm{LC}(k,k')$.
+  - The bosonic part is the covariant 10-boson Fock space × the OG(2,10) Kostant kernel × $(q;q)^2_\infty/(1-q)$, on $\mathrm{Fl}(1,2;V)$. This resolves the "finite factors" of NOTE §4(d).
+  - The fermionic part is 12 of the 16 divided by a fermionic ghost. At each fixed point this is the window $\Lambda^\bullet(N^-_z\otimes M)$.
+- **Necessary tests on $\mathrm{Fl}$.** The Fl Cousin complex and the sharper Leray (bigraded) test pass everywhere tested. The fibre shows exact BWB shifts.
+- **The $E_1$ page.** It is the Regge-pole expansion. Every Regge complex $R(\lambda,j)$ admits cohomology in the single SO(10) Bott degree of $(j-1;\lambda)+\rho_{10}$ (58 229/58 230 pairs, $n\le46$). Its degree-0 case gives non-negative Regge tails (67 510/67 510).
+- **Obstruction.** The window violates the GKM condition for the mode torus, so it is not an honest bundle on Fl. With $\mathbb C^*_q$ alone the integrand is virtual.
+- **Where the difficulty is.** It is now isolated in the base (Regge/spectral-flow) direction. There the degree-0 condition is head positivity itself.
 
 The aim is a complex with terms $V_m^{\rm full}$, Euler characteristic $\Psi_l=\sum_m(-1)^mq^{ml}V_m^{\rm full}$, and cohomology in one degree. Such a complex would prove head positivity (including the tight $N=\tfrac12$ spinor) and (S′) together.
 
@@ -26,6 +35,12 @@ What was found:
 | 4 | parabolic freeness over all positive-$x$-charge oscillators (x-bosons $m\ge2$ and $v\cdot4$ fermions $r\ge r_0$), full SO(6) characters | `parafree.py 20 14 2 3 2 1 2 99` → `results/parafree_G20.txt` | **falsified**: $r_0=\tfrac32$ fails at doubled grade 7 (spinor, $-1$); $r_0=\tfrac12$ at grade 3. Side check: every full $\Psi_l$ ($l\le10$) has no negative irrep to grade 20 ((S′)) |
 | 5 | rank-1 template: residue expansion of one x-boson = Cousin complex of $\mathcal O(l)$ on $\mathbb P(\text{modes}\ge2)$ = Koszul complex | `toy_check.py 24` → `results/toy_check_Q24.txt` | **verified**: identity and termwise equality; explicit Koszul differential, exact ranks, homology only in degree 0 (grades $\le14$, $l\le3$) |
 | 6 | GL(2) fixed-point structure of the blocks (Gr(2) tangent weights at $\{k,k'\}$) | `toy_check.py` (2) | **verified** ($k\le5$, $k'\le8$): $(1-q^{s+1})^2/(q;q)_\infty^2$, sign $(-1)^m$, $m-2$ flipped weights. The finite factors differ (the bundle is not plain $\mathcal O(l)$; NOTE §4(d)) |
+| 7 | fixed-point candidates for $b(m,k)$, exact product identities (NOTE §6) | `fpmatch.py 14 70 34` → `results/fpmatch_M14.txt` (check (0): Z1 products = Lemma 3, all $m\le14$) | GR2 (Gr(2), $\mathcal O(l)$): **fails**, residual $(q;q)_{k-1}(q;q)_{k'-1}(1-q^k)(1-q^{k'})(1-q^{m+1})/(1-q)$ × fermions. COV-0 (covariant bosons + Kostant kernel + ghosts): **bosons match**, residual $1/(1-q)$. COV-a/COV-b (plain 16, integer / half-integer modes): **fail**, infinite residual families. **COV-LC** (12 of 16 / fermionic ghost): **matches exactly** up to $q^{1-(k-1)k'}$, every $(m,k)$, $m\le14$ |
+| 8 | Cousin complex on $\mathrm{Fl}(1,2;V)$, ordered pairs, degree $c=(k-1)+(k'-1-[k<k'])$ (NOTE §7) | `bigraded.py 30 14` → `results/bigraded_G30.txt` | **passes**: signs $(-1)^c$ 454/454; total-degree concentration at 0: 454/454 |
+| 9 | bigraded (Leray for $\mathrm{Fl}\to\mathbb P(V)$): fibre-wise concentration in one common fibre degree, then $E_1$ concentration (NOTE §5 item 2) | same (a $G=56$ run was stopped: ≈13 h of table building) | **passes** 454/454 at $G=30$, with BWB fibre degrees: $f=0$ for $\nu_1\le l$, all columns $\equiv0$ at $\nu_1=l+1$, $f=1$ at $\nu_1=l+2$ (fibre degree 0 alone fails exactly there: 76 pairs). The $E_1$ part at high grade is test 10 |
+| 10 | $E_1$ = Regge expansion: column $=q^{(a-1)(l+1)}[\lambda]\widehat{\mathcal S}_a$; Regge tails $T_K\ge0$, $K\ge2$ (RT) | `regge_tails.py` → `results/regge_tails_n46.txt` (input: $\mathcal S_k$ tables `S46_full`) | identification **8804/8804**; (RT) **67 510/67 510** (all classes with $\nu_1\le l_2$, all $N\ge l_2$, $n\le46$); spinor margin $T_2/\tau_2$: 0.62 → 0.26 ($n=8\to44$) |
+| 11 | Bott rule for Regge complexes $R(\lambda,j)$, all $j\le l_2+3$ (NOTE §8) | `regge_complex.py` → `results/regge_complex_n46.txt`; `gl2_swap_check.py` → `results/gl2_swap_check.txt` | **single-degree concentration at every grade, degree = SO(10) Bott length of $(j-1;\lambda)+\rho_{10}$, exact iff singular: 58 229/58 230** (the exception: $H_j\equiv0$ in range). Signs are implied by the GL(2) swap (4200/4200) + Prop. 5 + dominant positivity; the concentration is new |
+| 12 | honest $T_V$-equivariant K-class on $\mathrm{Fl}(1,2;V)$ with these localizations (NOTE §9) | argument (GKM along $z$-direction T-curves) | **obstructed** in the natural lift: the factor $\prod_{k\le i<j}(1+t_it_k^{-1}(t_kt_{k'})^{1/2}y)$. With $\mathbb C^*_q$ only the integrand is virtual |
 
 ## Structural lead (NOTE §4)
 
@@ -38,10 +53,11 @@ What was found:
 
 ## Next steps
 
-See NOTE §5.
-1. Match the abelian double residue $\zeta_mW_k(q^{-m})$ (Lemma Z1) with a candidate $\mathbb C^*_z\times\mathbb C^*_x$ fixed-point formula. The finite factors of NOTE §4(d) are the first test.
-2. Bigraded $(k,k')$ profile (Cousin double complex, $E_1$ inequalities).
-3. The explicit Cousin coboundary on small grades, once a candidate exists.
+NOTE §10 (items 1–2 of the old list are done; item 3, the explicit Cousin coboundary, is blocked: no candidate is an honest sheaf).
+1. A base space with spectral flow built in, whose fixed points carry the Fock spaces $\widehat{\mathcal S}_a$; test it by GKM under a torus finer than $\mathbb C^*_q$. Candidates: Sato Grassmannian with the Fock/determinant bundle; affine Grassmannian; Kac–Moody BWB of Kumar–Mathieu type.
+2. A natural SO(8)′-equivariant Regge differential $q^{(k-1)j}\widehat{\mathcal S}_k\to q^{(k-2)j}\widehat{\mathcal S}_{k-1}$ from the oscillators; test exactness at $K\ge2$ on small grades.
+3. Write out fibre vanishing (rank-1 Koszul with the full $x$-dependent Fock fibre).
+4. Extend (RT) and the Bott rule with the S60/P80 tables (exact regions), and `bigraded.py` to the tight classes (needs per-$(m,k)$ storage in `tight.py`).
 
 ## Files
 
@@ -54,6 +70,12 @@ See NOTE §5.
 | `xfree_tight.py`, `xfree_quot.py` | x-freeness of the merged spinor chain to doubled grade 319; quotient by fermion products |
 | `parafree.py` | parabolic freeness with full SO(6) weight arrays (`../positivity_proof/residue.py`) |
 | `toy_check.py` | rank-1 template (identity and explicit Koszul homology) and the Gr(2) tangent-weight check |
+| `wprod.py` | exact normal-form bookkeeping of infinite products (flip negative exponents, collect multiplicities) |
+| `fpmatch.py` | fixed-point candidates for $b(m,k)$ (GR2, COV-0, COV-a, COV-b, COV-LC); check (0) Z1 products = Lemma 3 |
+| `bigraded.py` | ordered-pair (Fl) Cousin terms; signs, total-degree, fibre-wise Leray and $E_1$ tests (writes its table cache to `cache/` if the positivity_proof cache lacks it) |
+| `regge_tails.py` | column = Regge term identification; (RT) tails; margins |
+| `regge_complex.py` | Regge complexes $R(\lambda,j)$ at all $j\le l_2+3$; Bott-rule fit |
+| `gl2_swap_check.py` | $H_j(l;\nu)=-q^{l-j}H_l(j;\nu)$ on the tables |
 | `results/` | outputs of the above |
 
-Inputs read: the scripts import `../positivity_proof/{vtable,residue,so6ser}.py` and read the cached table `../positivity_proof/cache/vtab_G30_c14.pkl`, the per-$m$ arrays `../data_run/results/tight_{spinor_n160,singlet_n130}_p*.npz` (outputs of `tight.py`, which reads no data) and `../positivity_proof/results/tight_series_n70.json` (cross-check only). No baseline or uplift data is read.
+Inputs read: the scripts import `../positivity_proof/{vtable,residue,so6ser}.py` and read the cached table `../positivity_proof/cache/vtab_G30_c14.pkl`, the per-$m$ arrays `../data_run/results/tight_{spinor_n160,singlet_n130}_p*.npz` (outputs of `tight.py`, which reads no data) and `../positivity_proof/results/tight_series_n70.json` (cross-check only). No baseline or uplift data is read. Second pass: `regge_tails.py`, `regge_complex.py` and `gl2_swap_check.py` read the full-ball $\mathcal S_k$ class tables `../../data/large/sk_tables/S46_full.json.gz`, written by `../data_run/s_rule.py` (via `sk_stream.py`, which reads no data); $Z_8$ is not read but derived from Theorem Z. `fpmatch.py` reads nothing.

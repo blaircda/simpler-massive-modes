@@ -1,0 +1,29 @@
+sanity: H_(l2+1) via Theorem-Z Z_8 and Regge terms == head series G_l2 from S_k: 18595/18595
+
+Regge complexes R(lambda, j), classes with l2 > 0 in the S_k tables, exact grades only:
+  [j<l2,image p=1]
+           1  exact at every grade (H_j = 0, rank inequalities hold)
+        3933  one degree for all grades, parity [1], min deg 1
+  [j<l2,image p=2]
+        1073  exact at every grade (H_j = 0, rank inequalities hold)
+        3929  one degree for all grades, parity [0], min deg 2
+  [j<l2,image p=3]
+         661  exact at every grade (H_j = 0, rank inequalities hold)
+         634  one degree for all grades, parity [1], min deg 3
+  [j<l2,outside]
+        6348  exact at every grade (H_j = 0, rank inequalities hold)
+        9590  one degree for all grades, parity [0], min deg 2
+          53  one degree for all grades, parity [0], min deg 4
+       20498  one degree for all grades, parity [1], min deg 1
+        2710  one degree for all grades, parity [1], min deg 3
+  [j=l2]
+        2200  exact at every grade (H_j = 0, rank inequalities hold)
+  [j>=l2+1]
+        6600  one degree for all grades, parity [0], min deg 0
+
+Bott rule d0 = #{coords of (j-1; lambda)+rho_10 beyond the first}, exact iff singular:
+    (False, 'j<l2') 1
+    (True, 'j<l2') 49429
+    (True, 'j=l2') 2200
+    (True, 'j>l2') 6600
+    mismatch (class doubled, 2j, observed, predicted): ((85, 1, 1, -1), 1, 'exact', 1)

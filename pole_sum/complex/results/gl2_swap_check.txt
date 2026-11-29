@@ -1,0 +1,1 @@
+H_j(l;nu) == -q^(l-j) H_l(j;nu): 4200/4200 grade-by-grade comparisons agree
