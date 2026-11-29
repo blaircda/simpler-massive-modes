@@ -13,7 +13,7 @@ A follow-up session (§7) searched for a sign-reversing involution for Corollary
 - *Ruled out:* involutions that keep a removed mode fixed, and block-local involutions.
 - *Proved (Proposition 5):* the alternating sum $\Psi_l$, as a full SO(6) character, equals the edge heads at dominant $\nu$, and $\epsilon(w)=(-1)^j$ times the untruncated pole sum outside the truncation elsewhere. Here $j\in\{1,2,3\}$ is the position that the $x$-coordinate takes in the dominant rearrangement (corrected 2026-11-29; the first version had $\epsilon=-1$ throughout).
 - *Refuted:* the sign rule (S), $G_N(\lambda)\le0$ for $l_3>N$, fails at $n=19$ (data run, 2026-11-28).
-- *Observed, post hoc:* (S′), $\epsilon(w)G_N(\lambda')\ge0$ on the BGG image, i.e. $\Psi_l\ge0$ as a full SO(6) character. This, not (S), is what any involution or cohomology proof would have to prove as well.
+- *Observed, post hoc:* (S′), $\epsilon(w)G_N(\lambda')\ge0$ on the BGG image, i.e. $\Psi_l\ge0$ as a full SO(6) character. (Correction 2026-11-29: by Corollary D, §7.2 below, (S′) is $A_n\ge0$ at dominant wall weights and so is implied by head positivity.)
 
 Notation:
 - A class is $\lambda=(l_2;\nu)$, where $l=l_2$ is the $x$-weight and $\nu$ is the SO(6) part, as in `PROOF_Z.md` §2.
@@ -243,7 +243,8 @@ $$(-1)^j\,G_N(\lambda')\ge0\qquad\text{for every }\lambda'\in I_N,\ 2N\ge1.\qqua
   - data run Tier F ($n\le30$, full ball): 0 among 14 352;
   - data run (P80) build, $\Delta=0$ region: 0 violations;
   - pre-registered Tier F to $n=46$ (full ball, 2026-11-29): 0 violations among 68 354 image cases, 29 933 of them in a region not examined before. $j=3$ is non-trivial there for the first time: 246 negatives, 0 positives. Details are in `STATUS.md`.
-- So a weight-level, SO(6)-equivariant sign-reversing involution is not excluded by any sign. But its fixed points would also carry the out-of-truncation part $(-1)^jG_l(\lambda')$. **An involution or cohomology proof would prove head positivity and (S′) together.** (S′) is not implied by head positivity.
+- So a weight-level, SO(6)-equivariant sign-reversing involution is not excluded by any sign. But its fixed points would also carry the out-of-truncation part $(-1)^jG_l(\lambda')$. **An involution or cohomology proof would prove head positivity and (S′) together.** ~~(S′) is not implied by head positivity.~~
+- **Correction 2026-11-29 (Corollary D, [`../review/REVIEW.md`](../review/REVIEW.md) §2.2).** Extend $A_n$ to all SO(10) weights by $W(D_5)$ antisymmetry in $\rho_{10}$-shifted coordinates, calling the extension $f_n$. Then $G^{(n)}_N(\lambda')=f_n(N;\lambda')-f_{n-1}(N-1;\lambda')$ for every $l_2'>N$. The proof sketch combines Prop. 1, the GL(2) swap $H_j(l;\nu)=-q^{l-j}H_l(j;\nu)$ (odd under $s_{\varepsilon_1-\varepsilon_2}$) and Prop. 5's Kostant step (odd under $W(D_4)$); it needs $2N\ge1$ for convergence. It is verified on all 375 864 F46 cases, $N=0$ included (`../review/d5_dictionary_check.py`). On the image the second term is singular, so $(-1)^jG=A_n(\mu)$ at a dominant weight on the wall $\mu_2=\mu_3$, $\mu_3=\mu_4$ or $\mu_4=|\mu_5|$ ($j=1,2,3$). **So (S′) is implied by head positivity**, and so is $\Psi_l\ge0$ as a full character, which reduces to the edge heads plus that sub-case. Writing out the convergence details is still to do.
 - Classes with $l_2>N$ outside $I_N$ have both signs. They are irrelevant to Corollary 4.
 - The $N=0$ family ($l=0$, outside Propositions 2 and 5, which assume $l>0$) shows the same pattern in the data run: $(-1)^jG\ge0$ on its image, both signs outside it.
 

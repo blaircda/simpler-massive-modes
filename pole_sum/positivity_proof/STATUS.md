@@ -6,6 +6,8 @@ Started 2026-11-27 as a side session of the orchestrator. Parent: [`../STATUS.md
 
 The follow-up search for a sign-reversing involution did not find one (section below). It rules out involutions that keep a removed mode fixed, and block-local involutions. It proves Prop. 5 (what the alternating sum is at every SO(6) weight). It proposed a sign rule (S) that any such proof would also have to establish.
 
+**Correction 2026-11-29 (orchestrator, after the step-back review):** (S′) is not new content: by Corollary D it is $A_n\ge0$ on three walls of the dominant chamber, implied by head positivity and covered by P80 to $n=80$. See [`../review/REVIEW.md`](../review/REVIEW.md) §2.2.
+
 **Update 2026-11-29.** (S) is **refuted** (data run, $n=19$). Prop. 5 is corrected: the BGG sign is $\epsilon(w)=(-1)^j$, not $-1$, and the derivation is now written out (`PROOF_POS.md` §7.1). The statement an involution or cohomology proof must establish is (S′): $(-1)^jG_N(\lambda')\ge0$ on the BGG image, i.e. $\Psi_l\ge0$ as a full SO(6) character. (S′) was found post hoc. Its pre-registered test on a new region (Tier F to $n=46$, full ball) **passes**: 0 violations among 68 354 image cases, 29 933 of them new (below).
 
 ## Proved (with the check that was run)
@@ -58,7 +60,7 @@ Observed:
 - **(S′), post hoc (data run 2026-11-28):** $(-1)^jG_N(\lambda')\ge0$ on the BGG image ($2N\ge1$), i.e. $\Psi_l\ge0$ as a full SO(6) character.
   - Data run: 0 violations among 100 929 image cases (Tier W, $n\le60$, $\Delta=16$) and 14 352 (Tier F, $n\le30$).
   - Pre-registered test on a new region (Tier F to $n=46$): **PASS**, with 0 violations among 68 354 image cases, 29 933 of them new (below).
-  - Equivariance does not forbid an involution. But the fixed points of any involution would also carry $(-1)^jG_l(\lambda')$. **A proof by involution or cohomology would have to prove (S′) as well.** (S′) is new and is not implied by head positivity.
+  - Equivariance does not forbid an involution. But the fixed points of any involution would also carry $(-1)^jG_l(\lambda')$. **A proof by involution or cohomology would have to prove (S′) as well.** ~~(S′) is new and is not implied by head positivity.~~ **Correction (review 2026-11-29):** by Corollary D ([`../review/REVIEW.md`](../review/REVIEW.md) §2.2), $(-1)^jG=A_n(\mu)$ at an explicit dominant wall weight $\mu$, so (S′) is implied by head positivity and adds no constraint.
 - **Strip vanishing.** $\Psi_l(\nu)=0$ exactly for $l<\nu_1\le l+2$, and $\Psi_l\ge0$ at all 29 dominant $\nu$ ($2l\le4$, $\nu_1\le3$, doubled grade $\le30$; `involution_check.py 30 14` (a)). The vanishing does not extend beyond the strip.
 
 Ruled out:

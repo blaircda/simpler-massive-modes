@@ -27,7 +27,7 @@ What this note establishes:
 
 **Second pass (same day, §6–§9): the lead made concrete, and where it stops.** Still no complex, and positivity is still unproved.
 
-5. **Exact fixed-point formula for every block (§6, `fpmatch.py`).** For all $s\ge0$, $m\le14$, as an exact identity of infinite products (not a series comparison):
+5. **Exact fixed-point formula for every block (§6, `fpmatch.py`).** For all $s\ge0$, $m\le14$, as a match of factor multisets through $q^{34}$ (verified, not proved; see §6):
 
    $$b(m,k)=q^{\,1-(k-1)k'}\;\mathrm{LC}(k,k').$$
 
@@ -211,7 +211,7 @@ $$\prod_w(1-w)^{-1}=(-1)^{k+k'-1}q^{-e}\,\frac{(1-q^{s+1})^2}{(q;q)_\infty^2\,(q
 
 **Method.** Every factor is written as $(1-q^eg^w)^{\mp1}$ or $(1+q^eg^w)^{\pm1}$, with $g^w$ an SO(6) torus weight. Every factor with $e<0$ is flipped: $1/(1-W)=-W^{-1}/(1-W^{-1})$, $(1+W)=W(1+W^{-1})$. The multiplicities are collected (`wprod.P`).
 - Two products are equal iff these normal forms agree. Infinite families are generated to mode 70 and compared on $q$-exponents $\le34$.
-- "Residual = 1" is therefore an exact identity of infinite products, not a truncated series check.
+- "Residual = 1" is therefore a match of factor multisets, which is stronger than a truncated series check. But the infinite families are compared only through $q$-exponent 34, so the block formula is *verified*, not proved (correction 2026-11-29, `../review/REVIEW.md` C4). A proof by inspection looks feasible.
 - **Check (0).** $\zeta_mW_k(q^{-m})$ built from the defining products ($Z_8$ of `PROOF_Z.md` §1, $W_k$ of Lemma Z1, $v=+q^{-m/2}$) equals $(-1)^s\times$ the closed form of Lemma 3, for every $s\ge0$, $m\le14$. This independently re-confirms Lemma 7.0 / Lemma 3.
 
 **Candidates.** All are evaluated at $(z,x)=(q^{-k},q^{-k'})$ with the pole factors removed. Output: `results/fpmatch_M14.txt`.
@@ -293,7 +293,7 @@ with Euler characteristic $H_j(\lambda)$ (Prop. 1), at $j=l+1$.
 - Checked: `regge_tails.py` (1) compares the residue-route columns with the $\mathcal S_k$ class tables. **8804/8804 agree.**
 - Fibre $H^0$ is then a genuine SO(8)′ multiplicity $[\lambda]\widehat{\mathcal S}_a\ge0$. So the fibre direction carries no positivity problem: it is the abelian $\mathbb C^*_x$ quotient of a Fock space, the rank-1 template of §3 with coefficients.
 
-**Data.** `../../data/large/sk_tables/S46_full.json.gz`: full-ball $\mathcal S_k$ class tables to $n=46$, written by `../data_run/s_rule.py` / `sk_stream.py`, which read no data. $\widehat{\mathcal S}_1=Z_8$ is never read: for $l_2>0$ it is obtained from Theorem Z, $\widehat{\mathcal S}_1=\sum_{k\ge2}(-1)^kq^{(k-1)l_2}\widehat{\mathcal S}_k$. Sanity check: $H_{l_2+1}$ computed this way equals the head series $G_{l_2}$ from the $\mathcal S_k$, 18 595/18 595.
+**Data.** `../../data/large/sk_tables/S46_full.json.gz`: full-ball $\mathcal S_k$ class tables to $n=46$, written by `../data_run/s_rule.py` / `sk_stream.py`, which read no data. $\widehat{\mathcal S}_1=Z_8$ is never read: for $l_2>0$ it is obtained from Theorem Z, $\widehat{\mathcal S}_1=\sum_{k\ge2}(-1)^kq^{(k-1)l_2}\widehat{\mathcal S}_k$. Sanity check: $H_{l_2+1}$ computed this way equals the head series $G_{l_2}$ from the $\mathcal S_k$, 18 595/18 595. (This check is tautological, since $\widehat{\mathcal S}_1$ is defined via Theorem Z; it is a code sanity check, not evidence. Review 2026-11-29, C10.)
 
 **(RT) Regge tails** (`regge_tails.py` → `results/regge_tails_n46.txt`):
 
