@@ -95,7 +95,7 @@ Pipeline `baseline_SO8_to_SO10.py` (runtime ~55 s, passes):
   - The letter has a finite SO(10) preimage, the D=10 pure-spinor numerator.
   - **Theorem (B5).** A graded SO(8) character lifts if and only if it is SO(9)-covariant at $x=1$ and twisted-covariant at $x=-1$. The string levels satisfy both: at $x=-1$, $(-1)^\nu$ acts as the $e_9$ reflection. So the graded lift exists at all levels.
 
-- [`pole_sum/`](pole_sum/STATUS.md): closed-form trajectory heads (from [`FABLE_ASSESSMENT_NOVEMBER.md`](FABLE_ASSESSMENT_NOVEMBER.md) §3, 2026-11-10). **Restriction half proved at all levels (2026-11-27); positivity verified to $n=70$, unproved.**
+- [`pole_sum/`](pole_sum/STATUS.md): closed-form trajectory heads (from [`FABLE_ASSESSMENT_NOVEMBER.md`](FABLE_ASSESSMENT_NOVEMBER.md) §3, 2026-11-10). **Restriction half proved at all levels (2026-11-27); positivity verified to $n=80$ (2026-11-29), unproved.**
   - Claim: the heads of a Regge induction are an alternating sum over the Regge poles $k\ge2$ of explicit SO(8)$'$ Fock-type characters $\mathcal S_k$, truncated to dominant classes. These are the SO(10) lifts of the residues of S17.
   - **Pre-registered test passed at every $n\le40$ (2026-11-26).** At every spin $N\ge\tfrac12$ the pole sum is non-negative and restricts exactly to $\rho_n$, leaving only SO(9) singlets. So for $n\le40$ it gives a non-negative uplift with no ILP and no choices. The only fitted input is three spinor chiralities ($n\le8$).
   - **Proof progress (2026-11-26, [`pole_sum/PROOF_A_B.md`](pole_sum/PROOF_A_B.md)).**
@@ -137,7 +137,7 @@ Pipeline `baseline_SO8_to_SO10.py` (runtime ~55 s, passes):
     - **Tight series stay positive:** from the residue form (no $\mathcal S_k$), the $N=\tfrac12$ spinor head is exact to $n=160$ and the singlet line to $n=130$. Both have no negatives and equal the $n\le70$ reference.
       - The growth ratio keeps falling (1.42 at $n=40$, 1.274 at $n=150$), consistent with $\ln E\sim c\sqrt n$.
       - The residue margin falls faster than any power of $n$, roughly like $e^{-c\sqrt n}$.
-    - **$r^9_n$ at every weight to $n=60$ from the closed form (Cor. A1):** no negative multiplicities. It equals `r9_to40.json` for $n\le40$ and passes the partition-function check at all 60 levels. The extension to $n=70$ is running.
+    - **$r^9_n$ at every weight to $n=70$ from the closed form (Cor. A1):** no negative multiplicities. It equals `r9_to40.json` for $n\le40$, passes the partition-function check at all 70 levels, and equals all 315 561 GMSZ entries with $41\le n\le70$.
     - **GMSZ data converted** (Zenodo 21628613, CC-BY-4.0), with our own decoder and no code from the download run.
       - Super tables cover $n\le226$ and ordinary tables $n\le201$, held as 1.2 GB of gzip TSV in the git-ignored `data/large/gmsz/`.
       - Level offsets: their super key $L$ is our $n=L+1$; their ordinary key is our $n$.
@@ -146,16 +146,16 @@ Pipeline `baseline_SO8_to_SO10.py` (runtime ~55 s, passes):
         - every irrep against `r9_to40` ($n\le40$);
         - every irrep against our closed form ($41\le n\le60$, 146 256 entries);
         - the top 40 depths at $n=201,226$ against the S15 Regge-limit Fock space.
-    - $(P)$ and the singlet line are re-verified to $n=60$ by a new streaming $\mathcal S_k$ builder (peak memory 1.1 GB at $n=80$). The $n=80$ positivity scan is still running overnight (deadline 2026-11-29 10:00).
-    - The orchestrator re-ran `verify_n0_case.py` (the $n=19$ case), `compare_scan.py`, `compare_tiers.py`, `analyze_S.py` and `verify_r9.py`, and compared the tight series with the reference. All match.
+    - **Positivity scan passes to $n=80$** (pre-registered (P80), new streaming $\mathcal S_k$ builder, 10.2 h, peak memory 1.1 GB). There is no negative class at any $n\le80$ (39 128 classes at $n=80$, min head 1), and the singlet line is $\ge0$. The records for $n\le70$ equal `scan_n70.jsonl` exactly. The singlet line equals the residue-form series at all 80 levels, a cross-check of two independent routes. So **closed-form non-negative uplifts exist for every $n\le80$**.
+    - The orchestrator re-ran `verify_n0_case.py` (the $n=19$ case), `compare_scan.py` (W60 and P80), `compare_tiers.py`, `analyze_S.py` (W60 and P80) and `verify_r9.py`, and compared the tight series and the P80 singlet line with each other. All match.
 
 ## Open / next
 
 No all-orders argument yet. Open threads, in rough priority order (updated 2026-11-28):
 
-1. **Pole sum: positivity (main candidate).** Restriction is proved (2026-11-27), so existence at all orders would now follow from non-negativity of the truncated pole sums at spin $N\ge\tfrac12$, together with the singlet line. Positivity is verified to $n=70$ (`pole_sum/positivity_scan/`). Next: a positivity proof for the two all-pole sums, the $N=\tfrac12$ spinor class and the singlet line. Local sign-reversing involutions are ruled out (`pole_sum/positivity_proof/` §7). The current leads are:
+1. **Pole sum: positivity (main candidate).** Restriction is proved (2026-11-27), so existence at all orders would now follow from non-negativity of the truncated pole sums at spin $N\ge\tfrac12$, together with the singlet line. Positivity is verified to $n=80$ (`pole_sum/positivity_scan/` to 70, `pole_sum/data_run/` to 80). Next: a positivity proof for the two all-pole sums, the $N=\tfrac12$ spinor class and the singlet line. Local sign-reversing involutions are ruled out (`pole_sum/positivity_proof/` §7). The current leads are:
    - the sign rule (S) is false, but the corrected rule (S′), $\epsilon(w)G\ge0$ with $\epsilon=(-1)^j$, holds on all 115 k cases tested (`pole_sum/data_run/`). So the involution/cohomology approach survives. What it must prove is $\Psi_l\ge0$ as a full SO(6) character, with Prop. 5's signs corrected in `PROOF_POS.md`;
-   - look for a Koszul/BGG complex whose Euler characteristic is $\Psi_l$, with cohomology in one degree, cf. the rank-up contour idea of `PROOF_A_B.md` §4.4. The singlet line needs the $l_2\to0$ version of Cor. 4, via the regrouping of `PROOF_Z.md` §7.1. Also open: a derivation of the fitted chiralities. Memory is no longer the limit beyond $n=70$ (the streaming builder peaks at 1.1 GB at $n=80$); time is, about 10–20 h at $n=80$.
+   - look for a Koszul/BGG complex whose Euler characteristic is $\Psi_l$, with cohomology in one degree, cf. the rank-up contour idea of `PROOF_A_B.md` §4.4. The singlet line needs the $l_2\to0$ version of Cor. 4, via the regrouping of `PROOF_Z.md` §7.1. Also open: a derivation of the fitted chiralities. Memory is no longer the limit beyond $n=70$ (the streaming builder peaks at 1.1 GB at $n=80$); time is (10.2 h at $n=80$).
 2. **Half (a) fallback.** Prove $W_d\ge0$ for $d\ge8$ (uplift_structure S19), e.g. by an injectivity argument like the bosonic one in S6(ii).
 3. **$\mathrm{PE}(q\cdot10)$ tower.** A pre-registered test to $n=40$ of wiser's second closed-form candidate ([`IDEAS_FROM_WISER_MASSIVE_MODES.md`](IDEAS_FROM_WISER_MASSIVE_MODES.md) §3.3). Low priority.
 4. **Parked: unimodularity/Farkas route** (proposed 2026-10-11 and superseded by the Regge induction; not recorded until now).

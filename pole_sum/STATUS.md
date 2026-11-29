@@ -81,7 +81,7 @@ All of them build $\mathcal S_k$ from the formula. They read $r^9$ (`../uplift_s
 ## Not done
 
 - ~~All poles beyond $n=20$~~ Done (2026-11-26): passes to $n=40$, see below.
-- ~~Positivity beyond the data, $n>40$~~ Done (2026-11-27): a pre-registered scan passes at every $n\le70$, and restriction is checked against the closed-form $r^9_n$ to $n=60$, with no data read ([`positivity_scan/STATUS.md`](positivity_scan/STATUS.md)). The tightest classes are the $N=\tfrac12$ spinor $(\tfrac12,\tfrac12,\tfrac12,\tfrac12)$ and the singlet line, both sums over every pole. Their cancellation margin shrinks like $n^{-4}$.
+- ~~Positivity beyond the data, $n>40$~~ Done (2026-11-27; extended to $n\le80$ on 2026-11-29 in [`data_run/`](data_run/STATUS.md)): a pre-registered scan passes at every $n\le70$, and restriction is checked against the closed-form $r^9_n$ to $n=60$, with no data read ([`positivity_scan/STATUS.md`](positivity_scan/STATUS.md)). The tightest classes are the $N=\tfrac12$ spinor $(\tfrac12,\tfrac12,\tfrac12,\tfrac12)$ and the singlet line, both sums over every pole. Their cancellation margin shrinks like $n^{-4}$.
 - ~~A direct check of the SO(9) pole expansion against `q_spin_D22.json`~~ Done, and proved (2026-11-26, `PROOF_A_B.md`).
 - ~~The restriction identity~~ Done (2026-11-27): proved, `PROOF_A_B.md` §4.6 with `PROOF_Z.md` §7.
 - Any proof of positivity. First attempt 2026-11-27 ([`positivity_proof/STATUS.md`](positivity_proof/STATUS.md)), not proved.
@@ -95,7 +95,7 @@ All of them build $\mathcal S_k$ from the formula. They read $r^9$ (`../uplift_s
   - Data run 2026-11-28 ([`data_run/STATUS.md`](data_run/STATUS.md)):
     - **(S) is false.** First counterexample: $n=19$, $N=\tfrac12$, $\lambda=(\tfrac72,\tfrac72,\tfrac52,\tfrac12)$, $G=+2$.
     - Prop. 5's sign is $\epsilon(w)=(-1)^j$, not always $-1$. **(S′), $\epsilon G\ge0$ on the BGG image**, has 0 violations: 100 929 cases with $n\le60$ (window) and 14 352 with $n\le30$ (full). It was found post hoc. It is what an involution or cohomology proof must establish.
-    - The tight series are non-negative and exact to $n=160$ (spinor) and $n=130$ (singlet). (P) and the singlet line are re-verified to $n=60$ by an independent streaming builder; $n=80$ is running.
+    - The tight series are non-negative and exact to $n=160$ (spinor) and $n=130$ (singlet). **The pre-registered positivity scan passes to $n=80$** (independent streaming builder; $n\le70$ records equal the committed scan; the singlet line equals the residue-form series at all 80 levels). $r^9_n$ from the closed form is verified to $n=70$, including against GMSZ.
     - Next: correct the sign in `positivity_proof/PROOF_POS.md` Prop. 5, and look for a Koszul/BGG complex whose Euler characteristic is $\Psi_l$.
 - A derivation of the three chiralities, which are fitted at $n\le8$.
 

@@ -1,0 +1,3 @@
+singlet line: 80 levels compared
+0 differences []
+PASS

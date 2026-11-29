@@ -1,0 +1,2 @@
+results/P80_P.jsonl vs /home/chris/Programming/Projects/simpler-massive-modes/pole_sum/positivity_scan/results/scan_n70.jsonl: 70 common levels (n = 1..70), fields ['argmin', 'classes', 'heads', 'kmax', 'min', 'n', 'negatives', 'signed_classes', 'signed_min', 'signed_negatives', 'singlet', 'zero_classes']; 0 differences
+PASS

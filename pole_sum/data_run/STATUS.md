@@ -2,18 +2,18 @@
 
 Side session of the orchestrator. Parent: [`../STATUS.md`](../STATUS.md) (Conjecture C); evidence in [`../positivity_scan/`](../positivity_scan/STATUS.md), proof attempts in [`../positivity_proof/`](../positivity_proof/STATUS.md). Files are written only in this folder, in `../../data/`, and in new files. Nothing is committed from here.
 
-## Summary (end of day, 2026-11-28 ~21:20)
+## Summary (final, 2026-11-29 00:50)
 
 | task | outcome |
 |---|---|
 | (S) sign rule, pre-registered | **FAILS** at $n=19$: $N=\frac12$, $\lambda=(\frac72,\frac72,\frac52,\frac12)$, $G=+2$, recomputed independently. Tier W ran to $n=60$ ($\Delta=16$), Tier F to $n=30$ (full ball). |
 | (S′), post hoc: $\epsilon(w)G\ge0$ on the BGG image, $\epsilon=(-1)^j$ | **0 violations** among 100 929 exact image cases ($n\le60$, window) and 14 352 ($n\le30$, full), for both $2N\ge1$ and $N=0$ |
-| (P80) scan | running, as detached pid 45237 under `p80_watchdog.sh` (deadline 2026-11-29 10:00). Peak RSS 1.1 GB. (P) and the singlet line are re-verified to $n=60$ by the new builder |
+| (P80) scan | **PASS to $n=80$** (10.24 h, peak 1.1 GB). $n\le70$ equals `scan_n70`, and the singlet line equals the residue-form series at all 80 levels |
 | tight series (residue form) | spinor head to $n=160$ and singlet line to $n=130$: **no negatives**, equal to the $n\le70$ reference. The growth ratio falls (1.274 at $n=150$). The residue margin falls faster than any power |
-| $r^9_n$ closed form | all weights to $n=60$, equal to `r9_to40`, to the partition function and to GMSZ at $41\le n\le60$. The extension to $n=70$ is running (`light_queue4.sh`) |
+| $r^9_n$ closed form | **all weights to $n=70$**: equal to `r9_to40` (32 756 irreps), to the partition function (70 levels) and to GMSZ at every irrep for $41\le n\le70$ (315 561 entries) |
 | GMSZ (Zenodo 21628613) | both zips decoded with our own decoder; 1.2 GB of gzip tables (super to $n=226$, ordinary to 201); big zip deleted; **every cross-check passes** |
 
-Data: `data/` holds 17 MB of S_k tables and the tight series json. `data/large/` (git-ignored, 1.2 GB) holds the GMSZ tables and r9 closed form. Everything is catalogued in `data/MANIFEST.md`. Disk free is 14 GB.
+Data: `data/` holds 20 MB of S_k tables (S30_full, S60_d16, S80_d0) and the tight series json. `data/large/` (git-ignored, 1.2 GB) holds the GMSZ tables and r9 closed form. Everything is catalogued in `data/MANIFEST.md`. Disk free is 14 GB.
 
 ## Pre-registrations (written 2026-11-28, before any of the runs below)
 
@@ -156,14 +156,26 @@ The target was lowered from $n_F=46$ to 30 once (S) had failed at $n=19$, so tha
 - Cost: the full-ball build scales like about $n^{5.6}$ (the $\mathcal S_2$ step took 34 s at $n=30$ and 171 s at $n=40$). Tier F to $n=46$ would take roughly 1.2 h; it is deferred until after (P80).
 
 
-### (P80): still running at the end of the day (status 21:15)
+### (P80): PASS — no negative class and singlet line $\ge0$ for every $n\le80$ (finished 00:40, 2026-11-29)
 
-- **Profile and gate** (`logs/prof_60_scan.log`, `logs/P80_gate.log`): at $n=60$, $\Delta=0$, $k\le3$, the peak was 399 MB. The predicted $n=80$ peak was about 1.5 GB against 4.96 GB available, so the gate launched $n=80$ at 14:25.
-- **Memory:** the peak RSS so far is 1.11 GB, far below the 3.2 GB of the old $n=70$ scan. The streaming builder fixes the memory problem.
-- **Time is the limit.** The $\mathcal S_k$ steps take 2 073 s ($k=2$) down to 690 s ($k=22$, depth 136) and fall off more slowly than at $n=60$. At $n=60$ the matching step was about 3.5 times faster, because the depth here is 136 against 96. Extrapolating Tier W's tail gives roughly another 4–7 h for the build ($k$ runs to 158), which exceeds the 10 h timeout of `heavy_queue.sh` (00:25).
-- At 21:10 the run (pid 45237) was therefore **detached from that timeout** and put under `p80_watchdog.sh`, which has a hard deadline of 2026-11-29 10:00 and aborts if MemAvailable drops below 600 MB. When the run ends, the watchdog runs the separate steps `compare_scan.py results/P80_P.jsonl` (→ `results/P80_compare_scan.txt`) and `analyze_S.py results/P80_cases.tsv.gz`.
-- The queued Tier F extension to $n=46$ (`heavy_queue2.sh`) was cancelled so that two heavy jobs never run together.
-- Until the run finishes, (P) and the singlet line stand verified to $n=70$ by the committed scan and **re-verified to $n=60$** by this session's independent builder: Tier W, `W60_P.jsonl` = `scan_n70.jsonl`.
+`s_rule.py --nmax 80 --delta 0 --twoNmin 0` took 36 863 s (10.24 h) with a peak RSS of **1 109 MB**. The old scan peaked at 3.2 GB at $n=70$, so the memory target is met with a wide margin. Records are in `results/P80_P.jsonl`, in the format of `../positivity_scan/scan.py`, whose `level`/`singlet` are reused unmodified. The $\mathcal S_k$ class tables are in `data/sk_tables/S80_d0.json.gz` (2.8 MB).
+- **RESULT (P): PASS.** At every $n\le80$ every chirality-merged class with $2N\ge1$, $l_2\le N$ has $E_n\ge0$, the signed-$l_5$ sum has no negatives either, and the singlet line is $\ge0$.
+- At $n=71..80$ the minimum class value is 1 at every level, and no class cancels to 0.
+
+| $n$ | classes | min | argmin $(2N;c_0..c_3)$ | singlet line |
+|---|---|---|---|---|
+| 71 | 24 334 | 1 | (13,13,13,11,11) | 570 747 953 |
+| 72 | 25 712 | 1 | (15,13,13,13,9) | 768 397 030 |
+| 74 | 28 659 | 1 | (15,15,13,11,11) | 1 388 587 126 |
+| 76 | 31 871 | 1 | (15,15,15,13,9) | 2 498 865 683 |
+| 78 | 35 355 | 1 | (15,15,13,13,11) | 4 478 571 193 |
+| 80 | 39 128 | 1 | (13,13,13,13,13) | 7 994 762 189 |
+
+- Separate verification:
+  - `compare_scan.py` (`results/P80_compare_scan.txt`): the records at $n\le70$ equal `scan_n70.jsonl` field by field, with **0 differences**.
+  - `compare_p80_tight.py` (`results/P80_vs_tight_singlet.txt`): the singlet line at all 80 levels equals the residue-form singlet series (`data/tight_series_n160.json`), with **0 differences**. That is an independent cross-check of the two routes, the $\mathcal S_k$ pole sum against the residue form, at $71\le n\le80$, where no earlier data existed.
+- The same build gives (S) on its $\Delta=0$ region (`results/P80_analyze.txt`): 90 positive cases (56 with $j=2$, 34 outside the image) and **0 (S′) violations**.
+- Cost: the gate's memory prediction (×3.7 from $n=60$, 1.5 GB) was close to the actual 1.1 GB. The time prediction was badly off: the $\mathcal S_k$ steps at depth near $2n$ fall off slowly in $k$. At 21:10 the run was detached from the 10 h timeout of `heavy_queue.sh` and put under `p80_watchdog.sh` (deadline 10:00, memory guard). The old timeout would have killed it at 36 000 s, 14 minutes before the end. Going to $n=90$ with this builder would probably take more than a day (an extrapolation, not measured).
 
 ### Tight series: non-negative through $n=100$ (spinor and singlet line), exact
 
@@ -264,4 +276,10 @@ So GMSZ's tables agree exactly with our light-cone $r^9_n$ wherever we can compa
 `r9_closed.py 60` uses Corollary A1 via `ckrk_crt.build` and `restriction_check.r9_mult` (imported unmodified, no baseline file read). It wrote `data/large/r9/r9_closed_n60.json.gz` (1.0 MB, Dynkin labels; 12 427 irreps at $n=60$, total multiplicity $80\,875\,892\,310\,510$). That took 4 466 s with a peak RSS of 525 MB, and it gives no negative multiplicities.
 - Separate verification (`verify_r9.py`, `results/r9_closed_n60_verify.txt`): the table equals `r9_to40.json` at all 32 756 irreps of $n\le40$, and $\sum\mathrm{mult}\cdot\dim=[q^n]\prod((1+q^m)/(1-q^m))^8/16$ at all 60 levels. **PASS.**
 - It also agrees with GMSZ at every irrep for $41\le n\le60$ (above). The light-cone $r^9$ to $n=60$ is now confirmed by an independent computation.
+
+#### Extension to $n=70$ (added 00:35, 2026-11-29)
+
+`light_queue4.sh` ran `r9_closed.py 70` and wrote `data/large/r9/r9_closed_n70.json.gz` (2.1 MB; 21 124 irreps at $n=70$, total multiplicity $4\,980\,422\,974\,888\,493$). The run took 12 230 s with a peak RSS of 979 MB and gave no negative multiplicities. Separate steps:
+- `verify_r9.py` (`results/r9_closed_n70_verify.txt`): equal to `r9_to40` at all 32 756 irreps, and the partition-function dimension holds at all 70 levels. **PASS.**
+- `gmsz/check_big_closed.py … 41 70` (`results/gmsz_big_vs_closed70.txt`): all 315 561 GMSZ entries at $41\le n\le70$ equal the closed form, and no irrep is missing. **PASS.**
 

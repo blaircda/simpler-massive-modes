@@ -158,12 +158,26 @@ Created 2026-11-28 by the `pole_sum/data_run/` session. Every dataset of the pro
 - **Size:** 15.0 MB (15687303 bytes)
 - **sha256:** `02b550939f2d49342ee7b348d766db2fcaa16ab5204fb4cb8bbfb4e7d9cfb877`
 
+### `data/sk_tables/S80_d0.json.gz`
+- **Contents:** S_k class tables (chirality classes, exact integers) of the (S)/(P) builds; S60_d16 = Tier W (n <= 60, window 16), S30_full = Tier F (full ball, n <= 30); written by s_rule.py to data/large/sk_tables/ and moved here (< 20 MB)
+- **Format:** gzip JSON (s_rule.py cache format)
+- **Produced by:** pole_sum/data_run/s_rule.py + sk_stream.py (commit: uncommitted (`pole_sum/data_run/`)), 2026-11-28
+- **Size:** 2.7 MB (2784050 bytes)
+- **sha256:** `9a1b7db1109af6d492ed47daf41b0802f95c276e779ea06f65a1faa2816fb52a`
+
 ### `pole_sum/data_run/results/F30_cases.tsv.gz`
 - **Contents:** every exact case with l2 > N of the (S) build: n, 2N, c0..c3 (doubled), G, in-window flag
 - **Format:** gzip TSV
 - **Produced by:** pole_sum/data_run/s_rule.py (commit: uncommitted (`pole_sum/data_run/`)), 2026-11-28
 - **Size:** 185.9 KB (190318 bytes)
 - **sha256:** `1c6d12811606b4fdaa257335b224be888b906db73f636478318b4297ead2f57b`
+
+### `pole_sum/data_run/results/P80_cases.tsv.gz`
+- **Contents:** every exact case with l2 > N of the (S) build: n, 2N, c0..c3 (doubled), G, in-window flag
+- **Format:** gzip TSV
+- **Produced by:** pole_sum/data_run/s_rule.py (commit: uncommitted (`pole_sum/data_run/`)), 2026-11-28
+- **Size:** 1.3 MB (1329005 bytes)
+- **sha256:** `5af6eb4fd28ac8345be570d19dec35888ae3c509147c38f4d3247078998ec093`
 
 ### `pole_sum/data_run/results/W60_cases.tsv.gz`
 - **Contents:** every exact case with l2 > N of the (S) build: n, 2N, c0..c3 (doubled), G, in-window flag
@@ -180,6 +194,14 @@ Created 2026-11-28 by the `pole_sum/data_run/` session. Every dataset of the pro
 - **Produced by:** pole_sum/data_run/r9_closed.py (commit: uncommitted (`pole_sum/data_run/`)), 2026-11-28
 - **Size:** 992.2 KB (1016018 bytes)
 - **sha256:** `cbe200010fa529acb3b8e8285032e927a18a7d3df916ba88d09c9b605f2b259e`
+- **Notes:** verified by verify_r9.py against r9_to40.json (n <= 40) and the partition function (all n)
+
+### `data/large/r9/r9_closed_n70.json.gz`
+- **Contents:** r^9_n at every SO(9) irrep from the closed form (Corollary A1, ckrk_crt), Dynkin labels
+- **Format:** gzip JSON {nmax, r9_dynkin: {n: {'a,b,c,d': mult}}}
+- **Produced by:** pole_sum/data_run/r9_closed.py (commit: uncommitted (`pole_sum/data_run/`)), 2026-11-28
+- **Size:** 2.0 MB (2126448 bytes)
+- **sha256:** `b319c9663d709177fea5c613c47c2acae5bbd401b7ca9651c49e8780e58d0493`
 - **Notes:** verified by verify_r9.py against r9_to40.json (n <= 40) and the partition function (all n)
 
 ## GMSZ (Zenodo 21628613, CC-BY-4.0) — raw and converted (data/large/gmsz/)

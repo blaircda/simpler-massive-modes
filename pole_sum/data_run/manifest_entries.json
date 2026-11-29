@@ -201,7 +201,27 @@
  },
  {
   "section": "New small datasets (this session, in data/)",
+  "path": "data/sk_tables/S80_d0.json.gz",
+  "contents": "S_k class tables (chirality classes, exact integers) of the (S)/(P) builds; S60_d16 = Tier W (n <= 60, window 16), S30_full = Tier F (full ball, n <= 30); written by s_rule.py to data/large/sk_tables/ and moved here (< 20 MB)",
+  "format": "gzip JSON (s_rule.py cache format)",
+  "producer": "pole_sum/data_run/s_rule.py + sk_stream.py",
+  "commit": "uncommitted (`pole_sum/data_run/`)",
+  "date": "2026-11-28",
+  "notes": null
+ },
+ {
+  "section": "New small datasets (this session, in data/)",
   "path": "pole_sum/data_run/results/F30_cases.tsv.gz",
+  "contents": "every exact case with l2 > N of the (S) build: n, 2N, c0..c3 (doubled), G, in-window flag",
+  "format": "gzip TSV",
+  "producer": "pole_sum/data_run/s_rule.py",
+  "commit": "uncommitted (`pole_sum/data_run/`)",
+  "date": "2026-11-28",
+  "notes": null
+ },
+ {
+  "section": "New small datasets (this session, in data/)",
+  "path": "pole_sum/data_run/results/P80_cases.tsv.gz",
   "contents": "every exact case with l2 > N of the (S) build: n, 2N, c0..c3 (doubled), G, in-window flag",
   "format": "gzip TSV",
   "producer": "pole_sum/data_run/s_rule.py",
@@ -222,6 +242,16 @@
  {
   "section": "New large datasets (this session, data/large/, git-ignored)",
   "path": "data/large/r9/r9_closed_n60.json.gz",
+  "contents": "r^9_n at every SO(9) irrep from the closed form (Corollary A1, ckrk_crt), Dynkin labels",
+  "format": "gzip JSON {nmax, r9_dynkin: {n: {'a,b,c,d': mult}}}",
+  "producer": "pole_sum/data_run/r9_closed.py",
+  "commit": "uncommitted (`pole_sum/data_run/`)",
+  "date": "2026-11-28",
+  "notes": "verified by verify_r9.py against r9_to40.json (n <= 40) and the partition function (all n)"
+ },
+ {
+  "section": "New large datasets (this session, data/large/, git-ignored)",
+  "path": "data/large/r9/r9_closed_n70.json.gz",
   "contents": "r^9_n at every SO(9) irrep from the closed form (Corollary A1, ckrk_crt), Dynkin labels",
   "format": "gzip JSON {nmax, r9_dynkin: {n: {'a,b,c,d': mult}}}",
   "producer": "pole_sum/data_run/r9_closed.py",

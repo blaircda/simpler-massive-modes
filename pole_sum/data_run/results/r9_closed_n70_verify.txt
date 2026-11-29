@@ -1,0 +1,3 @@
+closed form vs r9_to40: 40 common levels, 32756 irreps, 0 differences
+dimension check, n = 1..70: 70 equal, 0 differ []; negative multiplicities: 0
+PASS
