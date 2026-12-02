@@ -132,7 +132,7 @@ These give $a_2=\beta-h$, then $a_2=0$, then $\beta=0$; so $(h,\beta,a_2)=0$.
 ## 5. What this means
 
 - **Excluded.** Any Regge differential that is homogeneous in a charge $h\,n_h+\beta N_B+a_2N_2$ (any integers, any sector offsets), with terms the $K_8$-projected class multiplicities. Together with regge_diff this covers every linear charge built from $\mathrm{SO}(8)'$-invariant fermion and boson numbers plus the flow charge $N_2$.
-  - Not covered: a charge on the BGG generators (an $X$-twist); separate charges for $x$, $x^{-1}$, $6$ bosons or for $v4$ vs $v^{-1}\bar4$ high fermions; filtered or Dirac-type differentials (MINI_REVIEW §2, items 1–2).
+  - Not covered: ~~a charge on the BGG generators (an $X$-twist)~~ (covered after all: the four decisive states have Kostant degree 0; `../review_torus_aabn/MINI_REVIEW.md` §1); separate charges for $x$, $x^{-1}$, $6$ bosons or for $v4$ vs $v^{-1}\bar4$ high fermions; filtered or Dirac-type differentials (MINI_REVIEW §2, items 1–2).
 - **Why the torus route fails here.** The obstruction is §1.2.
   - A torus charge that sees the flow ($a_2\ne0$) is not $\mathfrak n$-homogeneous. Its $\mathrm{SO}(8)'$-projected pieces then shift by $2a_2$ between Levi components of one $\mathrm{SO}(8)'$ state (A+ vs A−).
   - A charge that is $\mathfrak n$-homogeneous is $\mathrm{SO}(8)'$-invariant, and those died in regge_diff.

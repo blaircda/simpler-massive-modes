@@ -55,7 +55,7 @@ Primary classes, with $j$ and the SO(10) Bott degree $d_0$ of $(j-1;\lambda)+\rh
 Secondary diagnostics, which do not enter the pass/kill decision:
 1. **Per-class gradings** ($b$ may depend on $(\lambda,j)$). This covers spectral-flow-type offsets such as $(k-1)\alpha l_2$ or $(k-1)\alpha j$. If a class has no surviving grading of its own, every family dies on it.
 2. **Singular weights / t-refined Theorem Z.** $R(\lambda,l_2)$ for $\lambda\in\{(1,1,1,\pm1),(2,0,0,0),(3,1,1,\pm1)\}$ must be exact in every $Q$-piece.
-3. **Ungraded sanity** ($t=1$): every primary class passes at $d_0$. This reproduces the Bott rule from independently built tables.
+3. **Ungraded sanity** ($t=1$): every primary class passes at $d_0$. This reproduces the Bott rule from independently built tables (on 109 conditions over 10 primary and 5 singular classes, not the 58 230 pairs of `complex/regge_complex.py`; mini-review 2026-11-29).
 
 ## Results (2026-11-29): KILL
 
@@ -73,7 +73,7 @@ Full write-up: [`NOTE.md`](NOTE.md).
   - Hole: 14, 14, 15, 11, 18, 20, 10, 12, 20, 20.
   - The deaths are numerical shortfalls, e.g. A+ at $p=17$: $(7,13,5)$, $H^0=-1$.
 - **Secondary 2 ($t$-refined Theorem Z):** false for every singular class tested ($p^*=10$–14).
-- **Secondary 3 (ungraded):** passes everywhere. This reproduces the Bott rule from independent tables.
+- **Secondary 3 (ungraded):** passes everywhere. This reproduces the Bott rule from independent tables, on the 109 conditions tested.
 - **Deviation from the pre-registration:** class G± (degree 3) has no content up to doubled grade 36, so the degree-3 test is vacuous. Any degree-3 class needs $l_4>j+2$, and G is already the smallest. The kill does not use G.
 
 **Beyond the pre-registration** (each labelled in NOTE):

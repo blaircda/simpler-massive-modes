@@ -89,7 +89,7 @@ For each class, ratio $=E/\max_k|t_k|$, with $t_k$ the pole terms. A ratio of 1 
 - **The tightest class with $2N\ge1$ is the same at every $n\ge18$: $N=\tfrac12$, $\lambda_8=(\tfrac12,\tfrac12,\tfrac12,\tfrac12)$.** This is the deep-Regge corner, where every pole $k=2,\dots,2n-1$ contributes, at grade $2n-k$. At $n=50$ the 49-term alternating sum is $E=10\,204\,148$, against terms up to $6.2\times10^{10}$.
 - The singlet line ($N=0$) is the other tight spot. Its ratio is about 7 times smaller, with the same trend.
 - The ratio decays like a **power law, about $n^{-4}$, not exponentially.** The per-level factor rises steadily: 0.921 at $n=51$, 0.934 at $n=60$, 0.938 at $n=70$. That is roughly what $(1-1/n)^4$ predicts. The log-log slope between $n=60$ and $70$ is $-4.2$.
-- Meanwhile $E$ itself grows by about $1.37\times$ per level ($2.64\times10^8$ at $n=60$, $5.94\times10^9$ at $n=70$, still $\approx1.36\times$ per level). So the cancellation is a structured, subleading one, not a drift toward a sign change.
+- Meanwhile $E$ itself grows by about $1.37\times$ per level ($2.64\times10^8$ at $n=60$, $5.94\times10^9$ at $n=70$, still $\approx1.36\times$ per level). (Note 2026-12-02: the ratio keeps falling, to 1.274 at $n=150$ (`../data_run/results/tight_n160_analyze.txt`), consistent with $e^{c\sqrt n}$ growth, not exponential; and the $n^{-4}$ above is a local slope at $n\le70$, not a stable exponent. See `../SUMMARY.md` §3.) So the cancellation is a structured, subleading one, not a drift toward a sign change.
 
 | $n$ | ratio at $N=\tfrac12$ spinor | $E$ there | singlet-line ratio |
 |---|---|---|---|

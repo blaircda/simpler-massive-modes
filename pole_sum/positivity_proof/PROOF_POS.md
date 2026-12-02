@@ -147,7 +147,7 @@ A sign-reversing involution for Corollary 4, matching states of $V_m$ and $V_{m\
 
 **Outcome.** No involution was found.
 - What was ruled out: every involution that keeps one of the two removed boson modes fixed (§7.3), and every involution that is local in the block index $(m,k)$ (§7.4).
-- What was found: $\Psi_l$, the whole alternating sum taken as an SO(6) character, is an SO(6) character that is non-negative (numerically, at every weight tested). Its components off the heads are, by parabolic BGG, $(-1)^j$ times the untruncated pole sum outside the truncation (§7.1–7.2). So equivariance gives no obstruction. But a proof by involution must also prove a second sign statement (S′), which is new and is not implied by head positivity.
+- What was found: $\Psi_l$, the whole alternating sum taken as an SO(6) character, is an SO(6) character that is non-negative (numerically, at every weight tested). Its components off the heads are, by parabolic BGG, $(-1)^j$ times the untruncated pole sum outside the truncation (§7.1–7.2). So equivariance gives no obstruction. But a proof by involution must also prove a second sign statement (S′). ~~It is new and is not implied by head positivity.~~ (Correction 2026-11-29: by Corollary D, §7.2, (S′) is $A_n\ge0$ at dominant wall weights, so head positivity implies it.)
 - Correction 2026-11-29: the first version of this section took $\epsilon(w)=-1$ and stated the sign rule as (S), $G_N\le0$ on $l_3>N$. (S) is false (§7.2). The sign is $\epsilon(w)=(-1)^j$ (§7.1), and the statement an involution needs is (S′).
 
 Notation: $V_m^{\rm full}=\pi_{2l}\sum_{k\le m/2}q^{k-1}(1-q^{s+1})|b(m,k)|$, the SO(6) character before $[\chi_\nu]$, and
