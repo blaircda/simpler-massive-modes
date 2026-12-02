@@ -133,6 +133,8 @@ So $|a_{m,k}|\le C'$ uniformly. These exponents match the numerics.
 
 *Regrouping.* For $\mathrm{Re}\,l>0$ the double series converges absolutely, since $\sum_m m|q|^{m\,\mathrm{Re}\,l}<\infty$. So it may be summed over $k$ first at fixed $m$, and Lemma Z3 gives $D(l,\nu)=0$, for every SO(6) weight $\nu$. The identity holds for $q$ in a punctured disc, hence as formal series. Every class with $l_2\ge\tfrac12$ is a dominant $(l,\nu)$ with $l>0$. $\square$
 
+**Remark (2026-12-02, verified, not part of the proof chain).** Theorem Z refines by the torus charge $Q^*=n_h-N_2$, where $n_h$ counts the high $8_s$ fermions and $N_2$ is the occupation of the $v\cdot\bar4$ family $G_k$ of Lemma Z1 (definitions in `torus_z1/NOTE.md` §1). With sector offsets $b_k=4(k-1)$, the $Q^*$-graded version of $H_{l_2}=0$ holds on 59/59 singular conditions to doubled grade 30, and the control $b_k=-4(k-1)$ fails all 59 (`torus_z1/qstar_check.py`). $Q^*$ is the unique charge of 145 tested whose adjacent-sector GKM congruences hold (36/36 pairs, $\delta=4$; `torus_z1/gkm_check.py`). Proof sketch: Lemma Z1 refines with fugacity $\tau_2^{N_2}$ and no extra monomial; reflecting a factor of $G_k$ cancels a factor of $H_{k'}$ iff $\tau_2=\tau_h^{-1}$; with no new $x$-poles the contour argument of §4–6 carries over, and the class statement follows by linearity of the $K_8$ projection. It does not bear on positivity: $Q^*$ fails one-degree concentration (85/109 conditions).
+
 ## 7. The singlet line (proved 2026-11-27)
 
 At $l=0$ the terms $a_{m,k}$ are bounded but do not decay. The region $k\approx m/2$ contributes $O(1)$ for every $m$, so the double series converges only conditionally.
@@ -337,6 +339,6 @@ Two negative controls must fail, and do.
 `abel_step_check.py` (`results/abel_step_check.txt`) checks §7.0–7.1 at $|q|=0.21$ and a torus point:
 - the closed form of Lemma 7.0 against the products;
 - the bound of Corollary 7.0;
-- $b_{k,s}	olpha_s$;
+- $b_{k,s}\to\alpha_s$;
 - the region decomposition;
-- convergence of the partial sums $\sum_{k\le K}c_k$ to $\sum_{s\ge0}(s+1)lpha_s=q/(1-q)$.
+- convergence of the partial sums $\sum_{k\le K}c_k$ to $\sum_{s\ge0}(s+1)\alpha_s=q/(1-q)$.
