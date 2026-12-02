@@ -1,0 +1,16 @@
+== D1: light-cone boost weights (alpha=beta=0), split
+  level 2: match (2 SO(9) irreps)
+  level 3: match (4 SO(9) irreps)
+KILL at level n=4 (q-degree 3): 1 SO(9) irreps differ
+  excess (candidate - R9 > 0): 1 irreps, dim 16
+  deficit (R9 - candidate > 0): 0 irreps, dim 0
+  dim Res(candidate) = 415, dim R9_n = 399
+  smallest differing irreps: [1, 1, 1, 1][16]:+1
+== D2: finite superparticle (x1, th1 only), split
+  level 3: match (4 SO(9) irreps)
+  level 4: match (7 SO(9) irreps)
+KILL at level n=5 (q-degree 4): 1 SO(9) irreps differ
+  excess (candidate - R9 > 0): 0 irreps, dim 0
+  deficit (R9 - candidate > 0): 1 irreps, dim 128
+  dim Res(candidate) = 1837, dim R9_n = 1965
+  smallest differing irreps: [3, 1, 1, 1][128]:-1

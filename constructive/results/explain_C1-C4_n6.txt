@@ -1,0 +1,18 @@
+C1, level n=6: candidate - unique uplift, by class
+  (N=0.5; lambda=(0.5, 0.5, 0.5, 0.5))  dim 16  depth 5.5:  -1
+  (N=1.0; lambda=(1.0, 1.0, 1.0, 1.0))  dim 126  depth 5.0:  -1
+  (N=1.5; lambda=(0.5, 0.5, 0.5, 0.5))  dim 144  depth 4.5:  -1
+C2, level n=6: candidate - unique uplift, by class
+  (N=0.5; lambda=(0.5, 0.5, 0.5, 0.5))  dim 16  depth 5.5:  -1
+  (N=1.0; lambda=(1.0, 1.0, 1.0, 1.0))  dim 126  depth 5.0:  -1
+  (N=1.5; lambda=(0.5, 0.5, 0.5, 0.5))  dim 144  depth 4.5:  -1
+  (N=2.0; lambda=(1.0, 0.0, 0.0, 0.0))  dim 320  depth 4.0:  -1
+C3, level n=6: candidate - unique uplift, by class
+  (N=0.5; lambda=(0.5, 0.5, 0.5, 0.5))  dim 16  depth 5.5:  -1
+  (N=1.0; lambda=(1.0, 1.0, 1.0, 1.0))  dim 126  depth 5.0:  -1
+  (N=1.5; lambda=(0.5, 0.5, 0.5, 0.5))  dim 144  depth 4.5:  -1
+C4, level n=6: candidate - unique uplift, by class
+  (N=0.5; lambda=(0.5, 0.5, 0.5, 0.5))  dim 16  depth 5.5:  -1
+  (N=1.0; lambda=(1.0, 1.0, 1.0, 1.0))  dim 126  depth 5.0:  -1
+  (N=1.5; lambda=(0.5, 0.5, 0.5, 0.5))  dim 144  depth 4.5:  -1
+  (N=2.0; lambda=(1.0, 0.0, 0.0, 0.0))  dim 320  depth 4.0:  -1

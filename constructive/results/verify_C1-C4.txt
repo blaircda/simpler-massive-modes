@@ -1,0 +1,48 @@
+candidate C1_d9.json: SO(10) negatives 0; comparing levels 1..10
+  level 1: match (1 SO(9) irreps)
+  level 2: match (2 SO(9) irreps)
+  level 3: match (4 SO(9) irreps)
+  level 4: match (7 SO(9) irreps)
+  level 5: match (11 SO(9) irreps)
+KILL at level n=6 (q-degree 5): 3 SO(9) irreps differ
+  excess (candidate - R9 > 0): 0 irreps, dim 0
+  deficit (R9 - candidate > 0): 4 irreps, dim 286
+  dim Res(candidate) = 8363, dim R9_n = 8649
+  smallest differing irreps: [1, 1, 1, 1][16]:-2, [2, 2, 2, 2][126]:-1, [3, 1, 1, 1][128]:-1
+
+candidate C2_d9.json: SO(10) negatives 0; comparing levels 1..10
+  level 1: match (1 SO(9) irreps)
+  level 2: match (2 SO(9) irreps)
+  level 3: match (4 SO(9) irreps)
+  level 4: match (7 SO(9) irreps)
+  level 5: match (11 SO(9) irreps)
+KILL at level n=6 (q-degree 5): 7 SO(9) irreps differ
+  excess (candidate - R9 > 0): 0 irreps, dim 0
+  deficit (R9 - candidate > 0): 8 irreps, dim 606
+  dim Res(candidate) = 8043, dim R9_n = 8649
+  smallest differing irreps: [2, 0, 0, 0][9]:-1, [1, 1, 1, 1][16]:-2, [2, 2, 0, 0][36]:-1, [4, 0, 0, 0][44]:-1, [2, 2, 2, 2][126]:-1, [3, 1, 1, 1][128]:-1, [4, 2, 0, 0][231]:-1
+
+candidate C3_d9.json: SO(10) negatives 0; comparing levels 1..10
+  level 1: match (1 SO(9) irreps)
+  level 2: match (2 SO(9) irreps)
+  level 3: match (4 SO(9) irreps)
+  level 4: match (7 SO(9) irreps)
+  level 5: match (11 SO(9) irreps)
+KILL at level n=6 (q-degree 5): 3 SO(9) irreps differ
+  excess (candidate - R9 > 0): 0 irreps, dim 0
+  deficit (R9 - candidate > 0): 4 irreps, dim 286
+  dim Res(candidate) = 8363, dim R9_n = 8649
+  smallest differing irreps: [1, 1, 1, 1][16]:-2, [2, 2, 2, 2][126]:-1, [3, 1, 1, 1][128]:-1
+
+candidate C4_d9.json: SO(10) negatives 0; comparing levels 1..10
+  level 1: match (1 SO(9) irreps)
+  level 2: match (2 SO(9) irreps)
+  level 3: match (4 SO(9) irreps)
+  level 4: match (7 SO(9) irreps)
+  level 5: match (11 SO(9) irreps)
+KILL at level n=6 (q-degree 5): 7 SO(9) irreps differ
+  excess (candidate - R9 > 0): 0 irreps, dim 0
+  deficit (R9 - candidate > 0): 8 irreps, dim 606
+  dim Res(candidate) = 8043, dim R9_n = 8649
+  smallest differing irreps: [2, 0, 0, 0][9]:-1, [1, 1, 1, 1][16]:-2, [2, 2, 0, 0][36]:-1, [4, 0, 0, 0][44]:-1, [2, 2, 2, 2][126]:-1, [3, 1, 1, 1][128]:-1, [4, 2, 0, 0][231]:-1
+

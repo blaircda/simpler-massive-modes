@@ -1,0 +1,12 @@
+D5 table: 202555 dominant weights [5s]
+(A) Hilb(B) decomposed to degree 30: negatives 0; irreps at top degree 771 [312s]
+(A) Res_SO(9) Hilb(B) == PE[9 sum q^m]/(1-q) irrep by irrep for degrees 0..30: PASS [318s]
+   degree 0: SO(10) [((0, 0, 0, 0, 0), 1)]
+   degree 1: SO(10) [((2, 0, 0, 0, 0), 1)]
+   degree 2: SO(10) [((4, 0, 0, 0, 0), 1), ((2, 0, 0, 0, 0), 1)]
+   degree 3: SO(10) [((6, 0, 0, 0, 0), 1), ((4, 0, 0, 0, 0), 1), ((2, 2, 0, 0, 0), 1), ((2, 0, 0, 0, 0), 1)]
+   degree 4: SO(10) [((8, 0, 0, 0, 0), 1), ((6, 0, 0, 0, 0), 1), ((4, 2, 0, 0, 0), 1), ((4, 0, 0, 0, 0), 2), ((2, 2, 0, 0, 0), 1), ((2, 0, 0, 0, 0), 1), ((0, 0, 0, 0, 0), 1)]
+(B1) Borel-Weil(vacuum) == PE[10q](1-q^2) irrep by irrep, degrees 0..30: PASS
+(B2) split arc bundle == Hilb(B) irrep by irrep, degrees 0..30: differs from degree 4 [436s]
+   split model >= Hilb(B) at every irrep and degree (overcount only): True
+   first difference at degree 4: (bundle - Hilb) = [((2, 2, 0, 0, 0), 1)]

@@ -1,0 +1,38 @@
+LC0, level n=3: candidate - unique uplift, by class
+LC0, level n=4: candidate - unique uplift, by class
+  (N=0.5; lambda=(0.5, 0.5, 0.5, 0.5))  dim 16  depth 3.5:  +1
+LC0, level n=5: candidate - unique uplift, by class
+  (N=0.5; lambda=(0.5, 0.5, 0.5, 0.5))  dim 16  depth 4.5:  +2
+  (N=1.0; lambda=(1.0, 0.0, 0.0, 0.0))  dim 45  depth 4.0:  +1
+LC0, level n=6: candidate - unique uplift, by class
+  (N=0.0; lambda=(0.0, 0.0, 0.0, 0.0))  dim 1  depth 6.0:  +1
+  (N=0.5; lambda=(0.5, 0.5, 0.5, 0.5))  dim 16  depth 5.5:  +2
+  (N=1.0; lambda=(0.0, 0.0, 0.0, 0.0))  dim 10  depth 5.0:  +1
+  (N=1.0; lambda=(1.0, 0.0, 0.0, 0.0))  dim 45  depth 5.0:  +1
+  (N=1.0; lambda=(1.0, 1.0, 0.0, 0.0))  dim 120  depth 5.0:  +1
+  (N=1.5; lambda=(0.5, 0.5, 0.5, 0.5))  dim 144  depth 4.5:  +1
+LC0, level n=7: candidate - unique uplift, by class
+  (N=0.0; lambda=(0.0, 0.0, 0.0, 0.0))  dim 1  depth 7.0:  +2
+  (N=0.5; lambda=(0.5, 0.5, 0.5, 0.5))  dim 16  depth 6.5:  +4
+  (N=1.0; lambda=(0.0, 0.0, 0.0, 0.0))  dim 10  depth 6.0:  +1
+  (N=1.0; lambda=(1.0, 0.0, 0.0, 0.0))  dim 45  depth 6.0:  +2
+  (N=1.0; lambda=(1.0, 1.0, 0.0, 0.0))  dim 120  depth 6.0:  +2
+  (N=1.0; lambda=(1.0, 1.0, 1.0, 1.0))  dim 126  depth 6.0:  +1
+  (N=1.5; lambda=(0.5, 0.5, 0.5, 0.5))  dim 144  depth 5.5:  +2
+  (N=1.5; lambda=(1.5, 0.5, 0.5, 0.5))  dim 560  depth 5.5:  +1
+  (N=2.0; lambda=(1.0, 0.0, 0.0, 0.0))  dim 320  depth 5.0:  +1
+LC0, level n=8: candidate - unique uplift, by class
+  (N=0.0; lambda=(0.0, 0.0, 0.0, 0.0))  dim 1  depth 8.0:  +2
+  (N=0.5; lambda=(0.5, 0.5, 0.5, 0.5))  dim 16  depth 7.5:  +7
+  (N=1.0; lambda=(0.0, 0.0, 0.0, 0.0))  dim 10  depth 7.0:  +3
+  (N=1.0; lambda=(1.0, 0.0, 0.0, 0.0))  dim 45  depth 7.0:  +3
+  (N=1.0; lambda=(1.0, 1.0, 0.0, 0.0))  dim 120  depth 7.0:  +3
+  (N=1.0; lambda=(1.0, 1.0, 1.0, 0.0))  dim 210  depth 7.0:  +2
+  (N=1.0; lambda=(1.0, 1.0, 1.0, 1.0))  dim 126  depth 7.0:  +1
+  (N=1.5; lambda=(0.5, 0.5, 0.5, 0.5))  dim 144  depth 6.5:  +3
+  (N=1.5; lambda=(1.5, 0.5, 0.5, 0.5))  dim 560  depth 6.5:  +3
+  (N=2.0; lambda=(0.0, 0.0, 0.0, 0.0))  dim 54  depth 6.0:  +1
+  (N=2.0; lambda=(1.0, 0.0, 0.0, 0.0))  dim 320  depth 6.0:  +1
+  (N=2.0; lambda=(1.0, 1.0, 0.0, 0.0))  dim 945  depth 6.0:  +1
+  (N=2.0; lambda=(2.0, 0.0, 0.0, 0.0))  dim 770  depth 6.0:  +1
+  (N=2.5; lambda=(0.5, 0.5, 0.5, 0.5))  dim 720  depth 5.5:  +1

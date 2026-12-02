@@ -1,0 +1,3 @@
+Mini-review of constructive/ (2026-12-02): sound. All kills reproduce exactly, the n=6 deficit 286 = 16+126+144 checks out independently, and there is no circular seeding. The additive no-go holds for all real charges.
+New (unregistered probe, `bott_chi.py`): the Bott-signed Euler characteristic of the split arc bundle equals the arc space through degree 14, so non-split "delayed starts" are just Bott cancellation and can be screened on Levi characters alone.
+Next: at most one χ-screen session (θ in the 16, x in y⊥, κ), kill at 9≤n≤12 because n≤8 has been seen; if nothing survives, pause. Details: `MINI_REVIEW.md`.

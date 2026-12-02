@@ -1,0 +1,24 @@
+n=1: classes 1, min diff 0, below in 0 classes, excess dim 0
+n=2: classes 1, min diff 0, below in 0 classes, excess dim 0
+n=3: classes 2, min diff 0, below in 0 classes, excess dim 0
+n=4: classes 3, min diff 0, below in 0 classes, excess dim 16
+n=5: classes 6, min diff 0, below in 0 classes, excess dim 77
+n=6: classes 11, min diff 0, below in 0 classes, excess dim 352
+n=7: classes 18, min diff 0, below in 0 classes, excess dim 1700
+n=8: classes 29, min diff 0, below in 0 classes, excess dim 6106
+n=9: classes 39, min diff -1, below in 3 classes, excess dim 22370; e.g. (N=3.0; (0.0, 0.0, 0.0, 0.0)) -1
+n=10: classes 53, min diff -2, below in 7 classes, excess dim 76176; e.g. (N=1.5; (1.5, 1.5, 1.5, 1.5)) -1
+n=11: classes 68, min diff -3, below in 12 classes, excess dim 241721; e.g. (N=1.5; (1.5, 1.5, 1.5, 1.5)) -2
+n=12: classes 87, min diff -7, below in 19 classes, excess dim 741128; e.g. (N=2.0; (2.0, 2.0, 1.0, 1.0)) -1
+n=13: classes 110, min diff -11, below in 29 classes, excess dim 2188754; e.g. (N=2.0; (2.0, 2.0, 1.0, 1.0)) -2
+n=14: classes 135, min diff -16, below in 43 classes, excess dim 6191529; e.g. (N=2.0; (2.0, 2.0, 1.0, 1.0)) -4
+n=15: classes 164, min diff -35, below in 57 classes, excess dim 17049055; e.g. (N=2.0; (2.0, 2.0, 1.0, 1.0)) -4
+n=16: classes 196, min diff -53, below in 75 classes, excess dim 45579164; e.g. (N=2.0; (2.0, 2.0, 2.0, 2.0)) -9
+n=17: classes 233, min diff -114, below in 96 classes, excess dim 118479272; e.g. (N=2.0; (2.0, 2.0, 2.0, 2.0)) -20
+n=18: classes 277, min diff -134, below in 120 classes, excess dim 300984430; e.g. (N=2.0; (2.0, 2.0, 2.0, 2.0)) -1
+n=19: classes 322, min diff -285, below in 148 classes, excess dim 747674834; e.g. (N=2.0; (2.0, 2.0, 2.0, 2.0)) -11
+n=20: classes 376, min diff -513, below in 182 classes, excess dim 1817728365; e.g. (N=2.5; (2.5, 2.5, 1.5, 1.5)) -87
+n=21: classes 435, min diff -819, below in 219 classes, excess dim 4337346150; e.g. (N=2.5; (2.5, 2.5, 1.5, 1.5)) -162
+n=22: classes 497, min diff -1419, below in 263 classes, excess dim 10162812988; e.g. (N=2.0; (2.0, 2.0, 2.0, 2.0)) -64
+n=23: classes 569, min diff -2333, below in 307 classes, excess dim 23408468433; e.g. (N=2.5; (2.5, 2.5, 1.5, 1.5)) -507
+n=24: classes 648, min diff -4456, below in 356 classes, excess dim 53075152096; e.g. (N=2.5; (2.5, 2.5, 1.5, 1.5)) -593
