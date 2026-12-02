@@ -1,0 +1,6 @@
+h=0: surviving t~ powers [2, 6] (expect 2, 6); S-osc 8s, ground 8v-8c: False; S-osc 8c, ground 8v-8s: True
+h=1: surviving t~ powers [2, 6] (expect 2, 6); S-osc 8s, ground 8v-8c: True; S-osc 8c, ground 8v-8s: True
+h=2: surviving t~ powers [2, 6] (expect 2, 6); S-osc 8s, ground 8v-8c: True; S-osc 8c, ground 8v-8s: True
+h=3: surviving t~ powers [2, 6] (expect 2, 6); S-osc 8s, ground 8v-8c: True; S-osc 8c, ground 8v-8s: True
+h=4: surviving t~ powers [2, 6] (expect 2, 6); S-osc 8s, ground 8v-8c: True; S-osc 8c, ground 8v-8s: True
+h=5: surviving t~ powers [2, 6] (expect 2, 6); S-osc 8s, ground 8v-8c: True; S-osc 8c, ground 8v-8s: True

@@ -1,0 +1,19 @@
+== (a) tau-refined Lemma Z1: -T_k/Z_8 = W_k closed form ==
+  k = 1..7, 3 random points x random charge fugacities each: max |ratio - 1| = 6.64e-15 -> PASS
+  (k = 1: W_1 = det_6(1 - x^-1 g) exactly)
+
+== (b) test (ii): GKM residue congruences  W_k(x_m) / W_{m+1-k}(x_m) = -tau^delta ? ==
+  control, tau = 1 (Lemma Z3):
+    W_k(q^-2k) = -W_(k+1)(q^-2k) at tau = 1: PASS
+  145 primitive charge vectors (h, beta, a2) in [-3,3]^3 up to sign
+   (h, beta, a2) = (0, 0, 1): adjacent pairs k=1..6: first failure k=1,2: not a monomial (e.g. ratio -0.3586-0.02368j)
+   (h, beta, a2) = (0, 1, 0): adjacent pairs k=1..6: first failure k=1,2: not a monomial (e.g. ratio -0.9577+0.1438j)
+   (h, beta, a2) = (0, 1, 1): adjacent pairs k=1..6: first failure k=1,2: not a monomial (e.g. ratio -0.3678+0.02494j)
+   (h, beta, a2) = (1, 0, -1): adjacent pairs k=1..6: all congruent
+   (h, beta, a2) = (1, 0, 0): adjacent pairs k=1..6: first failure k=1,2: not a monomial (e.g. ratio -1.433-0.1402j)
+   (h, beta, a2) = (1, 0, 1): adjacent pairs k=1..6: first failure k=1,2: not a monomial (e.g. ratio -0.5105-0.08419j)
+   (h, beta, a2) = (1, 1, 0): adjacent pairs k=1..6: first failure k=1,2: not a monomial (e.g. ratio -1.296+0.08787j)
+   (h, beta, a2) = (1, 2, 1): adjacent pairs k=1..6: first failure k=1,2: not a monomial (e.g. ratio -0.4496+0.09831j)
+  charge vectors passing every adjacent congruence k = 1..6: [(1, 0, -1)]
+   (1, 0, -1): all pairs m <= 12: 36/36 congruent
+     adjacent delta_k (W_k/W_(k+1) = -tau^delta_k), k = 1..6: [4, 4, 4, 4, 4, 4] -> residue cancellation needs b_(k+1) - b_k = delta_k

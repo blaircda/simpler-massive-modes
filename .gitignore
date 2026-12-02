@@ -44,3 +44,5 @@ Thumbs.db
 
 # regenerable t-graded S_k tables (rebuild with sk_t.py)
 pole_sum/regge_diff/results/*.json.gz
+# Levi tables (regenerate: bin/sage-run levi_t.py 30)
+pole_sum/torus_z1/results/*.pkl

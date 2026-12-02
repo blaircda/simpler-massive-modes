@@ -1,0 +1,6 @@
+sk_t reference built [27s]; sectors [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23]
+levi_t totals built for 6398 classes [363s]; sectors [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23]
+(1) t=1 class tables vs sk_t: 23 sectors, 5482 nonzero (k, class, D2) entries, 0 mismatching (k, class) series -> PASS
+(2) Theorem Z on levi_t totals: 193 classes, D2 <= 24: 0 failures -> PASS
+(3) E_1 terms on target classes: negative entries 0; refined sums = reduced totals: True -> PASS
+done [380s]

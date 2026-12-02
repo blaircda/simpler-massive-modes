@@ -1,0 +1,41 @@
+Objects (dims):
+  O1: 1[1], 0[0], 0[0], 0[0], 0[0], 0[0]
+  O2: 1[1], 0[0], 0[0], 0[0], 0[0], 0[0]
+  O3: 1[1], 22[3], 275[8], 2530[19], 18975[35], 122430[62]
+  O4: 1[1], -42[3], 851[8], -11102[19], 105119[35], -773122[62]
+  O5: -10[1], -240[5], -2912[11], -25152[18], -174034[27], -1026256[39]
+  V1: 0, 1, 10, 70, 399, 1965
+  V2: 0, 1, 9, 60, 329, 1566
+
+1400 combinations tested.
+agree at h=2 and h=3: 0
+agree at every testable h: 0
+combinations agreeing at ANY level h >= 1: 0
+
+largest agreement sets (top 12):
+  1 agree [0] of tested [0, 1, 2, 3, 4]: ('O1', 'V1', 'id', '+', 1, '1')
+  1 agree [0] of tested [0, 1, 2, 3, 4]: ('O1', 'V1', 'id', '+', 1, '(1-q)')
+  1 agree [0] of tested [0, 1, 2, 3, 4]: ('O1', 'V1', 'id', '+', 1, '(1-q)^-1')
+  1 agree [0] of tested [0, 1, 2, 3, 4]: ('O1', 'V1', 'tau', '+', 1, '1')
+  1 agree [0] of tested [0, 1, 2, 3, 4]: ('O1', 'V1', 'tau', '+', 1, '(1-q)')
+  1 agree [0] of tested [0, 1, 2, 3, 4]: ('O1', 'V1', 'tau', '+', 1, '(1-q)^-1')
+  1 agree [0] of tested [0, 1, 2, 3, 4]: ('O1', 'V2', 'id', '+', 1, '1')
+  1 agree [0] of tested [0, 1, 2, 3, 4]: ('O1', 'V2', 'id', '+', 1, '(1-q)')
+  1 agree [0] of tested [0, 1, 2, 3, 4]: ('O1', 'V2', 'id', '+', 1, '(1-q)^-1')
+  1 agree [0] of tested [0, 1, 2, 3, 4]: ('O1', 'V2', 'tau', '+', 1, '1')
+  1 agree [0] of tested [0, 1, 2, 3, 4]: ('O1', 'V2', 'tau', '+', 1, '(1-q)')
+  1 agree [0] of tested [0, 1, 2, 3, 4]: ('O1', 'V2', 'tau', '+', 1, '(1-q)^-1')
+
+VERDICT: KILL
+
+Diagnostic ratio K = O(q) / (G(q)/q), id chirality, first terms (not a criterion):
+  O1: q^0: dim 1, 1 classes | q^1: dim -10, 1 classes | q^2: dim 30, 3 classes | q^3: dim 1, 5 classes | q^4: dim -85, 10 classes
+      K_1 = -D5(1,0,0,0,0)
+  O2: q^0: dim 1, 1 classes | q^1: dim -10, 1 classes | q^2: dim 30, 3 classes | q^3: dim 1, 5 classes | q^4: dim -85, 10 classes
+      K_1 = -D5(1,0,0,0,0)
+  O3: q^0: dim 1, 1 classes | q^1: dim 12, 3 classes | q^2: dim 85, 11 classes | q^3: dim 441, 24 classes | q^4: dim 1862, 47 classes
+      K_1 = D5(0,0,0,1,0) + D5(0,0,0,0,1) - 2*D5(1,0,0,0,0)
+  O4: q^0: dim 1, 1 classes | q^1: dim -52, 3 classes | q^2: dim 1301, 10 classes | q^3: dim -20871, 22 classes | q^4: dim 241542, 45 classes
+      K_1 = -D5(0,0,0,1,0) - D5(0,0,0,0,1) - 2*D5(1,0,0,0,0)
+  O5: q^0: dim -10, 1 classes | q^1: dim -140, 2 classes | q^2: dim -812, 10 classes | q^3: dim -3242, 17 classes | q^4: dim -9264, 27 classes
+      K_1 = -2*D5(1,0,0,0,0) - D5(0,0,1,0,0)

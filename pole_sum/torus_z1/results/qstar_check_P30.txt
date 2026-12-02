@@ -1,0 +1,15 @@
+(1) refined Theorem Z, Q* = n_h - N2, b_k = 4(k-1): 59 singular conditions, failures: none
+    control b_k = -4(k-1): 59 failures
+(2) concentration with b_k = 4(k-1): 85 of 109 primary conditions fail; first five:
+    (9, 'A-', (np.int64(3), ('at d0', 0, -1), {1: 1}))
+    (10, 'B', (np.int64(4), ('at d0', 0, -1), {1: 1}))
+    (11, 'A-', (np.int64(3), ('at d0', 0, -1), {1: 2, 2: 1}))
+    (11, 'D-', (np.int64(3), ('at d0', 0, -1), {1: 1}))
+    (11, 'E-', (np.int64(3), ('at d0', 1, -1), {0: 1, 1: 2, 2: 3, 3: 1}))
+(3) class-dependent offsets (any b, |D_k| <= R), Q*: A+: p*=13; A-: p*=11; B: p*=12; C: p*=10; D+: p*=13; D-: p*=15; E+: p*=15; E-: p*=11; F+: p*=19; F-: p*=19
+(4) regge_diff's own deaths in isolation (A+- p=7, E+- p=9; universal offsets):
+    (1, 0, -1): A+- p<=7 lifted; E+- p<=9 lifted; A+-(p<=7)+C(p<=8)+E+-(p<=9) lifted; A+-,C p<=9 dead
+    (0, 0, 1): A+- p<=7 lifted; E+- p<=9 lifted; A+-(p<=7)+C(p<=8)+E+-(p<=9) dead; A+-,C p<=9 dead
+    (1, 0, 1): A+- p<=7 lifted; E+- p<=9 lifted; A+-(p<=7)+C(p<=8)+E+-(p<=9) dead; A+-,C p<=9 dead
+    (0, 1, 1): A+- p<=7 lifted; E+- p<=9 lifted; A+-(p<=7)+C(p<=8)+E+-(p<=9) lifted; A+-,C p<=9 dead
+    (1, 2, 1): A+- p<=7 lifted; E+- p<=9 lifted; A+-(p<=7)+C(p<=8)+E+-(p<=9) lifted; A+-,C p<=9 dead
