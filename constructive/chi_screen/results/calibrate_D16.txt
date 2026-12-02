@@ -1,0 +1,5 @@
+(a) chi(split arc bundle) == Hilb C[J_inf Q10], degrees 0..16: PASS
+(b) chi(10-content + (Y.Y)_k relations) == Hilb, degrees 0..16: PASS
+(c) chi(arc + theta in 16 + arc kappa) == chi(arc + theta in 8s(+1/2)), degrees 0..12: FAIL at degrees [5, 6, 7, 8, 9, 10]
+(d) wrote chi of the six linear split-Fock rules to degree 12 (OUTDIR/six_*.json)
+BWB chi(split arc bundle) == Hilb C[J_inf Q10], degrees 0..14: PASS

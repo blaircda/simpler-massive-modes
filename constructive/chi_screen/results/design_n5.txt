@@ -1,0 +1,60 @@
+X=T TH=S    kappa=none twist=none : n=4: Res != R9: 1 SO(9) irreps differ, excess dim 16, deficit dim 0; smallest: [1, 1, 1, 1][16]:+1
+X=T TH=S    kappa=none twist=C1   : n=5: SO(10) negatives 1 (dim 45): [2, 2, 0, 0, 0][45]:-1 | Res != R9: 3 SO(9) irreps differ, excess dim 16, deficit dim 45; smallest: [2, 0, 0, 0][9]:-1, [
+X=T TH=S    kappa=c    twist=none : n=4: Res != R9: 1 SO(9) irreps differ, excess dim 16, deficit dim 0; smallest: [1, 1, 1, 1][16]:+1
+X=T TH=S    kappa=c    twist=C1   : n=5: SO(10) negatives 1 (dim 45): [2, 2, 0, 0, 0][45]:-1 | Res != R9: 2 SO(9) irreps differ, excess dim 0, deficit dim 45; smallest: [2, 0, 0, 0][9]:-1, [2
+X=T TH=S    kappa=s    twist=none : n=4: Res != R9: 1 SO(9) irreps differ, excess dim 16, deficit dim 0; smallest: [1, 1, 1, 1][16]:+1
+X=T TH=S    kappa=s    twist=C1   : n=5: SO(10) negatives 1 (dim 45): [2, 2, 0, 0, 0][45]:-1 | Res != R9: 3 SO(9) irreps differ, excess dim 16, deficit dim 45; smallest: [2, 0, 0, 0][9]:-1, [
+X=T TH=16   kappa=none twist=none : n=4: Res != R9: 1 SO(9) irreps differ, excess dim 32, deficit dim 0; smallest: [1, 1, 1, 1][16]:+2
+X=T TH=16   kappa=none twist=C1   : n=4: Res != R9: 1 SO(9) irreps differ, excess dim 16, deficit dim 0; smallest: [1, 1, 1, 1][16]:+1
+X=T TH=16   kappa=c    twist=none : n=4: Res != R9: 1 SO(9) irreps differ, excess dim 32, deficit dim 0; smallest: [1, 1, 1, 1][16]:+2
+X=T TH=16   kappa=c    twist=C1   : n=4: Res != R9: 1 SO(9) irreps differ, excess dim 16, deficit dim 0; smallest: [1, 1, 1, 1][16]:+1
+X=T TH=16   kappa=s    twist=none : n=4: Res != R9: 1 SO(9) irreps differ, excess dim 32, deficit dim 0; smallest: [1, 1, 1, 1][16]:+2
+X=T TH=16   kappa=s    twist=C1   : n=4: Res != R9: 1 SO(9) irreps differ, excess dim 16, deficit dim 0; smallest: [1, 1, 1, 1][16]:+1
+X=T TH=16A  kappa=none twist=none : n=4: Res != R9: 1 SO(9) irreps differ, excess dim 16, deficit dim 0; smallest: [1, 1, 1, 1][16]:+1
+X=T TH=16A  kappa=none twist=C1   : n=5: SO(10) negatives 1 (dim 45): [2, 2, 0, 0, 0][45]:-1 | Res != R9: 3 SO(9) irreps differ, excess dim 16, deficit dim 45; smallest: [2, 0, 0, 0][9]:-1, [
+X=T TH=16A  kappa=c    twist=none : n=4: Res != R9: 1 SO(9) irreps differ, excess dim 16, deficit dim 0; smallest: [1, 1, 1, 1][16]:+1
+X=T TH=16A  kappa=c    twist=C1   : n=5: SO(10) negatives 1 (dim 45): [2, 2, 0, 0, 0][45]:-1 | Res != R9: 2 SO(9) irreps differ, excess dim 0, deficit dim 45; smallest: [2, 0, 0, 0][9]:-1, [2
+X=T TH=16A  kappa=s    twist=none : n=4: Res != R9: 1 SO(9) irreps differ, excess dim 16, deficit dim 0; smallest: [1, 1, 1, 1][16]:+1
+X=T TH=16A  kappa=s    twist=C1   : n=5: SO(10) negatives 1 (dim 45): [2, 2, 0, 0, 0][45]:-1 | Res != R9: 3 SO(9) irreps differ, excess dim 16, deficit dim 45; smallest: [2, 0, 0, 0][9]:-1, [
+X=T TH=Q    kappa=none twist=none : ok n<=5
+X=T TH=Q    kappa=none twist=C1   : n=5: SO(10) negatives 1 (dim 45): [2, 2, 0, 0, 0][45]:-1 | Res != R9: 2 SO(9) irreps differ, excess dim 0, deficit dim 45; smallest: [2, 0, 0, 0][9]:-1, [2
+X=T TH=Q    kappa=c    twist=none : ok n<=5
+X=T TH=Q    kappa=c    twist=C1   : n=5: SO(10) negatives 1 (dim 45): [2, 2, 0, 0, 0][45]:-1 | Res != R9: 2 SO(9) irreps differ, excess dim 0, deficit dim 45; smallest: [2, 0, 0, 0][9]:-1, [2
+X=T TH=Q    kappa=s    twist=none : n=5: SO(10) negatives 1 (dim 16): [1, 1, 1, 1, 1][16]:-1 | Res != R9: 2 SO(9) irreps differ, excess dim 1, deficit dim 16; smallest: [0, 0, 0, 0][1]:+1, [1
+X=T TH=Q    kappa=s    twist=C1   : n=5: SO(10) negatives 2 (dim 61): [1, 1, 1, 1, 1][16]:-1, [2, 2, 0, 0, 0][45]:-1 | Res != R9: 4 SO(9) irreps differ, excess dim 1, deficit dim 61; smallest
+X=T TH=16Q  kappa=none twist=none : n=2: Res != R9: 1 SO(9) irreps differ, excess dim 16, deficit dim 0; smallest: [1, 1, 1, 1][16]:+1
+X=T TH=16Q  kappa=none twist=C1   : n=2: Res != R9: 1 SO(9) irreps differ, excess dim 16, deficit dim 0; smallest: [1, 1, 1, 1][16]:+1
+X=T TH=16Q  kappa=c    twist=none : n=2: Res != R9: 1 SO(9) irreps differ, excess dim 16, deficit dim 0; smallest: [1, 1, 1, 1][16]:+1
+X=T TH=16Q  kappa=c    twist=C1   : n=2: Res != R9: 1 SO(9) irreps differ, excess dim 16, deficit dim 0; smallest: [1, 1, 1, 1][16]:+1
+X=T TH=16Q  kappa=s    twist=none : n=2: Res != R9: 1 SO(9) irreps differ, excess dim 16, deficit dim 0; smallest: [1, 1, 1, 1][16]:+1
+X=T TH=16Q  kappa=s    twist=C1   : n=2: Res != R9: 1 SO(9) irreps differ, excess dim 16, deficit dim 0; smallest: [1, 1, 1, 1][16]:+1
+X=P TH=S    kappa=none twist=none : n=3: Res != R9: 2 SO(9) irreps differ, excess dim 10, deficit dim 0; smallest: [0, 0, 0, 0][1]:+1, [2, 0, 0, 0][9]:+1
+X=P TH=S    kappa=none twist=C1   : n=3: Res != R9: 2 SO(9) irreps differ, excess dim 10, deficit dim 0; smallest: [0, 0, 0, 0][1]:+1, [2, 0, 0, 0][9]:+1
+X=P TH=S    kappa=c    twist=none : n=3: Res != R9: 2 SO(9) irreps differ, excess dim 10, deficit dim 0; smallest: [0, 0, 0, 0][1]:+1, [2, 0, 0, 0][9]:+1
+X=P TH=S    kappa=c    twist=C1   : n=3: Res != R9: 2 SO(9) irreps differ, excess dim 10, deficit dim 0; smallest: [0, 0, 0, 0][1]:+1, [2, 0, 0, 0][9]:+1
+X=P TH=S    kappa=s    twist=none : n=3: Res != R9: 2 SO(9) irreps differ, excess dim 10, deficit dim 0; smallest: [0, 0, 0, 0][1]:+1, [2, 0, 0, 0][9]:+1
+X=P TH=S    kappa=s    twist=C1   : n=3: Res != R9: 2 SO(9) irreps differ, excess dim 10, deficit dim 0; smallest: [0, 0, 0, 0][1]:+1, [2, 0, 0, 0][9]:+1
+X=P TH=16   kappa=none twist=none : n=3: Res != R9: 2 SO(9) irreps differ, excess dim 10, deficit dim 0; smallest: [0, 0, 0, 0][1]:+1, [2, 0, 0, 0][9]:+1
+X=P TH=16   kappa=none twist=C1   : n=3: Res != R9: 2 SO(9) irreps differ, excess dim 10, deficit dim 0; smallest: [0, 0, 0, 0][1]:+1, [2, 0, 0, 0][9]:+1
+X=P TH=16   kappa=c    twist=none : n=3: Res != R9: 2 SO(9) irreps differ, excess dim 10, deficit dim 0; smallest: [0, 0, 0, 0][1]:+1, [2, 0, 0, 0][9]:+1
+X=P TH=16   kappa=c    twist=C1   : n=3: Res != R9: 2 SO(9) irreps differ, excess dim 10, deficit dim 0; smallest: [0, 0, 0, 0][1]:+1, [2, 0, 0, 0][9]:+1
+X=P TH=16   kappa=s    twist=none : n=3: Res != R9: 2 SO(9) irreps differ, excess dim 10, deficit dim 0; smallest: [0, 0, 0, 0][1]:+1, [2, 0, 0, 0][9]:+1
+X=P TH=16   kappa=s    twist=C1   : n=3: Res != R9: 2 SO(9) irreps differ, excess dim 10, deficit dim 0; smallest: [0, 0, 0, 0][1]:+1, [2, 0, 0, 0][9]:+1
+X=P TH=16A  kappa=none twist=none : n=3: Res != R9: 2 SO(9) irreps differ, excess dim 10, deficit dim 0; smallest: [0, 0, 0, 0][1]:+1, [2, 0, 0, 0][9]:+1
+X=P TH=16A  kappa=none twist=C1   : n=3: Res != R9: 2 SO(9) irreps differ, excess dim 10, deficit dim 0; smallest: [0, 0, 0, 0][1]:+1, [2, 0, 0, 0][9]:+1
+X=P TH=16A  kappa=c    twist=none : n=3: Res != R9: 2 SO(9) irreps differ, excess dim 10, deficit dim 0; smallest: [0, 0, 0, 0][1]:+1, [2, 0, 0, 0][9]:+1
+X=P TH=16A  kappa=c    twist=C1   : n=3: Res != R9: 2 SO(9) irreps differ, excess dim 10, deficit dim 0; smallest: [0, 0, 0, 0][1]:+1, [2, 0, 0, 0][9]:+1
+X=P TH=16A  kappa=s    twist=none : n=3: Res != R9: 2 SO(9) irreps differ, excess dim 10, deficit dim 0; smallest: [0, 0, 0, 0][1]:+1, [2, 0, 0, 0][9]:+1
+X=P TH=16A  kappa=s    twist=C1   : n=3: Res != R9: 2 SO(9) irreps differ, excess dim 10, deficit dim 0; smallest: [0, 0, 0, 0][1]:+1, [2, 0, 0, 0][9]:+1
+X=P TH=Q    kappa=none twist=none : n=3: Res != R9: 2 SO(9) irreps differ, excess dim 10, deficit dim 0; smallest: [0, 0, 0, 0][1]:+1, [2, 0, 0, 0][9]:+1
+X=P TH=Q    kappa=none twist=C1   : n=3: Res != R9: 2 SO(9) irreps differ, excess dim 10, deficit dim 0; smallest: [0, 0, 0, 0][1]:+1, [2, 0, 0, 0][9]:+1
+X=P TH=Q    kappa=c    twist=none : n=3: Res != R9: 2 SO(9) irreps differ, excess dim 10, deficit dim 0; smallest: [0, 0, 0, 0][1]:+1, [2, 0, 0, 0][9]:+1
+X=P TH=Q    kappa=c    twist=C1   : n=3: Res != R9: 2 SO(9) irreps differ, excess dim 10, deficit dim 0; smallest: [0, 0, 0, 0][1]:+1, [2, 0, 0, 0][9]:+1
+X=P TH=Q    kappa=s    twist=none : n=3: Res != R9: 2 SO(9) irreps differ, excess dim 10, deficit dim 0; smallest: [0, 0, 0, 0][1]:+1, [2, 0, 0, 0][9]:+1
+X=P TH=Q    kappa=s    twist=C1   : n=3: Res != R9: 2 SO(9) irreps differ, excess dim 10, deficit dim 0; smallest: [0, 0, 0, 0][1]:+1, [2, 0, 0, 0][9]:+1
+X=P TH=16Q  kappa=none twist=none : n=2: Res != R9: 1 SO(9) irreps differ, excess dim 16, deficit dim 0; smallest: [1, 1, 1, 1][16]:+1
+X=P TH=16Q  kappa=none twist=C1   : n=2: Res != R9: 1 SO(9) irreps differ, excess dim 16, deficit dim 0; smallest: [1, 1, 1, 1][16]:+1
+X=P TH=16Q  kappa=c    twist=none : n=2: Res != R9: 1 SO(9) irreps differ, excess dim 16, deficit dim 0; smallest: [1, 1, 1, 1][16]:+1
+X=P TH=16Q  kappa=c    twist=C1   : n=2: Res != R9: 1 SO(9) irreps differ, excess dim 16, deficit dim 0; smallest: [1, 1, 1, 1][16]:+1
+X=P TH=16Q  kappa=s    twist=none : n=2: Res != R9: 1 SO(9) irreps differ, excess dim 16, deficit dim 0; smallest: [1, 1, 1, 1][16]:+1
+X=P TH=16Q  kappa=s    twist=C1   : n=2: Res != R9: 1 SO(9) irreps differ, excess dim 16, deficit dim 0; smallest: [1, 1, 1, 1][16]:+1

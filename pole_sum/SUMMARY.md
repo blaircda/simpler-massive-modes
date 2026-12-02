@@ -2,7 +2,7 @@
 
 A self-contained summary of what the pole-sum line has proved, verified and ruled out. No new computation was done for it. Every claim points to a proof section or to a script and its result file in this directory (paths relative to `pole_sum/`). Tags: **proved** (written proof, with an executed check), **verified** (exact computation over a stated range), **argument** (reasoning, not computed), **refuted** (explicit counterexample).
 
-**One-line state.** The restriction half of Conjecture C is proved at every level. Positivity is verified to $n=80$ and unproved. Every proof route that had a cheap falsifier has been killed. The SO(10)-structure proof search is paused.
+**One-line state.** The restriction half of Conjecture C is proved at every level. Positivity is verified to $n=80$ and unproved. Every proof route that had a cheap falsifier has been killed. The SO(10)-structure proof search is paused. So existence of the III.B uplift is **established for $n\le80$** (restriction proved, $A_n\ge0$ verified) and **open beyond**; the crux is positivity at the edge classes $(0;0)$ and $(\tfrac12;\tfrac12^4)$. The constructive alternative (`../constructive/`, 2026-12-02: manifestly positive SO(10) modules over the null cone) is paused too: the bosonic arc space works, but every fermionic completion died, the best (χ-screen V5) at $n=8$ at those same edge classes.
 
 ## 1. Setup
 

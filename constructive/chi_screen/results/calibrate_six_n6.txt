@@ -1,0 +1,60 @@
+chi file six_a0_b0.json ([0.0, 0.0]): levels 1..6
+  n= 1 [diag] match, chi>=0
+  n= 2 [diag] match, chi>=0
+  n= 3 [diag] match, chi>=0
+  n= 4 [diag] Res != R9: 1 SO(9) irreps differ, excess dim 16, deficit dim 0; smallest: [1, 1, 1, 1][16]:+1
+  n= 5 [diag] Res != R9: 1 SO(9) irreps differ, excess dim 32, deficit dim 0; smallest: [1, 1, 1, 1][16]:+2
+  n= 6 [diag] Res != R9: 6 SO(9) irreps differ, excess dim 307, deficit dim 0; smallest: [0, 0, 0, 0][1]:+2, [2, 0, 0, 0][9]:+1, [1, 1, 1, 1][16]:+3, [2, 2, 0, 0][36]:+1, [2, 2, 2, 0][84]:+1, [3, 1, 1, 1][128]:+1
+  first deviation in seen window n<=8: 4
+  VERDICT: incomplete (computed only to n=6)
+chi file six_a0_b1.json ([0.0, 1.0]): levels 1..6
+  n= 1 [diag] match, chi>=0
+  n= 2 [diag] match, chi>=0
+  n= 3 [diag] match, chi>=0
+  n= 4 [diag] match, chi>=0
+  n= 5 [diag] Res != R9: 1 SO(9) irreps differ, excess dim 16, deficit dim 0; smallest: [1, 1, 1, 1][16]:+1
+  n= 6 [diag] Res != R9: 2 SO(9) irreps differ, excess dim 1, deficit dim 126; smallest: [0, 0, 0, 0][1]:+1, [2, 2, 2, 2][126]:-1
+  first deviation in seen window n<=8: 5
+  VERDICT: incomplete (computed only to n=6)
+chi file six_a1_b0.json ([1.0, 0.0]): levels 1..6
+  n= 1 [diag] match, chi>=0
+  n= 2 [diag] match, chi>=0
+  n= 3 [diag] match, chi>=0
+  n= 4 [diag] Res != R9: 1 SO(9) irreps differ, excess dim 16, deficit dim 0; smallest: [1, 1, 1, 1][16]:+1
+  n= 5 [diag] Res != R9: 1 SO(9) irreps differ, excess dim 32, deficit dim 0; smallest: [1, 1, 1, 1][16]:+2
+  n= 6 [diag] Res != R9: 6 SO(9) irreps differ, excess dim 290, deficit dim 0; smallest: [0, 0, 0, 0][1]:+1, [2, 0, 0, 0][9]:+1, [1, 1, 1, 1][16]:+2, [2, 2, 0, 0][36]:+1, [2, 2, 2, 0][84]:+1, [3, 1, 1, 1][128]:+1
+  first deviation in seen window n<=8: 4
+  VERDICT: incomplete (computed only to n=6)
+chi file six_a1_b1.json ([1.0, 1.0]): levels 1..6
+  n= 1 [diag] match, chi>=0
+  n= 2 [diag] match, chi>=0
+  n= 3 [diag] match, chi>=0
+  n= 4 [diag] match, chi>=0
+  n= 5 [diag] Res != R9: 1 SO(9) irreps differ, excess dim 16, deficit dim 0; smallest: [1, 1, 1, 1][16]:+1
+  n= 6 [diag] Res != R9: 2 SO(9) irreps differ, excess dim 0, deficit dim 142; smallest: [1, 1, 1, 1][16]:-1, [2, 2, 2, 2][126]:-1
+  first deviation in seen window n<=8: 5
+  VERDICT: incomplete (computed only to n=6)
+chi file six_a2_b1.json ([2.0, 1.0]): levels 1..6
+  n= 1 [diag] match, chi>=0
+  n= 2 [diag] match, chi>=0
+  n= 3 [diag] match, chi>=0
+  n= 4 [diag] match, chi>=0
+  n= 5 [diag] SO(10) negatives 1 (dim 45): [2, 2, 0, 0, 0][45]:-1 | Res != R9: 3 SO(9) irreps differ, excess dim 16, deficit dim 45; smallest: [2, 0, 0, 0][9]:-1, [1, 1, 1, 1][16]:+1, [2, 2, 0, 0][36]:-1
+  n= 6 [diag] Res != R9: 2 SO(9) irreps differ, excess dim 0, deficit dim 142; smallest: [1, 1, 1, 1][16]:-1, [2, 2, 2, 2][126]:-1
+  first deviation in seen window n<=8: 5
+  VERDICT: incomplete (computed only to n=6); KILL at n=5
+chi file six_a2_b2.json ([2.0, 2.0]): levels 1..6
+  n= 1 [diag] match, chi>=0
+  n= 2 [diag] match, chi>=0
+  n= 3 [diag] match, chi>=0
+  n= 4 [diag] match, chi>=0
+  n= 5 [diag] SO(10) negatives 1 (dim 45): [2, 2, 0, 0, 0][45]:-1 | Res != R9: 3 SO(9) irreps differ, excess dim 0, deficit dim 173; smallest: [2, 0, 0, 0][9]:-1, [2, 2, 0, 0][36]:-1, [3, 1, 1, 1][128]:-1
+  n= 6 [diag] Res != R9: 2 SO(9) irreps differ, excess dim 0, deficit dim 142; smallest: [1, 1, 1, 1][16]:-1, [2, 2, 2, 2][126]:-1
+  first deviation in seen window n<=8: 5
+  VERDICT: incomplete (computed only to n=6); KILL at n=5
+alpha=0.0 beta=0.0: n1:ok n2:ok n3:ok n4:x1 n5:x1 n6:x6
+alpha=1.0 beta=1.0: n1:ok n2:ok n3:ok n4:ok n5:x1 n6:x2
+alpha=2.0 beta=1.0: n1:ok n2:ok n3:ok n4:ok n5:x3(neg1) n6:x2
+alpha=0.0 beta=1.0: n1:ok n2:ok n3:ok n4:ok n5:x1 n6:x2
+alpha=1.0 beta=0.0: n1:ok n2:ok n3:ok n4:x1 n5:x1 n6:x6
+alpha=2.0 beta=2.0: n1:ok n2:ok n3:ok n4:ok n5:x3(neg1) n6:x2

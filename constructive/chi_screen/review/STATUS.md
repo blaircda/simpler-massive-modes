@@ -1,0 +1,3 @@
+- Mini-review 2026-12-02 (`MINI_REVIEW.md`): sound. Every output reproduces exactly. V5's n=8 χ (singlet −1) is confirmed by an independent localization probe (`loc_check.py`) with a negative control. No circular seeding, no dead code.
+- Overstatement: 7 of the 8 variants were already dead in the n≤5 design scan, so V5 was the only genuine test. V5's χ<0 recurs at n=10. Its edge-class failure at n=8 is generic for a Weyl-alternating sum and spreads off the edge from n=9 (`edge_diff.py`).
+- Recommendation: pause the constructive route and the whole proof search (restriction proved for all n; existence verified to n=80; positivity at (0;0) and (½;½⁴) open).
