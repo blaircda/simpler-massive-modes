@@ -95,6 +95,7 @@ Termwise and paired positivity in $m$ or $s$ (`residue_check.py` (3)). Leibniz i
 | C6 | the $E_1$ column is $q^{(a-1)(l+1)}[\lambda]\widehat{\mathcal S}_a$ | proved (Lemma Z2) + 8 804/8 804 | `regge_tails.py` (1) | — |
 | C7 | (RT) Regge tails $\ge0$ | verified ≤ 46 (67 510) | `regge_tails.py` (2) | — |
 | C8 | Bott rule: one-degree concentration of every $R(\lambda,j)$ in the SO(10) Bott degree | **signs: proved** (Cor. D: $W(D_5)$ antisymmetry plus dominant positivity); **concentration: verified** 58 229/58 230 ($n\le46$), conjectural beyond | `regge_complex.py` | $\widehat{\mathcal S}_1=Z_8$ is computed *from* Theorem Z (legitimate, since Z is proved) |
+|  | *Note 2026-12-04: with all table-exact grades the count is 127 994/127 995; the 58 229/58 230 exception was a grade-range artefact (`../../audit_followup/hygiene/STATUS.md` §4).* | | | |
 | C9 | GKM obstruction to an honest sheaf on Fl(1,2;V) | conjectural (an argument about the natural lift; NOTE says so) | `complex/NOTE.md` §9 | — |
 | C10 | "sanity: $H_{l_2+1}$ via Theorem Z equals $G_{l_2}$, 18 595/18 595" | **tautological** | `regge_complex.py` main | $\widehat{\mathcal S}_1$ is *defined* by Theorem Z, so $H_{l_2}\equiv0$ by construction, and the comparison is the algebra of Prop. 1(2). It would pass even if Theorem Z were false. It is not evidence (harmless as a code sanity check) |
 
@@ -135,7 +136,7 @@ $$G^{(n)}_N(\lambda')=f_n(N;\lambda')-f_{n-1}(N-1;\lambda').$$
 The orchestrator may want this written into `PROOF_POS.md` with the convergence details; the review folder cannot edit it.
 
 **Consequences.**
-1. **BGG image.** If $\lambda'$ is in Prop. 5's class $j$, then $v(N-1;\lambda')$ is singular, and $(-1)^jG^{(n)}_N(\lambda')=A_n(\mu)$, with ($l=N$):
+1. **BGG image.** *(Proviso added 2026-12-04: each $\mu$ below is meant when it is dominant; otherwise $G=0$. See `positivity_proof/PROOF_POS.md` §7.2a.)* If $\lambda'$ is in Prop. 5's class $j$, then $v(N-1;\lambda')$ is singular, and $(-1)^jG^{(n)}_N(\lambda')=A_n(\mu)$, with ($l=N$):
    - $j=1$: $\mu=(l_2'-1;\ l+1,\ l+1,\ l_4',\ l_5')$, the wall $\mu_2=\mu_3$;
    - $j=2$: $\mu=(l_2'-1;\ l_3'-1,\ l+2,\ l+2,\ l_5')$, the wall $\mu_3=\mu_4$;
    - $j=3$: $\mu=(l_2'-1;\ l_3'-1,\ l_4'-1,\ l+3,\ \pm(l+3))$, the wall $\mu_4=|\mu_5|$.

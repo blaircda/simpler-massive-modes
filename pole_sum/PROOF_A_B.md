@@ -276,8 +276,8 @@ The chain of implications:
 | script | checks | result file |
 |---|---|---|
 | `prop_a_check.py` | Theorem A, A1, A2 against `q_spin_D22.json` and the data. Builds $c_kR_k$ from the S17 product on B3 weights; does not use $\mathcal S_k$ | `results/prop_a_check_n40.txt` |
-| `lemma_b_check.py` | Lemma B class by class | stdout (all agree, $k\le16$, grade $\le18$) |
-| `bgg_check.py` | §5 | stdout |
+| `lemma_b_check.py` | Lemma B class by class | stdout (all agree, $k\le16$, grade $\le18$); committed as `results/lemma_b_check_k16.txt` |
+| `bgg_check.py` | §5 | stdout; committed as `results/bgg_check_n14.txt` |
 | `boundary_check.py` | boundary identity, total and per pole | `results/boundary_check_n20.txt` |
 | `regge_limit_check.py` | (Z), its restriction, positivity of $A_\infty$ | `results/regge_limit_check_G44.txt` |
 | `remainder_check.py` | ($\Pi_j$) and ($\Pi'_j$) | `results/remainder_check_G40.txt` |
