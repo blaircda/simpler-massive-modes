@@ -40,6 +40,7 @@ Each folder keeps its own detailed STATUS. Root entries stay short.
 | folder | status | summary |
 |---|---|---|
 | [`pole_sum/`](pole_sum/SUMMARY.md) | **main line; proof search paused** | Conjecture C uplift $A_n$: restriction proved, positivity verified to $n=80$. `SUMMARY.md` is the reference; sub-studies are indexed in [`pole_sum/STATUS.md`](pole_sum/STATUS.md). |
+| [`paper/`](paper/README.md) | draft, revised after referee review (2026-12-04) | Preprint of the partial result (virtual lift, restriction for all $n$, positivity to $n=80$). Referee verdict: ready after minor revision; R1–R6 addressed. Open: citations for Riemann's theta relation in the form used, Gelfand–Tsetlin and Huang–Pandžić; a priori CRT bounds for non-edge classes and for the tight series beyond $n=80$; archived version at release. Author line deliberately "TBD". |
 | [`constructive/`](constructive/STATUS.md) | paused (2026-12-02) | Manifestly positive SO(10) modules over the null cone. The bosonic arc space works; every fermionic completion died, the best (χ-screen V5) at $n=8$ at the edge classes. |
 | [`uplift_structure/`](uplift_structure/STATUS.md) | closed (feeds `pole_sum/`) | Regge induction $A_n=T(A_{n-1})+E_n$ and its structure (S4–S19): kernel of restriction, monotonicity theorems, Regge limits and residues, GMSZ comparison. Existence to $n=40$ by induction. |
 | [`so10_uplift/`](so10_uplift/STATUS.md) | closed (data source) | Sage pipeline Fock → $r^9_n$ → SO(10) uplifts. Stored uplifts to $n=24$, $r^9_n$ to $n=40$. Uplift unique for $n\le6$, then non-unique. |

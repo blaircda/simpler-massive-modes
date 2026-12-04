@@ -1,0 +1,4 @@
+point 0: (I+) char form rel.err 9.31e-40, control 1.03; theta form rel.err 4.11e-41, opposite sign 0.0753
+point 1: (I+) char form rel.err 3.16e-40, control 0.959; theta form rel.err 2.69e-38, opposite sign 1.0
+point 2: (I+) char form rel.err 8.06e-40, control 1.26; theta form rel.err 1.33e-41, opposite sign 0.136
+PASS

@@ -1,0 +1,14 @@
+Part B spinor (merged): max bound 2^204.42 at n=160; half modulus (3 primes) 2^92.00; bound < M/2 for every n <= 40
+Part B spinor (merged): max bound 2^204.42 at n=160; half modulus (4 primes) 2^123.00; bound < M/2 for every n <= 65
+Part B singlet line: max bound 2^185.28 at n=130; half modulus (3 primes) 2^92.00; bound < M/2 for every n <= 37
+Part C (n<=80): lcm of the two moduli = 2^157.00, half 2^156.00; a priori bounds: spinor 2^138.34, singlet 2^141.62; both below: True
+  spinor n=70: bound 2^128.07; singlet bound 2^131.40
+  spinor n=80: bound 2^138.34; singlet bound 2^141.62
+  spinor n=100: bound 2^157.14; singlet bound 2^160.35
+  spinor n=130: bound 2^182.14; singlet bound 2^185.28
+  spinor n=136: bound 2^186.79
+  spinor n=142: bound 2^191.33
+  spinor n=143: bound 2^192.08
+  spinor n=160: bound 2^204.42
+Part A (n<=80): bound on |class multiplicity of S_k| = 2^105.43 (worst k=5); half modulus 2^94.00; margin -11.4 bits
+Part D: largest reconstructed |class multiplicity| in S80_d0 = 2912422593389770 = 2^51.37

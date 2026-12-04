@@ -22,23 +22,23 @@
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{corollary}[theorem]{Corollary}
-\newtheorem{conjecture}[theorem]{Conjecture}
 \theoremstyle{definition}
 \newtheorem{definition}[theorem]{Definition}
 \newtheorem{remark}[theorem]{Remark}
 \newtheorem{observation}[theorem]{Observation}
-\newtheorem{stdinput}[theorem]{Standard input}
 
 % ---------- notation ----------
 \newcommand{\Sk}{\mathcal S}
 \newcommand{\Sh}{\widehat{\mathcal S}}
 \newcommand{\Res}{\operatorname{Res}}
 \newcommand{\mult}{\operatorname{mult}}
-\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\br}{\operatorname{br}}
+\newcommand{\trace}{\operatorname{tr}}
 \newcommand{\half}{\tfrac12}
 \newcommand{\Z}{\mathbb Z}
 \newcommand{\C}{\mathbb C}
 \newcommand{\N}{\mathbb N}
+\newcommand{\TT}{\mathbb T}
 \newcommand{\poch}[2]{(#1;q)_{#2}}
 \newcommand{\qq}[1]{(q;q)_{#1}}
 \newcommand{\dett}[1]{{\det}_{#1}}
@@ -47,20 +47,24 @@
 \newcommand{\Svv}{8_v}
 \newcommand{\Sss}{8_s}
 \newcommand{\Scc}{8_c}
+\newcommand{\gc}{\mathbf c}
+\newcommand{\gs}{\mathbf s}
+\newcommand{\Pf}{\mathcal P}
+\newcommand{\Tp}{\mathcal T}
+\newcommand{\se}{\mathsf e}
+\newcommand{\sff}{\mathsf f}
 
-\title{A closed-form SO(10) uplift of the cumulative type IIA massive spectrum:\\
-restriction at every level and positivity through level 80}
+\title{A closed-form virtual SO(10) lift of the cumulative type IIA massive spectrum:\\
+restriction at every level, positivity through level 80}
 \author{Author TBD}
-\date{Draft, 4 December 2026}
+\date{Draft, revised 4 December 2026}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-Bars observed in 1995 that the cumulative SO(9) content $R^9_n=\sum_{i\le n}r^9_i$ of the first $n$ massive levels of the type IIA superstring, with the $256=44+84+128$ supermultiplet divided out, appears to be the restriction of a genuine SO(10) representation, as an eleven-dimensional little group would require. Whether such an uplift exists at every level has remained open. We give an explicit closed-form virtual SO(10) character $A_n$ for every $n$: a Regge induction whose new irreducible components at each level are truncated alternating sums of explicit Fock-space characters (``pole sums''). We prove that $\Res^{SO(10)}_{SO(9)}A_n=R^9_n$ for every $n$, as virtual characters. The proof combines a contour-integral pole expansion of the SO(9) content, a second contour argument one rank up, a finite antisymmetry of the residues, and a $q$-series identity on the singlet line. By exact computation, $A_n$ has no negative coefficient for $n\le 80$, so a non-negative uplift exists for every $n\le80$ in closed form. Two edge series that control positivity are non-negative further out: a chirality-merged spinor series to $n=160$ and the singlet line to $n=130$. Positivity for all $n$ is open. We show that it is equivalent to the non-negativity of an explicit family of $q$-series, that every reformulation found so far must handle the same two Weyl-tight edge classes, and we record the structural results (a residue form with manifestly positive terms, a parabolic BGG description, and an exact $W(D_5)$ dictionary for the untruncated pole sums) together with a catalogue of approaches that provably fail.
+Bars observed in 1995 that the cumulative SO(9) content $R^9_n=\sum_{i\le n}r^9_i$ of the first $n$ massive levels of the type IIA superstring, with the supermultiplet $256=44+84+128$ divided out, appears to be the restriction of a genuine SO(10) representation, as an eleven-dimensional little group would require. Whether such a non-negative lift exists at every level has been open. We give an explicit closed-form virtual Spin(10) character $A_n$ for every $n$, built by a Regge induction whose new components at each level are truncated alternating sums of explicit Fock-space characters. We prove that $\Res^{\mathrm{Spin}(10)}_{\mathrm{Spin}(9)}A_n=R^9_n$ for every $n$. The proof combines a contour-integral pole expansion of the Spin(9) content, a second contour argument one rank up, a finite antisymmetry of the residues, and a $q$-series identity on the singlet line. By exact computation, $A_n$ has no negative coefficient for $n\le80$, so a non-negative lift exists for every $n\le80$, in closed form. Positivity for all $n$ is open; we reduce it to explicit $q$-series and show that the two Weyl-tight edge classes control it.
 \end{abstract}
-
-\tableofcontents
 
 %======================================================================
 \section{Introduction}\label{sec:intro}
@@ -68,44 +72,50 @@ Bars observed in 1995 that the cumulative SO(9) content $R^9_n=\sum_{i\le n}r^9_
 
 \subsection{Bars' minimal cumulative scheme}
 
-The massive states of the type IIA superstring in light-cone gauge carry representations of the transverse rotation group SO(8), which assemble into representations of the massive little group SO(9). At level $n\ge1$ the states form $256\otimes r^9_n$, where $256=44+84+128$ is the massive supergravity multiplet and $r^9_n$ is an SO(9) character (precise definitions in \S\ref{sec:setup}). If type IIA at strong coupling is eleven-dimensional, the Kaluza--Klein tower should reorganise these states into representations of the eleven-dimensional little group SO(10). Bars~\cite{Bars1995} proposed in his \S III.2 a minimal way for this to happen. On each side of the closed string, the SO(9) content of the first $n$ levels taken together,
+The massive states of the type IIA superstring in light-cone gauge carry representations of the transverse rotation group, which assemble into representations of the massive little group. At level $n\ge1$ the states form $256\otimes r^9_n$, where $256=44+84+128$ is the massive supergravity multiplet and $r^9_n$ is a Spin(9) character (\S\ref{sec:setup}). If type IIA at strong coupling is eleven-dimensional, the Kaluza--Klein tower should reorganise these states into representations of the eleven-dimensional little group. Bars~\cite{Bars1995} proposed, in his \S III.2 (``Non-perturbative states''), a minimal way for this to happen: on each side of the closed string, the content of the first $n$ levels taken together,
 \begin{equation}
 R^9_n=\sum_{i=1}^n r^9_i ,
 \end{equation}
-should be the restriction of an SO(10) representation. In this project's labels this is the ``III.B'' (minimal cumulative) scheme; the higher-multiplicity scheme of Bars' \S III.3 is called ``III.C''. Bars verified the scheme through level 5~\cite{Bars1995,Bars1996}. The same cumulative SO(10) structure was later observed independently in the AdS/CFT spectrum by Beisert, Bianchi, Morales and Samtleben~\cite{BBMS2003,Bianchi2004}.
+should be the restriction of a representation of SO(10) (more precisely, Spin(10)). Bars also proposed a scheme with higher multiplicities (his \S III.3), and checked both schemes at least up to level 5~\cite{Bars1995}; see also~\cite{Bars1996}. The same cumulative structure was later observed independently in the AdS/CFT spectrum by Beisert, Bianchi, Morales and Samtleben~\cite{BBMS2003,Bianchi2004}.
 
-\paragraph{The existence question.} For every $n\ge1$, is there a non-negative SO(10) character $R^{10}_n$ with
+\paragraph{The existence question.} For every $n\ge1$, is there a non-negative Spin(10) character $R^{10}_n$ with
 \begin{equation}\label{eq:existence}
-\Res^{SO(10)}_{SO(9)}R^{10}_n=R^9_n\ ?
+\Res^{\mathrm{Spin}(10)}_{\mathrm{Spin}(9)}R^{10}_n=R^9_n\ ?
 \end{equation}
-We call such an $R^{10}_n$ an \emph{uplift}. Uplifts are unique for $n\le6$ and not unique from $n=7$ on; integer-programming searches in the repository found uplifts up to $n=24$, and a Regge induction found them up to $n=40$.\footnote{\file{so10_uplift/STATUS.md}; \file{uplift_structure/STATUS.md} S5, S12. Existence claims from these searches were checked exactly by restriction.} No construction valid for all $n$ was known.
+We call such an $R^{10}_n$ an \emph{uplift}, and a virtual character with this restriction a \emph{virtual lift}. Uplifts are unique for $n\le6$ and not unique from $n=7$ on. Searches by integer programming found uplifts up to $n=24$, and a Regge induction found them up to $n=40$ (in each case checked exactly by restriction). No construction valid for all $n$ was known.
 
 \subsection{Main results}
 
-We construct, for every $n$, an explicit virtual SO(10) character $A_n$ with integer coefficients (\S\ref{sec:uplift}). It is built by a Regge induction $A_n=T(A_{n-1})+E_n$: the operator $T$ raises the first SO(10) weight by one, and the \emph{heads} $E_n$ are truncated alternating sums of explicit SO(8)$'$ Fock-space characters $\Sk_k$, one for each ``Regge pole'' $k\ge2$, plus one singlet per level. No choice is made at any level. The three spinor chiralities that enter the $\Sk_k$ were fixed by comparison with data at low level (Remark~\ref{rem:scs}); $A_n$ is \emph{defined} with this choice, and every statement below is about that definition.
+For every $n$ we construct an explicit virtual Spin(10) character $A_n$ with integer coefficients (\S\ref{sec:uplift}). It is built by a Regge induction $A_n=\Tp(A_{n-1})+E_n$. The operator $\Tp$ raises the first weight by one. The \emph{heads} $E_n$ are truncated alternating sums of explicit Spin(8)$'$ Fock-space characters $\Sk_k$, one for each ``Regge pole'' $k\ge2$, plus one singlet per level. No choice is made at any level. The three spinor chiralities that enter the $\Sk_k$ were fixed by comparison with data at low level (Remark~\ref{rem:scs}); $A_n$ is \emph{defined} with this choice, and every statement below is about that definition.
 
 \begin{theorem}[Restriction; Theorem~\ref{thm:restriction}]\label{thm:intro-restriction}
-For every $n\ge1$, $\Res^{SO(10)}_{SO(9)}A_n=R^9_n$ as virtual characters.
+For every $n\ge1$, $\Res^{\mathrm{Spin}(10)}_{\mathrm{Spin}(9)}A_n=R^9_n$ as virtual characters. So $A_n$ is a virtual lift for every $n$.
 \end{theorem}
 
 \begin{theorem}[Positivity through level 80; \S\ref{sec:computation}]\label{thm:intro-80}
-For every $n\le80$, every coefficient of $A_n$ is non-negative (exact computation). Hence $A_n$ is an uplift, and \eqref{eq:existence} has a solution, for every $n\le80$.
+For every $n\le80$, every coefficient of $A_n$ is non-negative (exact computation, with the exactness statement of \S\ref{sec:p80}). Hence $A_n$ is an uplift, and \eqref{eq:existence} has a solution, for every $n\le80$.
 \end{theorem}
 
-Theorem~\ref{thm:intro-80} is a verified statement, not a proof: it rests on an exact computation over the stated range, described in \S\ref{sec:computation} with its cross-checks. By Proposition~\ref{prop:one-series}, positivity of $A_n$ for all $n$ is equivalent to coefficientwise non-negativity of explicit $q$-series $H_j(\lambda)$, one for each SO(8)$'$ weight $\lambda$ and each $j\ge l_2+1$. Every reformulation of positivity found so far is either equivalent at, or strictly stronger than, positivity at two \emph{edge classes}, the singlet line $(0;0)$ and the spinor $(\half;\half^4)$ (\S\ref{sec:reduction}). Their series are non-negative much further out than $n=80$: the chirality-merged spinor series to $n=160$ and the singlet line to $n=130$ (\S\ref{sec:tight}).
+Theorem~\ref{thm:intro-80} is a verified statement, not a proof: it rests on an exact computation over the stated range, described in \S\ref{sec:computation} with its cross-checks. Bars' higher-multiplicity scheme follows from the minimal one.
+
+\begin{corollary}[The higher-multiplicity scheme]\label{cor:intro-IIIC}
+Bars' \S III.3 places the state $(l',l)$ at level $n=l+l'$ with multiplicity $p(l')$, the number of partitions of $l'$. Its cumulative target is $R^{\rm (III.3)}_n=\sum_{l'=0}^{n-1}p(l')\,r^9_{n-l'}=\sum_{k=0}^{n-1}\big(p(k)-p(k-1)\big)R^9_{n-k}$, with $p(-1)=0$ (Abel summation). Since $p(k)-p(k-1)\ge0$ (it counts the partitions of $k$ with no part $1$), $\sum_k(p(k)-p(k-1))A_{n-k}$ is an uplift of $R^{\rm (III.3)}_n$ whenever $A_m\ge0$ for all $m\le n$. In particular it is an uplift for every $n\le80$.
+\end{corollary}
+
+By Proposition~\ref{prop:one-series}, positivity of $A_n$ for all $n$ is equivalent to coefficientwise non-negativity of explicit $q$-series $H_j(\lambda)$, one for each Spin(8)$'$ weight $\lambda$ and each $j\ge l_2+1$. Every reformulation we know is either equivalent to, or strictly stronger than, positivity at two \emph{edge classes}, the singlet line $(0;0)$ and the spinor $(\half;\half^4)$ (\S\ref{sec:reduction}). Their series have been computed much further: the reconstructed values are non-negative for the chirality-merged spinor to $n=160$ and for the singlet line to $n=130$ (\S\ref{sec:tight}).
 
 Along the way we obtain:
 \begin{itemize}
-\item a closed formula for every multiplicity $r^9_n(N,\mu)$ of the SO(9) content as a finite alternating sum of explicit positive Fock spaces (Theorem~\ref{thm:A}, Corollary~\ref{cor:A1}), verified against independent data of Georgoudis, Minahan, Str\"om and Zoumis~\cite{GMSZ2026} at every irrep for $41\le n\le70$;
-\item the Regge limit of $A_n$, which is a single positive Fock space $Z_8$ at every SO(8)$'$ weight, singlet included (Theorem~\ref{thm:Z}); its proof on the singlet line uses a $q$-series identity (Theorem~\ref{thm:Sr}) that we prove by an elementary functional-equation argument;
+\item a closed formula for every multiplicity $r^9_n(N,\mu)$ of the Spin(9) content as a finite alternating sum of explicit positive Fock spaces (Theorem~\ref{thm:A}, Corollary~\ref{cor:A1}), which agrees with the independent tables of Georgoudis, Minahan, Str\"om and Zoumis~\cite{GMSZ2026} at every irrep for $41\le n\le70$;
+\item the Regge limit of $A_n$, which is a single positive Fock space $Z_8$ at every Spin(8)$'$ weight, singlet included (Theorem~\ref{thm:Z}); on the singlet line its proof uses a $q$-series identity (Theorem~\ref{thm:Sr}), which we prove by an elementary functional-equation argument;
 \item for the positivity problem: a residue expansion of every edge head with manifestly positive terms (Corollary~\ref{cor:4}), a parabolic BGG description (Proposition~\ref{prop:5}), and an exact dictionary between the untruncated pole sums and $W(D_5)$-antisymmetric differences of $A_n$ (Corollary~\ref{cor:D}).
 \end{itemize}
 
 \subsection{What remains open}
 
-Positivity of $A_n$ for all $n$ (equivalently, $H_j(\lambda)\ge0$ for all $j\ge l_2+1$) is open. Section~\ref{sec:nogo} lists approaches that are ruled out, each with an explicit witness and an exact scope. They include termwise and involution arguments, a sign rule that turned out false, Regge differentials graded by several natural charges, a pure-spinor module, and manifestly positive constructive modules over the SO(10) null cone. The picture that emerges is that a proof must supply genuine SO(10) structure (a module, a resolution, or a vanishing theorem) that sees the two edge classes. Section~\ref{sec:open} lists the open problems.
+Positivity of $A_n$ for all $n$ (equivalently, $H_j(\lambda)\ge0$ for all $j\ge l_2+1$) is open. Section~\ref{sec:nogo} and Appendix~\ref{app:nogo} list approaches that are ruled out, each with an explicit witness and an exact scope. The picture that emerges is that a proof must supply genuine Spin(10) structure that sees the two edge classes: a module, a resolution, or a vanishing theorem. Section~\ref{sec:open} lists the open problems.
 
-\paragraph{Provenance and conventions.} This paper writes up results developed in a public research repository. Every theorem stated here has a written proof there, and every numerical claim names its script and result file, either in a footnote or in \S\ref{sec:data}. Statements are tagged \emph{proved}, \emph{verified} (exact computation over a stated range), \emph{observation} (a fit or a pattern), or \emph{argument} (reasoning without a computation). Paths are relative to the repository root.
+\paragraph{Provenance and conventions.} The results were developed in a public research repository, \url{https://github.com/blaircda/simpler-massive-modes} \TODO{archived version (commit hash / Zenodo DOI) at release}. Appendix~\ref{app:data} lists the scripts and result files behind every computation and every executed check of a proof. Statements are tagged \emph{proved}, \emph{verified} (exact computation over a stated range), \emph{observation} (a fit or a pattern), or \emph{argument} (reasoning without a computation). The proof of Theorem~\ref{thm:intro-restriction} uses one classical identity, Riemann's quartic theta relation in the form \eqref{eq:theta}. We have checked that form numerically but have not yet matched it to a classical source (Lemma~\ref{lem:Iplus}).
 
 %======================================================================
 \section{Setup}\label{sec:setup}
@@ -113,82 +123,93 @@ Positivity of $A_n$ for all $n$ (equivalently, $H_j(\lambda)\ge0$ for all $j\ge 
 
 \subsection{Characters and notation}
 
-We write characters of compact groups as functions on a maximal torus. For a representation $V$ and a torus element $g$, $\det_V(1-tg)=\sum_j(-t)^j\Tr_{\Lambda^jV}(g)$ and $\det_V(1+tg)=\sum_jt^j\Tr_{\Lambda^jV}(g)$. We use $\qq{m}=\prod_{i=1}^m(1-q^i)$ and $\poch{a}{m}=\prod_{i=0}^{m-1}(1-aq^i)$, with $m=\infty$ allowed. All generating functions are formal power series in $q^{1/2}$ whose coefficients are virtual characters; ``$\ge0$'' for such a series means that every coefficient has non-negative multiplicities.
+We write characters of compact groups as functions on a maximal torus $\TT$. Spinor representations occur throughout, so all groups $\mathrm{Spin}(d)$ are spin groups; ``SO(10)'' in the title and in physical statements means Spin(10). For a representation $V$ and a torus element $g$, $\det_V(1-tg)=\sum_j(-t)^j\trace_{\Lambda^jV}(g)$ and $\det_V(1+tg)=\sum_jt^j\trace_{\Lambda^jV}(g)$. We write $\qq{m}=\prod_{i=1}^m(1-q^i)$ and $\poch{a}{m}=\prod_{i=0}^{m-1}(1-aq^i)$, with $m=\infty$ allowed. All generating functions are formal power series in $q^{1/2}$ whose coefficients are virtual characters. For such a series, ``$\ge0$'' means that every coefficient has non-negative multiplicities.
 
-\paragraph{SO(10) weights.} An SO(10) weight is written $(N;\lambda)$ with $N=l_1$ and $\lambda=(l_2,l_3,l_4,l_5)$, all $l_i\in\half\Z$ of the same integrality. Here $\lambda$ is a weight of the subgroup SO(8)$'\subset$ SO(10) acting on coordinates $3,\dots,10$, and $(N;\lambda)$ is SO(10)-dominant iff $\lambda$ is SO(8)$'$-dominant ($l_2\ge l_3\ge l_4\ge|l_5|$) and $l_2\le N$. A \emph{class} is an SO(8)$'$-dominant $\lambda$ with signed $l_5$; the \emph{chirality-merged} class is $(l_2,l_3,l_4,|l_5|)$. We write $\rho_{10}=(4,3,2,1,0)$ and $\rho_8=(3,2,1,0)$.
+\paragraph{Spin(10) weights.} A Spin(10) weight is written $(N;\lambda)$ with $N=l_1$ and $\lambda=(l_2,l_3,l_4,l_5)$, all $l_i\in\half\Z$ of the same integrality. Here $\lambda$ is a weight of the subgroup Spin(8)$'\subset$ Spin(10) on coordinates $3,\dots,10$, and $(N;\lambda)$ is Spin(10)-dominant iff $\lambda$ is Spin(8)$'$-dominant ($l_2\ge l_3\ge l_4\ge|l_5|$) and $l_2\le N$. A \emph{class} is a Spin(8)$'$-dominant $\lambda$ with signed $l_5$; the \emph{chirality-merged} class is $(l_2,l_3,l_4,|l_5|)$. We put $\rho_{10}=(4,3,2,1,0)$ and $\rho_8=(3,2,1,0)$.
 
-\paragraph{SO(8)$'$ representations.} $8_v,8_s,8_c$ are the vector and the two spinors of SO(8)$'$. For $\chi$ an SO(8)$'$ character, $\mult_\lambda\chi$ is the multiplicity of the irrep of highest weight $\lambda$; we also write $\chi(\lambda)$.
+\paragraph{Spin(8)$'$ representations.} $8_v,8_s,8_c$ are the vector and the two spinors; $8_s$ has the weights $\half(\pm1,\pm1,\pm1,\pm1)$ with an even number of minus signs. For a Spin(8)$'$ character $\chi$, $\mult_\lambda\chi=\chi(\lambda)$ is the multiplicity of the irrep of highest weight $\lambda$. For a representation $R$, $\Phi^\pm_R=\prod_{m\ge1}\det_R(1\pm q^mg)$.
 
 \subsection{The light-cone spectrum and $r^9_n$}\label{sec:lightcone}
 
-We follow \file{pole_sum/PROOF_A_B.md} \S1. Restrict the transverse SO(8) to SO(2)$\times$SO(6). Let $z$ be the SO(2) fugacity, $u=z^{1/2}$, and let $g$ be an element of the SO(6) torus (which is also the SO(7) torus). The SO(6) spinor $4$ has weights $x^w$ with $\prod_wx^w=1$. Then
+The transverse group of the light-cone superstring is Spin(8), with bosonic oscillators in $8_v$, fermionic oscillators in $8_s$ and ground states $8_v+8_c$. The oscillator Fock space is $\Pf=\Phi^+_{8_s}/\Phi^-_{8_v}$, and the level-$n$ states are $[q^n]\,\gc\Pf$, where
+\begin{equation}
+\gc=8_v+8_c,\qquad \gs=8_v+8_s,\qquad \gc\,\gs=\Res^{\mathrm{Spin}(9)}_{\mathrm{Spin}(8)}256 .
+\end{equation}
+
+\begin{lemma}[proved, given Riemann's relation]\label{lem:Iplus}
+As series in $q$ with coefficients in $R(\mathrm{Spin}(8))$,
+\begin{equation}\label{eq:Iplus}
+(8_v+8_c)\,\Phi^+_{8_s}-(8_v+8_s)\,\Phi^+_{8_c}=(8_c-8_s)\,\Phi^-_{8_v}.\tag{I$^+$}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Write $z_i=e^{2\pi iu_i}$ on the torus, and let $\vartheta_1,\vartheta_2$ be the Jacobi theta functions with nome $q^{1/2}$, so $\vartheta_1(\pi u)=2q^{1/8}\sin(\pi u)\qq\infty\prod_{m\ge1}(1-q^mz)(1-q^m/z)$ and $\vartheta_2(\pi u)=2q^{1/8}\cos(\pi u)\qq\infty\prod_{m\ge1}(1+q^mz)(1+q^m/z)$. Let $u'_k$ and $u''_k$ ($k=1,\dots,4$) be the pairings of $u$ with the representatives $\half(1,1,1,1)$, $\half(1,1,-1,-1)$, $\half(1,-1,1,-1)$, $\half(1,-1,-1,1)$ of the weights of $8_s$ modulo sign, and with $\half(1,1,1,-1)$, $\half(1,1,-1,1)$, $\half(1,-1,1,1)$, $\half(-1,1,1,1)$ for $8_c$. Then $\prod_k2\cos\pi u_k=8_s+8_c$, $\prod_k2i\sin\pi u_k=8_s-8_c$, $\prod_k2\cos\pi u'_k=8_v+8_c$ and $\prod_k2\cos\pi u''_k=8_v+8_s$. Dividing by $q^{1/2}\qq\infty^4$, \eqref{eq:Iplus} is equivalent to
+\begin{equation}\label{eq:theta}
+\prod_k\vartheta_2(\pi u'_k)+\prod_k\vartheta_1(\pi u_k)=\prod_k\vartheta_2(\pi u''_k).
+\end{equation}
+This is an instance of Riemann's quartic theta relation. \TODO{precise classical statement and citation of Riemann's relation in this three-term form (candidates to be checked: Whittaker--Watson, ch.~21; Mumford, \emph{Tata Lectures on Theta I}, ch.~I); not yet confirmed.} Both \eqref{eq:Iplus} and \eqref{eq:theta} are checked numerically to relative accuracy $10^{-37}$ at three torus points, and the controls (opposite sign; $8_s\leftrightarrow8_c$ in the prefactors) fail at $O(1)$ (App.~\ref{app:data}). Equivalently, \eqref{eq:Iplus} is the image, under the triality automorphism that fixes $8_s$ and exchanges $8_v\leftrightarrow8_c$, of the identity $(8_v+8_c)\Phi^+_{8_s}-(8_v-8_s)\Phi^-_{8_c}=(8_s+8_c)\Phi^+_{8_v}$.
+\end{proof}
+
+\begin{corollary}[Spin(9) covariance; proved]\label{cor:covariance}
+For $n\ge1$, $r^9_n:=[q^n]\,(\Pf-1)/\gs$ is a virtual Spin(9) character, and $[q^n]\,\gc\Pf=256\otimes r^9_n$.
+\end{corollary}
+
+\begin{proof}
+\eqref{eq:Iplus} says $\gc(\Phi^+_{8_s}-\Phi^-_{8_v})=\gs(\Phi^+_{8_c}-\Phi^-_{8_v})$. The ring $R(\mathrm{Spin}(8))=\Z[8_v,28,8_s,8_c]$ is a polynomial ring, hence a unique factorisation domain. In it $\gs$ and $\gc$ are linear polynomials in the generators that are not associate, so they are coprime primes. Hence $\gs$ divides every $q$-coefficient of $\Phi^+_{8_s}-\Phi^-_{8_v}$, and $(\Pf-1)/\gs=(\Phi^+_{8_s}-\Phi^-_{8_v})/(\gs\,\Phi^-_{8_v})\in R(\mathrm{Spin}(8))[[q]]$, since $\Phi^-_{8_v}$ has constant term $1$. Let $\sigma$ be the reflection of the fourth coordinate: it generates $W(B_4)/W(D_4)$ and exchanges $8_s\leftrightarrow8_c$. The same identity says $\sigma\big((\Pf-1)/\gs\big)=(\Phi^+_{8_c}-\Phi^-_{8_v})/(\gc\,\Phi^-_{8_v})=(\Pf-1)/\gs$. So $r^9_n\in R(\mathrm{Spin}(8))^\sigma=\Z[\TT]^{W(B_4)}=R(\mathrm{Spin}(9))$. Finally $[q^n]\gc\Pf=\gc\gs\,r^9_n$ for $n\ge1$.
+\end{proof}
+
+Corollary~\ref{cor:covariance} is the character form of light-cone Lorentz covariance. Manifestly covariant generating functions for the spectrum are given in~\cite{HFT2010}, and the Spin($D-1$) content of string spectra goes back to~\cite{CurtrightThorn1986,CTG1986,CGT1986}. Non-negativity of $r^9_n$ is not needed for Theorem~\ref{thm:restriction}. It follows from the closed form below for $n\le70$, where $r^9_n$ also agrees with the independent tables of~\cite{GMSZ2026} (\S\ref{sec:r9check}). We put $R^9_n=\sum_{i\le n}r^9_i$. For example $r^9_1=1$, $r^9_2=9$ and $R^9_3=1+9+44+16$; so $r^9_n$ contains spinors.
+
+\paragraph{Torus coordinates.} For the proofs we restrict Spin(8) to Spin(2)$\times$Spin(6). Let $z$ be the Spin(2) fugacity, $u=z^{1/2}$, and $g$ an element of the Spin(6) torus (which is also the Spin(7) torus); the spinor $4$ of Spin(6) has weights $x^w$ with $\prod_wx^w=1$. Then
 \begin{equation}
 \Svv=z+z^{-1}+6,\qquad \Sss=u\,4+u^{-1}\bar4,\qquad
-c:=\Svv+\Scc=z^{-1}\prod_w(1+u\,x^w),\qquad s:=\Svv+\Sss=u^{-2}\prod_w(1+u\,x^{-w}),
+\gc=z^{-1}\prod_w(1+u\,x^w),\qquad \gs=u^{-2}\prod_w(1+u\,x^{-w}),
 \end{equation}
-and $c\,s=256$ on the torus. The oscillator Fock space is
 \begin{equation}
-P(q,u)=\prod_{j\ge1}\frac{\prod_w(1+q^ju\,x^w)(1+q^ju^{-1}x^{-w})}{(1-q^jz)(1-q^j/z)\dett6(1-q^jg)} ,
+\Pf(q,u)=\prod_{j\ge1}\frac{\prod_w(1+q^ju\,x^w)(1+q^ju^{-1}x^{-w})}{(1-q^jz)(1-q^j/z)\dett6(1-q^jg)},\qquad
+\sum_{n\ge1}q^n\,r^9_n=\frac{\Pf-1}{\gs}.\label{eq:r9gen}
 \end{equation}
-and the level-$n$ light-cone states are $[q^n]\,cP$.
-
-\begin{stdinput}[SO(9) covariance]\label{input:so9}
-For every $n\ge1$, $[q^n]\,cP$ is the restriction to the torus of an SO(9) character of the form $256\otimes r^9_n$, with $r^9_n$ an SO(9) character.
-\end{stdinput}
-
-This is the light-cone Lorentz covariance of the massive superstring spectrum; manifestly SO(9)-covariant generating functions are given in~\cite{HFT2010}, and the SO($D-1$) content of string spectra goes back to Curtright, Thorn and collaborators~\cite{CurtrightThorn1986,CTG1986,CGT1986}. \TODO{the repository takes this as the definition of $r^9_n$ (\file{so10_uplift/derive_r9.py}); confirm the preferred citation for the covariance statement.} We take it as input. Then, exactly,
-\begin{equation}\label{eq:r9gen}
-\sum_{n\ge1}q^n\,r^9_n=\frac{cP-c}{256}=\frac{P-1}{s},
-\end{equation}
-and we put $R^9_n=\sum_{i\le n}r^9_i$. For example $r^9_1=1$, $r^9_2=9$, $R^9_3=1+9+44+16$. Corollary~\ref{cor:A1} gives every multiplicity of $r^9_n$ in closed form; its non-negativity is verified for $n\le70$ (\S\ref{sec:r9check}).
 
 \subsection{Branching and the Koszul transform}
 
 \begin{lemma}[Parabolic character extraction]\label{lem:kostant}
-Let $G$ be SO(9), SO(8) or SO(10), and $L=\mathrm{SO(2)}\times G'$ the Levi subgroup fixing the first coordinate plane, with SO(2) fugacity $x$ and $G'$ of rank $\mathrm{rk}\,G-1$. Let $V'$ be the vector of $G'$ and $K(\chi)=\det_{V'}(1-x^{-1}g)\,\chi$. For a $G$-character $\chi$ and a $G$-dominant weight $(l,\nu)$, the multiplicity of the irrep $(l,\nu)$ in $\chi$ is the coefficient of $x^l\chi^{G'}_\nu$ in $K(\chi)$. More precisely, for $G$-dominant $\Lambda$,
+Let $G$ be Spin(9), Spin(8) or Spin(10), and $L_P=\mathrm{Spin(2)}\times G'$ the Levi subgroup of the parabolic $P$ rotating the first coordinate plane, with Spin(2) fugacity $x$ and $G'$ of rank $\mathrm{rk}\,G-1$. Let $V'$ be the vector of $G'$ and $K(\chi)=\det_{V'}(1-x^{-1}g)\,\chi$. For a $G$-character $\chi$ and a $G$-dominant weight $(l,\nu)$, the multiplicity of the irrep $(l,\nu)$ in $\chi$ is the coefficient of $x^l\chi^{G'}_\nu$ in $K(\chi)$. More precisely, for $G$-dominant $\Lambda$,
 \begin{equation}\label{eq:kostant}
 K(\chi_\Lambda)=\sum_{w\in W^P}\det(w)\,x^{(w(\Lambda+\rho)-\rho)_1}\,\chi^{G'}_{(w(\Lambda+\rho)-\rho)'},
 \end{equation}
-where $W^P$ is the set of $w\in W(G)$ with $w(\Lambda+\rho)$ dominant for $G'$, and only $w=1$ gives a $G$-dominant weight.
+where $W^P$ is the set of $w\in W(G)$ with $w(\Lambda+\rho)$ dominant for $G'$; only $w=1$ gives a $G$-dominant weight.
 \end{lemma}
 
 \begin{proof}
-Formula \eqref{eq:kostant} is the Weyl character formula written relative to the parabolic with Levi $L$ (Kostant's theorem): the weights of the nilradical are $x$ times the weights of $V'$, so the parabolic Weyl denominator is $\det_{V'}(1-x^{-1}g)$. For $w\ne1$ the weight $w(\Lambda+\rho)-\rho$ is not $G$-dominant. Since it is $L$-dominant and the only simple root of $G$ not in $L$ is $\varepsilon_1-\varepsilon_2$, it violates $l\ge\nu_1$. \TODO{add a standard reference for Kostant's theorem / the parabolic BGG resolution; none is recorded in the repository.}
+Formula \eqref{eq:kostant} is the Weyl character formula written relative to $P$ (Kostant~\cite{Kostant1961}): the weights of the nilradical are $x$ times the weights of $V'$, so the parabolic Weyl denominator is $\det_{V'}(1-x^{-1}g)$. For $w\ne1$ the weight $w(\Lambda+\rho)-\rho$ is not $G$-dominant. It is $L_P$-dominant, and the only simple root of $G$ not in $L_P$ is $\varepsilon_1-\varepsilon_2$, so it violates $l\ge\nu_1$.
 \end{proof}
 
-For SO(9) we write $K(\chi)=\dett7(1-z^{-1}g)\chi$, and for SO(8)$'\supset$ SO(2)$_x\times$SO(6) we write $K_8(\chi)=\dett6(1-x^{-1}g)\chi$ (\file{uplift_structure/STATUS.md} S15; \file{pole_sum/PROOF_Z.md} \S2).
+For Spin(9) we write $K(\chi)=\dett7(1-z^{-1}g)\chi$, and for Spin(8)$'\supset$ Spin(2)$_x\times$Spin(6) we write $K_8(\chi)=\dett6(1-x^{-1}g)\chi$.
 
 \begin{lemma}[Branching]\label{lem:branching}
-For an SO(10)-dominant $(N;\lambda)$,
+For a Spin(10)-dominant $(N;\lambda)$,
 \begin{equation}
-\Res^{SO(10)}_{SO(9)}V_{(N;\lambda)}=\sum_{M=l_2}^{N}\ \sum_\mu b(\lambda,\mu)\,V^{SO(9)}_{(M,\mu)},
+\Res^{\mathrm{Spin}(10)}_{\mathrm{Spin}(9)}V_{(N;\lambda)}=\sum_{M=l_2}^{N}\ \sum_\mu \br(\lambda,\mu)\,V^{\mathrm{Spin}(9)}_{(M,\mu)},
 \end{equation}
-where $M$ runs over $l_2,l_2+1,\dots,N$ and $b(\lambda,\mu)$ is the SO(8)$'\to$SO(7) branching multiplicity.
+where $M$ runs over $l_2,l_2+1,\dots,N$ and $\br(\lambda,\mu)$ is the Spin(8)$'\to$Spin(7) branching multiplicity.
 \end{lemma}
 
 \begin{proof}
-Both sides are given by Gelfand--Tsetlin interlacing: SO(10)$\to$SO(9) is $l_1\ge M\ge l_2\ge\mu_1\ge l_3\ge\mu_2\ge l_4\ge\mu_3\ge|l_5|$, and SO(8)$'\to$SO(7) is the same chain without $l_1\ge M\ge l_2$. \TODO{standard reference for Gelfand--Tsetlin branching.}
+Both sides are given by Gelfand--Tsetlin interlacing \TODO{standard reference for orthogonal Gelfand--Tsetlin branching; candidates (Gelfand--Tsetlin 1950; Zhelobenko's monograph) not yet confirmed}. Spin(10)$\to$Spin(9) is $l_1\ge M\ge l_2\ge\mu_1\ge l_3\ge\mu_2\ge l_4\ge\mu_3\ge|l_5|$, and Spin(8)$'\to$Spin(7) is the same chain without $l_1\ge M\ge l_2$.
 \end{proof}
 
-\subsection{Existence is a class-level question}\label{sec:kernel}
-
-\begin{proposition}[\file{uplift_structure/STATUS.md} S4; proved]\label{prop:kernel}
-Let $\delta=S^+-S^-$ be the difference of the two spinor representations of Spin(10). The kernel of $\Res:R(\mathrm{Spin}_{10})\to R(\mathrm{Spin}_9)$ is the principal ideal $(\delta)$. On the lattice of chirality-merged classes the kernel is spanned over $\Z$ by $\tfrac12\pi(eV_\nu)$ ($\nu_5=0$) and $\pi(eV_\nu)$ ($\nu_5>0$), where $e=\sum_k(-1)^k\Lambda^k(10)=-\delta^2$ is the Euler class and $\pi$ merges $V_\nu$ with its image under the outer automorphism.
-\end{proposition}
-
-\begin{proof}[Proof sketch]
-$R(\mathrm{Spin}_{10})=\Z[\Lambda^1,\Lambda^2,\Lambda^3,S^+,S^-]$ and $R(\mathrm{Spin}_9)=\Z[\Lambda^1,\Lambda^2,\Lambda^3,\Delta]$, with $\Lambda^k_{10}\mapsto\Lambda^k_9+\Lambda^{k-1}_9$ and $S^\pm\mapsto\Delta$. The triangular change of generators $\mu_k=\Lambda^k_{10}-\mu_{k-1}$ makes restriction $\mu_k\mapsto\Lambda^k_9$, $S^+\mapsto\Delta$, $\delta\mapsto0$, so the kernel is $(\delta)$. The class-level statement follows from $\pi=\pi\circ\sigma$ and the description of the $\sigma$-invariant part of $(\delta)$ as $e\cdot R^\sigma$; details are in the cited section.
-\end{proof}
-
-So whether a non-negative uplift exists is a question about chirality-merged classes: any non-negative class-level solution can be split into chiralities arbitrarily. Chirality is only a selection question. We nevertheless work with signed classes, because the heads below are defined there and are verified non-negative there.
+\begin{remark}[Existence is a class-level question]\label{rem:kernel}
+Since $\Res V_\lambda=\Res V_{\sigma\lambda}$ for the outer automorphism $\sigma$ ($l_5\to-l_5$), any non-negative solution of \eqref{eq:existence} on chirality-merged classes can be split into chiralities arbitrarily. So existence is a question about merged classes, and chirality is only a selection question. One can show more, though we do not use it: the kernel of $\Res:R(\mathrm{Spin}(10))\to R(\mathrm{Spin}(9))$ is the principal ideal generated by $\delta=S^+-S^-$. (Sketch: $R(\mathrm{Spin}(10))=\Z[\Lambda^1,\Lambda^2,\Lambda^3,S^+,S^-]$, $R(\mathrm{Spin}(9))=\Z[\Lambda^1,\Lambda^2,\Lambda^3,\Delta]$, $\Lambda^k_{10}\mapsto\Lambda^k_9+\Lambda^{k-1}_9$ and $S^\pm\mapsto\Delta$; the triangular change of generators $\mu_k=\Lambda^k_{10}-\mu_{k-1}$ makes restriction $\mu_k\mapsto\Lambda^k_9$, $S^+\mapsto\Delta$, $\delta\mapsto0$.) We work with signed classes because the heads are defined and verified there.
+\end{remark}
 
 %======================================================================
-\section{The uplift $A_n$}\label{sec:uplift}
+\section{The virtual lift $A_n$}\label{sec:uplift}
 %======================================================================
 
 \subsection{The pole terms $\Sk_k$}
 
-For $k\ge2$ let $e_k=\lfloor k/2\rfloor+1$ and define the SO(8)$'$-character-valued series
+For $k\ge2$ let $e_k=\lfloor k/2\rfloor+1$ and define the Spin(8)$'$-character-valued series
 \begin{equation}\label{eq:Sk}
 \Sk_k=q^{e_k}\,\frac{(1-q^{k-1})(1-q^k)}{1-q}\prod_{j\ge1,\ j\ne k}\frac{1}{\dett{\Svv}(1-q^jg)}\;\Phi_k ,
 \end{equation}
@@ -202,24 +223,28 @@ where $[\cdot]_{k\ \mathrm{even}}$ is present for even $k$ and replaced by $1$ f
 \end{equation}
 The series $\Sh_k$ has $q$-valuation $\ge e_k\to\infty$, so sums over $k$ of the kind used below are finite at each order in $q$. $Z_8$ is a positive Fock space.
 
+\begin{remark}[Integrality]\label{rem:integrality}
+For a class $\lambda$ and $N\equiv l_2\pmod1$, $q^{kN}\Sk_k(\lambda)$ contains only integer powers of $q$. For even $k$ all modes are integers and $kN\in\Z$. For odd $k$ every fermion mode is a half-integer, and the number of fermions has the parity of $2l_2$ (a spinor class needs an odd number of spinor factors). So the exponents of $\Sk_k(\lambda)$ lie in $l_2+\Z$, as does $kN$, and their sum lies in $2l_2+\Z=\Z$.
+\end{remark}
+
 \begin{remark}[The chiralities \texttt{scs}]\label{rem:scs}
-The three spinor chiralities in \eqref{eq:Sk}--\eqref{eq:Phik} (ground $\Sss$, window $\Scc$, high $\Sss$: ``\texttt{scs}'') were fitted to the data at $n\le8$. Of the four variants tested, only \texttt{scs} passes to $n=20$; \texttt{sss} fails at $n=8$, and \texttt{ssc} and \texttt{scc} at $n=6$.\footnote{\file{pole_sum/STATUS.md}, ``Results''; \file{pole_sum/SUMMARY.md} \S1.} This is \emph{not} a gap in the existence argument. $A_n$ is defined with \texttt{scs}, Theorem~\ref{thm:restriction} is proved for that definition, and if $A_n\ge0$ the uplift exists however the definition was found. We have no derivation of the chiralities; that is a question of naturalness only (\file{pole_sum/review/REVIEW.md} \S1.1, item L10).
+The three spinor chiralities in \eqref{eq:Sk}--\eqref{eq:Phik} (ground $\Sss$, window $\Scc$, high $\Sss$: ``\texttt{scs}'') were fitted to the data at $n\le8$. Of the four variants tested, only \texttt{scs} passes to $n=20$; \texttt{sss} fails at $n=8$, and \texttt{ssc} and \texttt{scc} at $n=6$. This is \emph{not} a gap in the existence argument. $A_n$ is defined with \texttt{scs}, Theorem~\ref{thm:restriction} is proved for that definition, and if $A_n\ge0$ the uplift exists however the definition was found. We have no derivation of the chiralities; that is a question of naturalness only.
 \end{remark}
 
 \subsection{Heads, truncation and the Regge induction}
 
-\begin{definition}[The uplift]\label{def:An}
-For a level $n\ge1$ and an SO(10)-dominant weight $(N;\lambda)$ (so $l_2\le N$, the \emph{truncation}), the \emph{head} is
+\begin{definition}[The virtual lift]\label{def:An}
+For a level $n\ge1$ and a Spin(10)-dominant weight $(N;\lambda)$ (so $l_2\le N$, the \emph{truncation}), the \emph{head} is
 \begin{equation}\label{eq:head}
 E_n(N;\lambda)=\delta_{N,0}+\sum_{k\ge2}(-1)^k\,\mult_\lambda\,[q^{\,n-kN}]\,\Sk_k ,
 \end{equation}
-where $\delta_{N,0}$ is one singlet per level (at $N=0$ only $\lambda=0$ is dominant). Let $T$ be the map on virtual SO(10) characters that sends $V_{(N;\lambda)}$ to $V_{(N+1;\lambda)}$. The uplift is defined by the Regge induction
+where $\delta_{N,0}$ is one singlet per level (at $N=0$ only $\lambda=0$ is dominant). Let $\Tp$ be the map on virtual Spin(10) characters that sends $V_{(N;\lambda)}$ to $V_{(N+1;\lambda)}$. The virtual lift is defined by the Regge induction
 \begin{equation}\label{eq:regge}
-A_0=0,\qquad A_n=T(A_{n-1})+\sum_{(N;\lambda)}E_n(N;\lambda)\,V_{(N;\lambda)} .
+A_0=0,\qquad A_n=\Tp(A_{n-1})+\sum_{(N;\lambda)}E_n(N;\lambda)\,V_{(N;\lambda)} .
 \end{equation}
 \end{definition}
 
-Equivalently, since $T$ preserves $n-N$,
+Equivalently, since $\Tp$ preserves $n-N$,
 \begin{equation}\label{eq:An-sum}
 A_n(N;\lambda)=\sum_{N'=l_2}^{N}E_{n-N+N'}(N';\lambda).
 \end{equation}
@@ -227,41 +252,41 @@ All coefficients are integers. For instance $A_1=1$, $A_2=10$ and $A_3=54+16$. T
 \begin{equation}\label{eq:GN}
 G_N(\lambda)=\sum_{k\ge2}(-1)^k\,q^{(k-1)N}\,\Sk_k(\lambda),
 \end{equation}
-defined for every class $\lambda$ and every $N\ge0$ with $N\equiv l_2\pmod1$; then $E_n(N;\lambda)=[q^{n-N}]\,G_N(\lambda)$ whenever $2N\ge1$ and $l_2\le N$. In this language, Conjecture~C of the repository is the pair of statements (b) $\Res A_n=R^9_n$ and (a) $E_n\ge0$ (\file{pole_sum/SUMMARY.md} \S1). We prove (b) for every $n$ and verify (a) for $n\le80$.
+defined for every class $\lambda$ and every $N\ge0$ with $N\equiv l_2\pmod1$. Then $E_n(N;\lambda)=[q^{n-N}]\,G_N(\lambda)$ whenever $2N\ge1$ and $l_2\le N$. Two statements are at stake: (b) $\Res A_n=R^9_n$ (restriction) and (a) $E_n\ge0$ (head positivity). We prove (b) for every $n$ and verify (a) for $n\le80$.
 
-\begin{remark}[Origin of the construction]
-The ingredients have a light-cone meaning that we do not need for the proofs. The Regge limit of the SO(9) content is a positive Fock space $Z_{\rm Regge}$, the restriction of $Z_8$ (\file{uplift_structure/STATUS.md} S15). The residues of the light-cone generating function at the poles of the oscillator $\alpha^+_{-k}$ are positive SO(7) Fock spaces $R_k$ (Lemma~\ref{lem:R}; S17 there). The $\Sk_k$ are SO(8)$'$ Fock spaces whose restriction to SO(7) reproduces $R_k$ up to an explicit scalar (Lemma~\ref{lem:B}); the factor $(1-q^k)/(1-q)$ turns the lone SO(7) vectors of $R_k$ into SO(8)$'$ vectors, i.e.\ accounts for restriction and cumulation.
+\begin{remark}[Light-cone meaning]
+The ingredients have a light-cone meaning that the proofs do not need. The Regge limit of the Spin(9) content is a positive Fock space $Z_{\rm Regge}$, the restriction of $Z_8$. The residues of the light-cone generating function at the poles of the oscillator $\alpha^+_{-k}$ are positive Spin(7) Fock spaces $R_k$ (Lemma~\ref{lem:R}). The $\Sk_k$ are Spin(8)$'$ Fock spaces whose restriction to Spin(7) reproduces $R_k$ up to an explicit scalar (Lemma~\ref{lem:B}).
 \end{remark}
 
 %======================================================================
 \section{Main theorem: restriction at every level}\label{sec:restriction}
 %======================================================================
 
-\begin{theorem}[\file{pole_sum/PROOF_A_B.md} \S4.6; proved]\label{thm:restriction}
-For every $n\ge1$, $\Res^{SO(10)}_{SO(9)}A_n=R^9_n$ as virtual SO(9) characters.
+\begin{theorem}[proved]\label{thm:restriction}
+For every $n\ge1$, $\Res^{\mathrm{Spin}(10)}_{\mathrm{Spin}(9)}A_n=R^9_n$ as virtual Spin(9) characters.
 \end{theorem}
 
-The proof has four ingredients: a pole expansion of the SO(9) content (Theorem~\ref{thm:A}, Lemma~\ref{lem:R}), its comparison with the $\Sk_k$ (Lemma~\ref{lem:B}), the Regge limit of $A$ (Theorem~\ref{thm:Z}), and a tail identity $(\Pi'_j)$ (Theorem~\ref{thm:Pi}). The assembly is in \S\ref{sec:assembly}. All four ingredients are identities between $l_2$-graded characters and do not depend on $n$.
+The proof has four ingredients: a pole expansion of the Spin(9) content (Theorem~\ref{thm:A}, Lemma~\ref{lem:R}), its comparison with the $\Sk_k$ (Lemma~\ref{lem:B}), the Regge limit of $A$ (Theorem~\ref{thm:Z}), and a tail identity $(\Pi'_j)$ (Theorem~\ref{thm:Pi}). The assembly is in \S\ref{sec:assembly}. All four ingredients are identities between $l_2$-graded characters and do not depend on $n$.
 
-\subsection{Theorem A: the SO(9) pole expansion}
+\subsection{The Spin(9) pole expansion}
 
-Put $\mathcal M=\dett7(1-u^{-2}g)\,P/s$ and $\mathcal C=\dett7(1-u^{-2}g)/s$, so that by \eqref{eq:r9gen}
+Put $\mathcal M=\dett7(1-u^{-2}g)\,\Pf/\gs$ and $\mathcal C=\dett7(1-u^{-2}g)/\gs$. By \eqref{eq:r9gen},
 \begin{equation}
-F(q,u):=\sum_{n\ge1}q^nK(r^9_n)=\mathcal M-\mathcal C .
+\Xi(q,u):=\sum_{n\ge1}q^nK(r^9_n)=\mathcal M-\mathcal C .
 \end{equation}
-For a virtual SO(7) character $\chi$ let $\pi_0\chi$ and $\pi_1\chi$ be its tensor and spinor parts (on the torus: the even and odd parts under $x^w\to-x^w$).
+For a virtual Spin(7) character $\chi$, let $\pi_0\chi$ and $\pi_1\chi$ be its tensor and spinor parts (on the torus: the even and odd parts under $x^w\to-x^w$).
 
-\begin{theorem}[Theorem A]\label{thm:A}
+\begin{theorem}[Pole expansion]\label{thm:A}
 For every $N\in\half\Z_{\ge0}$,
 \begin{equation}\label{eq:thmA}
 \sum_{n\ge1}q^n\,[z^N]\,K(r^9_n)=\sum_{k\ge1}q^{kN}\,\pi_{2N\bmod2}\,\widetilde M_k,\qquad
 \widetilde M_k=(-1)^{k-1}\frac{q^{k(k-1)/2}}{\qq{k-1}}\,R_k ,
 \end{equation}
-with $R_k$ the SO(7) Fock space of Lemma~\ref{lem:R}. $\widetilde M_k$ has valuation $e_k+k-1$, so the sum is finite at each order in $q$.
+with $R_k$ the Spin(7) Fock space of Lemma~\ref{lem:R}. $\widetilde M_k$ has valuation $e_k+k-1$, so the sum is finite at each order in $q$.
 \end{theorem}
 
-\begin{corollary}[Closed form for the SO(9) content]\label{cor:A1}
-For every $n\ge1$ and every SO(9)-dominant $(N,\mu)$,
+\begin{corollary}[Closed form for the Spin(9) content]\label{cor:A1}
+For every $n\ge1$ and every Spin(9)-dominant $(N,\mu)$,
 \begin{equation}
 r^9_n(N,\mu)=\sum_{k\ge1}(-1)^{k-1}\,\mult_\mu\,[q^{\,n-kN}]\;\frac{q^{k(k-1)/2}}{\qq{k-1}}\,R_k .
 \end{equation}
@@ -271,12 +296,12 @@ The $k=1$ term is the Regge limit $[q^{n-N}]Z_{\rm Regge}$, $R_1=Z_{\rm Regge}$.
 \begin{proof}[Proof of Theorem~\ref{thm:A}]
 Fix $0<|q|<1$, a branch of $q^{1/2}$, and $g$ on the torus.
 
-\emph{Step 1 (analytic setting).} For $|u|>1$ the zeros of $s$ (on $|u|=1$) are avoided, and $P$ converges for $|q||u|^2<1$. So $q\mapsto F(q,u)$ is analytic for $|q|<|u|^{-2}$, with Taylor coefficients $K(r^9_n)(u)$, and $\sum_nq^nK(r^9_n)$ converges to $F$ locally uniformly. On the circle $|u|=\rho_0:=|q|^{-1/4}$,
+\emph{Step 1 (analytic setting).} For $|u|>1$ the zeros of $\gs$ (on $|u|=1$) are avoided, and $\Pf$ converges for $|q||u|^2<1$. So $q\mapsto\Xi(q,u)$ is analytic for $|q|<|u|^{-2}$, with Taylor coefficients $K(r^9_n)(u)$, and $\sum_nq^nK(r^9_n)$ converges to $\Xi$ locally uniformly. On the circle $|u|=\rho_0:=|q|^{-1/4}$,
 \begin{equation}
-\sum_nq^n[u^{2N}]K(r^9_n)=\frac1{2\pi i}\oint_{|u|=\rho_0}u^{-2N-1}F\,du .
+\sum_nq^n[u^{2N}]K(r^9_n)=\frac1{2\pi i}\oint_{|u|=\rho_0}u^{-2N-1}\,\Xi\,du .
 \end{equation}
 
-\emph{Step 2 ($\mathcal C$ drops out).} $1/s=u^{-2}\prod_w(1+u^{-1}x^w)^{-1}$ and $\dett7(1-u^{-2}g)=1+O(u^{-2})$, so for $|u|>1$, $\mathcal C$ is $u^{-2}$ times a power series in $u^{-1}$, and $[u^{2N}]\mathcal C=0$ for $2N\ge-1$.
+\emph{Step 2 ($\mathcal C$ drops out).} $1/\gs=u^{-2}\prod_w(1+u^{-1}x^w)^{-1}$ and $\dett7(1-u^{-2}g)=1+O(u^{-2})$, so for $|u|>1$, $\mathcal C$ is $u^{-2}$ times a power series in $u^{-1}$, and $[u^{2N}]\mathcal C=0$ for $2N\ge-1$.
 
 \emph{Step 3 (poles).} In $|u|>1$ the only poles of $\mathcal M$ are at $u=\pm q^{-k/2}$, $k\ge1$, from the factors $1-q^ku^2$; they are simple.
 
@@ -284,47 +309,47 @@ Fix $0<|q|<1$, a branch of $q^{1/2}$, and $g$ on the torus.
 \begin{equation}
 \Theta(u)=\prod_{j\ge1}\frac{1}{\dett6(1-q^jg)}\cdot\frac{\prod_w\vartheta(-u\,x^w)}{\vartheta(u^2)} .
 \end{equation}
-Expanding the products gives $P=(1-u^2)\Theta/(u^2c)$, so $\mathcal M=\dett7(1-u^{-2}g)(1-u^2)\Theta(u)/(u^2\cdot256(u))$. From $\vartheta(q^{-1}\zeta)=-q^{-1}\zeta\vartheta(\zeta)$ and $\prod_wx^w=1$ one finds $\Theta(q^{-1}u)=q^{-1}\Theta(u)$. On the circles $|u|=\rho_m:=|q|^{-m-1/4}$ this gives $|\Theta(u)|\le(\rho_m/\rho_0)K_0$ with $K_0=\max_{|v|=\rho_0}|\Theta(v)|<\infty$. For $|u|\ge2$, $|\dett7(1-u^{-2}g)|\le2^7$, $|1-u^2|\le2|u|^2$ and $|256(u)|\ge|u|^4/256$. Hence $|\mathcal M|\le C|u|^{-3}$ on these circles, and $\oint_{|u|=\rho_m}u^{-2N-1}\mathcal M\,du\to0$ for $2N>-3$.
+Expanding the products gives $\Pf=(1-u^2)\Theta/(u^2\gc)$, so $\mathcal M=\dett7(1-u^{-2}g)(1-u^2)\Theta(u)/(u^2\cdot256(u))$. From $\vartheta(q^{-1}\zeta)=-q^{-1}\zeta\vartheta(\zeta)$ and $\prod_wx^w=1$ one finds $\Theta(q^{-1}u)=q^{-1}\Theta(u)$. On the circles $|u|=\rho_m:=|q|^{-m-1/4}$ this gives $|\Theta(u)|\le(\rho_m/\rho_0)C_0$, with $C_0=\max_{|v|=\rho_0}|\Theta(v)|<\infty$. For $|u|\ge2$, $|\dett7(1-u^{-2}g)|\le2^7$, $|1-u^2|\le2|u|^2$ and $|256(u)|\ge|u|^4/256$. Hence $|\mathcal M|\le C|u|^{-3}$ on these circles, and $\oint_{|u|=\rho_m}u^{-2N-1}\mathcal M\,du\to0$ for $2N>-3$.
 
-\emph{Step 5 (residues and parity).} Between $\rho_0$ and $\rho_m$ lie the poles with $k\le2m$; letting $m\to\infty$,
+\emph{Step 5 (residues and parity).} Between $\rho_0$ and $\rho_m$ lie the poles with $k\le2m$. Letting $m\to\infty$,
 \begin{equation}
 \sum_nq^n[u^{2N}]K(r^9_n)=-\sum_{k\ge1}\sum_{\epsilon=\pm1}\Res_{u=\epsilon q^{-k/2}}u^{-2N-1}\mathcal M .
 \end{equation}
 With $\mathcal N_k=(1-q^ku^2)\mathcal M$, the residue at $u_0=\epsilon q^{-k/2}$ is $-\half\epsilon^{2N}q^{kN}\mathcal N_k(u_0)$. Every factor of $\mathcal M$ is invariant under $(u,x^w)\mapsto(-u,-x^w)$, so $\mathcal N_k(-q^{-k/2};x)=\mathcal N_k(q^{-k/2};-x)$, and the two residues add up to $-q^{kN}\pi_{2N\bmod2}\widetilde M_k$ with $\widetilde M_k:=\mathcal N_k(q^{-k/2})$. Lemma~\ref{lem:R} identifies $\widetilde M_k$.
 
-\emph{Step 6 (formal series).} Each $\widetilde M_k$ is analytic in $0<|q|<1$ with a zero of finite order at $q=0$ that grows with $k$, and the bound of Step 4 is uniform for $|q|$ on a circle. So the residue sum converges uniformly there and its Laurent coefficients are the (finite) sums of those of the terms. The identity holds for all $g$ on the torus, hence as SO(7) characters.
+\emph{Step 6 (formal series).} Each $\widetilde M_k$ is analytic in $0<|q|<1$, and its zero at $q=0$ has order $e_k+k-1$, which grows linearly in $k$, uniformly in $g$. The bound of Step 4 is uniform for $|q|$ on a circle. So the residue sum converges uniformly there and $q$-adically, and its Laurent coefficients are the finite sums of those of the terms. The identity holds for all $g$ on the torus, hence as Spin(7) characters.
 \end{proof}
 
-Corollary~\ref{cor:A1} follows from Lemma~\ref{lem:kostant} for SO(9): the multiplicity of a dominant $(N,\mu)$ is the coefficient of $z^N\chi_\mu$ in $K(r^9_n)$, and the parity projection is automatic.
+Corollary~\ref{cor:A1} follows from Lemma~\ref{lem:kostant} for Spin(9), applied to the Spin(9) character $r^9_n$ (Corollary~\ref{cor:covariance}): the multiplicity of a dominant $(N,\mu)$ is the coefficient of $z^N\chi_\mu$ in $K(r^9_n)$, and the parity projection is automatic.
 
-\begin{lemma}[Lemma R: the residues are positive Fock spaces]\label{lem:R}
+\begin{lemma}[The residues are positive Fock spaces]\label{lem:R}
 $\widetilde M_k=(-1)^{k-1}q^{k(k-1)/2}\qq{k-1}^{-1}R_k$, where
 \begin{multline}
 R_k=q^{p_k}\prod_{1\le m<k/2}\dett8\big(1+q^{k/2-m}g\big)\,\big[1+7+8\big]_{k\ \mathrm{even}}\\
 \times\prod_{j=1}^{k-1}\frac{1}{\dett7(1-q^jg)}\prod_{j\ge k+1}\frac{1}{(1-q^j)\dett7(1-q^jg)}\prod_{i\ge1}\dett8\big(1+q^{k/2+i}g\big),
 \end{multline}
-$p_k=k-4\sum_{1\le m<k/2}(k/2-m)$, and $7,8$ are the vector and spinor of SO(7).
+$p_k=k-4\sum_{1\le m<k/2}(k/2-m)$, and $7,8$ are the vector and spinor of Spin(7).
 \end{lemma}
 
-The proof evaluates $\mathcal N_k$ at $u=q^{-k/2}$ factor by factor; it is given in Appendix~\ref{app:R}. In particular every residue is an honest SO(7) character, although $\mathcal M$ and $\mathcal C$ are separately only SO(6)-covariant.
+The proof evaluates $\mathcal N_k$ at $u=q^{-k/2}$ factor by factor; it is in Appendix~\ref{app:R}. In particular every residue is an honest Spin(7) character, although $\mathcal M$ and $\mathcal C$ are separately only Spin(6)-covariant.
 
-\subsection{Lemma B: restriction of the pole terms}
+\subsection{Restriction of the pole terms}
 
-\begin{lemma}[Lemma B]\label{lem:B}
-For $k\ge2$, $\Res^{SO(8)'}_{SO(7)}\Sk_k=\dfrac{1-q^k}{1-q}\,c_kR_k$ with $c_k=q^{(k-1)(k-2)/2}/\qq{k-2}$.
+\begin{lemma}\label{lem:B}
+For $k\ge2$, $\Res^{\mathrm{Spin}(8)'}_{\mathrm{Spin}(7)}\Sk_k=\dfrac{1-q^k}{1-q}\,\gamma_kR_k$ with $\gamma_k=q^{(k-1)(k-2)/2}/\qq{k-2}$.
 \end{lemma}
 
 \begin{proof}
-Under SO(8)$'\to$SO(7), $\Svv\to7+1$ and $\Sss,\Scc\to8$, so $\Svv+\Sss\to1+7+8$. Hence $\Res\prod_{j\ne k}\dett{\Svv}(1-q^jg)^{-1}=\prod_{j\ne k}[(1-q^j)\dett7(1-q^jg)]^{-1}$, and $\Res\Phi_k$ is exactly the fermion and ground-state part of $R_k$. Comparing with $R_k$,
+Under Spin(8)$'\to$Spin(7), $\Svv\to7+1$ and $\Sss,\Scc\to8$, so $\Svv+\Sss\to1+7+8$. Hence $\Res\prod_{j\ne k}\dett{\Svv}(1-q^jg)^{-1}=\prod_{j\ne k}[(1-q^j)\dett7(1-q^jg)]^{-1}$, and $\Res\Phi_k$ is exactly the fermion and ground-state part of $R_k$. Comparing with $R_k$,
 \begin{equation}
 \frac{\Res\,\Sk_k}{R_k}=q^{e_k-p_k}\frac{(1-q^{k-1})(1-q^k)}{1-q}\prod_{j=1}^{k-1}\frac1{1-q^j}=\frac{1-q^k}{1-q}\cdot\frac{q^{(k-1)(k-2)/2}}{\qq{k-2}},
 \end{equation}
-using $e_k-p_k=(k-1)(k-2)/2$ (for $k=2a$: $(2a-1)(a-1)$; for $k=2a+1$: $a(2a-1)$).
+using $e_k-p_k=(k-1)(k-2)/2$ (for $k=2a$ it is $(2a-1)(a-1)$; for $k=2a+1$ it is $a(2a-1)$).
 \end{proof}
 
-\subsection{Theorem Z: the Regge limit of $A$}
+\subsection{The Regge limit of $A$}
 
-\begin{theorem}[Theorem Z; \file{pole_sum/PROOF_Z.md}; proved]\label{thm:Z}
+\begin{theorem}[Regge limit; proved]\label{thm:Z}
 For every class $\lambda$, singlet included,
 \begin{equation}\label{eq:Z}
 \sum_{k\ge1}(-1)^k\,q^{(k-1)l_2}\,\Sh_k(\lambda)=-\,\delta_{\lambda,0}\,\frac{q}{1-q}.
@@ -332,16 +357,16 @@ For every class $\lambda$, singlet included,
 Equivalently, $\delta_{\lambda,0}\frac q{1-q}+\sum_{k\ge2}(-1)^k\frac{q^{(k-1)l_2}}{1-q^{k-1}}\Sk_k(\lambda)=Z_8(\lambda)$: the Regge limit of $A$ at every class is the positive Fock space $Z_8$.
 \end{theorem}
 
-\paragraph{Setup.} Restrict SO(8)$'$ to SO(2)$_x\times$SO(6), with $x$ the fugacity of the coordinate carrying $l_2$ and $v=x^{1/2}$. The SO(6) spinor $4$ has weights $y$ with $\prod y=1$. Then $\Svv=x+x^{-1}+6$, $\Sss=v\,4+v^{-1}\bar4$, $\Scc=v\,\bar4+v^{-1}4$. By Lemma~\ref{lem:kostant}, for a dominant $(l,\nu)$ the multiplicity in $\chi$ is $[x^l\chi_\nu]K_8(\chi)$. Weighting by $q^{(k-1)l}$ is the rescaling $x\to q^{k-1}x$, so put
+\paragraph{Setup.} Restrict Spin(8)$'$ to Spin(2)$_x\times$Spin(6), with $x$ the fugacity of the coordinate carrying $l_2$ and $v=x^{1/2}$. The spinor $4$ of Spin(6) has weights $y$ with $\prod y=1$. Then $\Svv=x+x^{-1}+6$, $\Sss=v\,4+v^{-1}\bar4$ and $\Scc=v\,\bar4+v^{-1}4$. By Lemma~\ref{lem:kostant}, for a dominant $(l,\nu)$ the multiplicity in $\chi$ is $[x^l\chi_\nu]K_8(\chi)$. Weighting by $q^{(k-1)l}$ is the rescaling $x\to q^{k-1}x$, so put
 \begin{equation}
 T_k(x)=(-1)^k\dett6\big(1-q^{1-k}x^{-1}g\big)\,\Sh_k(q^{k-1}x),
 \end{equation}
-expanded in the annulus $A_k=\{|q|^{2-k}<|x|<|q|^{-k}\}$, where its Laurent coefficients are $(-1)^kq^{(k-1)l}[x^l]K_8(\Sh_k)$. Note $T_1=-K_8(Z_8)$. So \eqref{eq:Z} is equivalent to
+expanded in the annulus $\{|q|^{2-k}<|x|<|q|^{-k}\}$, where its Laurent coefficients are $(-1)^kq^{(k-1)l}[x^l]K_8(\Sh_k)$; we write $[\,\cdot\,]_{(k)}$ for coefficients in this annulus. Note $T_1=-K_8(Z_8)$. So \eqref{eq:Z} is equivalent to
 \begin{equation}\label{eq:D}
-D(l,\nu):=\sum_{k\ge1}[x^l\chi_\nu]_{A_k}T_k=-\delta_{l,0}\delta_{\nu,0}\frac{q}{1-q}\qquad\text{for dominant }(l,\nu).
+D(l,\nu):=\sum_{k\ge1}[x^l\chi_\nu]_{(k)}T_k=-\delta_{l,0}\delta_{\nu,0}\frac{q}{1-q}\qquad\text{for dominant }(l,\nu).
 \end{equation}
 
-\begin{lemma}[Lemma Z1: undoing the spectral flow]\label{lem:Z1}
+\begin{lemma}[Undoing the spectral flow]\label{lem:Z1}
 For $k\ge1$, $T_k(x)=-Z_8(x)\,W_k(x)$, with
 \begin{equation}
 W_k(x)=\frac{1-q^k}{1-q}\,\frac{\dett6(1-q^kg)\,\dett6(1-q^{1-k}x^{-1}g)}{\dett6(1-qg)}\,\frac{(1-q^{k-1}x)(1-q^{2k-1}x)}{(1-x)(1-qx)}\,\frac{G_k(v)}{H_k(v)},
@@ -354,27 +379,28 @@ In particular $W_1=\dett6(1-x^{-1}g)$.
 
 The proof (substitute $x\to q^{k-1}x$ in $\Sk_k$ and compare with $Z_8$ factor by factor) is in Appendix~\ref{app:Z1}.
 
-\begin{lemma}[Lemma Z2: pole expansion]\label{lem:Z2}
-Let $\zeta_m=[(1-q^mx)Z_8(x)]_{x=q^{-m}}$ for $m\ge2$, and let $\pi_{2l}$ project onto the SO(6) conjugation class matching $2l$. For every $k\ge1$ and every $l\in\half\Z$ with $l>-\half$,
+\begin{lemma}[Pole expansion in $x$]\label{lem:Z2}
+Let $\zeta_m=[(1-q^mx)Z_8(x)]_{x=q^{-m}}$ for $m\ge2$, and let $\pi_{2l}$ project onto the Spin(6) conjugation class matching $2l$. For every $k\ge1$ and every $l\in\half\Z$ with $l>-\half$,
 \begin{equation}
-[x^l]_{A_k}T_k=-\sum_{m\ge\max(k,2)}q^{ml}\,a_{m,k},\qquad a_{m,k}:=\pi_{2l}\big(\zeta_m\,W_k(q^{-m})\big).
+[x^l]_{(k)}T_k=-\sum_{m\ge\max(k,2)}q^{ml}\,a_{m,k},\qquad a_{m,k}:=\pi_{2l}\big(\zeta_m\,W_k(q^{-m})\big),
 \end{equation}
+where the residue at the second root $v=-q^{-m/2}$ is folded in by $\pi_{2l}$, as in Step 5 of Theorem~\ref{thm:A}.
 \end{lemma}
 
 \begin{proof}
-This is the argument of Theorem~\ref{thm:A}, run in $x$. Fix $0<|q|<1$ and $g$ on the torus.
+This is the argument of Theorem~\ref{thm:A}, run in $x$. Fix $0<|q|<1$ and $g$ generic on the torus.
 (i) \emph{Growth of $Z_8$.} One has
 \begin{equation}
 Z_8=q\prod_{m\ge2}\frac1{\dett6(1-q^mg)}\cdot\frac{(1-x)(1-qx)(1-q/x)}{\prod_y(1+q^{-1/2}v^{-1}y^{-1})(1+q^{1/2}v^{-1}y^{-1})}\cdot\Theta'(v),\qquad \Theta'(v)=\frac{\prod_y\vartheta(-q^{3/2}vy)}{\vartheta(x)},
 \end{equation}
 and $\Theta'(q^{-1}v)=q^5\Theta'(v)$. Hence $|Z_8|\le C|x|^{-1/2}$ on the circles $|v|=|q|^{-n-1/4}$.
-(ii) \emph{Growth of $T_k$.} By Lemma~\ref{lem:Z1}, $\Sk_k(x)$ is $Z_8(q^{1-k}x)$ times a rational function bounded at infinity, so the integrals of $x^{-l-1}K_8(\Sk_k)$ over large circles tend to $0$ for $l>-\half$.
-(iii) \emph{Poles.} Outside $|x|=1$ the poles of $K_8(\Sk_k)$ are the boson poles $x=q^{-j}$, $j\ge1$, $j\ne k$, all simple; in the variable of $T_k$ they are $x=q^{-m}$, $m=j+k-1\ge k$, $m\ne2k-1$.
-(iv) \emph{Residues.} At these points $W_k$ is regular, so the normalised residue of $T_k=-Z_8W_k$ at $q^{-m}$ is $-\zeta_mW_k(q^{-m})$. At $m=2k-1$ the factor $1-q^{2k-1}x$ of $W_k$ vanishes, consistent with the missing pole. The residue at $v=-q^{-m/2}$ is folded in by $\pi_{2l}$, as in Step 5 of Theorem~\ref{thm:A}.
+(ii) \emph{Growth of $T_k$.} By Lemma~\ref{lem:Z1}, $T_k=-Z_8W_k$, and $W_k$ is a rational function of $v$ that is bounded on the circles $|v|=|q|^{-n-1/4}$ for large $n$: the numerator and denominator of $G_k/H_k$ have the same degree, and the other factors tend to constants. So the integrals of $x^{-l-1}T_k$ over these circles tend to $0$ for $l>-\half$.
+(iii) \emph{Poles.} Outside the annulus, the poles of $T_k$ come from the boson poles of $\Sh_k(q^{k-1}x)$, at $x=q^{-m}$ with $m\ge k$, $m\ne2k-1$; all are simple. The zeros of $H_k$ lie at $|x|=|q|^{-(2i+1)}$, where $Z_8$ vanishes to the same order, so they produce no poles of $T_k$.
+(iv) \emph{Residues.} For generic $g$, $W_k$ is regular at $x=q^{-m}$, so the normalised residue of $T_k=-Z_8W_k$ there is $-\zeta_mW_k(q^{-m})$. At $m=2k-1$ the factor $1-q^{2k-1}x$ of $W_k$ vanishes, consistent with the missing pole.
 (v) The passage to formal series is as in Step 6 of Theorem~\ref{thm:A}.
 \end{proof}
 
-\begin{lemma}[Lemma Z3: the residues cancel]\label{lem:Z3}
+\begin{lemma}[The residues cancel]\label{lem:Z3}
 For $m\ge2$, at $x=q^{-m}$ and either root $v=\pm q^{-m/2}$,
 \begin{equation}
 W_{m+1-k}(q^{-m})=-W_k(q^{-m})\quad(1\le k\le m),\qquad W_{m+1}(q^{-m})=0 .
@@ -383,7 +409,7 @@ Hence $\sum_{k=1}^mW_k(q^{-m})=0$ and $a_{m,m+1-k}=-a_{m,k}$.
 \end{lemma}
 
 \begin{proof}
-$W_{m+1}(q^{-m})$ contains $1-q^{k-1-m}=0$. The sign of $v$ is absorbed by $y\to\epsilon y$, which leaves every $\dett6$ unchanged, so take $v=q^{-m/2}$, and put $k'=m+1-k$. The factor $\dett6(1-q^kg)\dett6(1-q^{m+1-k}g)$ is symmetric in $k\leftrightarrow k'$. Under the swap, $(1-q^k)(1-q^{k-1-m})$ is multiplied by $q^{m+1-2k}$ and $1-q^{2k-1-m}$ by $-q^{m+1-2k}$; together $-q^{2(m+1-2k)}$. For the fermions, write $t=q^{1/2}$, $f(n)=\prod_y(1+t^ny)$, $\bar f(n)=\prod_y(1+t^ny^{-1})$, so $\bar f(-n)=t^{-4n}f(n)$ and $f(-n)=t^{-4n}\bar f(n)$. At $v=q^{-m/2}$,
+$W_{m+1}(q^{-m})$ contains $1-q^{k-1-m}=0$. The sign of $v$ is absorbed by $y\to\pm y$, which leaves every $\dett6$ unchanged, so take $v=q^{-m/2}$, and put $k'=m+1-k$. The factor $\dett6(1-q^kg)\dett6(1-q^{m+1-k}g)$ is symmetric in $k\leftrightarrow k'$. Under the swap, $(1-q^k)(1-q^{k-1-m})$ is multiplied by $q^{m+1-2k}$ and $1-q^{2k-1-m}$ by $-q^{m+1-2k}$; together $-q^{2(m+1-2k)}$. For the fermions, write $t=q^{1/2}$, $f(n)=\prod_y(1+t^ny)$ and $\bar f(n)=\prod_y(1+t^ny^{-1})$, so $\bar f(-n)=t^{-4n}f(n)$ and $f(-n)=t^{-4n}\bar f(n)$. At $v=q^{-m/2}$,
 \begin{equation}
 \frac{G_k}{H_k}=\frac{\prod_{n\in\{1-m,3-m,\dots,2k-3-m\}}\bar f(n)}{\prod_{n\in\{3-m,\dots,2k-1-m\}}f(n)} .
 \end{equation}
@@ -391,14 +417,14 @@ Reflecting $n\to-n$ in $G_{k'}/H_{k'}$ and combining ranges gives $\frac{G_k/H_k
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:Z} for $l_2\ge\half$]
-By \eqref{eq:D} and Lemma~\ref{lem:Z2}, $D(l,\nu)=-\sum_{k\ge1}\sum_{m\ge\max(k,2)}q^{ml}[\chi_\nu]a_{m,k}$. By Corollary~\ref{cor:70}(i) below, $|a_{m,k}|\le C$ uniformly for $q$ in a compact subset of the punctured disc and $g$ on the torus. For $l>0$ the double series therefore converges absolutely ($\sum_mm|q|^{ml}<\infty$) and may be summed over $k\le m$ first; by Lemma~\ref{lem:Z3} every inner sum vanishes. So $D(l,\nu)=0$ for $l>0$, as functions on the punctured disc and hence as formal series. Every class with $l_2\ge\half$ is a dominant $(l,\nu)$ with $l>0$.
+By \eqref{eq:D} and Lemma~\ref{lem:Z2}, $D(l,\nu)=-\sum_{k\ge1}\sum_{m\ge\max(k,2)}q^{ml}[\chi_\nu]a_{m,k}$. By Corollary~\ref{cor:70}(i) below, $|a_{m,k}|\le C$ uniformly for $q$ in a compact subset of the punctured disc and $g$ on the torus, for either projection. For $l>0$ the double series therefore converges absolutely ($\sum_mm|q|^{ml}<\infty$) and may be summed over $k\le m$ first. By Lemma~\ref{lem:Z3} every inner sum vanishes. So $D(l,\nu)=0$ for $l>0$, as functions on the punctured disc and hence as formal series. Every class with $l_2\ge\half$ is a dominant $(l,\nu)$ with $l>0$.
 \end{proof}
 
 \subsubsection{The singlet line}
 
-At $l=0$ the terms $a_{m,k}$ are bounded but do not decay; the region $k\approx m/2$ contributes $O(1)$ for every $m$, and the double series converges only conditionally. The coefficients of the separate $T_k$ sum it over $m$ first; summing over $k$ first would give $0$. The singlet line of \eqref{eq:Z} is the statement that the difference is exactly $q/(1-q)$. At $l=0$ only $\nu=0$ is dominant. Write $s=m-2k$ and $b_{k,s}=a_{2k+s,k}$ (with $\pi_0$), defined for $k\ge1$, $s\ge-k$, $2k+s\ge2$.
+At $l=0$ the terms $a_{m,k}$ are bounded but do not decay: the region $k\approx m/2$ contributes $O(1)$ for every $m$, and the double series converges only conditionally. The coefficients of the separate $T_k$ sum it over $m$ first; summing over $k$ first would give $0$. The singlet line of \eqref{eq:Z} says that the difference is exactly $q/(1-q)$. At $l=0$ only $\nu=0$ is dominant. Write $s=m-2k$.
 
-\begin{lemma}[Closed form of the terms; \file{pole_sum/PROOF_Z.md} Lemma 7.0]\label{lem:70}
+\begin{lemma}[Closed form of the residue terms]\label{lem:70}
 For $m\ge2$, $1\le k\le m$, $s=m-2k$ and $\epsilon=\pm1$, at $v=\epsilon q^{-m/2}$,
 \begin{multline}
 \zeta_mW_k(q^{-m})=(-1)^{s+1}\frac{q^{(s^2+3s+4)/2}-q^{(s^2+s+2)/2}}{(1-q)\,\qq{m-2}\,\qq\infty\,\poch{q^{m+2}}{\infty}\prod_{j\ge1}\dett6(1-q^jg)}\cdot\frac{(1-q^k)(1-q^{m+1-k})}{(1-q^m)(1-q^{m-1})}\\
@@ -408,98 +434,98 @@ For $m\ge2$, $1\le k\le m$, $s=m-2k$ and $\epsilon=\pm1$, at $v=\epsilon q^{-m/2
 
 The factor-by-factor proof is in Appendix~\ref{app:70}.
 
-\begin{corollary}[\file{pole_sum/PROOF_Z.md} Corollary 7.0]\label{cor:70}
-Fix a compact $Q$ in $0<|q|<1$. There is $C$ such that for $q\in Q$, $g$ on the torus, $k\ge1$ and $s\ge-k$:
+\begin{corollary}[Bounds]\label{cor:70}
+Fix a compact set $D_0$ in $0<|q|<1$. There is $C$ such that for $q\in D_0$, $g$ on the torus, $m\ge2$, $1\le k\le m$ and $s=m-2k$:
 \begin{enumerate}[label=(\roman*)]
-\item $|b_{k,s}|\le C|q|^{|s|/2}$, and $b_{k,-1}=0$;
-\item for fixed $s$, $b_{k,s}\to\alpha_s$ as $k\to\infty$, uniformly on $Q\times$torus, where
+\item $|\zeta_mW_k(q^{-m})|\le C|q|^{|s|/2}$ at both roots $v=\pm q^{-m/2}$, and the value is $0$ for $s=-1$. Hence $|a_{m,k}|\le C|q|^{|s|/2}$ for either projection $\pi_{2l}$.
+\item Put $\hat a_{k,s}=a_{2k+s,k}$ with the projection $\pi_0$. For fixed $s$, $\hat a_{k,s}\to\alpha_s$ as $k\to\infty$, uniformly on $D_0\times$torus, where
 \begin{equation}
-\alpha_s=\frac{(-1)^{s+1}\big(q^{(s^2+3s+4)/2}-q^{(s^2+s+2)/2}\big)}{(1-q)\,\qq\infty^2\prod_{j\ge1}\dett6(1-q^jg)}\ \pi_0\prod_y\poch{-yq^{(1-s)/2}}{\infty}\poch{-yq^{(3+s)/2}}{\infty};
+\alpha_s=\frac{(-1)^{s+1}\big(q^{(s^2+3s+4)/2}-q^{(s^2+s+2)/2}\big)}{(1-q)\,\qq\infty^2\prod_{j\ge1}\dett6(1-q^jg)}\ \pi_0\prod_y\poch{-yq^{(1-s)/2}}{\infty}\poch{-yq^{(3+s)/2}}{\infty}.
 \end{equation}
 \item $\alpha_{-s-2}=-\alpha_s$ and $\alpha_{-1}=0$.
 \end{enumerate}
 \end{corollary}
 
 \begin{proof}
-(ii) At fixed $s$ only $\qq{m-2}$, $\poch{q^{m+2}}{\infty}$, the ratio $\frac{(1-q^k)(1-q^{m+1-k})}{(1-q^m)(1-q^{m-1})}$, the two $\dett6$, the finite product $(\cdot)_{k-1}$ and the last product depend on $k$; each converges uniformly ($m+1-k=k+s+1$). (iii) is Lemma~\ref{lem:Z3} in the limit, and $1-q^{-s-1}$ vanishes at $s=-1$. (i) For $s\ge0$ use $|1+q^eu|\le|q|^{\min(e,0)}(1+|q|^{|e|})$ for $|u|=1$; products of $1+|q|^{|e|}$ over distinct $|e|\in\half\Z_{>0}$ are bounded. The only unbounded factor is $\prod_y\poch{-\epsilon yq^{(1-s)/2}}{\infty}$, whose negative exponents contribute $|q|^{-s^2/2}$ ($s$ even) or $|q|^{-(s^2-1)/2}$ ($s$ odd). Against the prefactor $|q|^{(s^2+s+2)/2}$ this leaves $|q|^{1+s/2}$ or $|q|^{3/2+s/2}$; the denominators are bounded below uniformly. For $s\le-2$ use $b_{k,s}=-b_{k',s'}$ with $k'=m+1-k$, $s'=-s-2\ge0$ (Lemma~\ref{lem:Z3}).
+(ii) At fixed $s$, only $\qq{m-2}$, $\poch{q^{m+2}}{\infty}$, the ratio $\frac{(1-q^k)(1-q^{m+1-k})}{(1-q^m)(1-q^{m-1})}$, the two $\dett6$, the finite product $(\cdot)_{k-1}$ and the last product depend on $k$, and each converges uniformly ($m+1-k=k+s+1$). (iii) is Lemma~\ref{lem:Z3} in the limit, and $1-q^{-s-1}$ vanishes at $s=-1$. (i) For $s\ge0$, work with Lemma~\ref{lem:70} at either root; the bound below does not depend on $\epsilon$. Use $|1+q^eu|\le|q|^{\min(e,0)}(1+|q|^{|e|})$ for $|u|=1$; products of $1+|q|^{|e|}$ over distinct $|e|\in\half\Z_{>0}$ are bounded. The only unbounded factor is $\prod_y\poch{-\epsilon yq^{(1-s)/2}}{\infty}$, whose negative exponents contribute $|q|^{-s^2/2}$ ($s$ even) or $|q|^{-(s^2-1)/2}$ ($s$ odd). Against the prefactor $|q|^{(s^2+s+2)/2}$ this leaves $|q|^{1+s/2}$ or $|q|^{3/2+s/2}$, and the denominators are bounded below uniformly. For $s\le-2$ use Lemma~\ref{lem:Z3} with $k'=m+1-k$ and $s'=-s-2\ge0$. The bound for $a_{m,k}$ follows because $\pi_{2l}$ averages the two roots.
 \end{proof}
 
-\begin{proposition}[The singlet limit; \file{pole_sum/PROOF_Z.md} Prop.~7.1]\label{prop:71}
-Let $c_k=\sum_{m\ge\max(k,2)}a_{m,k}$ at $l=0$ (so $c_k=-[x^0]_{A_k}T_k$). Then $\sum_kc_k$ converges locally uniformly in $q$, and
+\begin{proposition}[The singlet limit]\label{prop:71}
+Let $\kappa_k=\sum_{m\ge\max(k,2)}a_{m,k}$ at $l=0$, so $\kappa_k=-[x^0]_{(k)}T_k$. Then $\sum_k\kappa_k$ converges locally uniformly in $q$, and
 \begin{equation}
-\sum_{k\ge1}c_k=\sum_{s\ge0}(s+1)\,\alpha_s=\tfrac12\sum_{s\in\Z}s\,\alpha_s ,\qquad\text{so}\qquad D(0)=-\tfrac12\sum_ss\,\alpha_s .
+\sum_{k\ge1}\kappa_k=\sum_{s\ge0}(s+1)\,\alpha_s=\tfrac12\sum_{s\in\Z}s\,\alpha_s ,\qquad\text{so}\qquad D(0)=-\tfrac12\sum_ss\,\alpha_s .
 \end{equation}
 \end{proposition}
 
 \begin{proof}
-Compare two exhaustions of $\{(m,k):m\ge\max(k,2),\ k\ge1\}$. For fixed $k$, $|a_{m,k}|\le C_k|q|^{m/2}$, so each $c_k$ converges absolutely. Let $R_K=\{k\le K\}$ and $S_K=\{m\le2K\}$. By Lemma~\ref{lem:Z3} the sum over $S_K$ vanishes, so $\sum_{k\le K}c_k=\Sigma_A-\Sigma_B$ with $A=R_K\setminus S_K=\{k\le K,\ m>2K\}$ and $B=S_K\setminus R_K=\{K<k\le m\le2K\}$. On $A$ put $k=K-j$ ($j\ge0$), so $s>2j$; on $B$ put $k=K+i$ ($i\ge1$), so $s\le-2i$. By Corollary~\ref{cor:70}(i) both sums are dominated, uniformly in $K$, by $\sum_{j\ge0,\,s>2j}C|q|^{s/2}$ and $\sum_{i\ge1,\,s\le-2i}C|q|^{|s|/2}$, and termwise they converge to $\alpha_s$ (Corollary~\ref{cor:70}(ii)). By dominated convergence,
+Compare two exhaustions of $\{(m,k):m\ge\max(k,2),\ k\ge1\}$. For fixed $k$, $|a_{m,k}|\le C_k|q|^{m/2}$, so each $\kappa_k$ converges absolutely. For $L\ge1$ let $\mathcal U_L=\{k\le L\}$ and $\mathcal V_L=\{m\le2L\}$. By Lemma~\ref{lem:Z3} the sum over $\mathcal V_L$ vanishes, so $\sum_{k\le L}\kappa_k=\Sigma_{\mathcal A}-\Sigma_{\mathcal B}$ with $\mathcal A=\mathcal U_L\setminus\mathcal V_L=\{k\le L,\ m>2L\}$ and $\mathcal B=\mathcal V_L\setminus\mathcal U_L=\{L<k\le m\le2L\}$. On $\mathcal A$ put $k=L-i$ ($i\ge0$), so $s>2i$; on $\mathcal B$ put $k=L+i$ ($i\ge1$), so $s\le-2i$. By Corollary~\ref{cor:70}(i), both sums are dominated, uniformly in $L$, by $\sum_{i\ge0,\,s>2i}C|q|^{s/2}$ and $\sum_{i\ge1,\,s\le-2i}C|q|^{|s|/2}$, and termwise they converge to $\alpha_s$ (Corollary~\ref{cor:70}(ii)). By dominated convergence,
 \begin{equation}
-\lim_{K\to\infty}\sum_{k\le K}c_k=\sum_{s\ge1}\Big\lceil\frac s2\Big\rceil\alpha_s-\sum_{s\le-2}\Big\lfloor\frac{|s|}2\Big\rfloor\alpha_s .
+\lim_{L\to\infty}\sum_{k\le L}\kappa_k=\sum_{s\ge1}\Big\lceil\frac s2\Big\rceil\alpha_s-\sum_{s\le-2}\Big\lfloor\frac{|s|}2\Big\rfloor\alpha_s .
 \end{equation}
-Substituting $s=-t-2$ in the second sum and using $\alpha_{-t-2}=-\alpha_t$, the coefficient of $\alpha_s$, $s\ge0$, is $\lceil s/2\rceil+\lfloor s/2\rfloor+1=s+1$; the same antisymmetry gives $\half\sum_ss\alpha_s=\sum_{s\ge0}(s+1)\alpha_s$. The partial sums are analytic and bounded on compacts uniformly in $K$, so by Vitali's theorem the convergence is locally uniform, and the Laurent coefficients of the limit are the finite sums of those of the $c_k$.
+Substituting $s=-t-2$ in the second sum and using $\alpha_{-t-2}=-\alpha_t$, the coefficient of $\alpha_s$, $s\ge0$, is $\lceil s/2\rceil+\lfloor s/2\rfloor+1=s+1$; the same antisymmetry gives $\half\sum_ss\alpha_s=\sum_{s\ge0}(s+1)\alpha_s$. The partial sums are analytic and bounded on compacts uniformly in $L$, so by Vitali's theorem the convergence is locally uniform, and the Laurent coefficients of the limit are the finite sums of those of the $\kappa_k$.
 \end{proof}
 
-\paragraph{Reduction to a $q$-series identity.} With $u=s+1$ one has $q^{(s^2+3s+4)/2}-q^{(s^2+s+2)/2}=q\cdot q^{u^2/2}(q^{u/2}-q^{-u/2})$ and $(-1)^{s+1}=(-1)^u$. Since $\sum_u\alpha_{u-1}=0$, the singlet line $D(0)=-q/(1-q)$ is equivalent to
+\paragraph{Reduction to a $q$-series identity.} With $h=s+1$ one has $q^{(s^2+3s+4)/2}-q^{(s^2+s+2)/2}=q\cdot q^{h^2/2}(q^{h/2}-q^{-h/2})$ and $(-1)^{s+1}=(-1)^h$. Since $\sum_h\alpha_{h-1}=0$, the singlet line $D(0)=-q/(1-q)$ is equivalent to
 \begin{equation}\label{eq:SigmaZ}
-\sum_{u\in\Z}(-1)^u\,u\,q^{u^2/2}\big(q^{u/2}-q^{-u/2}\big)\,\pi_0\prod_{y\in4}\poch{-yq^{1+u/2}}{\infty}\poch{-yq^{1-u/2}}{\infty}=2\,\qq\infty^2\prod_{j\ge1}\dett6(1-q^jg).\tag{$\Sigma_Z$}
+\sum_{h\in\Z}(-1)^h\,h\,q^{h^2/2}\big(q^{h/2}-q^{-h/2}\big)\,\pi_0\prod_{y\in4}\poch{-yq^{1+h/2}}{\infty}\poch{-yq^{1-h/2}}{\infty}=2\,\qq\infty^2\prod_{j\ge1}\dett6(1-q^jg).\tag{$\Sigma_Z$}
 \end{equation}
 
-\begin{theorem}[\file{pole_sum/PROOF_Z.md} Theorem 7.3; proved]\label{thm:Sr}
+\begin{theorem}[proved]\label{thm:Sr}
 For $r$ variables $y_1,\dots,y_r$ let
 \begin{equation}
-F_r(w)=\prod_{n\ge1}\prod_{i=1}^r(1+y_iq^nw)(1+y_iq^n/w),\qquad P_r=\prod_{n\ge1}\frac{\prod_{i<j}(1-q^ny_iy_j)}{1-q^n e_4},
+F_r(w)=\prod_{n\ge1}\prod_{i=1}^r(1+y_iq^nw)(1+y_iq^n/w),\qquad \mathcal B_r=\prod_{n\ge1}\frac{\prod_{i<j}(1-q^ny_iy_j)}{1-q^n \se_4},
 \end{equation}
-with $e_k$ the elementary symmetric functions of the $y_i$ ($e_k=0$ for $k>r$), and let
+with $\se_i$ the elementary symmetric functions of the $y_i$ ($\se_i=0$ for $i>r$), and let
 \begin{equation}
 \Lambda[G]=\sum_{p\in\Z}(-1)^p\,q^{-p(p+1)/2}\,[w^{2p}]G .
 \end{equation}
-For $r\le4$, $\Lambda[F_r]=P_r$ $\ (S_r)$, as formal power series in $y$ with coefficients in $\Z((q))$, and for $r=4$ also as analytic functions on $\{y\in\C^4:|q\,y_1y_2y_3y_4|<1\}$ for each fixed $0<|q|<1$.
+For $r\le4$, $\Lambda[F_r]=\mathcal B_r$ as formal power series in $y$ with coefficients in $\Z((q))$; for $r=4$ also as analytic functions on $\{y\in\C^4:|q\,y_1y_2y_3y_4|<1\}$, for each fixed $0<|q|<1$.
 \end{theorem}
 
 \begin{proof}
-\emph{The formal setting.} For fixed $y$-degree, $[y^d]F_r$ is a Laurent polynomial in $w$ with coefficients in $\Z[[q]]$, so $\mu_k:=\Lambda[w^kF_r]\in\Z((q))[[y]]$ is well defined, with a finite sum for each monomial. By linearity on $w^{2p}$ one checks
+\emph{The formal setting.} For fixed $y$-degree, $[y^d]F_r$ is a Laurent polynomial in $w$ with coefficients in $\Z[[q]]$, so $\mu_i:=\Lambda[w^iF_r]\in\Z((q))[[y]]$ is well defined, with a finite sum for each monomial. Checking on $w^{2p}$ gives
 \begin{equation}
-\text{(i) }\Lambda[G(w^{-1})]=-\Lambda[w^{-2}G(w)],\qquad\text{(ii) }\Lambda[G(qw)]=q\,\Lambda[w^{-4}G(w)] .
+\text{(i) }\Lambda[G(w^{-1})]=-\Lambda[w^{-2}G(w)],\qquad\text{(ii) }\Lambda[G(qw)]=q\,\Lambda[w^{-4}G(w)]
 \end{equation}
-($(-1)^pq^{-p(p-1)/2}=-(-1)^{p-1}q^{-(p-1)p/2}$; both exponents in (ii) equal $(3p-p^2)/2$.) $F=F_r$ satisfies $F(w^{-1})=F(w)$ and $F(qw)\prod_i(1+qy_iw)=F(w)\prod_i(1+y_i/w)$.
+(since $(-1)^pq^{-p(p-1)/2}=-(-1)^{p-1}q^{-(p-1)p/2}$, and both exponents in (ii) equal $(3p-p^2)/2$). $F=F_r$ satisfies $F(w^{-1})=F(w)$ and $F(qw)\prod_i(1+qy_iw)=F(w)\prod_i(1+y_i/w)$.
 \begin{enumerate}[label=\arabic*.]
-\item \emph{Reflection.} (i) with $G=w^kF$ gives $\mu_{-k}=-\mu_{k-2}$; so $\mu_{-1}=0$, $\mu_{-2}=-\mu_0$, $\mu_{-3}=-\mu_1$.
-\item \emph{Shift.} With $G=w\prod_i(1+y_iw)F$, $G(qw)=q\,w\prod_i(1+y_i/w)F(w)$, and (ii) gives $\sum_ke_k\mu_{1-k}=\sum_ke_k\mu_{k-3}$. By step 1, $\mu_{k-3}=-\mu_{1-k}$, so $\sum_{k=0}^re_k\mu_{1-k}=0$ for every $r$.
-\item \emph{Annihilator.} For $r\le4$ the indices stay in $\{1,0,-1,-2,-3\}$, and step 1 gives $(1-e_4)\mu_1+(e_1-e_3)\mu_0=0$.
-\item \emph{$q$-difference equation.} $F_r(w;y_1/q)=(1+y_1w)(1+y_1/w)F_r(w;y_1)$, so $L:=\mu_0$ satisfies $L(y_1/q)=(1+y_1^2)\mu_0+y_1\mu_1$, and by step 3
+\item \emph{Reflection.} (i) with $G=w^iF$ gives $\mu_{-i}=-\mu_{i-2}$; so $\mu_{-1}=0$, $\mu_{-2}=-\mu_0$, $\mu_{-3}=-\mu_1$.
+\item \emph{Shift.} With $G=w\prod_i(1+y_iw)F$, $G(qw)=q\,w\prod_i(1+y_i/w)F(w)$, and (ii) gives $\sum_i\se_i\mu_{1-i}=\sum_i\se_i\mu_{i-3}$. By step 1, $\mu_{i-3}=-\mu_{1-i}$, so $\sum_{i=0}^r\se_i\mu_{1-i}=0$ for every $r$.
+\item \emph{Annihilator.} For $r\le4$ the indices stay in $\{1,0,-1,-2,-3\}$, and step 1 gives $(1-\se_4)\mu_1+(\se_1-\se_3)\mu_0=0$.
+\item \emph{$q$-difference equation.} $F_r(w;y_1/q)=(1+y_1w)(1+y_1/w)F_r(w;y_1)$, so $\mathcal L:=\mu_0$ satisfies $\mathcal L(y_1/q)=(1+y_1^2)\mu_0+y_1\mu_1$, and by step 3
 \begin{equation}
-L(y_1/q)=\frac{(1+y_1^2)(1-e_4)-y_1(e_1-e_3)}{1-e_4}L(y_1)=\frac{\prod_{j\ge2}(1-y_1y_j)}{1-e_4}L(y_1),
+\mathcal L(y_1/q)=\frac{(1+y_1^2)(1-\se_4)-y_1(\se_1-\se_3)}{1-\se_4}\mathcal L(y_1)=\frac{\prod_{j\ge2}(1-y_1y_j)}{1-\se_4}\mathcal L(y_1),
 \end{equation}
-using $e_1=y_1+\sigma_1$, $e_3=y_1\sigma_2+\sigma_3$, $e_4=y_1\sigma_3$ with $\sigma$ the elementary symmetric functions of $y_2,\dots,y_r$.
-\item \emph{Uniqueness.} $P_r$ satisfies the same equation (its $n=1$ factors produce $\prod_{j\ge2}(1-y_1y_j)/(1-e_4)$) and is invertible. So $R=L/P_r$ satisfies $R(y_1/q)=R(y_1)$; writing $R=\sum_nR_ny_1^n$ gives $(q^{-n}-1)R_n=0$, so $R=R|_{y_1=0}$. At $y_1=0$, $F_r\to F_{r-1}$ and $P_r\to P_{r-1}$; induction from $\Lambda[F_0]=1=P_0$ gives $R=1$.
+using $\se_1=y_1+\sff_1$, $\se_3=y_1\sff_2+\sff_3$, $\se_4=y_1\sff_3$, with $\sff_i$ the elementary symmetric functions of $y_2,\dots,y_r$.
+\item \emph{Uniqueness.} $\mathcal B_r$ satisfies the same equation (its $n=1$ factors produce $\prod_{j\ge2}(1-y_1y_j)/(1-\se_4)$) and is invertible. So $\mathcal R=\mathcal L/\mathcal B_r$ satisfies $\mathcal R(y_1/q)=\mathcal R(y_1)$; writing $\mathcal R=\sum_n\mathcal R_ny_1^n$ gives $(q^{-n}-1)\mathcal R_n=0$, so $\mathcal R=\mathcal R|_{y_1=0}$. At $y_1=0$, $F_r\to F_{r-1}$ and $\mathcal B_r\to\mathcal B_{r-1}$; induction from $\Lambda[F_0]=1=\mathcal B_0$ gives $\mathcal R=1$.
 \end{enumerate}
 The analytic statement for $r=4$ is proved in Appendix~\ref{app:Sr}.
 \end{proof}
 
 \begin{corollary}\label{cor:SigmaZ}
-\eqref{eq:SigmaZ} holds as an identity of functions on the SO(6) torus. Hence the singlet line of Theorem~\ref{thm:Z} holds, and Theorem~\ref{thm:Z} is proved for every class.
+\eqref{eq:SigmaZ} holds as an identity of functions on the Spin(6) torus. Hence the singlet line of Theorem~\ref{thm:Z} holds, and Theorem~\ref{thm:Z} is proved for every class.
 \end{corollary}
 
 \begin{proof}
-Let $E(t)=\prod_{y\in4}(1+yt)$ and $F(w)=\prod_{n\ge1}E(q^nw)E(q^n/w)=F_4|_{\prod y=1}$, with $\varphi_n=[w^n]F$. Odd powers of $w$ in $F$ have odd $y$-degree and are removed by $\pi_0$, and $\varphi_{-2p}=\varphi_{2p}$. Let $A(c)=\sum_u(-1)^u\,u\,q^{u^2/2+cu/2}$. Pairing $u$ with $-u-1$ and using Jacobi's identity $\sum_{u\ge0}(-1)^u(2u+1)q^{u(u+1)/2}=\qq\infty^3$, one finds $A(2m+1)=(-1)^mq^{-m(m+1)/2}\qq\infty^3$. Since $|\varphi_{2p}|\asymp|q|^{p^2/2+p}$, the sums may be exchanged, and the left side of \eqref{eq:SigmaZ} is
+Let $\mathcal Y(t)=\prod_{y\in4}(1+yt)$ and $F(w)=\prod_{n\ge1}\mathcal Y(q^nw)\mathcal Y(q^n/w)=F_4|_{\prod y=1}$, with $\varphi_n=[w^n]F$. Odd powers of $w$ in $F$ have odd $y$-degree and are removed by $\pi_0$, and $\varphi_{-2p}=\varphi_{2p}$. Let $\mathcal J(c)=\sum_h(-1)^h\,h\,q^{h^2/2+ch/2}$. Pairing $h$ with $-h-1$ and using Jacobi's identity $\sum_{h\ge0}(-1)^h(2h+1)q^{h(h+1)/2}=\qq\infty^3$ gives $\mathcal J(2m+1)=(-1)^mq^{-m(m+1)/2}\qq\infty^3$. On the torus $|\varphi_{2p}|\le C|q|^{p^2/2+|p|}$, so the double sum converges absolutely and the sums may be exchanged. The left side of \eqref{eq:SigmaZ} is then
 \begin{equation}
-\sum_p\varphi_{2p}\big[A(2p+1)-A(2p-1)\big]=\qq\infty^3\sum_p(-1)^pq^{-p(p+1)/2}(1+q^p)\varphi_{2p}=2\qq\infty^3\Lambda[F].
+\sum_p\varphi_{2p}\big[\mathcal J(2p+1)-\mathcal J(2p-1)\big]=\qq\infty^3\sum_p(-1)^pq^{-p(p+1)/2}(1+q^p)\varphi_{2p}=2\qq\infty^3\Lambda[F].
 \end{equation}
-At $y_1y_2y_3y_4=1$ with $y$ on the torus, $P_4=\prod_n\dett6(1-q^ng)/(1-q^n)$, since the $y_iy_j$ ($i<j$) are the weights of $6=\Lambda^24$. The torus lies in the domain of the analytic statement of Theorem~\ref{thm:Sr}, so $\Lambda[F]=\prod_n\dett6(1-q^ng)/\qq\infty$, which is \eqref{eq:SigmaZ}.
+At $y_1y_2y_3y_4=1$ with $y$ on the torus, $\mathcal B_4=\prod_n\dett6(1-q^ng)/(1-q^n)$, since the $y_iy_j$ ($i<j$) are the weights of $6=\Lambda^24$. The torus lies in the domain of the analytic statement of Theorem~\ref{thm:Sr}, so $\Lambda[F]=\prod_n\dett6(1-q^ng)/\qq\infty$, which is \eqref{eq:SigmaZ}.
 \end{proof}
 
 \begin{remark}
-The identity $\sum_ke_k\mu_{1-k}=0$ holds for every $r$, but for $r\ge5$ it involves $\mu_2,\mu_3,\dots$, which the reflection does not reduce, so the argument stops at $r=4$; analytically, $r=4$ is the last case in which the quadratic form governing convergence is positive semidefinite on the cone $a,b\ge0$. $(S_1)$ is the $q$-binomial theorem. The left side of \eqref{eq:SigmaZ} can be written as a parity-averaged, weighted pair of bilateral ${}_6\psi_6$ sums at the balancing point; we have not looked for this evaluation in the literature (\file{pole_sum/PROOF_Z.md} \S7.3, remarks).
+The identity $\sum_i\se_i\mu_{1-i}=0$ holds for every $r$, but for $r\ge5$ it involves $\mu_2,\mu_3,\dots$, which the reflection does not reduce, so the argument stops at $r=4$. Analytically, $r=4$ is the last case in which the quadratic form governing convergence is positive semidefinite on the cone $a,b\ge0$. $\Lambda[F_1]=\mathcal B_1$ is the $q$-binomial theorem. The left side of \eqref{eq:SigmaZ} can be written as a parity-averaged, weighted pair of bilateral ${}_6\psi_6$ sums at the balancing point; we have not checked whether it follows from Bailey's ${}_6\psi_6$ summation.
 \end{remark}
 
 \subsection{The tail identity $(\Pi'_j)$}
 
-\begin{theorem}[\file{pole_sum/PROOF_A_B.md} \S4.5; proved]\label{thm:Pi}
+\begin{theorem}[proved]\label{thm:Pi}
 For every $j\in\half\Z$ with $j>-1$ and every lower part $(l_3,l_4,l_5)$ with $l_3\le j$,
 \begin{equation}\label{eq:Pi}
 \sum_{l_2>j}Z_8(l_2,l_3,l_4,l_5)=(1-q)\sum_{k\ge2}(-1)^k\frac{q^{(k-1)(j+1)}}{(1-q^k)(1-q^{k-1})}\sum_{l_2>j}\Sk_k(l_2,l_3,l_4,l_5),\tag{$\Pi'_j$}
 \end{equation}
-where $l_2$ runs over $j+1,j+2,\dots$. It holds as an identity of functions on the SO(6) torus, separately in each conjugation class.
+where $l_2$ runs over $j+1,j+2,\dots$. It holds as an identity of functions on the Spin(6) torus, separately in each conjugation class.
 \end{theorem}
 
 \begin{proof}
@@ -507,62 +533,62 @@ Every class in \eqref{eq:Pi} has $l_2>j\ge l_3$, so it is dominant, and the mult
 \begin{equation}
 [x^l]K_8(\Sh_k)=(-1)^{k+1}\sum_{m\ge\max(k,2)}q^{(m+1-k)l}\,a_{m,k}.
 \end{equation}
-All $l$ in the tail have the same parity, so $a_{m,k}$ does not depend on $l$, and summing the geometric series over $l=j+1,j+2,\dots$ gives $\sum_{l>j}[x^l]K_8(\Sh_k)=(-1)^{k+1}\sum_mq^{(m+1-k)(j+1)}a_{m,k}/(1-q^{m+1-k})$. Write \eqref{eq:Pi} as $\sum_{l_2>j}Z_8=(1-q)\sum_{k\ge2}(-1)^kq^{(k-1)(j+1)}(1-q^k)^{-1}\sum_{l_2>j}\Sh_k$ and insert this on both sides. The left side is the case $k=1$, $\sum_mq^{m(j+1)}a_{m,1}/(1-q^m)$; the $k$-th term on the right is $-(1-q)\sum_mq^{m(j+1)}a_{m,k}/((1-q^k)(1-q^{m+1-k}))$. At $k=1$ the right-side weight reduces to the left-side weight $1/(1-q^m)$, so \eqref{eq:Pi} is equivalent to
+All $l$ in the tail have the same parity, so $a_{m,k}$ does not depend on $l$. Summing the geometric series over $l=j+1,j+2,\dots$ gives $\sum_{l>j}[x^l]K_8(\Sh_k)=(-1)^{k+1}\sum_mq^{(m+1-k)(j+1)}a_{m,k}/(1-q^{m+1-k})$. Write \eqref{eq:Pi} as $\sum_{l_2>j}Z_8=(1-q)\sum_{k\ge2}(-1)^kq^{(k-1)(j+1)}(1-q^k)^{-1}\sum_{l_2>j}\Sh_k$ and insert this on both sides. The left side is the case $k=1$, $\sum_mq^{m(j+1)}a_{m,1}/(1-q^m)$. The $k$-th term on the right is $-(1-q)\sum_mq^{m(j+1)}a_{m,k}/((1-q^k)(1-q^{m+1-k}))$. At $k=1$ the right-side weight reduces to the left-side weight $1/(1-q^m)$, so \eqref{eq:Pi} is equivalent to
 \begin{equation}
 \sum_{m\ge2}q^{m(j+1)}\sum_{k=1}^m\frac{a_{m,k}}{(1-q^k)(1-q^{m+1-k})}=0 .
 \end{equation}
-The weight is symmetric under $k\leftrightarrow m+1-k$ and $a_{m,m+1-k}=-a_{m,k}$ (Lemma~\ref{lem:Z3}), so every inner sum vanishes. \emph{Convergence:} $|a_{m,k}|\le C$ (Corollary~\ref{cor:70}(i)) and $j+1>0$, so $\sum_{m,k}|q|^{m(j+1)}|a_{m,k}|/|(1-q^k)(1-q^{m+1-k})|\le C'\sum_mm|q|^{m(j+1)}<\infty$, which justifies every rearrangement; the passage to formal series is as in Theorem~\ref{thm:A}.
+The weight is symmetric under $k\leftrightarrow m+1-k$ and $a_{m,m+1-k}=-a_{m,k}$ (Lemma~\ref{lem:Z3}), so every inner sum vanishes. \emph{Convergence:} $|a_{m,k}|\le C$ (Corollary~\ref{cor:70}(i)) and $j+1>0$, so $\sum_{m,k}|q|^{m(j+1)}|a_{m,k}|/|(1-q^k)(1-q^{m+1-k})|\le C'\sum_mm|q|^{m(j+1)}<\infty$, which justifies every rearrangement. The passage to formal series is as in Theorem~\ref{thm:A}.
 \end{proof}
 
 The condition $j>-1$ is sharp for this argument: at $j=-1$ the tail contains $l_2=0$, the singlet line, which needs Corollary~\ref{cor:SigmaZ}.
 
 \subsection{Assembly}\label{sec:assembly}
 
-Fix an SO(7) weight $\mu$. Let $w_k=q^kz$ and let $P_k(w;\mu)=\sum_\lambda b(\lambda,\mu)\,\Sk_k(\lambda)\,w^{l_2}$ be the $l_2$-graded restriction, so $P_k(1;\mu)=\mult_\mu\Res\Sk_k$.
+Fix a Spin(7) weight $\mu$. Let $w_k=q^kz$ and let $\mathcal L_k(w;\mu)=\sum_\lambda\br(\lambda,\mu)\,\Sk_k(\lambda)\,w^{l_2}$ be the $l_2$-graded restriction, so that $\mathcal L_k(1;\mu)=\mult_\mu\Res\Sk_k$.
 
-\emph{The uplift side.} By \eqref{eq:An-sum} and Lemma~\ref{lem:branching},
+\emph{The lift side.} By \eqref{eq:An-sum} and Lemma~\ref{lem:branching},
 \begin{equation}
-\sum_{n,M}q^nz^M\,\Res A_n(M,\mu)=\sum_\lambda b(\lambda,\mu)\sum_{N\ge l_2}\sum_{M=l_2}^Nz^M\sum_{N'=l_2}^Nq^{N-N'}h_{N'}(\lambda),\qquad h_{N'}(\lambda)=\sum_mq^mE_m(N';\lambda).
+\sum_{n,M}q^nz^M\,\Res A_n(M,\mu)=\sum_\lambda\br(\lambda,\mu)\sum_{N\ge l_2}\sum_{M=l_2}^Nz^M\sum_{N'=l_2}^Nq^{N-N'}h_{N'}(\lambda),\qquad h_{N'}(\lambda)=\sum_mq^mE_m(N';\lambda).
 \end{equation}
-The pole-$k$ part of $h_{N'}$ is $(-1)^kq^{kN'}\Sk_k(\lambda)$. Writing $N=l_2+a$, $M=l_2+b$, $N'=l_2+c$ with $0\le b,c\le a$ and $y=q^{k-1}$, the triple sum is $z^{l_2}q^{kl_2}\sum_{a\ge0}q^a\frac{1-z^{a+1}}{1-z}\frac{1-y^{a+1}}{1-y}$, which evaluates, using $(1-w_k)(1-qz)-z(1-q^k)(1-q)=(1-z)(1-qw_k)$, to
+The pole-$k$ part of $h_{N'}$ is $(-1)^kq^{kN'}\Sk_k(\lambda)$, an integral power series by Remark~\ref{rem:integrality}. Write $N=l_2+a$, $M=l_2+b$, $N'=l_2+c$ with $0\le b,c\le a$, and $y_k=q^{k-1}$. Then the triple sum is $z^{l_2}q^{kl_2}\sum_{a\ge0}q^a\frac{1-z^{a+1}}{1-z}\frac{1-y_k^{a+1}}{1-y_k}$. Using $(1-w_k)(1-qz)-z(1-q^k)(1-q)=(1-z)(1-qw_k)$, this evaluates to
 \begin{equation}
 z^{l_2}q^{kl_2}\,\frac{1-qw_k}{(1-q)(1-q^k)(1-qz)(1-w_k)}.
 \end{equation}
 The singlet term $q/(1-q)$ of $h_0(0)$ contributes $\delta_{\mu,0}\,q/((1-q)^2(1-qz))$. Hence
 \begin{equation}\label{eq:upliftgen}
-(1-q)\sum_{n,M}q^nz^M\,\Res A_n(M,\mu)=\delta_{\mu,0}\frac{q}{(1-q)(1-qz)}+\sum_{k\ge2}(-1)^k\frac{(1-qw_k)\,P_k(w_k;\mu)}{(1-q^k)(1-qz)(1-w_k)} .
+(1-q)\sum_{n,M}q^nz^M\,\Res A_n(M,\mu)=\delta_{\mu,0}\frac{q}{(1-q)(1-qz)}+\sum_{k\ge2}(-1)^k\frac{(1-qw_k)\,\mathcal L_k(w_k;\mu)}{(1-q^k)(1-qz)(1-w_k)} .
 \end{equation}
 
 \emph{The target side.} By Corollary~\ref{cor:A1}, $\sum_nq^nr^9_n(M,\mu)=\sum_kq^{kM}\widetilde M_k(\mu)$ for dominant $(M,\mu)$, so
 \begin{equation}\label{eq:targetgen}
 (1-q)\sum_{n}\sum_{M\ge\mu_1}q^nz^M\,R^9_n(M,\mu)=\sum_{k\ge1}\widetilde M_k(\mu)\frac{w_k^{\mu_1}}{1-w_k},
 \end{equation}
-the sum over $M\equiv\mu_1\pmod1$. Both sides of \eqref{eq:upliftgen} and \eqref{eq:targetgen} are formal series in $q^{1/2}$ whose coefficients are polynomials in $z$. Theorem~\ref{thm:restriction} is the equality of their $z^j$ coefficients for every $j$.
+the sum running over $M\equiv\mu_1\pmod1$. Both sides of \eqref{eq:upliftgen} and \eqref{eq:targetgen} are formal series in $q^{1/2}$ whose coefficients are polynomials in $z$. Theorem~\ref{thm:restriction} is the equality of their $z^j$ coefficients for every $j$.
 
 \begin{proof}[Proof of Theorem~\ref{thm:restriction}]
-For $j<\mu_1$ both $z^j$ coefficients vanish: $b(\lambda,\mu)=0$ unless $l_2\ge\mu_1$, and $\delta_{\mu,0}$ forces $\mu_1=0$. Let $j\ge\mu_1$. With $\alpha_k=(1-q)/(1-q^{1-k})$ and $\beta_k=(1-q^k)/(1-q^{k-1})$ one has the partial fractions $\frac{1-qw_k}{(1-qz)(1-w_k)}=\frac{\alpha_k}{1-w_k}+\frac{\beta_k}{1-qz}$, so the $z^j$ coefficient of the pole-$k$ term of \eqref{eq:upliftgen} is
+For $j<\mu_1$ both $z^j$ coefficients vanish: $\br(\lambda,\mu)=0$ unless $l_2\ge\mu_1$, and $\delta_{\mu,0}$ forces $\mu_1=0$. Let $j\ge\mu_1$. With $\xi_k=(1-q)/(1-q^{1-k})$ and $\eta_k=(1-q^k)/(1-q^{k-1})$ one has the partial fractions $\frac{1-qw_k}{(1-qz)(1-w_k)}=\frac{\xi_k}{1-w_k}+\frac{\eta_k}{1-qz}$. So the $z^j$ coefficient of the pole-$k$ term of \eqref{eq:upliftgen} is
 \begin{equation}
-\frac{(-1)^k}{1-q^k}\Big[\alpha_kq^{kj}\sum_{l_2\le j}b\,\Sk_k(\lambda)+\beta_kq^j\sum_{l_2\le j}b\,q^{(k-1)l_2}\Sk_k(\lambda)\Big],
+\frac{(-1)^k}{1-q^k}\Big[\xi_kq^{kj}\sum_{l_2\le j}\br\,\Sk_k(\lambda)+\eta_kq^j\sum_{l_2\le j}\br\,q^{(k-1)l_2}\Sk_k(\lambda)\Big],
 \end{equation}
-where $b=b(\lambda,\mu)$. The $z^j$ coefficient of \eqref{eq:targetgen} is $\sum_{k\ge1}q^{kj}\widetilde M_k(\mu)$. Now:
+where $\br=\br(\lambda,\mu)$. The $z^j$ coefficient of \eqref{eq:targetgen} is $\sum_{k\ge1}q^{kj}\widetilde M_k(\mu)$. Now:
 \begin{enumerate}[label=(\alph*)]
-\item \emph{Poles $k\ge2$.} By Lemmas~\ref{lem:B} and~\ref{lem:R}, $\widetilde M_k(\mu)=(-1)^k\alpha_k(1-q^k)^{-1}P_k(1;\mu)$ for $k\ge2$. (Indeed $(-1)^k\alpha_k(1-q^k)^{-1}\cdot\frac{1-q^k}{1-q}c_kR_k=(-1)^{k-1}q^{k-1}c_kR_k/(1-q^{k-1})=\widetilde M_k$.) So the $\alpha_k$ terms match $q^{kj}\widetilde M_k$ up to the classes with $l_2>j$.
-\item \emph{Pole $k=1$.} $\widetilde M_1=R_1=Z_{\rm Regge}(\mu)=\mult_\mu\Res Z_8$ (Lemma~\ref{lem:R}, $\Svv\to7+1$, $\Sss\to8$). Theorem~\ref{thm:Z} in its second form, restricted to SO(7) with $b(0,\mu)=\delta_{\mu,0}$ and $\beta_k/(1-q^k)=1/(1-q^{k-1})$, rewrites the $\beta_k$ terms and the singlet term as $q^j\widetilde M_1$ minus the contribution of the classes with $l_2>j$.
-\item \emph{The remainder.} Collecting, and using $\alpha_k/(1-q^k)=-q^{k-1}(1-q)/((1-q^k)(1-q^{k-1}))$, the difference of the two $z^j$ coefficients is
+\item \emph{Poles $k\ge2$.} By Lemmas~\ref{lem:B} and~\ref{lem:R}, $\widetilde M_k(\mu)=(-1)^k\xi_k(1-q^k)^{-1}\mathcal L_k(1;\mu)$ for $k\ge2$. (Indeed $(-1)^k\xi_k(1-q^k)^{-1}\cdot\frac{1-q^k}{1-q}\gamma_kR_k=(-1)^{k-1}q^{k-1}\gamma_kR_k/(1-q^{k-1})=\widetilde M_k$.) So the $\xi_k$ terms match $q^{kj}\widetilde M_k$, except for the classes with $l_2>j$.
+\item \emph{Pole $k=1$.} $\widetilde M_1=R_1=Z_{\rm Regge}(\mu)=\mult_\mu\Res Z_8$ (Lemma~\ref{lem:R}; $\Svv\to7+1$, $\Sss\to8$). Theorem~\ref{thm:Z} in its second form, restricted to Spin(7) with $\br(0,\mu)=\delta_{\mu,0}$ and $\eta_k/(1-q^k)=1/(1-q^{k-1})$, rewrites the $\eta_k$ terms and the singlet term as $q^j\widetilde M_1$ minus the contribution of the classes with $l_2>j$.
+\item \emph{The remainder.} Collecting, and using $\xi_k/(1-q^k)=-q^{k-1}(1-q)/((1-q^k)(1-q^{k-1}))$, the difference of the two $z^j$ coefficients is
 \begin{equation}
--q^j\sum_{l_2>j}b(\lambda,\mu)\Big[\sum_{k\ge2}(-1)^kq^{(k-1)l_2}\Sh_k(\lambda)-(1-q)\sum_{k\ge2}(-1)^k\frac{q^{(k-1)(j+1)}}{1-q^k}\Sh_k(\lambda)\Big].
+-q^j\sum_{l_2>j}\br(\lambda,\mu)\Big[\sum_{k\ge2}(-1)^kq^{(k-1)l_2}\Sh_k(\lambda)-(1-q)\sum_{k\ge2}(-1)^k\frac{q^{(k-1)(j+1)}}{1-q^k}\Sh_k(\lambda)\Big].
 \end{equation}
-For $l_2>j\ge0$ the class is not the singlet, so by Theorem~\ref{thm:Z} the first inner sum is $Z_8(\lambda)$. What remains is $-q^j$ times the restriction to $\mu$ of $(\Pi'_j)$ summed over the lower parts interlacing with $\mu$: for $l_2>j\ge\mu_1$ the branching coefficient $b(\lambda,\mu)$ does not depend on $l_2$, and every such lower part has $l_3\le\mu_1\le j$. By Theorem~\ref{thm:Pi} it vanishes.
+For $l_2>j\ge0$ the class is not the singlet, so by Theorem~\ref{thm:Z} the first inner sum is $Z_8(\lambda)$. What remains is $-q^j$ times the restriction to $\mu$ of $(\Pi'_j)$, summed over the lower parts interlacing with $\mu$: for $l_2>j\ge\mu_1$ the branching coefficient $\br(\lambda,\mu)$ does not depend on $l_2$, and every such lower part has $l_3\le\mu_1\le j$. By Theorem~\ref{thm:Pi} it vanishes.
 \end{enumerate}
-At each order in $q$ only finitely many classes and poles contribute, so all manipulations are finite. Hence \eqref{eq:upliftgen} equals \eqref{eq:targetgen}, i.e.\ $\Res A_n(M,\mu)=R^9_n(M,\mu)$ for every $n$ and every SO(9)-dominant $(M,\mu)$. Both sides being SO(9) virtual characters (Standard input~\ref{input:so9}), $\Res A_n=R^9_n$.
+At each order in $q$ only finitely many classes and poles contribute, so all manipulations are finite. Hence \eqref{eq:upliftgen} equals \eqref{eq:targetgen}, i.e.\ $\Res A_n(M,\mu)=R^9_n(M,\mu)$ for every $n$ and every Spin(9)-dominant $(M,\mu)$. Both sides are virtual Spin(9) characters ($R^9_n$ by Corollary~\ref{cor:covariance}), so $\Res A_n=R^9_n$.
 \end{proof}
 
 \begin{remark}[Checks]
-Each step has an executed check that reads no stored uplift: Theorem~\ref{thm:A} and Corollary~\ref{cor:A1} against $645\,308$ multiplicities of independently generated data for $n\le40$; Lemma~\ref{lem:B} class by class for $k\le16$; Lemmas~\ref{lem:Z1}--\ref{lem:Z3} and \eqref{eq:SigmaZ} numerically; every step of Theorem~\ref{thm:Sr} exactly in $q$ for $r\le4$, $y$-degree $\le12$, to $q^{16}$, with two negative controls that fail as required; Theorem~\ref{thm:Pi} as a function identity for $j=-\half,\dots,2$, failing at $j=-1$. Theorem~\ref{thm:restriction} itself holds on the data to $n=40$ and, with no data read ($r^9_n$ from Corollary~\ref{cor:A1}), to $n=60$. Scripts and result files are listed in Table~\ref{tab:data}.
+Each step has an executed check that reads no stored lift (App.~\ref{app:data}): Theorem~\ref{thm:A} and Corollary~\ref{cor:A1} against $645\,308$ multiplicities of independently generated data for $n\le40$; Lemma~\ref{lem:B} class by class for $k\le16$; Lemmas~\ref{lem:Z1}--\ref{lem:Z3} and \eqref{eq:SigmaZ} numerically; every step of Theorem~\ref{thm:Sr} exactly in $q$ for $r\le4$, $y$-degree $\le12$, to $q^{16}$, with two negative controls that fail as required; Theorem~\ref{thm:Pi} as a function identity for $j=-\half,\dots,2$, failing at $j=-1$. Theorem~\ref{thm:restriction} itself holds on the data to $n=40$ and, with no data read ($r^9_n$ from Corollary~\ref{cor:A1}), to $n=60$.
 \end{remark}
 
 \begin{remark}[The truncation is not BGG]
-One might expect the untruncated pole sum, at non-dominant $(M;\lambda)$, to be the $W^P$-reflection of the dominant heads. It is not: at $n=2$, $G$ gives $U_2(0;\Svv)=1$ although $(0;1,0,0,0)+\rho_{10}$ is singular, and this fails at every $n=2,\dots,14$ checked.\footnote{\file{pole_sum/PROOF_A_B.md} \S5; \file{pole_sum/bgg_check.py} $\to$ \file{pole_sum/results/bgg_check_n14.txt}.} The correct description of the untruncated sums is Corollary~\ref{cor:D}.
+One might expect the untruncated pole sum, at non-dominant $(M;\lambda)$, to be the $W^P$-reflection of the dominant heads. It is not. At $n=2$ it gives $1$ at $(0;1,0,0,0)$, although $(0;1,0,0,0)+\rho_{10}$ is singular, and this fails at every $n=2,\dots,14$ checked. The correct description of the untruncated sums is Corollary~\ref{cor:D}.
 \end{remark}
 
 %======================================================================
@@ -571,12 +597,12 @@ One might expect the untruncated pole sum, at non-dominant $(M;\lambda)$, to be 
 
 \subsection{One series per class}
 
-For a class $\lambda$ and $j\in l_2+\Z$, $j>-\half$, put
+For a class $\lambda$ and $j\in l_2+\Z$ with $j>-\half$ (for $j\in\half\Z$ this simply means $j\ge0$), put
 \begin{equation}\label{eq:Hj}
 H_j(\lambda)=-\sum_{k\ge1}(-1)^kq^{(k-1)j}\,\Sh_k(\lambda)=Z_8(\lambda)-\sum_{k\ge2}(-1)^kq^{(k-1)j}\Sh_k(\lambda).
 \end{equation}
 
-\begin{proposition}[Prop.~1; \file{pole_sum/positivity_proof/PROOF_POS.md} \S1; proved]\label{prop:one-series}
+\begin{proposition}[proved]\label{prop:one-series}
 \begin{enumerate}[label=(\arabic*)]
 \item $H_{l_2}(\lambda)=\delta_{\lambda,0}\,\frac{q}{1-q}$ (Theorem~\ref{thm:Z}).
 \item $G_N(\lambda)=H_{N+1}(\lambda)-H_N(\lambda)$ for every $N\ge0$, $N\equiv l_2$.
@@ -586,119 +612,115 @@ H_j(\lambda)=-\sum_{k\ge1}(-1)^kq^{(k-1)j}\,\Sh_k(\lambda)=Z_8(\lambda)-\sum_{k\
 \end{proposition}
 
 \begin{proof}
-(2): $\Sk_k=\Sh_k-q^{k-1}\Sh_k$. (3): by \eqref{eq:An-sum} the generating function of $A_n(N;\lambda)$ at fixed $n-N$ is a telescoping sum of heads $H_{N'+1}-H_{N'}$ from $N'=l_2$; it starts from $H_{l_2}=0$ for $\lambda\ne0$, and for $\lambda=0$ the head at $N'=0$ has generating function $\frac q{1-q}+H_1(0)-H_0(0)=H_1(0)$ by (1). (4): every $k\ge2$ term carries $q^{(k-1)j}$.
+(2): $\Sk_k=\Sh_k-q^{k-1}\Sh_k$. (3): by \eqref{eq:An-sum}, the generating function of $A_n(N;\lambda)$ at fixed $n-N$ is a telescoping sum of heads $H_{N'+1}-H_{N'}$ from $N'=l_2$. It starts from $H_{l_2}=0$ for $\lambda\ne0$; for $\lambda=0$ the head at $N'=0$ has generating function $\frac q{1-q}+H_1(0)-H_0(0)=H_1(0)$, by (1). (4): every $k\ge2$ term carries $q^{(k-1)j}$.
 \end{proof}
 
-So $A_n\ge0$ for all $n$ is equivalent to $H_j(\lambda)\ge0$ for all $j\ge l_2+1$, and head positivity (Conjecture~C(a)) is the stronger statement that $j\mapsto H_j(\lambda)$ is non-decreasing from $0$: along every trajectory of fixed $n-N$ and $\lambda$, the uplift increases monotonically to its Regge limit $Z_8(\lambda)$. At an \emph{edge class} $N=l_2$ the two coincide: $A_n=E_n$.
+So $A_n\ge0$ for all $n$ is equivalent to $H_j(\lambda)\ge0$ for all $j\ge l_2+1$. Head positivity is the stronger statement that $j\mapsto H_j(\lambda)$ is non-decreasing from $0$: along every trajectory of fixed $n-N$ and $\lambda$, the lift increases monotonically to its Regge limit $Z_8(\lambda)$. At an \emph{edge class} $N=l_2$ the two coincide: $A_n=E_n$.
 
 \subsection{The residue expansion of the edge heads}
 
-Let $b(m,k)=\zeta_mW_k(q^{-m})$ at $v=+q^{-m/2}$, the terms of Lemma~\ref{lem:Z2} before the parity projection.
+Let $\beta_{m,k}=\zeta_mW_k(q^{-m})$ at $v=+q^{-m/2}$: the terms of Lemma~\ref{lem:Z2} before the parity projection. Again $s=m-2k$.
 
-\begin{proposition}[Prop.~2; proved]\label{prop:2}
+\begin{proposition}[proved]\label{prop:2}
 For $l=l_2>0$, $\nu$ dominant with $\nu_1\le l$, and $\delta\ge0$,
 \begin{equation}
-G_{l+\delta}(l,\nu)=\sum_{m\ge2}q^{ml}\,[\chi_\nu]\,\pi_{2l}\,U_m^{(\delta)},\qquad U^{(\delta)}_m=\sum_{k=1}^m\big(q^{(k-1)(\delta+1)}-q^{(k-1)\delta}\big)\,b(m,k).
+G_{l+\delta}(l,\nu)=\sum_{m\ge2}q^{ml}\,[\chi_\nu]\,\pi_{2l}\,U_m^{(\delta)},\qquad U^{(\delta)}_m=\sum_{k=1}^m\big(q^{(k-1)(\delta+1)}-q^{(k-1)\delta}\big)\,\beta_{m,k}.
 \end{equation}
 \end{proposition}
 
 \begin{proof}
-By Lemma~\ref{lem:Z2}, $H_{l+p}(l,\nu)=\sum_{k\ge1}q^{(k-1)p}\sum_{m\ge\max(k,2)}q^{ml}[\chi_\nu]a_{m,k}$. For $l>0$ the double series converges absolutely, so it can be summed over $k\le m$ first; then apply Proposition~\ref{prop:one-series}(2). The valuation of $b(m,k)$ is $1+s/2$ ($s$ even) or $(3+s)/2$ ($s$ odd), $s=m-2k\ge0$ (Lemma~\ref{lem:3}; Lemma~\ref{lem:Z3} for $s<0$), so only finitely many $m$ contribute at each order.
+By Lemma~\ref{lem:Z2}, $H_{l+p}(l,\nu)=\sum_{k\ge1}q^{(k-1)p}\sum_{m\ge\max(k,2)}q^{ml}[\chi_\nu]a_{m,k}$. For $l>0$ the double series converges absolutely, so it can be summed over $k\le m$ first; then apply Proposition~\ref{prop:one-series}(2). For $s\ge0$ the valuation of $\beta_{m,k}$ is $1+s/2$ ($s$ even) or $(3+s)/2$ ($s$ odd) (Lemma~\ref{lem:3}; use Lemma~\ref{lem:Z3} for $s<0$), so only finitely many $m$ contribute at each order.
 \end{proof}
 
-\begin{lemma}[Lemma 3; proved]\label{lem:3}
-Let $s=m-2k\ge0$. Then $(-1)^s\,b(m,k)$ is a power series in $q^{1/2}$ whose coefficients are genuine SO(6) characters:
+\begin{lemma}[proved]\label{lem:3}
+Let $s=m-2k\ge0$. Then $(-1)^s\beta_{m,k}$ is a power series in $q^{1/2}$ whose coefficients are genuine Spin(6) characters:
 \begin{multline}
-(-1)^sb(m,k)=\frac{q^{(s^2+s+2)/2}\,[s+1]_q}{\prod_{1\le j\le m,\ j\ne k,m+1-k}(1-q^j)\cdot\qq\infty\,\poch{q^{m+2}}\infty}\prod_{j\ge1,\ j\ne k,m+1-k}\frac1{\dett6(1-q^jg)}\\
+(-1)^s\beta_{m,k}=\frac{q^{(s^2+s+2)/2}\,[s+1]_q}{\prod_{1\le j\le m,\ j\ne k,m+1-k}(1-q^j)\cdot\qq\infty\,\poch{q^{m+2}}\infty}\prod_{j\ge1,\ j\ne k,m+1-k}\frac1{\dett6(1-q^jg)}\\
 \times\prod_{y\in4}\poch{-y\,q^{(1-s)/2}}\infty\poch{-y\,q^{(s+3)/2}}{k-1}\prod_{i\ge1}\prod_{y\in4}\big(1+q^{\,i+(m+1)/2}y^{-1}\big),
 \end{multline}
-with $[s+1]_q=(1-q^{s+1})/(1-q)$, where factors $1+yq^e$ with $e<0$ are read as $q^ey(1+y^{-1}q^{-e})$, whose product over $y\in4$ is $q^{4e}\prod_{y'\in\bar4}(1+y'q^{-e})$.
+with $[s+1]_q=(1-q^{s+1})/(1-q)$. Factors $1+yq^e$ with $e<0$ are read as $q^ey(1+y^{-1}q^{-e})$, whose product over $y\in4$ is $q^{4e}\prod_{y'\in\bar4}(1+y'q^{-e})$.
 \end{lemma}
 
 \begin{proof}
 Lemma~\ref{lem:70} with $\epsilon=1$, writing $(-1)^{s+1}(q^{(s^2+3s+4)/2}-q^{(s^2+s+2)/2})=(-1)^sq^{(s^2+s+2)/2}(1-q^{s+1})$. For $s\ge0$, $k$ and $m+1-k$ are distinct elements of $[1,m]$, so the scalar ratio and the two $\dett6$ factors cancel against the corresponding factors of $\qq{m}$ and $\prod_j\dett6$. Every remaining factor is $1/(1-q^j)$, $1/\dett6$, or $\prod(1+wq^e)$ with $e\ge0$.
 \end{proof}
 
-\begin{corollary}[Cor.~4: alternating residue form of the edge heads; proved]\label{cor:4}
+\begin{corollary}[Alternating residue form of the edge heads; proved]\label{cor:4}
 For an edge class with $l=l_2>0$ and $\nu_1\le l$,
 \begin{equation}
-E_n(l;l,\nu)=[q^{\,n-l}]\sum_{m\ge2}(-1)^m\,q^{ml}\,V_m(\nu),\qquad V_m(\nu)=[\chi_\nu]\,\pi_{2l}\sum_{1\le k\le m/2}q^{k-1}(1-q^{s+1})(-1)^sb(m,k),
+E_n(l;l,\nu)=[q^{\,n-l}]\sum_{m\ge2}(-1)^m\,q^{ml}\,V_m(\nu),\qquad V_m(\nu)=[\chi_\nu]\,\pi_{2l}\sum_{1\le k\le m/2}q^{k-1}(1-q^{s+1})(-1)^s\beta_{m,k}.
 \end{equation}
-and every $V_m$ is a manifestly positive series: a product of Fock-space factors with the mode $j=s+1$ removed from one $\qq\infty$.
+Every $V_m$ is a manifestly positive series: for each $k$ the summand is the positive polynomial $[s+1]_q$ times a product of Fock-space factors in which the mode $j=s+1$ is removed from one factor $\qq\infty$.
 \end{corollary}
 
 \begin{proof}
-For $\delta=0$ put $f_0(k)=q^{k-1}-1$, so $U^{(0)}_m=\sum_{k=1}^mf_0(k)b(m,k)$. By Lemma~\ref{lem:Z3}, $b(m,m+1-k)=-b(m,k)$ (and the middle term vanishes for odd $m$), so $U^{(0)}_m=\sum_{k\le m/2}(f_0(k)-f_0(m+1-k))b(m,k)$ with $f_0(k)-f_0(m+1-k)=q^{k-1}-q^{m-k}=q^{k-1}(1-q^{s+1})$. Write $b(m,k)=(-1)^m(-1)^sb(m,k)$, using $(-1)^m=(-1)^s$, and apply Proposition~\ref{prop:2} with $E_n(l;l,\nu)=[q^{n-l}]G_l(l,\nu)$. The factor $1-q^{s+1}$ cancels the factor $j=s+1$ of $\qq\infty$ in Lemma~\ref{lem:3}.
+For $\delta=0$ put $f_0(k)=q^{k-1}-1$, so $U^{(0)}_m=\sum_{k=1}^mf_0(k)\beta_{m,k}$. By Lemma~\ref{lem:Z3}, $\beta_{m,m+1-k}=-\beta_{m,k}$, and the middle term vanishes for odd $m$. So $U^{(0)}_m=\sum_{k\le m/2}(f_0(k)-f_0(m+1-k))\beta_{m,k}$, with $f_0(k)-f_0(m+1-k)=q^{k-1}-q^{m-k}=q^{k-1}(1-q^{s+1})$. Write $\beta_{m,k}=(-1)^m(-1)^s\beta_{m,k}$, using $(-1)^m=(-1)^s$, and apply Proposition~\ref{prop:2}, since $E_n(l;l,\nu)=[q^{n-l}]G_l(l,\nu)$. In Lemma~\ref{lem:3} the factor $1-q^{s+1}$ cancels the factor $j=s+1$ of $\qq\infty$, which leaves $[s+1]_q$ times positive Fock factors.
 \end{proof}
 
-So the edge heads with $l_2>0$, the spinor among them, are explicit alternating sums of positive products. The singlet ($l=0$) is the conditionally convergent case of Proposition~\ref{prop:71} and is not covered. A sign-reversing involution on the states counted by $\bigsqcup_mV_m$ would prove edge positivity; \S\ref{sec:nogo} shows that the simple pairings fail.
+So the edge heads with $l_2>0$, the spinor among them, are explicit alternating sums of positive products. The singlet ($l=0$) is the conditionally convergent case of Proposition~\ref{prop:71} and is not covered. A sign-reversing involution on the states counted by $\bigsqcup_mV_m$ would prove edge positivity; Appendix~\ref{app:nogo} shows that the simple pairings fail.
 
 \subsection{Parabolic BGG description}
 
-For $l>0$ let $V^{\rm full}_m=\pi_{2l}\sum_{k\le m/2}q^{k-1}(1-q^{s+1})|b(m,k)|$ (the SO(6) character before $[\chi_\nu]$) and $\Psi_l=\sum_{m\ge2}(-1)^mq^{ml}V^{\rm full}_m=\sum_\nu\Psi_l(\nu)\chi_\nu$.
+For $l>0$ let $V^{\rm full}_m=\pi_{2l}\sum_{k\le m/2}q^{k-1}(1-q^{s+1})(-1)^s\beta_{m,k}$ (the Spin(6) character before taking $[\chi_\nu]$), and $\Psi_l=\sum_{m\ge2}(-1)^mq^{ml}V^{\rm full}_m=\sum_\nu\Psi_l(\nu)\chi_\nu$, the sum over all dominant Spin(6) weights $\nu$.
 
-\begin{proposition}[Prop.~5; \file{pole_sum/positivity_proof/PROOF_POS.md} \S7.1; proved]\label{prop:5}
-Let $l>0$, $\nu$ a dominant SO(6) weight of the parity of $l$, and $v=(l,\nu)+\rho_8=(l+3,\nu_1+2,\nu_2+1,\nu_3)$.
+\begin{proposition}[proved]\label{prop:5}
+Let $l>0$, let $\nu$ be a dominant Spin(6) weight of the parity of $l$, and let $\omega=(l,\nu)+\rho_8=(l+3,\nu_1+2,\nu_2+1,\nu_3)$.
 \begin{enumerate}[label=(\arabic*)]
-\item If $\nu_1\le l$, then $\Psi_l(\nu)=E(l;l,\nu)$, the edge head.
-\item If $\nu_1>l$ and $v$ is $W(D_4)$-singular, then $\Psi_l(\nu)=0$.
-\item Otherwise there is exactly one $j\in\{1,2,3\}$ such that $l+3$ sits in position $j$ of the decreasing rearrangement of $|v|$, and $\Psi_l(\nu)=(-1)^j\,G_l(\lambda')$, where $\lambda'+\rho_8$ is the dominant $W(D_4)$-rearrangement of $v$: $\lambda'=(\nu_1-1;l+1,\nu_2,\nu_3)$, $(\nu_1-1;\nu_2-1,l+2,\nu_3)$, or $(\nu_1-1;\nu_2-1,|\nu_3|-1,\mathrm{sgn}(\nu_3)(l+3))$ for $j=1,2,3$.
-\item $\nu\mapsto\lambda'$ is a bijection from the regular $\nu$ with $\nu_1>l$ onto the BGG image $I_l=\{\lambda':l_2'>l,\ l_3'=l+1\text{ or }l_4'=l+2\text{ or }|l_5'|=l+3\}$.
+\item If $\nu_1\le l$, then $\Psi_l(\nu)$ is the generating function $G_l(l,\nu)=\sum_nq^{n-l}E_n(l;l,\nu)$ of the edge head.
+\item If $\nu_1>l$ and $\omega$ is $W(D_4)$-singular, then $\Psi_l(\nu)=0$.
+\item Otherwise let $j\in\{1,2,3\}$ be the number of the entries $\nu_1+2,\nu_2+1,|\nu_3|$ that exceed $l+3$ (so $l+3$ is the $(j+1)$-st largest entry of $(l+3,\nu_1+2,\nu_2+1,|\nu_3|)$). Then $\Psi_l(\nu)=(-1)^j\,G_l(\lambda')$, where $\lambda'+\rho_8$ is the dominant $W(D_4)$-rearrangement of $\omega$: $\lambda'=(\nu_1-1;l+1,\nu_2,\nu_3)$, $(\nu_1-1;\nu_2-1,l+2,\nu_3)$ or $(\nu_1-1;\nu_2-1,|\nu_3|-1,\mathrm{sgn}(\nu_3)(l+3))$ for $j=1,2,3$.
+\item $\nu\mapsto\lambda'$ is a bijection from the regular $\nu$ with $\nu_1>l$ onto the \emph{BGG image} $I_l=\{\lambda':l_2'>l,\ l_3'=l+1\text{ or }l_4'=l+2\text{ or }|l_5'|=l+3\}$.
 \end{enumerate}
 \end{proposition}
 
 \begin{proof}
-The derivation of Proposition~\ref{prop:2} never used $\nu_1\le l$; for every $\nu$ it computes $\Psi_l(\nu)=[x^l\chi_\nu]K_8\mathcal G_l$ with $\mathcal G_l=\sum_{k\ge2}(-1)^kq^{(k-1)l}\Sk_k=\sum_{\lambda'}G_l(\lambda')\chi_{\lambda'}$. Part (1) is Corollary~\ref{cor:4}. By \eqref{eq:kostant} for SO(8)$'$, $x^l\chi_\nu$ occurs in $K_8\chi_{\lambda'}$ iff $v=w(\lambda'+\rho_8)$ for some $w$, with coefficient $\det(w)$; $W(D_4)$ acts simply transitively on regular elements of an orbit, which gives (2) and the form of (3). The sign: $W(D_4)$ consists of signed permutations with an even number of sign changes, and $\det(w)$ is the determinant of the signed permutation matrix. Making $v$ dominant inserts $l+3$ at position $j$ of $(\nu_1+2,\nu_2+1,|\nu_3|)$: for $j=1,2$, $w^{-1}$ is a $(j+1)$-cycle, of determinant $(-1)^j$; for $j=3$ it is a 4-cycle, composed if $\nu_3<0$ with the sign change of the last two coordinates, which has determinant $+1$. Subtracting $\rho_8$ gives the $\lambda'$. For (4), if $l_2'>l$ then $y=\lambda'+\rho_8$ has $y_0>l+3$, and $\lambda'$ comes from a non-dominant $\nu$ iff $l+3=|y_j|$ for a unique $j\in\{1,2,3\}$.
+The derivation of Proposition~\ref{prop:2} never used $\nu_1\le l$. For every $\nu$ it computes $\Psi_l(\nu)=[x^l\chi_\nu]K_8\mathcal G_l$ with $\mathcal G_l=\sum_{k\ge2}(-1)^kq^{(k-1)l}\Sk_k=\sum_{\lambda'}G_l(\lambda')\chi_{\lambda'}$. Part (1) is Corollary~\ref{cor:4}. By \eqref{eq:kostant} for Spin(8)$'$, $x^l\chi_\nu$ occurs in $K_8\chi_{\lambda'}$ iff $\omega=w(\lambda'+\rho_8)$ for some $w$, with coefficient $\det(w)$. Since $W(D_4)$ acts simply transitively on the regular elements of an orbit, this gives (2) and the form of (3). The sign: $W(D_4)$ consists of the signed permutations with an even number of sign changes, and $\det(w)$ is the determinant of the signed permutation matrix. Making $\omega$ dominant moves $l+3$ past $j$ entries. For $j=1,2$, $w^{-1}$ is a $(j+1)$-cycle, of determinant $(-1)^j$. For $j=3$ it is a 4-cycle, composed, if $\nu_3<0$, with the sign change of the last two coordinates, which has determinant $+1$. Subtracting $\rho_8$ gives the $\lambda'$. For (4): if $l_2'>l$, then $\lambda'+\rho_8$ has first entry $>l+3$, and $\lambda'$ comes from a non-dominant $\nu$ iff $l+3$ equals the absolute value of exactly one of its other entries.
 \end{proof}
 
-\begin{remark}
-An earlier version of Proposition~\ref{prop:5} in the repository used the sign $-1$ throughout. That is correct only for $j=1$, and it led to the false sign rule (S) of \S\ref{sec:nogo}, item~\ref{nogo:S}. The corrected sign $(-1)^j$ is checked by constructing $w$ explicitly and by comparing the residue route with the pole route at $j=1,2,3$.\footnote{\file{pole_sum/positivity_proof/check_bgg_sign.py} $\to$ \file{pole_sum/positivity_proof/results/check_bgg_sign.txt}; \file{probe_bgg.py} $\to$ \file{results/probe_bgg_G18.txt} in the same folder (216/216).}
-\end{remark}
+\subsection{The untruncated pole sums are differences of $A$}
 
-\subsection{Corollary D: the untruncated pole sums are differences of $A$}
+For a Spin(10) weight $(N;\lambda)$ put $\Omega=(N;\lambda)+\rho_{10}=(N+4,l_2+3,l_3+2,l_4+1,l_5)$. If $\Omega$ is $W(D_5)$-regular, let $w$ sort it to dominant form and put $f_n(N;\lambda)=\det(w)\,A_n(w\Omega-\rho_{10})$; otherwise $f_n(N;\lambda)=0$. So $f_n$ is the $W(D_5)$-antisymmetric extension of $A_n$ in $\rho_{10}$-shifted coordinates, and $f_0=0$. Write $G^{(n)}_N(\lambda)=[q^{n-N}]G_N(\lambda)$.
 
-For an SO(10) weight $(N;\lambda)$ put $u=(N;\lambda)+\rho_{10}=(N+4,l_2+3,l_3+2,l_4+1,l_5)$. If $u$ is $W(D_5)$-regular, let $w$ sort it to dominant form and put $f_n(N;\lambda)=\det(w)\,A_n(wu-\rho_{10})$; otherwise $f_n(N;\lambda)=0$. So $f_n$ is the $W(D_5)$-antisymmetric extension of $A_n$ in $\rho_{10}$-shifted coordinates. Write $G^{(n)}_N(\lambda)=[q^{n-N}]G_N(\lambda)$.
-
-\begin{corollary}[Corollary D; \file{pole_sum/positivity_proof/PROOF_POS.md} \S7.2a; proved]\label{cor:D}
-For every $n$, every $N\ge0$ and every SO(8)$'$-dominant $\lambda'$ with $l_2'>N$ and $l_2'\equiv N\pmod1$,
+\begin{corollary}[proved]\label{cor:D}
+For every $n\ge1$, every $N\ge0$ and every Spin(8)$'$-dominant $\lambda'$ with $l_2'>N$ and $l_2'\equiv N\pmod1$,
 \begin{equation}
 G^{(n)}_N(\lambda')=f_n(N;\lambda')-f_{n-1}(N-1;\lambda').
 \end{equation}
 \end{corollary}
 
-The proof needs $H_j(\lambda)$ of \eqref{eq:Hj} also for $j<l_2$ (it is a formal series for every $j>-\half$, since $(k-1)j+k/2\to\infty$), and Proposition~\ref{prop:one-series}(2), which is algebraic, holds for all $N\ge0$. Let $\mathcal H_j=\sum_\lambda H_j(\lambda)\chi_\lambda$ over the classes with $l_2\equiv j$, and for $l\equiv j$, $l>-\half$ and every SO(6)-dominant $\nu$ (no condition $\nu_1\le l$) put $\mathbb H_j(l,\nu)=[x^l\chi_\nu]K_8\mathcal H_j$. At SO(8)-dominant $(l,\nu)$, $\mathbb H_j(l,\nu)=H_j(l,\nu)$ by Lemma~\ref{lem:kostant}.
+The proof needs $H_j(\lambda)$ of \eqref{eq:Hj} also for $j<l_2$. It is a formal series for every $j\ge0$, since $(k-1)j+k/2\to\infty$, and Proposition~\ref{prop:one-series}(2), which is algebraic, holds for all $N\ge0$. Let $\mathcal H_j=\sum_\lambda H_j(\lambda)\chi_\lambda$, summed over the classes with $l_2\equiv j$. For $l\equiv j$, $l\ge0$ and every Spin(6)-dominant $\nu$ (no condition $\nu_1\le l$), put $\mathbb H_j(l,\nu)=[x^l\chi_\nu]K_8\mathcal H_j$. At Spin(8)-dominant $(l,\nu)$, $\mathbb H_j(l,\nu)=H_j(l,\nu)$ by Lemma~\ref{lem:kostant}.
 
 \begin{lemma}\label{lem:Dsteps}
-Let $j>-\half$.
+Let $j\ge0$.
 \begin{enumerate}[label=(\alph*)]
-\item \emph{(Residue form.)} For $l>-\half$ and every $\nu$, $\mathbb H_j(l,\nu)=\sum_{k\ge1}\sum_{m\ge\max(k,2)}q^{(k-1)j+(m-k+1)l}[\chi_\nu]a_{m,k}$, with $k$ summed outside.
-\item \emph{(Kostant step.)} If $v=(l+3,\nu_1+2,\nu_2+1,\nu_3)$ is $W(D_4)$-singular, $\mathbb H_j(l,\nu)=0$; otherwise $\mathbb H_j(l,\nu)=\det(w')H_j(\lambda'')$ with $\lambda''+\rho_8=w'v$ dominant.
+\item \emph{(Residue form.)} For $l\ge0$ and every $\nu$, $\mathbb H_j(l,\nu)=\sum_{k\ge1}\sum_{m\ge\max(k,2)}q^{(k-1)j+(m-k+1)l}[\chi_\nu]a_{m,k}$, with $k$ summed outside.
+\item \emph{(Kostant step.)} If $\omega=(l+3,\nu_1+2,\nu_2+1,\nu_3)$ is $W(D_4)$-singular, then $\mathbb H_j(l,\nu)=0$. Otherwise $\mathbb H_j(l,\nu)=\det(w')H_j(\lambda'')$, with $\lambda''+\rho_8=w'\omega$ dominant.
 \item \emph{(GL(2) swap.)} For $j,l>0$ with $j\equiv l$ and every $\nu$, $\mathbb H_j(l,\nu)=-q^{\,l-j}\,\mathbb H_l(j,\nu)$.
 \item \emph{(Swap at $j=0$.)} For integer $l\ge1$ and every tensor $\nu$, $\mathbb H_0(l,\nu)=-q^l\,\mathbb H_l(0,\nu)$.
 \end{enumerate}
 \end{lemma}
 
 \begin{proof}
-(a) is the computation of Proposition~\ref{prop:2}: by Lemma~\ref{lem:Z2}, valid for every $l>-\half$ and every SO(6) weight, $[x^l\chi_\nu]K_8\Sh_k=-(-1)^kq^{-(k-1)l}\sum_mq^{ml}[\chi_\nu]a_{m,k}$; multiply by $-(-1)^kq^{(k-1)j}$ and sum over $k$. (b) is the argument of Proposition~\ref{prop:5} with $\mathcal G_l$ replaced by $\mathcal H_j$. (c) Put $k'=m+1-k$; the exponent in (a) is $(k-1)j+k'l$. Since $|[\chi_\nu]a_{m,k}|\le C$ (Corollary~\ref{cor:70}, Weyl integration) and $(k-1)j+(k'-1)l\ge(m-1)\min(j,l)$, both double series in (c) converge absolutely and equal their $m$-outer sums. At fixed $m$, the substitution $k\to k'$ and $a_{m,k'}=-a_{m,k}$ give $\sum_kq^{(k-1)j+k'l}a_{m,k}=-q^{l-j}\sum_kq^{(k-1)l+k'j}a_{m,k}$; the projection is the same because $j\equiv l$. (d) Here $|a_{m,k}|\le C$ gives no decay; use instead $|a_{m,k}|=|b_{k,m-2k}|\le C|q|^{|m-2k|/2}$ (Corollary~\ref{cor:70}(i)). On the left the exponent is $k'l$ and $(m-k)l+|m-2k|/2\ge m/2$; on the right it is $(k-1)l$ and $(k-1)l+|m-2k|/2\ge m/2-1$. Both double series converge absolutely, and the reflection step is as in (c).
+(a) is the computation of Proposition~\ref{prop:2}. By Lemma~\ref{lem:Z2}, valid for every $l>-\half$ and every Spin(6) weight, $[x^l\chi_\nu]K_8\Sh_k=-(-1)^kq^{-(k-1)l}\sum_mq^{ml}[\chi_\nu]a_{m,k}$; multiply by $-(-1)^kq^{(k-1)j}$ and sum over $k$. (b) is the argument of Proposition~\ref{prop:5} with $\mathcal G_l$ replaced by $\mathcal H_j$. (c) Put $k'=m+1-k$; the exponent in (a) is $(k-1)j+k'l$. Weyl integration gives $|[\chi_\nu]f|\le\sup_\TT|f|$ (since $\int_\TT|\chi_\nu|^2\,d\mu_{\rm Weyl}=1$), so $|[\chi_\nu]a_{m,k}|\le C$ by Corollary~\ref{cor:70}. As $(k-1)j+(k'-1)l\ge(m-1)\min(j,l)$, both double series in (c) converge absolutely and equal their $m$-outer sums. At fixed $m$, the substitution $k\to k'$ and $a_{m,k'}=-a_{m,k}$ give $\sum_kq^{(k-1)j+k'l}a_{m,k}=-q^{l-j}\sum_kq^{(k-1)l+k'j}a_{m,k}$; the projection is the same because $j\equiv l$. (d) Here $|a_{m,k}|\le C$ gives no decay, so use $|a_{m,k}|\le C|q|^{|m-2k|/2}$ (Corollary~\ref{cor:70}(i)). On the left the exponent is $k'l$, and $(m-k)l+|m-2k|/2\ge m/2$; on the right it is $(k-1)l$, and $(k-1)l+|m-2k|/2\ge m/2-1$. Both double series converge absolutely, and the reflection step is as in (c).
 \end{proof}
 
 At $(j,l)=(0,0)$ neither bound decays; that is the singlet line, where the order of summation matters (Proposition~\ref{prop:71}).
 
-\begin{lemma}[Lemma D$'$]\label{lem:Dprime}
-For $n\ge1$, an SO(8)$'$-dominant $\lambda$, and $j>-\half$ with $j\equiv l_2$ and $(j,\lambda)\ne(0,0)$: $[q^{\,n-j+1}]H_j(\lambda)=f_n(j-1;\lambda)$.
+\begin{lemma}\label{lem:Dprime}
+Let $n\ge0$, let $\lambda$ be Spin(8)$'$-dominant, and let $j\ge0$ with $j\equiv l_2$ and $(j,\lambda)\ne(0,0)$. Then $[q^{\,n-j+1}]H_j(\lambda)=f_n(j-1;\lambda)$.
 \end{lemma}
 
 \begin{proof}
-Put $N=j-1$, so $u=(j+3,l_2+3,l_3+2,l_4+1,l_5)$. (i) If $j\ge l_2+1$, $(N;\lambda)$ is dominant, $f_n=A_n$, and this is Proposition~\ref{prop:one-series}(3). (ii) If $j=l_2$, then $\lambda\ne0$, $H_{l_2}(\lambda)=0$ by Theorem~\ref{thm:Z}, and $u_1=u_2$ is singular, so $f_n=0$. (iii) If $j<l_2$: by Lemma~\ref{lem:Dsteps}(c) or (d), $H_j(\lambda)=\mathbb H_j(l_2,\nu)=-q^{l_2-j}\mathbb H_{l_2}(j,\nu)$ with $\nu=(l_3,l_4,l_5)$; by (b), $\mathbb H_{l_2}(j,\nu)=\det(w')H_{l_2}(\lambda'')$ with $\lambda''+\rho_8$ the sort of $(j+3,l_3+2,l_4+1,l_5)$, or $0$. Since $l_2''+3=\max(j+3,l_3+2)\le l_2+2$, $(l_2-1;\lambda'')$ is SO(10)-dominant and by (i) $[q^{n-j+1}]H_j(\lambda)=-\det(w')A_n(l_2-1;\lambda'')$. Sorting $u$ is $s_{\varepsilon_1-\varepsilon_2}$ followed by $w'$ on coordinates $2$--$5$, since $l_2+3$ exceeds every other entry; so $\det(w)=-\det(w')$ and $wu-\rho_{10}=(l_2-1;\lambda'')$. If the tail is singular so is $u$, and both sides vanish.
+For $n=0$ both sides vanish. Indeed $f_0=0$, and $[q^{1-j}]H_j(\lambda)=0$ because $H_j(\lambda)$ has valuation $\ge1$ and, for $j=0$, its $q^1$ coefficient is that of $Z_8(\lambda)$, which is $0$ for $\lambda\ne0$. Let $n\ge1$ and put $N=j-1$, so $\Omega=(j+3,l_2+3,l_3+2,l_4+1,l_5)$. (i) If $j\ge l_2+1$, then $(N;\lambda)$ is dominant, $f_n=A_n$, and this is Proposition~\ref{prop:one-series}(3). (ii) If $j=l_2$, then $\lambda\ne0$, $H_{l_2}(\lambda)=0$ by Theorem~\ref{thm:Z}, and $\Omega$ is singular, so $f_n=0$. (iii) If $j<l_2$: by Lemma~\ref{lem:Dsteps}(c) or (d), $H_j(\lambda)=\mathbb H_j(l_2,\nu)=-q^{l_2-j}\mathbb H_{l_2}(j,\nu)$ with $\nu=(l_3,l_4,l_5)$. By (b), $\mathbb H_{l_2}(j,\nu)=\det(w')H_{l_2}(\lambda'')$, with $\lambda''+\rho_8$ the sort of $(j+3,l_3+2,l_4+1,l_5)$, or it is $0$. Since $l_2''+3=\max(j+3,l_3+2)\le l_2+2$, $(l_2-1;\lambda'')$ is Spin(10)-dominant, and by (i) $[q^{n-j+1}]H_j(\lambda)=-\det(w')A_n(l_2-1;\lambda'')$. Sorting $\Omega$ is $s_{\varepsilon_1-\varepsilon_2}$ followed by $w'$ on coordinates $2$--$5$, since $l_2+3$ exceeds every other entry. So $\det(w)=-\det(w')$ and $w\Omega-\rho_{10}=(l_2-1;\lambda'')$. If the tail is singular, so is $\Omega$, and both sides vanish.
 \end{proof}
 
 \begin{proof}[Proof of Corollary~\ref{cor:D}]
-$G_N=H_{N+1}-H_N$. Lemma~\ref{lem:Dprime} with $j=N+1$ gives $[q^{n-N}]H_{N+1}(\lambda')=f_n(N;\lambda')$. Writing $[q^{n-N}]H_N(\lambda')=[q^{(n-1)-N+1}]H_N(\lambda')$, Lemma~\ref{lem:Dprime} at level $n-1$ with $j=N$ (allowed since $\lambda'\ne0$) gives $f_{n-1}(N-1;\lambda')$. For $2N\ge1$ only Lemma~\ref{lem:Dsteps}(c) is used; for $N=0$ the second term needs (d).
+$G_N=H_{N+1}-H_N$. Lemma~\ref{lem:Dprime} with $j=N+1$ gives $[q^{n-N}]H_{N+1}(\lambda')=f_n(N;\lambda')$. Writing $[q^{n-N}]H_N(\lambda')=[q^{(n-1)-N+1}]H_N(\lambda')$, Lemma~\ref{lem:Dprime} at level $n-1\ge0$ with $j=N$ (allowed, since $\lambda'\ne0$) gives $f_{n-1}(N-1;\lambda')$. For $2N\ge1$ only Lemma~\ref{lem:Dsteps}(c) is used; for $N=0$ the second term needs (d).
 \end{proof}
 
-\paragraph{Consequence on the BGG image.} Let $\lambda'\in I_N$ be in the class $j$ of Proposition~\ref{prop:5}. Then $u(N-1;\lambda')$ is singular, and $(-1)^jG^{(n)}_N(\lambda')=A_n(\mu)$ with $\mu=(l_2'-1;N+1,N+1,l_4',l_5')$, $(l_2'-1;l_3'-1,N+2,N+2,l_5')$ or $(l_2'-1;l_3'-1,l_4'-1,N+3,\pm(N+3))$ for $j=1,2,3$, \emph{provided $\mu$ is dominant}. If it is not, $u(N;\lambda')$ is singular too and $G=0$ (this is an exact vanishing on a strip). In words: off the truncation the pole sums are unit-step differences of $A$ along the coordinate directions, and the truncation keeps the $\mu_1$ direction.
+\paragraph{Consequence on the BGG image.} Let $\lambda'\in I_N$ be in the class $j$ of Proposition~\ref{prop:5}. Then $\Omega(N-1;\lambda')$ is singular, and $(-1)^jG^{(n)}_N(\lambda')=A_n(\mu)$, where $\mu=(l_2'-1;N+1,N+1,l_4',l_5')$, $(l_2'-1;l_3'-1,N+2,N+2,l_5')$ or $(l_2'-1;l_3'-1,l_4'-1,N+3,\pm(N+3))$ for $j=1,2,3$, \emph{provided $\mu$ is dominant}. If it is not, $\Omega(N;\lambda')$ is singular too and $G=0$, an exact vanishing on a strip. In words: off the truncation the pole sums are unit-step differences of $A$ along the coordinate directions, and the truncation keeps the $\mu_1$ direction.
 
-\paragraph{Checks.} Corollary~D agrees with the stored pole sums on all $375\,864$ cases of the full-ball table to $n=46$, $93\,393$ in the image and $62\,840$ with $N=0$; the sorting route of Lemma~\ref{lem:Dprime} is checked on $33\,427$ weights with a failing control; Lemma~\ref{lem:Dsteps}(d) is checked numerically as a function identity, with the singlet line as a control that fails.\footnote{\file{pole_sum/review/d5_dictionary_check.py} $\to$ \file{pole_sum/review/results/d5_dictionary_check_n46.txt}; \file{audit_followup/proofs/cor_d_sorting.py}, \file{cor_d_n0_convergence.py} with results in \file{audit_followup/proofs/results/}. The input table \file{data/large/sk_tables/S46_full.json.gz} is git-ignored and is regenerated by \file{pole_sum/data_run/s_rule.py}.} Lemma~\ref{lem:Dsteps}(c) is also checked separately (4\,200/4\,200).\footnote{\file{pole_sum/complex/gl2_swap_check.py} $\to$ \file{pole_sum/complex/results/gl2_swap_check.txt}.}
+\paragraph{Checks.} Corollary~\ref{cor:D} agrees with the computed pole sums on all $375\,864$ cases of a full table to $n=46$ ($93\,393$ of them in the image, $62\,840$ with $N=0$). The sorting route of Lemma~\ref{lem:Dprime} is checked on $33\,427$ weights, with a control that fails. Lemma~\ref{lem:Dsteps}(d) is checked numerically as a function identity, with the singlet line as a control that fails, and Lemma~\ref{lem:Dsteps}(c) on $4\,200$ cases (App.~\ref{app:data}).
 
 %======================================================================
 \section{Computational results}\label{sec:computation}
@@ -706,165 +728,151 @@ $G_N=H_{N+1}-H_N$. Lemma~\ref{lem:Dprime} with $j=N+1$ gives $[q^{n-N}]H_{N+1}(\
 
 \subsection{Positivity through $n=80$}\label{sec:p80}
 
-\begin{theorem}[verified]\label{thm:p80}
-For every $n\le80$: every head $E_n(N;\lambda)$ with $2N\ge1$, $l_2\le N$ is non-negative, both for chirality-merged and for signed classes; the singlet line $E_n(0;0)$ is non-negative; and the minimum over classes with $2N\ge1$ is $1$ at every level $71\le n\le80$. Consequently $A_n\ge0$ for $n\le80$, and by Theorem~\ref{thm:restriction} $A_n$ is an uplift for every $n\le80$.
+\begin{theorem}[verified; see the exactness statement below]\label{thm:p80}
+For every $n\le80$: every head $E_n(N;\lambda)$ with $2N\ge1$ and $l_2\le N$ is non-negative, both for chirality-merged and for signed classes; the singlet line $E_n(0;0)$ is non-negative; and the minimum over classes with $2N\ge1$ is $1$ at every level $71\le n\le80$. Consequently $A_n\ge0$ for $n\le80$, and by Theorem~\ref{thm:restriction}, $A_n$ is an uplift for every $n\le80$.
 \end{theorem}
 
-\paragraph{Method.} The heads are computed directly from Definition~\ref{def:An}, by building every $\Sk_k$ on dominant SO(8)$'$ weights with exact integer arithmetic. Multiplicities grow by about one bit per level, so the $\Z$-linear construction is run twice, once in int64 with wrap-around (exact modulo $2^{64}$) and once modulo $2^{31}-1$, and each class multiplicity is reconstructed by the Chinese remainder theorem with $|v|<2^{90}$ asserted. A streaming builder orders the weight table so that each grade needs only a prefix; the $n=80$ run took $10.24$\,h with a peak memory of $1.1$\,GB, and at $n=80$ it covers $39\,128$ classes, with singlet line $7\,994\,762\,189$. The computation does not use any of the identities of \S\ref{sec:restriction}; it evaluates the definition. Positivity at the heads implies positivity of $A_n$ by \eqref{eq:An-sum}.\footnote{Builder \file{pole_sum/data_run/sk_stream.py}, driver \file{pole_sum/data_run/s_rule.py} (options \texttt{-{}-nmax 80 -{}-delta 0}); records \file{pole_sum/data_run/results/P80_P.jsonl}; earlier scan \file{pole_sum/positivity_scan/scan.py} $\to$ \file{pole_sum/positivity_scan/results/scan_n70.txt}, \file{scan_n70.jsonl}. Class tables: \file{data/sk_tables/S80_d0.json.gz}. Arithmetic: \file{pole_sum/positivity_scan/STATUS.md}.}
+\paragraph{Method.} The heads are computed directly from Definition~\ref{def:An}, by building every $\Sk_k$ on dominant Spin(8)$'$ weights with exact integer arithmetic. The construction is $\Z$-linear. It is run twice, once in 64-bit integers with wrap-around (exact modulo $2^{64}$) and once modulo $2^{31}-1$, and each class multiplicity of $\Sk_k$ is reconstructed by the Chinese remainder theorem (CRT). The heads are then formed in exact integer arithmetic. A streaming builder orders the weight table so that each grade needs only a prefix. The $n=80$ run took $10.24$\,h with a peak memory of $1.1$\,GB; at $n=80$ it covers $39\,128$ classes, with singlet line $7\,994\,762\,189$. The computation evaluates the definition and uses none of the identities of \S\ref{sec:restriction}. Positivity of the heads implies positivity of $A_n$ by \eqref{eq:An-sum}.
+
+\paragraph{Exactness of the reconstruction.} The CRT returns the true integer whenever its absolute value is below half the modulus, $M_A/2=2^{63}(2^{31}-1)\approx2^{94}$.
+\begin{itemize}
+\item The largest reconstructed $|\mult_\lambda[q^d]\Sk_k|$ in the build is $2^{51.4}$, a margin of $42$ bits, and $|v|<2^{90}$ is asserted for every reconstructed value $v$.
+\item For the two edge series (the spinor and the singlet line), Proposition~\ref{prop:crt} below proves exactness a priori for every $n\le80$.
+\item For the other classes we have \emph{not} proved an a priori bound below $2^{94}$. A simple estimate bounds each class multiplicity of $\Sk_k$ by $2(k-1)$ times a weight multiplicity of a universal positive Fock space, and then by the coefficient of its projection to two torus coordinates. It gives only $2^{105.4}$ (App.~\ref{app:data}). For these classes, Theorem~\ref{thm:p80} therefore rests on the reconstructed values and the cross-checks below, not on an a priori bound.
+\end{itemize}
 
 \paragraph{Cross-checks.}
 \begin{enumerate}
-\item Two independent builders: the streaming $n\le80$ records equal the earlier $n\le70$ scan field by field, with $0$ differences.\footnote{\file{pole_sum/data_run/compare_scan.py} $\to$ \file{pole_sum/data_run/results/P80_compare_scan.txt}.}
-\item Two independent formulas: the singlet line from the pole sums equals the singlet line from the residue form (Proposition~\ref{prop:one-series}(3), summed $m$-inner as in \S\ref{sec:tight}) at all $80$ levels, including $71\le n\le80$ where no earlier data existed.\footnote{\file{pole_sum/data_run/compare_p80_tight.py} $\to$ \file{pole_sum/data_run/results/P80_vs_tight_singlet.txt}.}
-\item Every grade at which the build region is the whole weight ball has its orbit-weighted dimension compared with the scalar dimension series, in both residue rings.
-\item Restriction is checked numerically as well, independently of the proof: against stored SO(9) data for $n\le40$, and with $r^9_n$ from Corollary~\ref{cor:A1} (no data read) for $n\le60$.\footnote{\file{pole_sum/validate_heads.py} $\to$ \file{pole_sum/results/validate_heads_n40.txt}; \file{pole_sum/positivity_scan/restriction_check.py} $\to$ \file{pole_sum/positivity_scan/results/restriction_check_n60.txt}.}
+\item Two independent builders: the streaming $n\le80$ records equal those of an earlier, independent $n\le70$ build, field by field, with $0$ differences.
+\item Two independent formulas: the singlet line and the merged spinor from the pole sums equal those from the residue form (\S\ref{sec:tight}) at all $80$ levels.
+\item At every grade where the build region is the whole weight ball, the orbit-weighted dimension is compared with the scalar dimension series, in both residue rings.
+\item Restriction is checked numerically as well, independently of the proof: against stored Spin(9) data for $n\le40$, and with $r^9_n$ from Corollary~\ref{cor:A1} (no data read) for $n\le60$.
 \end{enumerate}
-Both chiralities of the spinor class are separately non-negative for $n\le80$.\footnote{\file{audit_followup/hygiene/results/spinor_merged.txt}.}
+Both chiralities of the spinor class are separately non-negative for $n\le80$.
 
-Extending this computation is expensive: the full build scales roughly like $n^{5.6}$, and $n=90$ is estimated at more than a day (an extrapolation, not measured).
+Extending this computation is expensive: the full build scales roughly like $n^{5.6}$, and we estimate that $n=90$ would take more than a day (an extrapolation, not measured).
 
 \subsection{The two tight series}\label{sec:tight}
 
-The two classes with the smallest relative margin in the scan are edge classes: the $N=\half$ spinor and the singlet line. ``Spinor'' below means the \emph{chirality-merged} class $(\half;\half^3,\pm\half)$, the sum of the two signed classes $(\half;\half^4)$ and $(\half;\half^3,-\half)$; for example its value $7$ at $n=12$ is $4+3$. Both are computed directly from the residue form, with no $\Sk_k$ build: the spinor from Corollary~\ref{cor:4}, and the singlet line from $A_n(0;0)=[q^n]H_1(0)$, where $H_1(0)=\sum_kq^{k-1}c_k$ converges absolutely and may be summed over $k\le m$ first. All arithmetic is exact modulo three primes (a $93$-bit modulus) combined by CRT.
+The two classes with the smallest relative margin in the computation are edge classes: the $N=\half$ spinor and the singlet line. ``Spinor'' below means the \emph{chirality-merged} class $(\half;\half^3,\pm\half)$, the sum of the two signed classes $(\half;\half^4)$ and $(\half;\half^3,-\half)$; for example its value $7$ at $n=12$ is $4+3$. Both series are computed from residue forms, with no $\Sk_k$ build. The spinor uses Corollary~\ref{cor:4}. The singlet line uses $A_n(0;0)=[q^n]H_1(0)$, where by Lemma~\ref{lem:Dsteps}(a) $H_1(0)=\sum_{k,m}q^{k-1}a_{m,k}$; this converges absolutely, since $|q|^{k-1}|a_{m,k}|\le C|q|^{k-1+|m-2k|/2}$, and may be summed over $k\le m$ first. The terms are explicit products, by Lemma~\ref{lem:70}. So this computation relies on the proved Corollary~\ref{cor:4}, Lemma~\ref{lem:70} and Proposition~\ref{prop:one-series}, unlike Theorem~\ref{thm:p80}. All arithmetic is exact modulo three primes near $2^{31}$ (product $M_3\approx2^{93}$), combined by CRT; the spinor was also run modulo a fourth prime ($M_4\approx2^{124}$).
+
+\begin{proposition}[A priori exactness for $n\le80$; proved, given the computations]\label{prop:crt}
+For $n\le80$ the spinor and singlet values are exact.
+\end{proposition}
+
+\begin{proof}
+The true value $E$ satisfies an a priori bound $|E|\le B_n$, with $B_n\le2^{138.4}$ (spinor) and $B_n\le2^{141.7}$ (singlet) for $n\le80$, computed exactly as follows. By Corollary~\ref{cor:4}, $|E|$ is at most the sum over blocks of the multiplicities in the positive series $V_m$, hence at most the sum of their dimensions. By Lemma~\ref{lem:3}, each block is bounded coefficientwise by $q^{v_s}[s+1]_qK(q)$, where $v_s$ is its valuation ($1+s/2$ or $(3+s)/2$) and $K=16\,\qq\infty^{-2}\prod_j(1-q^j)^{-6}\prod_{e\in\frac12\Z_{>0}}(1+q^e)^{16}$. This holds because each positive fermion exponent of a block occurs at most four times for each of the four weights $y$. The singlet is the same, with the weights $q^{k-1}$ and $|a_{m,k}|=|a_{m,m+1-k}|$. The value is computed twice: by the $\Sk_k$ build (residues modulo $2^{64}$ and $p_0=2^{31}-1$) and by the residue form (modulo $p_0,p_1,p_2$). The two agree. So $E$ is congruent to the common value modulo $\mathrm{lcm}=2^{64}p_0p_1p_2\approx2^{157}$, and since $B_n<2^{156}$ the common value is $E$.
+\end{proof}
 
 \begin{theorem}[verified]\label{thm:tight}
-The chirality-merged spinor series $E_n(\half;\half^3,\pm\half)$ is non-negative for $n\le160$, and the singlet line $A_n(0;0)$ is non-negative for $n\le130$. Both agree with the $\Sk_k$-based reference series at every common level ($n\le70$).
+\begin{enumerate}[label=(\roman*)]
+\item For $n\le80$, the spinor and singlet series are exact (Proposition~\ref{prop:crt}), non-negative, and equal at every level to the values from the $\Sk_k$-based computation of Theorem~\ref{thm:p80}.
+\item The reconstructed values of the chirality-merged spinor series are non-negative for $n\le160$, and those of the singlet line for $n\le130$.
+\end{enumerate}
 \end{theorem}
 
-\paragraph{CRT caveat.} The largest values need $67$ bits (spinor, $n=160$) and $53$ bits (singlet) against the $93$-bit modulus. For $n\le130$ the third prime is redundant and acts as a consistency check. For the spinor at $143\le n\le160$ the values exceed the two-prime signed limit ($61$ bits), so with three primes there is no redundancy at those levels. An independent run modulo a fourth prime closes this gap: its residues agree with the stored series at all $160$ levels, and the four-prime CRT reconstruction equals the three-prime one, so levels $143$--$160$ now also carry a redundant prime.\footnote{\file{audit_followup/hygiene/results/tight_spinor_n160_4th_prime.txt} (repository commit 3347259).} The per-$m$ residue terms themselves wrap from $n=137$ on, so residue margins beyond $n=136$ are not reported; the values $E$ are unaffected.\footnote{\file{pole_sum/data_run/tight.py}, \file{tight_combine.py}, \file{tight_analyze.py}; results \file{pole_sum/data_run/results/tight_n160.json}, \file{tight_n160_analyze.txt}, \file{tight_n130.json}; caveat recomputed in \file{audit_followup/hygiene/STATUS.md}.}
+\paragraph{Exactness beyond $n=80$.} For $n>80$ we have no a priori bound below the moduli. The estimate of Proposition~\ref{prop:crt} grows to $2^{204}$ (spinor, $n=160$) and $2^{185}$ (singlet, $n=130$), above $M_4/2\approx2^{123}$ and $M_3/2\approx2^{92}$. So part (ii) rests on consistency evidence. The largest reconstructed values have $67$ bits (spinor) and $53$ bits (singlet). The spinor residues modulo the fourth prime agree with the three-prime reconstruction at all $160$ levels; in particular levels $143$--$160$, where the values exceed the two-prime limit, carry a redundant prime. The per-$m$ residue terms themselves exceed $M_3/2$ from $n=137$ on, so residue margins beyond $n=136$ are not reported; the values $E$ are unaffected.
 
-\paragraph{Sizes.} At $n=80$ the spinor is $118\,407\,063\,888$ and the singlet line $7\,994\,762\,189$; at $n=130$ they are $9.50\times10^{16}$ and $5.35\times10^{15}$; at $n=150$ the spinor is $1.34\times10^{19}$. The ratio $E_n/E_{n-1}$ falls steadily (spinor $1.42$ at $n=40$, $1.274$ at $n=150$), and spinor/singlet grows roughly linearly ($9.98$ at $n=30$, $17.25$ at $n=120$).\footnote{\file{pole_sum/data_run/results/tight_n160_analyze.txt}.}
+\paragraph{Sizes.} At $n=80$ the spinor is $118\,407\,063\,888$ and the singlet line $7\,994\,762\,189$; at $n=130$ they are $9.50\times10^{16}$ and $5.35\times10^{15}$; at $n=150$ the spinor is $1.34\times10^{19}$. The ratio $E_n/E_{n-1}$ falls steadily (spinor: $1.42$ at $n=40$, $1.274$ at $n=150$), and the ratio spinor/singlet grows roughly linearly ($9.98$ at $n=30$, $17.25$ at $n=120$).
 
 \subsection{The closed form of $r^9_n$ against independent data}\label{sec:r9check}
 
-Corollary~\ref{cor:A1} was evaluated at every weight for $n\le70$. Its multiplicities are non-negative and agree with the stored SO(9) data for $n\le40$ ($32\,756$ irreps), with the dimension series $\dim r^9_n=[q^n]\prod_m\big(\frac{1+q^m}{1-q^m}\big)^8/16$ for all $70$ levels, and with the independent tables of Georgoudis, Minahan, Str\"om and Zoumis~\cite{GMSZ2026} at all $315\,561$ entries for $41\le n\le70$. The GMSZ tables (Zenodo record 21628613) were decoded with our own converter; their level label $L$ is our $n=L+1$.\footnote{\file{pole_sum/data_run/r9_closed.py}, \file{verify_r9.py}; results \file{pole_sum/data_run/results/r9_closed_n70_verify.txt}, \file{gmsz_big_vs_closed70.txt}; converter \file{pole_sum/data_run/gmsz/gmsz_big.py}. The decoded tables are in the git-ignored \file{data/large/}.} Earlier, GMSZ's support rule and shift relations were found to hold on all our data to $n=32$, and their worked example (labelled level 6 in their appendix) is our $r^9_7$.\footnote{\file{uplift_structure/STATUS.md} S9; \file{uplift_structure/gmsz_compare.py}.}
+Corollary~\ref{cor:A1} was evaluated at every weight for $n\le70$. Its multiplicities are non-negative. They agree with independently generated Spin(9) data for $n\le40$ ($32\,756$ irreps), with the dimension series $\dim r^9_n=[q^n]\prod_m\big(\frac{1+q^m}{1-q^m}\big)^8/16$ for all $70$ levels, and with the tables of Georgoudis, Minahan, Str\"om and Zoumis~\cite{GMSZ2026} at all $315\,561$ entries for $41\le n\le70$; their level label $L$ is our $n=L+1$. This independently confirms Corollary~\ref{cor:covariance}, and the non-negativity of $r^9_n$, for $n\le70$. Earlier, GMSZ's support rule and shift relations were found to hold on all our data to $n=32$, and their worked example (labelled level 6 in their appendix) is our $r^9_7$.
 
 \subsection{Growth (observation)}
 
 \begin{observation}\label{obs:growth}
-For both tight series, among fixed exponents $\beta\in\{11.25,20,22.5,25\}$ in the fit $\ln(E/\dim R^9_n)+\beta\ln n=c_0+c_1/\sqrt n+c_2/n$ on the last 40 points, $\beta=22.5=\dim SO(10)/2$ fits best (maximum residual $5.0\times10^{-5}$ for the spinor, $6.5\times10^{-5}$ for the singlet), with $c_1\approx-190$. The free local exponent is still drifting ($-15.9$ for the spinor at $n=160$). The growth is consistent with $e^{c\sqrt n}$, not with a constant ratio.\footnote{\file{pole_sum/review/asymptotic_fit.py} $\to$ \file{pole_sum/review/results/asymptotic_fit.txt}.}
+For both tight series, the fixed-exponent fit $\ln(E/\dim R^9_n)+\beta\ln n=c_0+c_1/\sqrt n+c_2/n$ is best at $\beta=22.5=\dim SO(10)/2$ among $\beta\in\{11.25,20,22.5,25\}$ (maximum residual $5.0\times10^{-5}$ for the spinor, $6.5\times10^{-5}$ for the singlet), with $c_1\approx-190$. The free local exponent is still drifting, and the growth is consistent with $e^{c\sqrt n}$.
 \end{observation}
-
-This is a fit, not a theorem. A positive leading term of a fixed-weight asymptotic would give positivity only for $n\ge n_0(\mu)$, and the size of $c_1$ suggests $n_0\gg10^3$.
 
 \subsection{Data and code availability}\label{sec:data}
 
-All scripts and result files are in the repository; Table~\ref{tab:data} in Appendix~\ref{app:data} lists them by claim. The scripts that check proofs read no stored uplift; scripts that derive data never import the baseline files, and comparisons with data are separate steps. Large tables (GMSZ, $\Sk_k$ beyond the committed ones) are in the git-ignored \file{data/large/} and are regenerated by the listed scripts; \file{data/MANIFEST.md} catalogues all data.
+All scripts and result files are in the repository named in \S\ref{sec:intro}; Appendix~\ref{app:data} lists them by claim. Scripts that check proofs read no stored lift. Scripts that derive data never read the baseline data, and comparisons with data are separate steps. Some large inputs are not under version control and are regenerated by the listed scripts. The main runtimes are: the $n\le80$ build, $10.2$\,h; the full table to $n=46$ used for Corollary~\ref{cor:D}, about $1.2$\,h (estimated from the scaling); the spinor series to $n=160$, about $1.4$\,h per prime; the singlet line to $n=130$, about $0.8$\,h per prime; and the closed form of $r^9_n$ to $n=60$, $1.2$\,h. The CRT bounds of \S\ref{sec:p80} and Proposition~\ref{prop:crt} are computed by a script that accompanies the paper.
 
 %======================================================================
 \section{Reduction of positivity to the edge classes}\label{sec:reduction}
 %======================================================================
 
-With Theorem~\ref{thm:restriction} proved, the uplift exists at level $n$ as soon as $A_n\ge0$. Three targets (\file{pole_sum/review/REVIEW.md} \S2.1):
+With Theorem~\ref{thm:restriction} proved, the uplift exists at level $n$ as soon as $A_n\ge0$. There are three targets:
 \begin{itemize}
-\item[(H)] head positivity: $E_n\ge0$ at every dominant class (Conjecture~C(a));
+\item[(H)] head positivity: $E_n\ge0$ at every dominant class;
 \item[(E)] $A_n\ge0$ at every dominant weight, i.e.\ $H_j(\lambda)\ge0$ for $j\ge l_2+1$;
 \item[(Edge)] $A_n=E_n\ge0$ at the edge classes $N=l_2$.
 \end{itemize}
-(H)$\Rightarrow$(E)$\Rightarrow$(Edge), and (E) is exactly what existence needs from this uplift; it is sufficient, not necessary, for existence, since another uplift might exist where $A_n$ fails. Both implications are strict as statements, but both tight classes are edge classes: the spinor, $\mu+\rho_{10}=\rho_{10}+\half(1,1,1,1,1)$, and the singlet line, $\mu+\rho_{10}=\rho_{10}$. These are the two lowest regular $\rho_{10}$-shifted weights (the smallest $\dim V_\mu$), which is the heuristic reason they are tightest. So any proof of any of the three must handle the same two all-pole alternating sums.
+(H)$\Rightarrow$(E)$\Rightarrow$(Edge), and (E) is exactly what existence needs from this lift. It is sufficient, not necessary, for existence, since another uplift might exist where $A_n$ fails. Both implications are strict as statements, but both tight classes are edge classes: the spinor, with $\mu+\rho_{10}=\rho_{10}+\half(1,1,1,1,1)$, and the singlet line, with $\mu+\rho_{10}=\rho_{10}$. These are the two lowest regular $\rho_{10}$-shifted weights (the smallest $\dim V_\mu$), which is the heuristic reason they are tightest. So any proof of any of the three statements must handle the same two all-pole alternating sums.
+
+We need three more notions.
+\begin{itemize}
+\item \emph{(S$'$)} is the sign condition $(-1)^jG_N(\lambda')\ge0$ for every $\lambda'$ in the BGG image $I_N$ of Proposition~\ref{prop:5}. By Proposition~\ref{prop:5} it says that $\Psi_N\ge0$ off the dominant weights. By Corollary~\ref{cor:D} it says that $A_n\ge0$ at dominant weights on the walls $\mu_2=\mu_3$, $\mu_3=\mu_4$, $\mu_4=|\mu_5|$.
+\item \emph{Regge tails (RT):} $\Upsilon_a(j)=\sum_{k\ge a}(-1)^{k-a}q^{(k-1)j}\Sh_k(\lambda)\ge0$ for $a\ge2$. For $a=2$ this says $A\le Z_8$ trajectorywise, which (H) implies. Verified, not proved: $\Upsilon_a(j)\ge0$ in $67\,510$ tests ($n\le46$). The spinor margin $\Upsilon_2/(q^j\Sh_2)$ falls from $0.625$ to $0.259$ between $n=8$ and $n=44$.
+\item \emph{The Bott rule.} Place $q^{(k-1)j}\Sh_k(\lambda)$ in degree $k-1$; the graded Euler characteristic is $H_j(\lambda)$. The Bott rule says that at every grade the rank inequalities allow cohomology in a single degree, the Bott degree of $(j-1;\lambda)+\rho_{10}$, with exactness iff that weight is singular. Verified, not proved: it holds on $127\,994$ of $127\,995$ pairs ($n\le46$, $j\le l_2+3$); the exception is an edge class at a single grade. The signs follow from Corollary~\ref{cor:D}; the rank inequalities do not.
+\end{itemize}
 
 \begin{table}[ht]
 \centering\small
-\begin{tabular}{p{5.6cm}p{6.0cm}p{2.6cm}}
+\begin{tabular}{p{5.0cm}p{6.6cm}p{2.6cm}}
 \toprule
-statement & relation to (E)/(H) & covers both tight classes?\\
+statement & relation to (E) and (H) & covers both tight classes?\\
 \midrule
-(H) head positivity & target of Conjecture C & yes\\
-(E) $H_j\ge0$, $j\ge l_2+1$ & weaker than (H), equal at edges; what existence needs & yes\\
-Cor.~\ref{cor:4} alternating sum $\ge0$ & $=$ (Edge) for $l>0$ & spinor only\\
-(S$'$); $\Psi_l\ge0$ as a full character & sub-case of (E) on walls (Cor.~\ref{cor:D}); (Edge)+(S$'$) & (S$'$) no; $\Psi_l$ spinor only\\
-(RT) Regge tails $\ge0$ & $K=2$: $A\le Z_8$, implied by (H); $K\ge3$ new & ---\\
-Regge-complex degree-0 concentration & $=$ (E) $\wedge$ (RT): strictly stronger & yes\\
-Bott rule at all $(\lambda,j)$ & signs $=$ Cor.~\ref{cor:D}; concentration strictly stronger & yes\\
-$m=2$ Cousin concentration & (Edge) + rank inequalities: strictly stronger & spinor\\
-(X): anti-monotonicity of $A$ in $\mu_4,|\mu_5|$ & independent of (E) (via Cor.~\ref{cor:D}) & ---\\
-fixed-weight asymptotics & (E) only for $n\ge n_0(\mu)$ & asymptotically\\
+(H) & implies (E) & yes\\
+(E) & what existence needs; equal to (H) at edges & yes\\
+Cor.~\ref{cor:4} alternating sum $\ge0$ & equal to (Edge) for $l>0$ & spinor only\\
+(S$'$) & sub-case of (E) on walls (Cor.~\ref{cor:D}) & no\\
+$\Psi_l\ge0$ as a full character & (Edge) plus (S$'$) & spinor only\\
+(RT) & $a=2$ implied by (H); $a\ge3$ independent & ---\\
+Bott rule & signs from Cor.~\ref{cor:D}; rank inequalities strictly stronger than (E) & yes\\
+positive fixed-weight asymptotics & (E) only for $n\ge n_0(\mu)$ & asymptotically\\
 \bottomrule
 \end{tabular}
-\caption[The equivalence map of reformulations]{The equivalence map of reformulations (condensed from \protect\file{pole_sum/review/REVIEW.md} \S2.3 and \protect\file{pole_sum/SUMMARY.md} \S5).}\label{tab:equiv}
+\caption{Reformulations of positivity and how they relate to (E) and (H).}\label{tab:equiv}
 \end{table}
 
-Two of the entries need definitions.
-\begin{itemize}
-\item \emph{Regge tails and complexes.} For a class $\lambda$ and $j$, the \emph{Regge complex} $R(\lambda,j)$ has $q^{(k-1)j}\Sh_k(\lambda)$ in degree $k-1$, so its graded Euler characteristic is $H_j(\lambda)$. The tails are $T_K(j)=\sum_{k\ge K}(-1)^{k-K}q^{(k-1)j}\Sh_k(\lambda)$, $K\ge2$. Verified (not proved): $T_K(j)\ge0$ in $67\,510$ tests ($n\le46$), with a spinor margin that falls from $0.625$ to $0.259$ for $n=8\to44$.\footnote{\file{pole_sum/complex/regge_tails.py} $\to$ \file{pole_sum/complex/results/regge_tails_n46.txt}.}
-\item \emph{The Bott rule} (verified): at every grade, the rank inequalities on $R(\lambda,j)$ allow cohomology in a single degree, the SO(10) Bott degree of $(j-1;\lambda)+\rho_{10}$, with exactness iff that weight is singular. It holds on $127\,994$ of $127\,995$ pairs with all table-exact grades ($n\le46$, $j\le l_2+3$); the one remaining case is an edge class at a single exact grade. The signs follow from Corollary~\ref{cor:D}; the concentration (rank inequalities) does not.\footnote{\file{pole_sum/complex/regge_complex.py} $\to$ \file{pole_sum/complex/results/regge_complex_n46.txt}; the extended count is in \file{audit_followup/hygiene/STATUS.md} \S4.}
-\end{itemize}
-
-\begin{proposition}[argument]
-Every reformulation of positivity found in the repository since 2026-11-27 is either equivalent to positivity at the two tight edge classes or strictly stronger. None is weaker and still covers both.
-\end{proposition}
-
-This is a summary of Table~\ref{tab:equiv}, not a theorem about all possible reformulations. Its practical content is that local combinatorics on the terms of the expansions of \S\ref{sec:structure} has to reproduce the Weyl-dimension cancellation of a Levi-type alternating formula for SO(8)$'\times$SO(2)$\subset$SO(10) at the two lowest regular weights. That points to genuine SO(10) structure: a module, a resolution, or a vanishing theorem.
+\begin{remark}[argument]
+Every reformulation of positivity we have found is either equivalent to positivity at the two tight edge classes or strictly stronger; none is weaker and still covers both. This summarises Table~\ref{tab:equiv}; it is not a theorem about all possible reformulations. Its practical content: local combinatorics on the terms of the expansions of \S\ref{sec:structure} would have to reproduce the Weyl-dimension cancellation of a Levi-type alternating formula for Spin(8)$'\times$Spin(2)$\subset$Spin(10) at the two lowest regular weights. That points to genuine Spin(10) structure: a module, a resolution, or a vanishing theorem.
+\end{remark}
 
 %======================================================================
 \section{What does not work}\label{sec:nogo}
 %======================================================================
 
-Each item states what is excluded, the decisive witness, and what is \emph{not} excluded. Types: \textbf{[entry]} a single exact computed value; \textbf{[table proof]} a proof from a few table entries, valid for the whole stated family; \textbf{[argument]} reasoning, not computed. The full catalogue, with every file, is \file{pole_sum/SUMMARY.md} \S4.
-
-\begin{enumerate}[label=\arabic*.,ref=\arabic*]
-\item\label{nogo:S} \textbf{The sign rule (S) is false} [entry]. (S) claimed $G_N(\lambda)\le0$ whenever $l_3>N$, $2N\ge1$. Witness: $n=19$, $N=\half$, $\lambda=(\tfrac72,\tfrac72,\tfrac52,\tfrac12)$, $G=+2$, with per-pole terms $+2,-42,+74,-44,+14,-2$ for $k=2,\dots,7$, recomputed independently. Cause: the sign in Proposition~\ref{prop:5} is $(-1)^j$, and this class has $j=2$. Excludes any proof that would establish (S); does not touch (S$'$).\footnote{\file{pole_sum/data_run/s_rule.py} $\to$ \file{pole_sum/data_run/results/testW20_S.jsonl}; \file{pole_sum/data_run/verify_n0_case.py}.}
-
-\item \textbf{(S$'$) is a restatement, not a constraint} [via Corollary~\ref{cor:D}]. (S$'$) is $(-1)^jG_N(\lambda')\ge0$ on the image $I_N$. By Corollary~\ref{cor:D} it is $A_n\ge0$ at dominant weights on the walls $\mu_2=\mu_3$, $\mu_3=\mu_4$, $\mu_4=|\mu_5|$; so it is implied by (H) and (E), and requiring an involution to prove it adds no difficulty. Its zero-violation records ($68\,354$ image cases, full ball, $n\le46$; $100\,929$ cases, $n\le60$ window) re-test a consequence of Theorem~\ref{thm:p80}.\footnote{\file{pole_sum/positivity_proof/results/F46_analyze.txt}; \file{pole_sum/data_run/results/W60_analyze.txt}.}
-
-\item \textbf{Local positivity routes} (\file{pole_sum/positivity_proof/PROOF_POS.md} \S4, \S7.3--7.4). None of these excludes a non-local or cohomological mechanism.
+Appendix~\ref{app:nogo} lists approaches that are ruled out, each with its witness and exact scope. In brief:
 \begin{itemize}
-\item \emph{Termwise or paired positivity of Corollary~\ref{cor:4}} [table proof]. Spinor at $n=5$ (doubled grade 9): the $m=2,3,4$ terms are $4,-7,3$. Grouping by $s=m-2k$ as $E=\sum_s(-1)^s(1-q^{s+1})P_s$ with $P_s\ge0$, the monotonicity $P_{s+1}\le P_s$ fails ($P_1>P_0$ from doubled grade 13).
-\item \emph{Leibniz/band domination in $k$} [entries]: $363$ of $23\,005$ classes fail at $n=70$, all with $2N\le11$, and the failing core grows like $n/6$. Band arguments can cover only $N\gtrsim n/12$, never the tight classes. In the tight classes the pole terms peak near $k\approx7$; at $n=60$ the spinor terms reach $3.4\times10^{12}$ against $E=2.6\times10^8$.
-\item \emph{Concavity along trajectories} [entry]: spinor $E=1\to4$ at $n=8$; $1\,501$ of $23\,426$ comparisons fail for $n\le40$.
-\item \emph{Freeness over $\mathrm{Sym}(q\cdot10)$} [entries]: $W^{10}=(\sum_nq^nA_n)\,\mathrm{PE}[-q\cdot10]$ has negative entries at every $d=3,\dots,23$, including singlets $-1$ ($d=7$) to $-27$ ($d=23$) that do not depend on the chirality choice.
-\item \emph{Involutions} [table proof]: those fixing one removed boson mode fail on every tested class (spinor: fixed $k'=3$ block $-1$ at doubled grade 7); block-local ones fail (spinor at doubled grade 9: block $(3,1)$ contributes $-4$, to be matched against three different blocks).
-\item \emph{Complex placements} [entries]: cohomology in the top $m$-degree fails (spinor, doubled grade 11); parabolic freeness fails (spinor, doubled grade 7).
+\item the sign rule ``$G_N\le0$ whenever $l_3>N$'' is false (one exact counterexample at $n=19$), and its corrected form (S$'$) adds no constraint beyond (E);
+\item termwise or paired positivity of Corollary~\ref{cor:4}, domination of the pole terms in $k$, concavity along trajectories, freeness over the symmetric algebra of $q\cdot10$, and local sign-reversing involutions all fail at explicit low-level entries;
+\item there is no honest equivariant sheaf on the partial flag variety $\mathrm{Fl}(1,2;V)$ whose localisations are the residue blocks in the natural lift;
+\item Regge differentials homogeneous in a linear fermion or boson charge are excluded by counting, while charges that see the spectral flow of Lemma~\ref{lem:Z1} are \emph{not} excluded;
+\item the pure-spinor partition function of~\cite{AABN2008} does not reproduce $A_n$, and single-graded superalgebra denominators of the type in~\cite{CederwallPalmkvist2015} are excluded;
+\item manifestly positive modules over the Spin(10) null cone reproduce the bosonic spectrum, but every fermionic completion we tested fails, the best one at $n=8$, exactly at the two tight edge classes.
 \end{itemize}
-Files: \file{residue_check.py}, \file{explore_leibniz.py}, \file{explore_concav.py}, \file{w10_check.py}, \file{involution_check.py} in \file{pole_sum/positivity_proof/} with results \file{residue_check_G24.txt}, \file{leibniz_n70.txt}, \file{concavity_n40.txt}, \file{w10_check_d23.txt}, \file{involution_check_G30.txt}; \file{pole_sum/complex/results/profile_G30.txt}, \file{parafree_G20.txt}.
-
-\item \textbf{No honest sheaf on $\mathrm{Fl}(1,2;V)$} [argument]. The residue blocks $b(m,k)$ are fixed-point values of a light-cone integrand on the partial flag variety $\mathrm{Fl}(1,2;V)$ exactly up to a bilinear monomial (the block formula $b(m,k)=q^{1-(k-1)k'}\mathrm{LC}(k,k')$ is proved for all $(m,k)$), but the fermion window is not: along the $T$-curve from $(e_k;\langle e_k,e_{k'}\rangle)$ to $(e_j;\langle e_j,e_{k'}\rangle)$ with $t_j=t_k$, the fibres differ by $\prod_{k\le i<j}(1+t_it_k^{-1}(t_kt_{k'})^{1/2}y)\ne1$, which no line-bundle twist absorbs. So no $T_V$-equivariant K-class has the blocks as localisations in the natural lift; with $\C^*_q$ alone the class is virtual. Not excluded: an unnatural lift of the window weights, and bases with spectral flow built in (Sato or affine Grassmannian).\footnote{\file{pole_sum/complex/NOTE.md} \S6, \S9; \file{audit_followup/proofs/fpmatch_proof.py}.}
-
-\item \textbf{Regge differentials graded by fermion charges} [table proof]. Excluded: any SO(8)$'$-equivariant, grade-preserving differential on $R(\lambda,j)$, homogeneous in a linear charge $a\,n_c+h\,n_h+g\,n_g$ (window, high and ground fermion numbers) with arbitrary universal integer sector offsets, giving one-degree concentration in the Bott degree. Witnesses: spinor at doubled grade $p=7$ forces $b_2=0$; $(\tfrac32,\tfrac12,\tfrac12,\pm\tfrac12)$ at $j=\half$, $p=9$, forces $b_3-b_2=-2$ and $0$ for the two chiralities; further entries force $h=g$, $a=0$, $h=0$. Pure boson number and per-mode occupation also die by hand. Not excluded: mixed charges with $h=g+\beta$, filtered or spectral-sequence differentials, odd maps of mixed charge (Dirac/Clifford type), complexes on modified terms.\footnote{\file{pole_sum/regge_diff/conc_test.py} $\to$ \file{pole_sum/regge_diff/results/conc_test_P30.txt}; \file{pole_sum/review_regge_diff/MINI_REVIEW.md}.}
-
-\item \textbf{Torus charges: scope as corrected on 2026-12-04} [table proof for $a_2=0$; proxy only for $a_2\ne0$]. Excluded: any Regge differential homogeneous in an SO(8)$'$-invariant charge $h\,n_h+\beta N_B+c\,\ell$ with any integer offsets; four witnesses force $h=\beta=0$. For charges that see the spectral-flow charge $N_2$ of Lemma~\ref{lem:Z1} (the occupation of the family $G_k$; coefficient $a_2\ne0$), the original four-state argument applied only to $K_8$-projected virtual pieces. The honest necessary condition is a pairing on $E_1$ terms in which equalities become inequalities; it is passed to doubled grade $30$ by $Q^*=n_h-N_2$ with offsets $b_k=c(k-1)$ for every even $c\ge4$, and by 12 of 49 family charges. \textbf{No homogeneous or filtered $N_2$-graded Regge differential is excluded by counting.} A falsifier for this route needs explicit maps.\footnote{\file{pole_sum/torus_z1/results/explain_P30.txt}; \file{pole_sum/qstar_filter/NOTE.md} \S2; \file{pole_sum/qstar_filter/review/MINI_REVIEW.md} \S3, \file{review_checks.txt}.} (The residue congruence $W_k/W_{m+1-k}=-\tau^{4(k'-k)}$ that singles out $Q^*$ is proved for all $(m,k)$; the class-level $Q^*$-refined Theorem~\ref{thm:Z} is only a proof sketch, and $Q^*$ does not bear on positivity by itself.)
-
-\item \textbf{The pure-spinor (AABN) module and single-graded superalgebras.}
-\begin{itemize}
-\item \emph{AABN} [entries]: of $1\,400$ pre-registered (observable, series, chirality, sign, shift, factor) combinations built from the pure-spinor partition function of Aisaka, Arroyo, Berkovits and Nekrasov~\cite{AABN2008}, none agrees with $A_n$ at any level $h\ge1$; decisively, $Z_h(\pm1)=0$ for $1\le h\le5$ while $A_1=1$. The transcription is checked against AABN's own light-cone claim for $h\le5$. Reason [argument]: AABN's SO(10) is the Wick-rotated ten-dimensional Lorentz group, not the eleven-dimensional little group. Not excluded: $t\to q^\alpha$ regradings and on-shell fixed-mass $\beta\gamma$ modules.
-\item \emph{Cederwall--Palmkvist type denominators} [table proof]: a denominator $Z^{-1}=\prod_p(1-t^p)^{(-1)^{p+1}R_p}$ with genuine $R_p$~\cite{CederwallPalmkvist2015} has one sign per degree in its plethystic logarithm, while $\mathrm{PL}(\sum_nA_nq^{n-1})=10\,q+(16-1)\,q^2+(45-\overline{16})\,q^3+\cdots$ has mixed signs. This excludes single-graded realisations with $q$-degree equal to algebra degree; bigradings are not excluded.
-\end{itemize}
-\footnote{\file{pole_sum/aabn/compare_sage.py} $\to$ \file{pole_sum/aabn/results_compare.txt}; \file{pole_sum/aabn/pl_aside_sage.py} $\to$ \file{pole_sum/aabn/results_pl_aside.txt}.}
-
-\item \textbf{Manifestly positive constructive modules over the null cone} (\file{constructive/}). The anchor works: the restriction of the Hilbert series of the arc space $\C[J_\infty(Q_{10})]$ of the SO(10) null cone is $\mathrm{PE}[9\sum_mq^m]/(1-q)$, irrep by irrep to degree 30, i.e.\ the cumulative \emph{bosonic} spectrum is a genuine character. The fermionic completions fail:
-\begin{itemize}
-\item covariantised light-cone Fock bundles with additive charges [entries]: no admissible assignment at $n\le5$ (exhaustive); the four pre-registered candidates with relations die at $n=6$ with a deficit of $144+16+126$ (and $320$);
-\item the Bott-signed $\chi$-screen [entries]: eight pre-registered variants, of which seven were already dead in the design scan and one (V5) was a genuine out-of-sample test. V5 equals the unique uplift through $n=7$, beyond its $n\le5$ design window, and fails at $n=8$, where $\chi(\mathrm{V5})$ minus the uplift is $-1$ at the singlet $(0;0)$ (so $\chi<0$) and $+1$ at $(\half;\half^4)$: exactly the two tight edge classes. Given the stated $\chi$, no $P$-equivariant extension of V5's content with $H^{\ge2}=0$ restricts to $R^9_n$ at any $8\le n\le16$ (proved, given $\chi$).
-\end{itemize}
-Not excluded: honest non-split $P$-module bundles.\footnote{\file{constructive/STATUS.md}, \file{constructive/results/verify_C1-C4.txt}; \file{constructive/chi_screen/STATUS.md}, \file{NOTE.md} \S6, \file{constructive/chi_screen/results/verify_V1-V8_n12.txt}; \file{audit_followup/proofs/v5_h1_obstruction.py}.}
-\end{enumerate}
+None of these excludes a non-local or cohomological mechanism.
 
 %======================================================================
 \section{Physical remarks}\label{sec:physics}
 %======================================================================
 
-This section is separate from the mathematics; it records what the results mean for Bars' proposal (\file{PHYSICS.md}; all statements marked checked are executed there, 20/20).\footnote{\file{audit_followup/proofs/physics_checks.py} $\to$ \file{audit_followup/proofs/results/physics_checks.txt}.}
+This section is separate from the mathematics. It records what the results mean for Bars' proposal; the statements marked ``checked'' are executed by a script (App.~\ref{app:data}).
 
-\paragraph{One-sided, not closed-string.} The problem is posed for $r^9_n$ with the $256$ divided out, separately on each side, as in Bars' eqs.~(21)--(22). This is forced: $256=44+84+128$ has no non-negative SO(10) lift (each $V_\lambda$ contains both $(\lambda_1,\dots,\lambda_4)$ and $(\lambda_2,\dots,|\lambda_5|)$), only a virtual one, $\Res(54+120+144-45-16-1)=256$ (checked). The massive closed-string base $\Lambda^\bullet(16)$ of SO(10) restricts exactly to $(44+84+128)^2$ (checked), so a two-sided uplift is $R^{10}_{n,L}\otimes R^{10}_{n,R}\otimes\Lambda^\bullet(16)$.
+\paragraph{One-sided, not closed-string.} The problem is posed for $r^9_n$ with the $256$ divided out, separately on each side, as in Bars' eqs.~(21)--(22)~\cite{Bars1995}. This is forced. $256=44+84+128$ has no non-negative Spin(10) lift (each $V_\lambda$ contains both $(\lambda_1,\dots,\lambda_4)$ and $(\lambda_2,\dots,|\lambda_5|)$), only a virtual one, $\Res(54+120+144-45-16-1)=256$ (checked). The massive closed-string base $\Lambda^\bullet(16)$ of Spin(10) restricts exactly to $(44+84+128)^2$ (checked), so a two-sided uplift is $R^{10}_{n,L}\otimes R^{10}_{n,R}\otimes\Lambda^\bullet(16)$.
 
-\paragraph{$N_L\ne N_R$ states are necessary.} $R^9_n\otimes R^9_n$ contains terms $r^9_i\otimes r^9_j$ with $i\ne j$, absent from the perturbative closed string. Keeping only level-matched terms fails already at $n=2$: an exact Farkas certificate with 8 terms shows that $(1+9\otimes9)\otimes256^2$ has no non-negative rational SO(10) uplift (checked; an exact LP agrees). Bars' own scheme pairs $(l',l)_L$ with $(\tilde l',\tilde l)_R$ independently and so already contains such states; the certificate shows they are necessary.
+\paragraph{$N_L\ne N_R$ states are necessary.} $R^9_n\otimes R^9_n$ contains terms $r^9_i\otimes r^9_j$ with $i\ne j$, which are absent from the perturbative closed string. Keeping only the level-matched terms fails already at $n=2$: an exact Farkas certificate with 8 terms shows that $(1+9\otimes9)\otimes256^2$ has no non-negative rational Spin(10) lift (checked; an exact LP agrees). Bars' own scheme pairs $(l',l)_L$ with $(\tilde l',\tilde l)_R$ independently and so already contains such states; the certificate shows they are necessary.
 
-\paragraph{O(10) parity.} No integral uplift invariant under $l_5\to-l_5$ exists at $n=3$, since $R^9_3$ contains the SO(9) spinor $16$ once (checked). So $A_n$ is a Spin(10) character, not an O(10) one, and this is forced. For any $A$, the IIA-like assignment $A\otimes\sigma(A)\otimes\Lambda^\bullet(16)$ is $\sigma$-invariant, while the IIB-like $A\otimes A\otimes\Lambda^\bullet(16)$ is not (checked at $n=3$).
+\paragraph{O(10) parity.} No integral lift invariant under $l_5\to-l_5$ exists at $n=3$, since $R^9_3$ contains the Spin(9) spinor $16$ once (checked). So $A_n$ is a Spin(10) character, not an O(10) one, and this is forced. For any $A$, the IIA-like assignment $A\otimes\sigma(A)\otimes\Lambda^\bullet(16)$ is $\sigma$-invariant, while the IIB-like $A\otimes A\otimes\Lambda^\bullet(16)$ is not (checked at $n=3$).
 
-\paragraph{III.C follows from III.B.} Bars' higher-multiplicity scheme puts $(l',l)$ at level $n=l+l'$ with multiplicity $p(l')$, the number of partitions. Abel summation gives $R^{\rm III.C}_n=\sum_{k=0}^{n-1}(p(k)-p(k-1))R^9_{n-k}$ with $p(k)-p(k-1)\ge0$ (partitions with no part $1$). Hence $\sum_k(p(k)-p(k-1))A_{n-k}$ is a non-negative uplift of $R^{\rm III.C}_n$ whenever $A_m\ge0$ for $m\le n$. By Theorems~\ref{thm:restriction} and~\ref{thm:p80}, \emph{III.C existence holds for $n\le80$}.
+\paragraph{The higher-multiplicity scheme.} Corollary~\ref{cor:intro-IIIC} follows by Abel summation of $\sum_{l'}p(l')r^9_{n-l'}$ (checked on the data for $n\le40$, together with $p(k)\ge p(k-1)$ for $k\le500$). Bars calls this scheme a mnemonic.
 
-\paragraph{What a proof of $A_n\ge0$ would not give:} a dynamical mechanism for the $N_L\ne N_R$ states; a derivation of the chiralities \texttt{scs}; uniqueness (which fails from $n=7$); or a link to SO(10,2) or two-time physics~\cite{Bars2002,Bars2004}.
+\paragraph{What a proof of $A_n\ge0$ would not give:} a dynamical mechanism for the $N_L\ne N_R$ states; a derivation of the chiralities \texttt{scs}; uniqueness, which fails from $n=7$; or a link to SO(10,2) or two-time physics~\cite{Bars2002,Bars2004}.
 
 %======================================================================
 \section{Open problems}\label{sec:open}
 %======================================================================
 
 \begin{enumerate}
-\item \textbf{Positivity of $A_n$ for all $n$.} Equivalently $H_j(\lambda)\ge0$ for $j\ge l_2+1$; any proof must handle the two edge series $(0;0)$ and $(\half;\half^4)$. A positive (``fermionic'') formula for either series would be informative; the spinor series has no product form (its Euler exponents turn negative at order 34).\footnote{\file{pole_sum/positivity_proof/euler.py} $\to$ \file{pole_sum/positivity_proof/results/euler_spinor.txt}.}
-\item \textbf{A complex or module.} The Bott rule and the Regge tails (\S\ref{sec:reduction}) are the acceptance tests for a candidate resolution. The one surviving structural lead is a Kostant cubic Dirac operator for SO(8)$'\times$SO(2)$\subset$SO(10) in the sense of Gross, Kostant, Ramond and Sternberg~\cite{GKRS1998} (and Huang--Pand\v{z}i\'c, \TODO{reference not recorded in the repository}); it fits the Levi-alternating structure and is not reached by the no-go results of \S\ref{sec:nogo}, but it has no cheap test.
+\item \textbf{Positivity of $A_n$ for all $n$.} Equivalently $H_j(\lambda)\ge0$ for $j\ge l_2+1$; any proof must handle the two edge series $(0;0)$ and $(\half;\half^4)$. A positive (``fermionic'') formula for either series would be informative. The spinor series has no product form: its Euler exponents turn negative at order 34.
+\item \textbf{A complex or module.} The Bott rule and the Regge tails (\S\ref{sec:reduction}) are acceptance tests for a candidate resolution. The one surviving structural lead is a cubic Dirac operator for Spin(8)$'\times$Spin(2)$\subset$Spin(10), in the sense of Gross, Kostant, Ramond and Sternberg~\cite{GKRS1998} and of Huang and Pand\v{z}i\'c \TODO{bibliographic data for Huang--Pand\v{z}i\'c, \emph{Dirac Operators in Representation Theory}, not yet confirmed}. It fits the Levi-alternating structure and is not reached by the results of Appendix~\ref{app:nogo}, but it has no cheap test.
 \item \textbf{The chiralities.} Derive \texttt{scs} from a structural principle.
-\item \textbf{Regge monotonicity.} The repository proves per-level Regge monotonicity of the SO(9) spectrum for spin at least $(n-1)/3$, and at all weights given $W_d\ge0$ for $d\ge8$ (verified for $8\le d\le39$).\footnote{\file{uplift_structure/STATUS.md} S18, S19.} A proof of $W_d\ge0$ would not by itself give existence: liftability of the residual is a separate open problem.
-\item \textbf{Literature questions.} The left side of \eqref{eq:SigmaZ} is a weighted pair of ${}_6\psi_6$ sums; is Theorem~\ref{thm:Sr} known? Is there a link between $A_n$ and the SO(10)$\times$SO(2)$_\Delta$ grading of Beisert--Bianchi--Morales--Samtleben~\cite{BBMS2003,Bianchi2004}, or the U-duality completions of Bars--Yankielowicz~\cite{BarsYankielowicz1995}?
+\item \textbf{Regge monotonicity.} The repository proves per-level Regge monotonicity of the Spin(9) spectrum for spin at least $(n-1)/3$, and at all weights given $W_d\ge0$ for $d\ge8$ for an explicit Spin(9) series $W$ (verified for $8\le d\le39$). A proof of $W_d\ge0$ would not by itself give existence: liftability of the residual is a separate open problem.
+\item \textbf{Literature questions.} Is Theorem~\ref{thm:Sr} known, for instance as a consequence of Bailey's ${}_6\psi_6$ summation? Is there a link between $A_n$ and the Spin(10)$\times$SO(2)$_\Delta$ grading of Beisert, Bianchi, Morales and Samtleben~\cite{BBMS2003,Bianchi2004}, or the U-duality completions of Bars and Yankielowicz~\cite{BarsYankielowicz1995}?
+\item \textbf{Exactness of the large computations.} Prove an a priori bound below the CRT moduli for all classes to $n=80$, and for the tight series beyond $n=80$, or rerun with more moduli.
 \end{enumerate}
 
 \paragraph{Acknowledgements.} \TODO{to be written.}
@@ -883,10 +891,10 @@ This section is separate from the mathematics; it records what the results mean 
 Evaluate $\mathcal N_k=(1-q^ku^2)\mathcal M$ at $u=q^{-k/2}$, $z=q^{-k}$.
 \begin{itemize}
 \item $\dett7(1-q^kg)=(1-q^k)\dett6(1-q^kg)$.
-\item \emph{Bosons.} With $1-q^kz$ removed they give $\prod_{j\ne k}(1-q^{j-k})^{-1}\prod_{j\ge1}(1-q^{j+k})^{-1}\prod_{j\ge1}\dett6(1-q^jg)^{-1}$. Here $\prod_{1\le j<k}(1-q^{j-k})^{-1}=(-1)^{k-1}q^{k(k-1)/2}/\qq{k-1}$ and $\prod_{j>k}(1-q^{j-k})=\qq\infty$. With $(1-q^k)\dett6(1-q^kg)$ and $\dett7=(1-q^j)\dett6$, the bosons become $\frac{(-1)^{k-1}q^{k(k-1)/2}}{\qq{k-1}}\prod_{j\ne k}\dett7(1-q^jg)^{-1}\prod_{j\ge k+1}(1-q^j)^{-1}$.
-\item \emph{The $256$ cancels.} $1/s(q^{-k/2})=q^k/\prod_w(1+q^{k/2}x^w)$ cancels the $j=k$ fermion factor $\prod_w(1+q^{j-k/2}x^w)$.
-\item \emph{High modes.} The factors $(1+q^{j-k/2}x^w)$, $j>k$, pair with $(1+q^{j'+k/2}x^{-w})$, $j'\ge1$, into $\prod_{i\ge1}\dett8(1+q^{k/2+i}g)$, since $8=4+\bar4$ under SO(6).
-\item \emph{Low modes.} For $1\le j<k/2$, $\prod_w(1+q^{j-k/2}x^w)=q^{-4(k/2-j)}\prod_w(1+q^{k/2-j}x^{-w})$, which pairs with the factor of $j''=k-j$ into $\dett8(1+q^{k/2-j}g)$. For even $k$, $j=k/2$ leaves $\prod_w(1+x^w)=2+4+\bar4+6=\Res^{SO(7)}_{SO(6)}(1+7+8)$.
+\item \emph{Bosons.} With $1-q^kz$ removed, they give $\prod_{j\ne k}(1-q^{j-k})^{-1}\prod_{j\ge1}(1-q^{j+k})^{-1}\prod_{j\ge1}\dett6(1-q^jg)^{-1}$. Here $\prod_{1\le j<k}(1-q^{j-k})^{-1}=(-1)^{k-1}q^{k(k-1)/2}/\qq{k-1}$ and $\prod_{j>k}(1-q^{j-k})=\qq\infty$. With $(1-q^k)\dett6(1-q^kg)$ and $\dett7=(1-q^j)\dett6$, the bosons become $\frac{(-1)^{k-1}q^{k(k-1)/2}}{\qq{k-1}}\prod_{j\ne k}\dett7(1-q^jg)^{-1}\prod_{j\ge k+1}(1-q^j)^{-1}$.
+\item \emph{The $256$ cancels.} $1/\gs(q^{-k/2})=q^k/\prod_w(1+q^{k/2}x^w)$ cancels the $j=k$ fermion factor $\prod_w(1+q^{j-k/2}x^w)$.
+\item \emph{High modes.} The factors $(1+q^{j-k/2}x^w)$, $j>k$, pair with $(1+q^{j'+k/2}x^{-w})$, $j'\ge1$, into $\prod_{i\ge1}\dett8(1+q^{k/2+i}g)$, since $8=4+\bar4$ under Spin(6).
+\item \emph{Low modes.} For $1\le j<k/2$, $\prod_w(1+q^{j-k/2}x^w)=q^{-4(k/2-j)}\prod_w(1+q^{k/2-j}x^{-w})$, which pairs with the factor of $j''=k-j$ into $\dett8(1+q^{k/2-j}g)$. For even $k$, $j=k/2$ leaves $\prod_w(1+x^w)=2+4+\bar4+6=\Res^{\mathrm{Spin}(7)}_{\mathrm{Spin}(6)}(1+7+8)$.
 \item \emph{Powers of $q$}: $q^k\cdot q^{-4\sum_j(k/2-j)}=q^{p_k}$.
 \end{itemize}
 
@@ -894,11 +902,11 @@ Evaluate $\mathcal N_k=(1-q^ku^2)\mathcal M$ at $u=q^{-k/2}$, $z=q^{-k}$.
 
 Substitute $x\to q^{k-1}x$ ($v\to q^{(k-1)/2}v$) in $\Sk_k$ and compare with $Z_8$.
 \begin{itemize}
-\item \emph{$x$-bosons.} The rescaled bosons lack $1-q^mx$ for $2\le m\le k-1$ and $m=2k-1$, and have extra factors $(1-q^{-i}/x)^{-1}=-q^ix/(1-q^ix)$, $0\le i\le k-2$. Net factor $(-1)^{k-1}q^{(k-1)(k-2)/2}x^{k-1}\frac{(1-q^{k-1}x)(1-q^{2k-1}x)}{(1-x)(1-qx)}$.
-\item \emph{SO(6) bosons.} Net factor $\dett6(1-q^kg)/\dett6(1-qg)$.
-\item \emph{High fermions.} $\prod_{i\ge1}\dett{\Sss}(1+q^{k/2+i}g)$ becomes $\prod_{i\ge1}\prod_y(1+q^{k-1/2+i}vy)(1+q^{i+1/2}v^{-1}y^{-1})$, which is $Z_8$'s fermion product divided by $H_k$.
-\item \emph{Low fermions and ground states.} With $M=\lceil k/2\rceil-1$, each window factor $\dett{\Scc}(1+q^{k/2-m}g)$ becomes $q^{2-4m}v^{-4}\prod_y(1+q^{k-m-1/2}vy^{-1})(1+q^{m-1/2}vy^{-1})$; for even $k$ the ground states become $q^{1-k}x^{-1}\prod_y(1+q^{(k-1)/2}vy^{-1})$. The exponents fill $\{\half,\tfrac32,\dots,k-\tfrac32\}$ exactly once, so this part is $q^{-2M^2}x^{-2M}[q^{1-k}x^{-1}]_{k\ \mathrm{even}}G_k(v)$, and the power of $x$ is $x^{-(k-1)}$ in both parities, cancelling the bosons' $x^{k-1}$.
-\item \emph{Powers of $q$.} $e_k+\frac{(k-1)(k-2)}2-2M^2-[k-1]_{k\ \mathrm{even}}-1=0$ in both parities.
+\item \emph{$x$-bosons.} The rescaled bosons lack $1-q^mx$ for $2\le m\le k-1$ and for $m=2k-1$, and have the extra factors $(1-q^{-i}/x)^{-1}=-q^ix/(1-q^ix)$, $0\le i\le k-2$. Net factor: $(-1)^{k-1}q^{(k-1)(k-2)/2}x^{k-1}\frac{(1-q^{k-1}x)(1-q^{2k-1}x)}{(1-x)(1-qx)}$.
+\item \emph{Spin(6) bosons.} Net factor $\dett6(1-q^kg)/\dett6(1-qg)$.
+\item \emph{High fermions.} $\prod_{i\ge1}\dett{\Sss}(1+q^{k/2+i}g)$ becomes $\prod_{i\ge1}\prod_y(1+q^{k-1/2+i}vy)(1+q^{i+1/2}v^{-1}y^{-1})$, which is the fermion product of $Z_8$ divided by $H_k$.
+\item \emph{Window fermions and ground states.} With $M_k=\lceil k/2\rceil-1$, each window factor $\dett{\Scc}(1+q^{k/2-m}g)$ becomes $q^{2-4m}v^{-4}\prod_y(1+q^{k-m-1/2}vy^{-1})(1+q^{m-1/2}vy^{-1})$; for even $k$ the ground states become $q^{1-k}x^{-1}\prod_y(1+q^{(k-1)/2}vy^{-1})$. The exponents fill $\{\half,\tfrac32,\dots,k-\tfrac32\}$ exactly once, so this part is $q^{-2M_k^2}x^{-2M_k}[q^{1-k}x^{-1}]_{k\ \mathrm{even}}G_k(v)$. The power of $x$ is $x^{-(k-1)}$ in both parities, which cancels the bosons' $x^{k-1}$.
+\item \emph{Powers of $q$.} $e_k+\frac{(k-1)(k-2)}2-2M_k^2-[k-1]_{k\ \mathrm{even}}-1=0$ in both parities.
 \item Multiply by $(-1)^k\dett6(1-q^{1-k}x^{-1}g)/(1-q^{k-1})$ to get $T_k$.
 \end{itemize}
 
@@ -907,25 +915,25 @@ Substitute $x\to q^{k-1}x$ ($v\to q^{(k-1)/2}v$) in $\Sk_k$ and compare with $Z_
 Multiply the products for $\zeta_m$ (from $Z_8$) and $W_k$ at $x=q^{-m}$.
 \begin{itemize}
 \item \emph{$x$-bosons}: $(-1)^mq^{(m-2)(m-1)/2}/\big(\qq{m-2}\qq\infty\poch{q^{m+2}}\infty\big)$.
-\item \emph{Fermions.} $Z_8$'s fermions $\prod_{i\ge1}\prod_y(1+q^{i+1/2}vy)$ divided by $H_k$ leave $\prod_y\poch{-\epsilon yq^{k+1/2-m/2}}\infty$, and $k+\half-\frac m2=\frac{1-s}2$.
+\item \emph{Fermions.} The fermions $\prod_{i\ge1}\prod_y(1+q^{i+1/2}vy)$ of $Z_8$, divided by $H_k$, leave $\prod_y\poch{-\epsilon yq^{k+1/2-m/2}}\infty$, and $k+\half-\frac m2=\frac{1-s}2$.
 \item \emph{$G_k$.} Its exponents are $e=i+\half-\frac m2$, $0\le i\le k-2$. Writing $1+q^e\epsilon y^{-1}=q^e\epsilon y^{-1}(1+q^{-e}\epsilon y)$ and using $\prod_y\epsilon y^{-1}=1$ gives $q^{4\sum e}=q^{-2(k-1)(k+s+1)}$ times $\prod_y\poch{-\epsilon yq^{(s+3)/2}}{k-1}$.
-\item \emph{Scalar factor of $W_k$.} Writing $1-q^{-n}=-q^{-n}(1-q^n)$ in $(1-q^{k-1-m})$, $(1-q^{-m})$, $(1-q^{1-m})$ gives $-q^{k+m-2}(1-q^{-s-1})(1-q^{m+1-k})/((1-q^m)(1-q^{m-1}))$.
+\item \emph{Scalar factor of $W_k$.} Writing $1-q^{-n}=-q^{-n}(1-q^n)$ in $(1-q^{k-1-m})$, $(1-q^{-m})$ and $(1-q^{1-m})$ gives $-q^{k+m-2}(1-q^{-s-1})(1-q^{m+1-k})/((1-q^m)(1-q^{m-1}))$.
 \item \emph{Powers of $q$}: $1+\frac{(m-2)(m-1)}2+(k+m-2)-2(k-1)(k+s+1)=\frac{s^2+3s+4}2$ for every $k$; then $(1-q^{-s-1})q^{(s^2+3s+4)/2}$ is the stated difference. \emph{Sign}: $(-1)^m\cdot(-1)=(-1)^{s+1}$.
 \end{itemize}
 
 \subsection{Analytic continuation in Theorem~\ref{thm:Sr}}\label{app:Sr}
 
-Expand $\poch{-qy_iw}\infty=\sum_aq^{a(a+1)/2}(y_iw)^a/\qq{a}$. Then $\Lambda[F_4]$ is the multiple series over $a,b\in\N^4$ with $A=\sum a_i$, $B=\sum b_i$, $A-B=2p$ even:
+Expand $\poch{-qy_iw}\infty=\sum_aq^{a(a+1)/2}(y_iw)^a/\qq{a}$. Then $\Lambda[F_4]$ is the multiple series over $a,b\in\N^4$ with $|a|=\sum a_i$, $|b|=\sum b_i$ and $|a|-|b|=2p$ even:
 \begin{equation}
-\sum(-1)^pq^{E}\prod_i\frac{y_i^{a_i+b_i}}{\qq{a_i}\qq{b_i}},\qquad E=\frac{AB}4+\frac{|\alpha|^2+|\beta|^2}2+\frac A4+\frac{3B}4,
+\sum(-1)^pq^{\mathfrak e}\prod_i\frac{y_i^{a_i+b_i}}{\qq{a_i}\qq{b_i}},\qquad \mathfrak e=\frac{|a||b|}4+\frac{\|\bar a\|^2+\|\bar b\|^2}2+\frac{|a|}4+\frac{3|b|}4,
 \end{equation}
-with $\alpha_i=a_i-A/4$, $\beta_i=b_i-B/4$ ($E$ is $\sum_i[a_i(a_i+1)+b_i(b_i+1)]/2-p(p+1)/2$). Near a point of $D=\{|qy_1y_2y_3y_4|<1\}$ choose $\rho_i\ge|y_i|$ with $|q|\prod\rho_i<1$. Then $\prod|y_i|^{a_i+b_i}\le(\prod\rho_i)^{(A+B)/4}\prod_i\rho_i^{\alpha_i+\beta_i}$, the Gaussian sums $\sum_{t\in c+\Z}\rho^t|q|^{t^2/2}$ are bounded uniformly in the shift $c$, and the series is dominated by $C\sum_{A,B\ge0}(|q|\prod\rho_i)^{A/4}(|q|^3\prod\rho_i)^{B/4}<\infty$. So it converges absolutely and locally uniformly on $D$. Grouped by $p$ it is the number $\Lambda[F_4]$; grouped by $y$-monomials it is the formal series. $P_4$ is analytic on $D$, both sides agree near $y=0$, and $D$ is connected (star-shaped), so they agree on $D$.
+with $\bar a_i=a_i-|a|/4$ and $\bar b_i=b_i-|b|/4$; indeed $\mathfrak e=\sum_i[a_i(a_i+1)+b_i(b_i+1)]/2-p(p+1)/2$. Near a point of $\mathcal D=\{|qy_1y_2y_3y_4|<1\}$, choose $\varrho_i\ge|y_i|$ with $|q|\prod\varrho_i<1$. Then $\prod|y_i|^{a_i+b_i}\le(\prod\varrho_i)^{(|a|+|b|)/4}\prod_i\varrho_i^{\bar a_i+\bar b_i}$; the Gaussian sums $\sum_{t\in c+\Z}\varrho^t|q|^{t^2/2}$ are bounded uniformly in the shift $c$; and the series is dominated by $C\sum_{|a|,|b|\ge0}(|q|\prod\varrho_i)^{|a|/4}(|q|^3\prod\varrho_i)^{|b|/4}<\infty$. So it converges absolutely and locally uniformly on $\mathcal D$. Grouped by $p$, it is the number $\Lambda[F_4]$; grouped by $y$-monomials, it is the formal series. $\mathcal B_4$ is analytic on $\mathcal D$, both sides agree near $y=0$, and $\mathcal D$ is connected (star-shaped), so they agree on $\mathcal D$.
 
 %======================================================================
 \section{Scripts and result files}\label{app:data}
 %======================================================================
 
-All paths are relative to the repository root. ``Proof check'' scripts execute the steps of a proof and read no stored uplift.
+All paths are relative to the root of the repository named in \S\ref{sec:intro}. Scripts that check proofs execute the steps of a proof and read no stored lift.
 
 \begin{longtable}{p{4.3cm}p{5.0cm}p{5.6cm}}
 \caption{Claims, scripts and result files.}\label{tab:data}\\
@@ -939,6 +947,8 @@ claim & script & result file\\
 \endhead
 \bottomrule
 \endfoot
+Lemma~\ref{lem:Iplus} (numerical) & \file{paper/review/theta_check.py} & \file{paper/review/theta_check_output.txt}\\
+\eqref{eq:Iplus}, exact through $q^6$ & \file{audit_followup/proofs/b5_repair_check.py} & \file{audit_followup/proofs/results/b5_repair_check.txt}\\
 Thm.~\ref{thm:A}, Cor.~\ref{cor:A1} & \file{pole_sum/prop_a_check.py} & \file{pole_sum/results/prop_a_check_n40.txt}\\
 Lemma~\ref{lem:B} & \file{pole_sum/lemma_b_check.py} & \file{pole_sum/results/lemma_b_check_k16.txt}\\
 Lemmas~\ref{lem:Z1}, \ref{lem:Z3}, \eqref{eq:SigmaZ} (numerical) & \file{pole_sum/z_proof_check.py} & \file{pole_sum/results/z_proof_check.txt}\\
@@ -952,16 +962,60 @@ Prop.~\ref{prop:one-series} & \file{pole_sum/positivity_proof/reform_check.py} &
 Prop.~\ref{prop:2}, Lemma~\ref{lem:3}, Cor.~\ref{cor:4} & \file{pole_sum/positivity_proof/residue_check.py} & \file{pole_sum/positivity_proof/results/residue_check_G24.txt}\\
 Prop.~\ref{prop:5} & \file{pole_sum/positivity_proof/probe_bgg.py}, \file{check_bgg_sign.py} & \file{pole_sum/positivity_proof/results/probe_bgg_G18.txt}, \file{check_bgg_sign.txt}\\
 Lemma~\ref{lem:Dsteps}(c) & \file{pole_sum/complex/gl2_swap_check.py} & \file{pole_sum/complex/results/gl2_swap_check.txt}\\
-Cor.~\ref{cor:D} & \file{pole_sum/review/d5_dictionary_check.py}; \file{audit_followup/proofs/cor_d_sorting.py}, \file{cor_d_n0_convergence.py} & \file{pole_sum/review/results/d5_dictionary_check_n46.txt}; \file{audit_followup/proofs/results/}\\
-Thm.~\ref{thm:p80} & \file{pole_sum/data_run/s_rule.py}, \file{sk_stream.py}; \file{pole_sum/positivity_scan/scan.py} & \file{pole_sum/data_run/results/P80_P.jsonl}, \file{P80_compare_scan.txt}, \file{P80_vs_tight_singlet.txt}; \file{pole_sum/positivity_scan/results/scan_n70.txt}\\
+Cor.~\ref{cor:D} & \file{pole_sum/review/d5_dictionary_check.py}; \file{audit_followup/proofs/cor_d_sorting.py}, \file{cor_d_n0_convergence.py} & \file{pole_sum/review/results/d5_dictionary_check_n46.txt}; \file{audit_followup/proofs/results/}; input table regenerated by \file{pole_sum/data_run/s_rule.py}\\
+Thm.~\ref{thm:p80} & \file{pole_sum/data_run/s_rule.py} (\texttt{-{}-nmax 80 -{}-delta 0}), \file{sk_stream.py}; \file{pole_sum/positivity_scan/scan.py} & \file{pole_sum/data_run/results/P80_P.jsonl}, \file{P80_compare_scan.txt}, \file{P80_vs_tight_singlet.txt}; \file{pole_sum/positivity_scan/results/scan_n70.txt}; tables \file{data/sk_tables/S80_d0.json.gz}\\
 Thm.~\ref{thm:tight} & \file{pole_sum/data_run/tight.py}, \file{tight_combine.py}, \file{tight_analyze.py} & \file{pole_sum/data_run/results/tight_n160.json}, \file{tight_n160_analyze.txt}, \file{tight_n130.json}; \file{audit_followup/hygiene/results/tight_spinor_n160_4th_prime.txt}\\
-spinor chiralities separately & \file{audit_followup/hygiene/} & \file{audit_followup/hygiene/results/spinor_merged.txt}\\
-$r^9_n$ closed form vs data, GMSZ & \file{pole_sum/data_run/r9_closed.py}, \file{verify_r9.py} & \file{pole_sum/data_run/results/r9_closed_n70_verify.txt}, \file{gmsz_big_vs_closed70.txt}\\
+merged spinor vs.\ $\Sk_k$ build; chiralities & \file{audit_followup/hygiene/} & \file{audit_followup/hygiene/results/spinor_merged.txt}\\
+CRT bounds (\S\ref{sec:p80}, Prop.~\ref{prop:crt}) & \file{paper/review/crt_bounds.py} & \file{paper/review/crt_bounds_output.txt}\\
+$r^9_n$ closed form vs.\ data, GMSZ & \file{pole_sum/data_run/r9_closed.py}, \file{verify_r9.py}, \file{gmsz/gmsz_big.py} & \file{pole_sum/data_run/results/r9_closed_n70_verify.txt}, \file{gmsz_big_vs_closed70.txt}\\
 growth fit & \file{pole_sum/review/asymptotic_fit.py} & \file{pole_sum/review/results/asymptotic_fit.txt}\\
-Regge tails, Bott rule & \file{pole_sum/complex/regge_tails.py}, \file{regge_complex.py} & \file{pole_sum/complex/results/regge_tails_n46.txt}, \file{regge_complex_n46.txt}\\
-kernel $(\delta)$ & \file{uplift_structure/delta_ideal.py} & \file{uplift_structure/results/delta_ideal.txt}\\
-physics checks & \file{audit_followup/proofs/physics_checks.py} & \file{audit_followup/proofs/results/physics_checks.txt}\\
-no-go results & see \S\ref{sec:nogo} footnotes & \file{pole_sum/SUMMARY.md} \S4\\
+Regge tails, Bott rule & \file{pole_sum/complex/regge_tails.py}, \file{regge_complex.py} & \file{pole_sum/complex/results/regge_tails_n46.txt}, \file{regge_complex_n46.txt}; extended count \file{audit_followup/hygiene/STATUS.md}\\
+spinor has no product form & \file{pole_sum/positivity_proof/euler.py} & \file{pole_sum/positivity_proof/results/euler_spinor.txt}\\
+kernel $(\delta)$ (Remark~\ref{rem:kernel}) & \file{uplift_structure/delta_ideal.py} & \file{uplift_structure/results/delta_ideal.txt}\\
+physics checks (\S\ref{sec:physics}) & \file{audit_followup/proofs/physics_checks.py} & \file{audit_followup/proofs/results/physics_checks.txt}\\
+earlier searches (\S\ref{sec:intro}) & \file{so10_uplift/}, \file{uplift_structure/} & \file{so10_uplift/STATUS.md}, \file{uplift_structure/STATUS.md}\\
+no-go results (App.~\ref{app:nogo}) & see the entries there & \file{pole_sum/SUMMARY.md} \S4\\
 \end{longtable}
+
+%======================================================================
+\section{Catalogue of approaches that fail}\label{app:nogo}
+%======================================================================
+
+Each item states what is excluded, the decisive witness, and what is \emph{not} excluded. Types: \textbf{[entry]} a single exact computed value; \textbf{[table proof]} a proof from a few table entries, valid for the whole stated family; \textbf{[argument]} reasoning, not computed. We write ``at $q^{g/2}$'' for the coefficient of $q^{g/2}$ in the generating function of a class. For each item the script or folder is named in brackets (paths as in Appendix~\ref{app:data}).
+
+\begin{enumerate}[label=C\arabic*.,ref=C\arabic*]
+\item\label{nogo:S} \textbf{A sign rule is false} [entry]. The rule ``$G_N(\lambda)\le0$ whenever $l_3>N$, $2N\ge1$'' fails at $n=19$, $N=\half$, $\lambda=(\tfrac72,\tfrac72,\tfrac52,\tfrac12)$: $G=+2$, with per-pole terms $+2,-42,+74,-44,+14,-2$ for $k=2,\dots,7$, recomputed independently. Cause: the sign in Proposition~\ref{prop:5} is $(-1)^j$, and this class has $j=2$. [\file{pole_sum/data_run/s_rule.py}; \file{testW20_S.jsonl}.]
+
+\item \textbf{(S$'$) is a restatement, not a constraint} [via Corollary~\ref{cor:D}]. By Corollary~\ref{cor:D}, (S$'$) is $A_n\ge0$ at dominant wall weights, so (H) and (E) imply it, and requiring an involution to prove it adds no difficulty. No violation was found among $68\,354$ image cases ($n\le46$) or $100\,929$ cases in a window to $n=60$; these re-test a consequence of Theorem~\ref{thm:p80}. [\file{pole_sum/positivity_proof/results/F46_analyze.txt}; \file{pole_sum/data_run/results/W60_analyze.txt}.]
+
+\item \textbf{Local positivity routes.}
+\begin{itemize}
+\item \emph{Termwise or paired positivity of Corollary~\ref{cor:4}} [table proof]. For the spinor at $n=5$ (at $q^{9/2}$), the $m=2,3,4$ terms are $4,-7,3$. Grouping by $s$ as $E=\sum_s(-1)^s(1-q^{s+1})P_s$ with $P_s\ge0$, the monotonicity $P_{s+1}\le P_s$ fails ($P_1>P_0$ from $q^{13/2}$ on). [\file{residue_check.py}.]
+\item \emph{Domination in $k$} [entries]. That the pole terms $|t_k|$ are non-increasing fails for $363$ of $23\,005$ classes at $n=70$, all with $2N\le11$, and the failing core grows like $n/6$. Band arguments can cover only $N\gtrsim n/12$, never the tight classes. At $n=60$ the spinor pole terms reach $3.4\times10^{12}$, against $E=2.6\times10^8$. [\file{explore_leibniz.py}.]
+\item \emph{Concavity along trajectories} [entry]: for the spinor, $E=1\to4$ at $n=8$; $1\,501$ of $23\,426$ comparisons fail for $n\le40$. [\file{explore_concav.py}.]
+\item \emph{Freeness over $\mathrm{Sym}(q\cdot10)$} [entries]: $W^{10}=(\sum_nq^nA_n)\,\mathrm{PE}[-q\cdot10]$ has negative entries at every $d=3,\dots,23$. They include singlets from $-1$ ($d=7$) to $-27$ ($d=23$), which do not depend on the chirality choice. [\file{w10_check.py}.]
+\item \emph{Involutions} [table proof]. Those fixing one removed boson mode fail on every tested class (spinor: the block with $k'=3$ fixed is $-1$ at $q^{7/2}$). Block-local ones fail (spinor at $q^{9/2}$: block $(m,k)=(3,1)$ contributes $-4$, to be matched against three different blocks). [\file{involution_check.py}.]
+\item \emph{Cohomology placements} [entries]: cohomology in the top $m$-degree fails (spinor, at $q^{11/2}$), and so does freeness over all positive-charge oscillators (spinor, at $q^{7/2}$). [\file{pole_sum/complex/results/profile_G30.txt}, \file{parafree_G20.txt}.]
+\end{itemize}
+
+\item \textbf{No honest sheaf on $\mathrm{Fl}(1,2;V)$} [argument]. Up to a monomial $q^{1-(k-1)k'}$, the blocks $\beta_{m,k}$ are the fixed-point values of an explicit light-cone integrand on the partial flag variety $\mathrm{Fl}(1,2;V)$ (proved for all $(m,k)$). The fermion window, however, does not come from a sheaf. Along the $T$-curve from $(e_k;\langle e_k,e_{k'}\rangle)$ to $(e_j;\langle e_j,e_{k'}\rangle)$ with $t_j=t_k$, the fibres differ by $\prod_{k\le i<j}(1+t_it_k^{-1}(t_kt_{k'})^{1/2}y)\ne1$, which no line-bundle twist absorbs. So no $T_V$-equivariant K-class has the blocks as localisations in the natural lift; with $\C^*_q$ alone the class is virtual. Not excluded: an unnatural lift of the window weights, and bases with spectral flow built in. [\file{pole_sum/complex/NOTE.md} \S6, \S9.]
+
+\item \textbf{Regge differentials graded by fermion or boson charges} [table proof]. Excluded: any Spin(8)$'$-equivariant, grade-preserving differential on the graded pieces $q^{(k-1)j}\Sh_k(\lambda)$ that is homogeneous in a linear charge $a\,n_c+h\,n_h+g\,n_g$ (window, high and ground fermion numbers), with arbitrary universal integer offsets, and gives one-degree concentration in the Bott degree. Witnesses: the spinor at $q^{7/2}$ forces the degree-2 offset to vanish; $(\tfrac32,\tfrac12,\tfrac12,\pm\tfrac12)$ at $j=\half$, $q^{9/2}$, forces incompatible offsets for the two chiralities; further entries force $h=g$, $a=0$ and $h=0$. Pure boson number and per-mode occupation also fail. Not excluded: mixed charges with $h\ne g$ and no natural map attached, filtered or spectral-sequence differentials, odd maps of mixed charge (Dirac or Clifford type), and complexes on modified terms. [\file{pole_sum/regge_diff/conc_test.py}.]
+
+\item \textbf{Torus charges} [table proof for charges blind to $N_2$; no exclusion otherwise]. Excluded: any Regge differential homogeneous in a Spin(8)$'$-invariant charge $h\,n_h+b\,N_B+c\,\ell$ (high fermion number, boson number, and one further invariant charge $\ell$), with any integer offsets; four witnesses force $h=b=0$. For charges that see the spectral-flow charge $N_2$ (the occupation of the family $G_k$ of Lemma~\ref{lem:Z1}), counting gives only a necessary condition: an inequality on the first page of a spectral sequence. It is passed to $q^{15}$ by $Q^*=n_h-N_2$ with linear offsets of every even slope $\ge4$, and by $12$ of $49$ related charges. So \textbf{no $N_2$-graded Regge differential is excluded by counting}; a falsifier needs explicit maps. The residue congruence $W_k(q^{-m})/W_{m+1-k}(q^{-m})=-\tau^{4(m+1-2k)}$ that singles out $Q^*$ is proved for all $(m,k)$. The class-level $Q^*$-refined Theorem~\ref{thm:Z} is only a proof sketch, and $Q^*$ alone does not bear on positivity. [\file{pole_sum/torus_z1/}; \file{pole_sum/qstar_filter/}.]
+
+\item \textbf{The pure-spinor module and single-graded superalgebras.}
+\begin{itemize}
+\item \emph{Pure spinors} [entries]: $1\,400$ combinations (observable, series, chirality, sign, shift, factor) were fixed in advance, built from the pure-spinor partition function of Aisaka, Arroyo, Berkovits and Nekrasov~\cite{AABN2008}. None agrees with $A_n$ at any level $h\ge1$. Decisively, $Z_h(\pm1)=0$ for $1\le h\le5$, while $A_1=1$. The transcription reproduces AABN's own light-cone check for $h\le5$. Reason [argument]: their SO(10) is the Wick-rotated ten-dimensional Lorentz group, not the eleven-dimensional little group. Not excluded: regradings $t\to q^\alpha$, and on-shell fixed-mass $\beta\gamma$ modules. [\file{pole_sum/aabn/compare_sage.py}.]
+\item \emph{Superalgebra denominators} [table proof]: a denominator $Z^{-1}=\prod_p(1-t^p)^{(-1)^{p+1}R_p}$ with genuine $R_p$, of the type considered in~\cite{CederwallPalmkvist2015}, has one sign per degree in its plethystic logarithm, while $\mathrm{PL}(\sum_nA_nq^{n-1})=10\,q+(16-1)\,q^2+(45-\overline{16})\,q^3+\cdots$ has mixed signs. This excludes single-graded realisations with $q$-degree equal to algebra degree; bigradings are not excluded. [\file{pole_sum/aabn/pl_aside_sage.py}.]
+\end{itemize}
+
+\item \textbf{Manifestly positive modules over the null cone.} The anchor works: the restriction of the Hilbert series of the arc space $\C[J_\infty(Q_{10})]$ of the Spin(10) null cone is $\mathrm{PE}[9\sum_mq^m]/(1-q)$, irrep by irrep to degree 30, so the cumulative \emph{bosonic} spectrum is a genuine character. The fermionic completions fail.
+\begin{itemize}
+\item Covariantised light-cone Fock bundles with additive charges [entries]: no admissible assignment exists at $n\le5$ (exhaustive). The four candidates with relations, fixed in advance, die at $n=6$ with a deficit of $144+16+126$ (two of them also miss $320$).
+\item Euler-characteristic screen [entries]: of eight variants fixed in advance, seven were already excluded at $n\le5$. The eighth equals the unique uplift through $n=7$, beyond the range $n\le5$ used to design it, and fails at $n=8$. There its Euler characteristic minus the uplift is $-1$ at the singlet $(0;0)$, where the Euler characteristic is negative, and $+1$ at $(\half;\half^4)$: exactly the two tight edge classes. Given that Euler characteristic, no $P$-equivariant extension with vanishing $H^{\ge2}$ restricts to $R^9_n$ at any $8\le n\le16$ (proved, given the computed Euler characteristic).
+\end{itemize}
+Not excluded: honest non-split $P$-module bundles. [\file{constructive/}; \file{constructive/chi_screen/}; \file{audit_followup/proofs/v5_h1_obstruction.py}.]
+\end{enumerate}
 
 \end{document}
