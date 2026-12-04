@@ -1,0 +1,5 @@
+4th prime PRIMES[3] = 2147483579, tight.py --which spinor --nmax 160 --primes 3 (4806 s, peak RSS 1388 MB, 2026-12-04)
+(a) residue mod p3 of data/tight_series_n160.json spinor value == independent p3 run: 160/160 levels; mismatches []
+(b) tight_combine.py on primes 0,1,2 + 3: unstable grades [] (4-prime CRT == 3-prime CRT); 4-prime series == stored series at 160/160 levels
+    levels 143..160 (beyond the 2-prime limit) now carry a redundant prime: True
+PASS

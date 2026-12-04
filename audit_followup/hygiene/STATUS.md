@@ -34,7 +34,7 @@ The manifest is generated, so the source was edited and the file regenerated: `p
 | `pole_sum/STATUS.md` l. 84 | $n^{-4}$ is a local slope at $n\le70$, not a stable exponent; residue margin falls faster than any power; $E\sim e^{c\sqrt n}$ (refs `SUMMARY.md` §3, §7.5). Also: the "spinor" $(\tfrac12,\tfrac12,\tfrac12,\tfrac12)$ is the chirality-merged class. |
 | `pole_sum/positivity_scan/STATUS.md` l. 125 | same correction; the l. 91–92 passage already had a 2026-12-02 note, l. 125 did not. |
 | `pole_sum/complex/STATUS.md` l. 5 and l. 8 | "exact fixed-point formula" → verified, not proved ($m\le14$, through $q^{34}$, `fpmatch.py`); session 1a may upgrade it to proved in `NOTE.md`. |
-| `pole_sum/data_run/STATUS.md` l. 224 | the spinor values exceed the 2-prime signed limit (61 bits) for $n\ge143$ (62 bits at 143, 67 at 160; recomputed: 18 levels, the first at $n=143$), so the 3 primes there carry no redundancy and no 4th-prime check exists (but see §7). |
+| `pole_sum/data_run/STATUS.md` l. 224 | the spinor values exceed the 2-prime signed limit (61 bits) for $n\ge143$ (62 bits at 143, 67 at 160; recomputed: 18 levels, the first at $n=143$), so the 3 primes there carry no redundancy. Since filled in by the 4th-prime run, which passes (§7). |
 | `pole_sum/data_run/STATUS.md` l. 53 | "spinor" throughout `data_run/` = chirality-merged $(\tfrac12;\tfrac12^3,\pm\tfrac12)$. |
 
 The merged-spinor claim was checked rather than assumed: `check_spinor_merged.py` evaluates the unmodified `scan.level` on `data/sk_tables/S80_d0.json.gz`, signed and merged. For every $n\le80$: the signed classes $(\tfrac12;\tfrac12^4)$ and $(\tfrac12;\tfrac12^3,-\tfrac12)$ are both $\ge0$, and their sum equals the merged class and the `tight_series_n160.json` spinor value (e.g. $n=12$: $4+3=7$; $n=80$: 59 209 604 313 + 59 197 459 575 = 118 407 063 888). Output: `results/spinor_merged.txt`. Root `STATUS.md` and `SUMMARY.md` use the same shorthand; they are the orchestrator's to annotate.
@@ -59,17 +59,16 @@ The merged-spinor claim was checked rather than assumed: `check_spinor_merged.py
 
 A dated blockquote at the top of `uplift_structure/STATUS.md` S11, covering S11–S13, with a one-line pointer under S13. The infeasibility verdicts ($n=34..40$ with no $l_5$-extremal lift; the infeasibility at $K-1$ behind the minimal $K_L$, $K_J$) and the min/max repair counts are floating-point GLPK results with no rational Farkas or optimality certificate. The explicit lifts are exact-checked (`assert restrict(sol) == m` in `repair_levels.py` and `beyond32.py`; `half_b.py:205`; `cumulative_lift.py:209`). Not re-certified.
 
-## 7. Fourth prime for the spinor head to $n=160$ (background)
+## 7. Fourth prime for the spinor head to $n=160$: PASS
 
-Run: `pole_sum/data_run/tight.py --which spinor --nmax 160 --primes 3 --out <scratch>/tight_spinor_n160_p3.npz` (PRIMES[3] = 2147483579), under a memory guard (skip if MemAvailable < 2500 MB), started 09:52. Result: see §8.
-
-## 8. Pending at the time of writing
-
-- 4th prime (§7): still running at report time (expected ~85 min, ~1.7 GB). Output: `<scratchpad>/tight4/tight_spinor_n160_p3.npz`. To compare: for every $n\le160$, check the run's residue against `int(tight_series_n160.json spinor[n]) % 2147483579`, or run `pole_sum/data_run/tight_combine.py OUT.json results/tight_spinor_n160_p{0,1,2}.npz <p3.npz>`, which checks that CRT on 4 primes equals CRT on 3.
+- Run: `pole_sum/data_run/tight.py --which spinor --nmax 160 --primes 3 --out results/tight_spinor_n160_p3.npz`, with PRIMES[3] = 2147483579. Run from scratch under a memory guard, 09:52–11:12, 4 806 s, peak RSS 1 388 MB. The output was copied to `pole_sum/data_run/results/tight_spinor_n160_p3.npz` (67 KB, next to p0–p2; not committed); log in `results/tight_spinor_n160_p3.log`.
+- Each stored spinor value in `data/tight_series_n160.json`, reduced mod PRIMES[3], equals the independent run's residue at **160/160** levels.
+- `tight_combine.py` on p0, p1, p2 and p3: no unstable grade (the 4-prime CRT equals the 3-prime CRT), and the 4-prime series equals the stored series at 160/160 levels.
+- So the levels $143\le n\le160$, which exceed the 2-prime signed limit, now carry a redundant prime, matching the redundancy standard of $n\le130$. Output: `results/tight_spinor_n160_4th_prime.txt`. The dated note in `pole_sum/data_run/STATUS.md` (l. 224) records this update.
 
 ## Files written in this folder
 
-`check_spinor_merged.py`, `check_bott_exception.py`, `bott_extended_range.py`, `make_r9_to44.py`, `verify_r9_to44.py`, `check_canonical_uplift.py`; `results/`: `spinor_merged.txt`, `bott_exception.txt`, `bott_extended_range.txt`, `verify_r9_to44.txt`, `verify_R10_rerun.txt`, `gmsz_check_small_rerun.txt`, `canonical_uplift_rerun.txt`, `repair_levels_44_rerun.txt`.
+`check_spinor_merged.py`, `check_bott_exception.py`, `bott_extended_range.py`, `make_r9_to44.py`, `verify_r9_to44.py`, `check_canonical_uplift.py`; `results/`: `spinor_merged.txt`, `bott_exception.txt`, `bott_extended_range.txt`, `verify_r9_to44.txt`, `verify_R10_rerun.txt`, `gmsz_check_small_rerun.txt`, `canonical_uplift_rerun.txt`, `repair_levels_44_rerun.txt`, `tight_spinor_n160_4th_prime.txt`, `tight_spinor_n160_p3.log`.
 
 ## Deliberately left alone
 
