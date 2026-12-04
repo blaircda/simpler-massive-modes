@@ -177,7 +177,13 @@ def _branches(rem):
 
 
 def count_uplifts(m, cap=None):
-    """Number of non-negative uplifts (conjugation classes).  Memoised."""
+    """Number of non-negative uplifts (conjugation classes).  Memoised.
+
+    With cap: the result is exact when the true count is <= cap, and otherwise some value > cap
+    (a lower bound).  Memoised sub-counts may be such truncated lower bounds; that is safe, since a
+    truncated child (> cap) forces every parent sum over cap as well, so a truncated value never
+    enters a result reported as exact.  (2026-12-04 hygiene note; uplift_so10.py calls it without cap.)
+    """
     memo = {}
 
     def rec(rem):
@@ -301,8 +307,11 @@ def canonical_uplift(m, solver=None):
         coeffs = [0] * ncols
         coeffs[c] = 1
         b.set_objective(coeffs)
-        b.solve()
-        v = int(round(b.get_variable_value(c)))
+        b.solve()  # raises MIPSolverException on infeasibility; no time/iteration limits are set
+        val = b.get_variable_value(c)
+        v = int(round(val))
+        # 2026-12-04 hygiene: guard the float -> int rounding before fixing the bound
+        assert abs(val - v) < 1e-6, f"non-integral ILP value {val} for class {cands[j]}"
         fixed[j] = v
         b.variable_lower_bound(c, v)
         b.variable_upper_bound(c, v)

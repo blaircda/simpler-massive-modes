@@ -27,11 +27,11 @@ What this note establishes:
 
 **Second pass (same day, §6–§9): the lead made concrete, and where it stops.** Still no complex, and positivity is still unproved.
 
-5. **Exact fixed-point formula for every block (§6, `fpmatch.py`).** For all $s\ge0$, $m\le14$, as a match of factor multisets through $q^{34}$ (verified, not proved; see §6):
+5. **Exact fixed-point formula for every block (§6, `fpmatch.py`).** ~~For all $s\ge0$, $m\le14$, as a match of factor multisets through $q^{34}$ (verified, not proved; see §6):~~ For all $m\ge2$, $1\le k\le m/2$ (**proved** 2026-12-04, §6; previously verified for $m\le14$ through $q^{34}$):
 
    $$b(m,k)=q^{\,1-(k-1)k'}\;\mathrm{LC}(k,k').$$
 
-   Here $\mathrm{LC}(k,k')$ (whose normal form carries the sign $(-1)^m$ of its $m-2$ flipped bosonic directions) is the abelian fixed-point value at $(z,x)=(q^{-k},q^{-k'})$ of an explicit "light-cone gauge-fixed covariant SO(10)" integrand.
+   Here $\mathrm{LC}(k,k')$ (whose normal form carries the sign $(-1)^m$: ~~of its $m-2$ flipped bosonic directions~~ $m-1$ flipped boson modes and the flipped kernel factor $1-q^{k-k'}$; correction 2026-12-04) is the abelian fixed-point value at $(z,x)=(q^{-k},q^{-k'})$ of an explicit "light-cone gauge-fixed covariant SO(10)" integrand.
    - **Bosons.** The covariant 10-boson Fock space ($10=z+z^{-1}+x+x^{-1}+6$, modes $\ge1$), times the Kostant kernel $(1-x/z)(1-1/(zx))\det_6(1-g/z)\det_6(1-g/x)$, times $(q;q)_\infty^2/(1-q)$. The residual of the bosonic sector is exactly $1/(1-q)$ for every $(m,k)$.
    - **This resolves NOTE §4(d).** The "unmatched finite factors" are the conjugate $2̄$-bosons ($z^{-1},x^{-1}$), which cancel the $(q;q)_{k-1}(q;q)_{k'-1}$, and the kernel factors: $(1-1/(zx))\to1-q^{m+1}$, $\det_6$ at modes $k,k'$, and $(1-x/z)\to$ Martin's factor.
    - **Fermions.** 12 of the 16 components of an SO(10) spinor at integer modes (the $(zx)^{+1/2}\bar4$ family dropped), divided by a fermionic "ghost" $\prod_{t\ge0}\prod_y(1+q^t(zx)^{-1/2}y)$. At each fixed point this equals a finite **window** $\Lambda^\bullet(N^-_z\otimes M)$, $M=(zx)^{-1/2}\otimes4$, on the repelling $z$-directions, times two cell-independent families.
@@ -211,7 +211,7 @@ $$\prod_w(1-w)^{-1}=(-1)^{k+k'-1}q^{-e}\,\frac{(1-q^{s+1})^2}{(q;q)_\infty^2\,(q
 
 **Method.** Every factor is written as $(1-q^eg^w)^{\mp1}$ or $(1+q^eg^w)^{\pm1}$, with $g^w$ an SO(6) torus weight. Every factor with $e<0$ is flipped: $1/(1-W)=-W^{-1}/(1-W^{-1})$, $(1+W)=W(1+W^{-1})$. The multiplicities are collected (`wprod.P`).
 - Two products are equal iff these normal forms agree. Infinite families are generated to mode 70 and compared on $q$-exponents $\le34$.
-- "Residual = 1" is therefore a match of factor multisets, which is stronger than a truncated series check. But the infinite families are compared only through $q$-exponent 34, so the block formula is *verified*, not proved (correction 2026-11-29, `../review/REVIEW.md` C4). A proof by inspection looks feasible.
+- "Residual = 1" is therefore a match of factor multisets, which is stronger than a truncated series check. ~~But the infinite families are compared only through $q$-exponent 34, so the block formula is *verified*, not proved (correction 2026-11-29, `../review/REVIEW.md` C4). A proof by inspection looks feasible.~~ (2026-12-04: **proved for all $(m,k)$**, see "Proof of the block formula" below the table. Until then it was verified through $q$-exponent 34 only.)
 - **Check (0).** $\zeta_mW_k(q^{-m})$ built from the defining products ($Z_8$ of `PROOF_Z.md` §1, $W_k$ of Lemma Z1, $v=+q^{-m/2}$) equals $(-1)^s\times$ the closed form of Lemma 3, for every $s\ge0$, $m\le14$. This independently re-confirms Lemma 7.0 / Lemma 3.
 
 **Candidates.** All are evaluated at $(z,x)=(q^{-k},q^{-k'})$ with the pole factors removed. Output: `results/fpmatch_M14.txt`.
@@ -225,6 +225,47 @@ $$\prod_w(1-w)^{-1}=(-1)^{k+k'-1}q^{-e}\,\frac{(1-q^{s+1})^2}{(q;q)_\infty^2\,(q
 | **COV-LC** | COV-0 $\times\,1/(1-q)$ $\times$ the fermions $\prod_{r\ge1}\prod_y(1+q^r(zx)^{-1/2}y^{-1})(1+q^rz^{-1/2}x^{1/2}y)(1+q^rz^{1/2}x^{-1/2}y)\big/\prod_{t\ge0}\prod_y(1+q^t(zx)^{-1/2}y)$ | **exactly $q^{1-(k-1)k'}$**, for every $(m,k)$ with $m\le14$ | **matches, up to the monomial** |
 
 With the ghost started at $t=1$ instead of $t=0$, a factor $(1+q^{3/2}4)^{-1}$ is left over: the $t=0$ mode is needed.
+
+**Proof of the block formula (2026-12-04, audit follow-up; status: proved).**
+
+**Claim.** For every $m\ge2$ and $1\le k\le m/2$,
+
+$$b(m,k)=q^{1-(k-1)k'}\,\mathrm{LC}(k,k'),$$
+
+with $s=m-2k\ge0$, $k'=m+1-k=k+s+1$ and $b(m,k)=\zeta_mW_k(q^{-m})$ at $v=+q^{-m/2}$. The route is $b=(-1)^s\cdot\mathrm{L3}$, where L3 is the right side of Lemma 3 of `PROOF_POS.md` (proved from Lemma 7.0 of `PROOF_Z.md`). So it suffices to show $\mathrm{L3}=(-1)^mq^{1-(k-1)k'}\,\mathrm{LC}$, since $(-1)^{s+m}=+1$. The argument follows `AUDIT_0312.md` §3.5; every step was re-derived here.
+
+1. **Bosons.** Evaluate COV-LC at $z=q^{-k}$, $x=q^{-k'}$.
+   - *Flipped modes.* The $z$-modes $j<k$ have negative exponent $j-k$. Flipping them gives $(-1)^{k-1}q^{\binom k2}/(q;q)_{k-1}$. The $x$-modes $j<k'$ give $(-1)^{k'-1}q^{\binom{k'}2}/(q;q)_{k'-1}$.
+   - *Conjugate bosons.* With the remaining $z$-modes $j>k$ and the conjugate $z^{-1}$-modes, $1/\big[(q;q)_{k-1}(q^{k+1};q)_\infty\big]=(1-q^k)/(q;q)_\infty$. Likewise for $x$.
+   - *Ghosts.* $(q;q)_\infty^2$ cancels two of the four $(q;q)_\infty$.
+   - *Kostant kernel.* Its scalar part is $(1-q^{k-k'})(1-q^{k+k'})=-q^{-(s+1)}(1-q^{s+1})(1-q^{m+1})$, and it removes the SO(6) modes $k,k'$.
+   - *Result.* The bosonic part of LC is
+
+     $$(-1)^m\,q^{\binom k2+\binom{k'}2-(s+1)}\,\frac{(1-q^{s+1})(1-q^{m+1})(1-q^k)(1-q^{k'})}{(1-q)\,(q;q)_\infty^2}\prod_{j\ne k,k'}\det{}_6(1-q^jg)^{-1}.$$
+
+     The sign is $(-1)^{(k-1)+(k'-1)+1}=(-1)^m$.
+   - *Matching L3.* In L3, $1\le k<k'\le m$ (indeed $k'-k=s+1>0$ and $m-k'=k-1\ge0$), so
+
+     $$\prod_{j\le m,\,j\ne k,k'}(1-q^j)\cdot(q^{m+2};q)_\infty=\frac{(q;q)_\infty}{(1-q^k)(1-q^{k'})(1-q^{m+1})}.$$
+
+     Hence L3's bosonic part is the same expression with prefactor $q^{(s^2+s+2)/2}$ and no sign.
+2. **Fermions.** At the fixed point, $(zx)^{-1/2}=q^{(m+1)/2}$ and $(z/x)^{1/2}=q^{-(s+1)/2}$.
+   - $\prod_{r\ge1}(1+q^r(zx)^{-1/2}y^{-1})$ is L3's last product, $\prod_{i\ge1}(1+q^{i+(m+1)/2}y^{-1})$.
+   - $\prod_{r\ge1}(1+q^rz^{-1/2}x^{1/2}y)$ has exponents $r-\tfrac{s+1}2=\tfrac{1-s}2+(r-1)$. So it is $(-yq^{(1-s)/2};q)_\infty$.
+   - Since $\tfrac{m+1}2=\tfrac{s+1}2+k$, the ghost mode $t\ge0$ equals the $z^{1/2}x^{-1/2}$ mode $r=t+k$. The quotient $\prod_{r\ge1}(1+q^{r+(s+1)/2}y)/\prod_{t\ge0}(1+q^{t+(m+1)/2}y)$ is therefore $\prod_{r=1}^{k-1}(1+q^{r+(s+1)/2}y)=(-yq^{(s+3)/2};q)_{k-1}$.
+   - These are L3's fermions, factor by factor.
+3. **Monomial.** Substituting $s=k'-k-1$ gives the identity
+
+   $$\tfrac{s^2+s+2}2-\big[\tbinom k2+\tbinom{k'}2-(s+1)\big]=1-(k-1)k'.$$
+
+   So $\mathrm{L3}=(-1)^mq^{1-(k-1)k'}\,\mathrm{LC}$. $\square$
+
+**Checks.** `../../audit_followup/proofs/fpmatch_proof.py` (`results/fpmatch_proof.txt`):
+- (a) Every step above, symbolically in general $(k,s)$ (sympy): flip counts and powers, kernel factor, multiset identity, fermion alignments, monomial, sign.
+- (b) An exact, **untruncated** comparison of the infinite products, for all 400 blocks with $m\le40$. Each infinite family is compared by its tail class, not cut at a $q$-exponent.
+  - The defining product of $b(m,k)$ equals $(-1)^s$L3 on 400/400 blocks.
+  - It equals $q^{1-(k-1)k'}$LC on 400/400 blocks.
+- Controls (all 400 must differ, and do): the ghost started at $t=1$; the monomial $q^{-(k-1)k'}$; LC without $1/(1-q)$.
 
 **Reading the match.**
 - *Bosons.* The block's bosons are the covariant ones with two directions removed by $(q;q)_\infty^2$, as in light-cone gauge (10 → 8 transverse).

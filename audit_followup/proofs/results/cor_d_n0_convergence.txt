@@ -1,0 +1,39 @@
+cor_d_n0_convergence: q = (0.263275 + 0.143828j), |q| = 0.3, KMAX = 28, inner m <= 123, modes < 193
+  Lemma Z3: max_(m<=40) |sum_k a_(m,k)| = 6.78e-30;  max |a_(m,k)| / |q|^(|m-2k|/2) = 45.82
+  l' = 0   (CONTROL: singlet line, reordering not allowed)
+    K =   4: |H_0| =   0.42852632  |q^l' HH| =   0.42852632  residual =      0.857   |q|^(K/2) = 9.00e-02
+    K =   8: |H_0| =   0.40188946  |q^l' HH| =   0.40188946  residual =      0.804   |q|^(K/2) = 8.10e-03
+    K =  12: |H_0| =   0.39960735  |q^l' HH| =   0.39960735  residual =      0.799   |q|^(K/2) = 7.29e-04
+    K =  16: |H_0| =   0.39964067  |q^l' HH| =   0.39964067  residual =      0.799   |q|^(K/2) = 6.56e-05
+    K =  20: |H_0| =    0.3996608  |q^l' HH| =    0.3996608  residual =      0.799   |q|^(K/2) = 5.90e-06
+    K =  24: |H_0| =    0.3996625  |q^l' HH| =    0.3996625  residual =      0.799   |q|^(K/2) = 5.31e-07
+    K =  28: |H_0| =    0.3996625  |q^l' HH| =    0.3996625  residual =      0.799   |q|^(K/2) = 4.78e-08
+    m-outer order, m <= 40 (cancels at each m by Lemma Z3): residual = 6.38e-29
+  l' = 1
+    K =   4: |H_0| =  0.060189518  |q^l' HH| =  0.093306283  residual =     0.0702   |q|^(K/2) = 9.00e-02
+    K =   8: |H_0| =   0.08749763  |q^l' HH| =   0.09336608  residual =    0.00663   |q|^(K/2) = 8.10e-03
+    K =  12: |H_0| =  0.093313136  |q^l' HH| =  0.093366005  residual =   0.000591   |q|^(K/2) = 7.29e-04
+    K =  16: |H_0| =  0.093407823  |q^l' HH| =  0.093366005  residual =    5.31e-5   |q|^(K/2) = 6.56e-05
+    K =  20: |H_0| =  0.093370515  |q^l' HH| =  0.093366005  residual =    4.78e-6   |q|^(K/2) = 5.90e-06
+    K =  24: |H_0| =  0.093366105  |q^l' HH| =  0.093366005  residual =     4.3e-7   |q|^(K/2) = 5.31e-07
+    K =  28: |H_0| =  0.093365978  |q^l' HH| =  0.093366005  residual =    3.87e-8   |q|^(K/2) = 4.78e-08
+    m-outer order, m <= 40 (cancels at each m by Lemma Z3): residual = 4.19e-31
+  l' = 2
+    K =   4: |H_0| =  0.025717848  |q^l' HH| =  0.028177626  residual =     0.0405   |q|^(K/2) = 9.00e-02
+    K =   8: |H_0| =  0.024557569  |q^l' HH| =  0.028177733  residual =    0.00423   |q|^(K/2) = 8.10e-03
+    K =  12: |H_0| =   0.02816191  |q^l' HH| =  0.028177733  residual =   0.000379   |q|^(K/2) = 7.29e-04
+    K =  16: |H_0| =  0.028205443  |q^l' HH| =  0.028177733  residual =     3.4e-5   |q|^(K/2) = 6.56e-05
+    K =  20: |H_0| =  0.028180574  |q^l' HH| =  0.028177733  residual =    3.06e-6   |q|^(K/2) = 5.90e-06
+    K =  24: |H_0| =  0.028177785  |q^l' HH| =  0.028177733  residual =    2.75e-7   |q|^(K/2) = 5.31e-07
+    K =  28: |H_0| =  0.028177715  |q^l' HH| =  0.028177733  residual =    2.48e-8   |q|^(K/2) = 4.78e-08
+    m-outer order, m <= 40 (cancels at each m by Lemma Z3): residual = 1.14e-31
+  l' = 3
+    K =   4: |H_0| =  0.008450292  |q^l' HH| = 0.0083806828  residual =     0.0141   |q|^(K/2) = 9.00e-02
+    K =   8: |H_0| = 0.0072087007  |q^l' HH| = 0.0083806821  residual =    0.00152   |q|^(K/2) = 8.10e-03
+    K =  12: |H_0| =  0.008393259  |q^l' HH| = 0.0083806821  residual =   0.000136   |q|^(K/2) = 7.29e-04
+    K =  16: |H_0| = 0.0083915074  |q^l' HH| = 0.0083806821  residual =    1.22e-5   |q|^(K/2) = 6.56e-05
+    K =  20: |H_0| =  0.008381641  |q^l' HH| = 0.0083806821  residual =     1.1e-6   |q|^(K/2) = 5.90e-06
+    K =  24: |H_0| = 0.0083806877  |q^l' HH| = 0.0083806821  residual =    9.91e-8   |q|^(K/2) = 5.31e-07
+    K =  28: |H_0| = 0.0083806749  |q^l' HH| = 0.0083806821  residual =    8.92e-9   |q|^(K/2) = 4.78e-08
+    m-outer order, m <= 40 (cancels at each m by Lemma Z3): residual = 4.02e-32
+RESULT: PASS (residual -> 0 for l' >= 1 at the predicted rate; stays O(1) for the l' = 0 control)

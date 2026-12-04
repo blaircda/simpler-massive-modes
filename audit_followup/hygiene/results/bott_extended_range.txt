@@ -1,0 +1,4 @@
+p2 <= 2*NMAX (as regge_complex.py): Bott rule agrees 58229/58230
+    mismatch (class doubled, 2j, observed, predicted, last grade used): ((85, 1, 1, -1), 1, 'exact', 1, 91)
+all grades inside the table: Bott rule agrees 127994/127995; pairs using a grade > 2*NMAX: 127995
+    mismatch (class doubled, 2j, observed, predicted, last grade used): ((87, 1, 1, -1), 1, 'exact', 1, 93)

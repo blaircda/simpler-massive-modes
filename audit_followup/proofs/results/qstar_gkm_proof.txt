@@ -1,0 +1,11 @@
+(a) symbolic index bookkeeping (sympy, general m, k):
+    reflection i -> m-1-i maps [k-1, k'-2] onto [k, k'-1]: True
+    number of reflected factors per y equals k'-k: True
+    reflected exponent -e_i is the H-exponent of j = m-1-i: True
+    sum_i e_i = k - m/2 - 1/2  (= -(k'-k)/2: True)  -> q^(4*sum) = q^(-2(k'-k))
+(b) exact rational check, m = 2..16: 64 pairs (k < k') x 3 points x 2 roots = 384
+    W_k/W_k' == -tau^(4(k'-k)) and tau^(4(k-1)) W_k + tau^(4(k'-1)) W_k' == 0: 384/384 and 384/384
+    control tau_2 = tau: ratio is not -tau^d (|d| <= 128) in 384/384 cases
+    control offsets b_k = -4(k-1): residues fail to cancel in 384/384 cases
+(c) symbolic rational-function identity for m <= 8 (32 cases, both roots): True
+RESULT: PASS

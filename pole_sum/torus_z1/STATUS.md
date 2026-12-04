@@ -14,6 +14,8 @@ Side session, 2026-12-02. Writes only in this folder; nothing committed. Details
 
 ## Results (2026-12-02): (i) KILL; (ii) passes for exactly one charge, $Q^*=n_h-N_2$
 
+> **Scope correction (2026-12-04, `../qstar_filter/review/MINI_REVIEW.md` §3, re-run by the orchestrator).** Test (i) decided $a_2\ne0$ charges on the $K_8$-projected (virtual) pieces with $Q$-equality, which is not a necessary condition when highest-weight vectors are not $Q$-homogeneous. The kill stands honestly only for SO(8)$'$-invariant charges ($a_2=0$). Under the honest $E_1$ pairing condition, the homogeneous $Q^*$ ($b_k=c(k-1)$, even $c\ge4$) and 12 of the 49 charges pass to $p=30$. The "$Q^*$ fails concentration on 85/109" below is a proxy result.
+
 - **Validation** (`validate.py 24`): the Levi refinement summed over charges equals `sk_t` at $t=1$ (6 398 classes, 5 482 entries, 0 mismatches), and Theorem Z holds (193 classes). Refined Lemma Z1: exact, $7\times10^{-15}$.
 - **(i) KILL.** No charge passes. First dead cutoff: $p=8$ for 43 charges, 9 for 5, 11 for 1 (`results/conc_levi_P30.txt`). The $\chi$-level version, class-dependent offsets and the $E_1$ double complex all die too.
   - This is a proof for all integer offsets from four single states (NOTE §4.2): A+ $p=7$ and C $p=8$ force $a_2=\beta-h$; **A− $p=9$** forces $a_2=0$; A+ $p=11$ forces $\beta=0$.

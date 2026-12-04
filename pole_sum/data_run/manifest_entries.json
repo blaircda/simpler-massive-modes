@@ -165,7 +165,7 @@
   "contents": "tight series via the residue form: spinor head (N = 1/2, chirality-merged) and singlet line, exact integers, n <= 100; residue margins, growth ratios",
   "format": "JSON",
   "producer": "pole_sum/data_run/tight.py + tight_analyze.py (3 primes, CRT)",
-  "commit": "uncommitted (`pole_sum/data_run/`)",
+  "commit": "script 2890f73 (run predates commit); file 2890f73",
   "date": "2026-11-28",
   "notes": null
  },
@@ -175,7 +175,7 @@
   "contents": "tight series via the residue form: spinor head n <= 160, singlet line n <= 130, exact integers; residue margins (null for n >= 137, CRT range exceeded)",
   "format": "JSON",
   "producer": "pole_sum/data_run/tight.py + tight_analyze.py (3 primes, CRT); margins >= 137 nulled",
-  "commit": "uncommitted (`pole_sum/data_run/`)",
+  "commit": "script 2890f73 (run predates commit); file 2890f73",
   "date": "2026-11-28",
   "notes": null
  },
@@ -185,7 +185,7 @@
   "contents": "S_k class tables (chirality classes, exact integers) of the (S)/(P) builds; S60_d16 = Tier W (n <= 60, window 16), S30_full = Tier F (full ball, n <= 30); written by s_rule.py to data/large/sk_tables/ and moved here (< 20 MB)",
   "format": "gzip JSON (s_rule.py cache format)",
   "producer": "pole_sum/data_run/s_rule.py + sk_stream.py",
-  "commit": "uncommitted (`pole_sum/data_run/`)",
+  "commit": "script 2890f73 (run predates commit); file 2890f73",
   "date": "2026-11-28",
   "notes": null
  },
@@ -195,7 +195,7 @@
   "contents": "S_k class tables (chirality classes, exact integers) of the (S)/(P) builds; S60_d16 = Tier W (n <= 60, window 16), S30_full = Tier F (full ball, n <= 30); written by s_rule.py to data/large/sk_tables/ and moved here (< 20 MB)",
   "format": "gzip JSON (s_rule.py cache format)",
   "producer": "pole_sum/data_run/s_rule.py + sk_stream.py",
-  "commit": "uncommitted (`pole_sum/data_run/`)",
+  "commit": "script 2890f73 (run predates commit); file 2890f73",
   "date": "2026-11-28",
   "notes": null
  },
@@ -205,8 +205,8 @@
   "contents": "S_k class tables (chirality classes, exact integers) of the (S)/(P) builds; S60_d16 = Tier W (n <= 60, window 16), S30_full = Tier F (full ball, n <= 30); written by s_rule.py to data/large/sk_tables/ and moved here (< 20 MB)",
   "format": "gzip JSON (s_rule.py cache format)",
   "producer": "pole_sum/data_run/s_rule.py + sk_stream.py",
-  "commit": "uncommitted (`pole_sum/data_run/`)",
-  "date": "2026-11-28",
+  "commit": "script 2890f73; file 9fee67e",
+  "date": "2026-11-29",
   "notes": null
  },
  {
@@ -215,7 +215,7 @@
   "contents": "every exact case with l2 > N of the (S) build: n, 2N, c0..c3 (doubled), G, in-window flag",
   "format": "gzip TSV",
   "producer": "pole_sum/data_run/s_rule.py",
-  "commit": "uncommitted (`pole_sum/data_run/`)",
+  "commit": "script 2890f73 (run predates commit); file 2890f73",
   "date": "2026-11-28",
   "notes": null
  },
@@ -225,8 +225,8 @@
   "contents": "every exact case with l2 > N of the (S) build: n, 2N, c0..c3 (doubled), G, in-window flag",
   "format": "gzip TSV",
   "producer": "pole_sum/data_run/s_rule.py",
-  "commit": "uncommitted (`pole_sum/data_run/`)",
-  "date": "2026-11-28",
+  "commit": "script 2890f73; file 9fee67e",
+  "date": "2026-11-29",
   "notes": null
  },
  {
@@ -235,7 +235,7 @@
   "contents": "every exact case with l2 > N of the (S) build: n, 2N, c0..c3 (doubled), G, in-window flag",
   "format": "gzip TSV",
   "producer": "pole_sum/data_run/s_rule.py",
-  "commit": "uncommitted (`pole_sum/data_run/`)",
+  "commit": "script 2890f73 (run predates commit); file 2890f73",
   "date": "2026-11-28",
   "notes": null
  },
@@ -245,7 +245,7 @@
   "contents": "r^9_n at every SO(9) irrep from the closed form (Corollary A1, ckrk_crt), Dynkin labels",
   "format": "gzip JSON {nmax, r9_dynkin: {n: {'a,b,c,d': mult}}}",
   "producer": "pole_sum/data_run/r9_closed.py",
-  "commit": "uncommitted (`pole_sum/data_run/`)",
+  "commit": "script 2890f73 (run predates commit); file git-ignored",
   "date": "2026-11-28",
   "notes": "verified by verify_r9.py against r9_to40.json (n <= 40) and the partition function (all n)"
  },
@@ -255,8 +255,8 @@
   "contents": "r^9_n at every SO(9) irrep from the closed form (Corollary A1, ckrk_crt), Dynkin labels",
   "format": "gzip JSON {nmax, r9_dynkin: {n: {'a,b,c,d': mult}}}",
   "producer": "pole_sum/data_run/r9_closed.py",
-  "commit": "uncommitted (`pole_sum/data_run/`)",
-  "date": "2026-11-28",
+  "commit": "script 2890f73; file git-ignored",
+  "date": "2026-11-29",
   "notes": "verified by verify_r9.py against r9_to40.json (n <= 40) and the partition function (all n)"
  },
  {
@@ -275,7 +275,7 @@
   "contents": "record of the deleted BigDataFiles.zip (md5, entry list, verification)",
   "format": "text",
   "producer": "pole_sum/data_run/gmsz/",
-  "commit": "uncommitted (`pole_sum/data_run/`)",
+  "commit": "script 2890f73 (run predates commit); file git-ignored",
   "date": "2026-11-28",
   "notes": null
  },
@@ -285,7 +285,7 @@
   "contents": "index of the 23 converted small-zip files (source/output sha256, type, length)",
   "format": "JSON",
   "producer": "pole_sum/data_run/gmsz/convert_small.py",
-  "commit": "uncommitted (`pole_sum/data_run/`)",
+  "commit": "script 2890f73 (run predates commit); file git-ignored",
   "date": "2026-11-28",
   "notes": null
  },
@@ -295,7 +295,7 @@
   "contents": "converted small-zip file (per-rep series, coefficient lists, graphing data)",
   "format": "gzip JSON (lists; associations as [[key...], value] pairs)",
   "producer": "pole_sum/data_run/gmsz/convert_small.py",
-  "commit": "uncommitted (`pole_sum/data_run/`)",
+  "commit": "script 2890f73 (run predates commit); file git-ignored",
   "date": "2026-11-28",
   "notes": null
  },
@@ -305,7 +305,7 @@
   "contents": "converted small-zip file (per-rep series, coefficient lists, graphing data)",
   "format": "gzip JSON (lists; associations as [[key...], value] pairs)",
   "producer": "pole_sum/data_run/gmsz/convert_small.py",
-  "commit": "uncommitted (`pole_sum/data_run/`)",
+  "commit": "script 2890f73 (run predates commit); file git-ignored",
   "date": "2026-11-28",
   "notes": null
  },
@@ -315,7 +315,7 @@
   "contents": "converted small-zip file (per-rep series, coefficient lists, graphing data)",
   "format": "gzip JSON (lists; associations as [[key...], value] pairs)",
   "producer": "pole_sum/data_run/gmsz/convert_small.py",
-  "commit": "uncommitted (`pole_sum/data_run/`)",
+  "commit": "script 2890f73 (run predates commit); file git-ignored",
   "date": "2026-11-28",
   "notes": null
  },
@@ -325,7 +325,7 @@
   "contents": "converted small-zip file (per-rep series, coefficient lists, graphing data)",
   "format": "gzip JSON (lists; associations as [[key...], value] pairs)",
   "producer": "pole_sum/data_run/gmsz/convert_small.py",
-  "commit": "uncommitted (`pole_sum/data_run/`)",
+  "commit": "script 2890f73 (run predates commit); file git-ignored",
   "date": "2026-11-28",
   "notes": null
  },
@@ -335,7 +335,7 @@
   "contents": "converted small-zip file (per-rep series, coefficient lists, graphing data)",
   "format": "gzip JSON (lists; associations as [[key...], value] pairs)",
   "producer": "pole_sum/data_run/gmsz/convert_small.py",
-  "commit": "uncommitted (`pole_sum/data_run/`)",
+  "commit": "script 2890f73 (run predates commit); file git-ignored",
   "date": "2026-11-28",
   "notes": null
  },
@@ -345,7 +345,7 @@
   "contents": "converted small-zip file (per-rep series, coefficient lists, graphing data)",
   "format": "gzip JSON (lists; associations as [[key...], value] pairs)",
   "producer": "pole_sum/data_run/gmsz/convert_small.py",
-  "commit": "uncommitted (`pole_sum/data_run/`)",
+  "commit": "script 2890f73 (run predates commit); file git-ignored",
   "date": "2026-11-28",
   "notes": null
  },
@@ -355,7 +355,7 @@
   "contents": "converted small-zip file (per-rep series, coefficient lists, graphing data)",
   "format": "gzip JSON (lists; associations as [[key...], value] pairs)",
   "producer": "pole_sum/data_run/gmsz/convert_small.py",
-  "commit": "uncommitted (`pole_sum/data_run/`)",
+  "commit": "script 2890f73 (run predates commit); file git-ignored",
   "date": "2026-11-28",
   "notes": null
  },
@@ -365,7 +365,7 @@
   "contents": "converted small-zip file (per-rep series, coefficient lists, graphing data)",
   "format": "gzip JSON (lists; associations as [[key...], value] pairs)",
   "producer": "pole_sum/data_run/gmsz/convert_small.py",
-  "commit": "uncommitted (`pole_sum/data_run/`)",
+  "commit": "script 2890f73 (run predates commit); file git-ignored",
   "date": "2026-11-28",
   "notes": null
  },
@@ -375,7 +375,7 @@
   "contents": "converted small-zip file (per-rep series, coefficient lists, graphing data)",
   "format": "gzip JSON (lists; associations as [[key...], value] pairs)",
   "producer": "pole_sum/data_run/gmsz/convert_small.py",
-  "commit": "uncommitted (`pole_sum/data_run/`)",
+  "commit": "script 2890f73 (run predates commit); file git-ignored",
   "date": "2026-11-28",
   "notes": null
  },
@@ -385,7 +385,7 @@
   "contents": "converted small-zip file (per-rep series, coefficient lists, graphing data)",
   "format": "gzip JSON (lists; associations as [[key...], value] pairs)",
   "producer": "pole_sum/data_run/gmsz/convert_small.py",
-  "commit": "uncommitted (`pole_sum/data_run/`)",
+  "commit": "script 2890f73 (run predates commit); file git-ignored",
   "date": "2026-11-28",
   "notes": null
  },
@@ -395,7 +395,7 @@
   "contents": "converted small-zip file (per-rep series, coefficient lists, graphing data)",
   "format": "gzip JSON (lists; associations as [[key...], value] pairs)",
   "producer": "pole_sum/data_run/gmsz/convert_small.py",
-  "commit": "uncommitted (`pole_sum/data_run/`)",
+  "commit": "script 2890f73 (run predates commit); file git-ignored",
   "date": "2026-11-28",
   "notes": null
  },
@@ -405,7 +405,7 @@
   "contents": "converted small-zip file (per-rep series, coefficient lists, graphing data)",
   "format": "gzip JSON (lists; associations as [[key...], value] pairs)",
   "producer": "pole_sum/data_run/gmsz/convert_small.py",
-  "commit": "uncommitted (`pole_sum/data_run/`)",
+  "commit": "script 2890f73 (run predates commit); file git-ignored",
   "date": "2026-11-28",
   "notes": null
  },
@@ -415,7 +415,7 @@
   "contents": "converted small-zip file (per-rep series, coefficient lists, graphing data)",
   "format": "gzip JSON (lists; associations as [[key...], value] pairs)",
   "producer": "pole_sum/data_run/gmsz/convert_small.py",
-  "commit": "uncommitted (`pole_sum/data_run/`)",
+  "commit": "script 2890f73 (run predates commit); file git-ignored",
   "date": "2026-11-28",
   "notes": null
  },
@@ -425,7 +425,7 @@
   "contents": "converted small-zip file (per-rep series, coefficient lists, graphing data)",
   "format": "gzip JSON (lists; associations as [[key...], value] pairs)",
   "producer": "pole_sum/data_run/gmsz/convert_small.py",
-  "commit": "uncommitted (`pole_sum/data_run/`)",
+  "commit": "script 2890f73 (run predates commit); file git-ignored",
   "date": "2026-11-28",
   "notes": null
  },
@@ -435,7 +435,7 @@
   "contents": "converted small-zip file (per-rep series, coefficient lists, graphing data)",
   "format": "gzip JSON (lists; associations as [[key...], value] pairs)",
   "producer": "pole_sum/data_run/gmsz/convert_small.py",
-  "commit": "uncommitted (`pole_sum/data_run/`)",
+  "commit": "script 2890f73 (run predates commit); file git-ignored",
   "date": "2026-11-28",
   "notes": null
  },
@@ -445,7 +445,7 @@
   "contents": "converted small-zip file (per-rep series, coefficient lists, graphing data)",
   "format": "gzip JSON (lists; associations as [[key...], value] pairs)",
   "producer": "pole_sum/data_run/gmsz/convert_small.py",
-  "commit": "uncommitted (`pole_sum/data_run/`)",
+  "commit": "script 2890f73 (run predates commit); file git-ignored",
   "date": "2026-11-28",
   "notes": null
  },
@@ -455,7 +455,7 @@
   "contents": "converted small-zip file (per-rep series, coefficient lists, graphing data)",
   "format": "gzip JSON (lists; associations as [[key...], value] pairs)",
   "producer": "pole_sum/data_run/gmsz/convert_small.py",
-  "commit": "uncommitted (`pole_sum/data_run/`)",
+  "commit": "script 2890f73 (run predates commit); file git-ignored",
   "date": "2026-11-28",
   "notes": null
  },
@@ -465,7 +465,7 @@
   "contents": "converted small-zip file (per-rep series, coefficient lists, graphing data)",
   "format": "gzip JSON (lists; associations as [[key...], value] pairs)",
   "producer": "pole_sum/data_run/gmsz/convert_small.py",
-  "commit": "uncommitted (`pole_sum/data_run/`)",
+  "commit": "script 2890f73 (run predates commit); file git-ignored",
   "date": "2026-11-28",
   "notes": null
  },
@@ -475,7 +475,7 @@
   "contents": "converted small-zip file (per-rep series, coefficient lists, graphing data)",
   "format": "gzip JSON (lists; associations as [[key...], value] pairs)",
   "producer": "pole_sum/data_run/gmsz/convert_small.py",
-  "commit": "uncommitted (`pole_sum/data_run/`)",
+  "commit": "script 2890f73 (run predates commit); file git-ignored",
   "date": "2026-11-28",
   "notes": null
  },
@@ -485,7 +485,7 @@
   "contents": "converted small-zip file (per-rep series, coefficient lists, graphing data)",
   "format": "gzip JSON (lists; associations as [[key...], value] pairs)",
   "producer": "pole_sum/data_run/gmsz/convert_small.py",
-  "commit": "uncommitted (`pole_sum/data_run/`)",
+  "commit": "script 2890f73 (run predates commit); file git-ignored",
   "date": "2026-11-28",
   "notes": null
  },
@@ -495,7 +495,7 @@
   "contents": "converted small-zip file (per-rep series, coefficient lists, graphing data)",
   "format": "gzip JSON (lists; associations as [[key...], value] pairs)",
   "producer": "pole_sum/data_run/gmsz/convert_small.py",
-  "commit": "uncommitted (`pole_sum/data_run/`)",
+  "commit": "script 2890f73 (run predates commit); file git-ignored",
   "date": "2026-11-28",
   "notes": null
  },
@@ -505,7 +505,7 @@
   "contents": "converted small-zip file (per-rep series, coefficient lists, graphing data)",
   "format": "gzip JSON (lists; associations as [[key...], value] pairs)",
   "producer": "pole_sum/data_run/gmsz/convert_small.py",
-  "commit": "uncommitted (`pole_sum/data_run/`)",
+  "commit": "script 2890f73 (run predates commit); file git-ignored",
   "date": "2026-11-28",
   "notes": null
  },
@@ -515,7 +515,7 @@
   "contents": "converted small-zip file (per-rep series, coefficient lists, graphing data)",
   "format": "gzip JSON (lists; associations as [[key...], value] pairs)",
   "producer": "pole_sum/data_run/gmsz/convert_small.py",
-  "commit": "uncommitted (`pole_sum/data_run/`)",
+  "commit": "script 2890f73 (run predates commit); file git-ignored",
   "date": "2026-11-28",
   "notes": null
  },
@@ -525,7 +525,7 @@
   "contents": "GMSZ super tables to their level 225 (our n <= 226), every SO(9) irrep; level_200 is a verified prefix",
   "format": "gzip TSV: L a b c d mult (Dynkin)",
   "producer": "pole_sum/data_run/gmsz/gmsz_big.py (streaming)",
-  "commit": "uncommitted (`pole_sum/data_run/`)",
+  "commit": "script 2890f73 (run predates commit); file git-ignored",
   "date": "2026-11-28",
   "notes": null
  },
@@ -535,7 +535,7 @@
   "contents": "GMSZ ordinary tables to level 201 (= r9_n x (44+84+128))",
   "format": "gzip TSV: L a b c d mult",
   "producer": "pole_sum/data_run/gmsz/gmsz_big.py",
-  "commit": "uncommitted (`pole_sum/data_run/`)",
+  "commit": "script 2890f73 (run predates commit); file git-ignored",
   "date": "2026-11-28",
   "notes": null
  },
@@ -545,7 +545,7 @@
   "contents": "per-level entries / multiplicity sum / dimension sum, sha256 of the uncompressed TSV",
   "format": "JSON",
   "producer": "pole_sum/data_run/gmsz/gmsz_big.py",
-  "commit": "uncommitted (`pole_sum/data_run/`)",
+  "commit": "script 2890f73 (run predates commit); file git-ignored",
   "date": "2026-11-28",
   "notes": null
  },
@@ -555,7 +555,7 @@
   "contents": "per-level entries / multiplicity sum / dimension sum, sha256 of the uncompressed TSV",
   "format": "JSON",
   "producer": "pole_sum/data_run/gmsz/gmsz_big.py",
-  "commit": "uncommitted (`pole_sum/data_run/`)",
+  "commit": "script 2890f73 (run predates commit); file git-ignored",
   "date": "2026-11-28",
   "notes": null
  },
@@ -565,8 +565,28 @@
   "contents": "per-level entries / multiplicity sum / dimension sum, sha256 of the uncompressed TSV",
   "format": "JSON",
   "producer": "pole_sum/data_run/gmsz/gmsz_big.py",
-  "commit": "uncommitted (`pole_sum/data_run/`)",
+  "commit": "script 2890f73 (run predates commit); file git-ignored",
   "date": "2026-11-28",
+  "notes": null
+ },
+ {
+  "section": "Added 2026-12-04 (audit hygiene)",
+  "path": "data/large/sk_tables/S46_full.json.gz",
+  "contents": "S_k class tables (chirality classes, exact integers) of the pre-registered (S') Tier F build, full ball, n <= 46",
+  "format": "gzip JSON (s_rule.py cache format)",
+  "producer": "pole_sum/positivity_proof/run_F46.sh -> pole_sum/data_run/s_rule.py --nmax 46 --delta full",
+  "commit": "script 9082172; file git-ignored",
+  "date": "2026-11-29",
+  "notes": "cache of the F46 run; its outputs are pole_sum/positivity_proof/results/F46_*"
+ },
+ {
+  "section": "Added 2026-12-04 (audit hygiene)",
+  "path": "pole_sum/positivity_proof/results/F46_cases.tsv.gz",
+  "contents": "every exact case with l2 > N of the (S') Tier F build to n = 46: n, 2N, c0..c3 (doubled), G, in-window flag",
+  "format": "gzip TSV",
+  "producer": "pole_sum/positivity_proof/run_F46.sh -> pole_sum/data_run/s_rule.py",
+  "commit": "script 9082172; file 9082172",
+  "date": "2026-11-29",
   "notes": null
  }
 ]

@@ -122,4 +122,4 @@ So, at every $n\le60$, Conjecture C (with $\delta_{N,0}$) gives a genuine non-ne
 
 ## Summary
 
-**(P) passes at every $n\le70$.** There are no negative classes, merged or signed, and the singlet line is $\ge0$ throughout. The tightest point is the $N=\tfrac12$ spinor class, whose margin shrinks like $n^{-4}$ while $E$ grows exponentially. The restriction identity $\mathrm{Res}\,A_n=R^9_n$ holds, with no data read, for every $n\le60$.
+**(P) passes at every $n\le70$.** There are no negative classes, merged or signed, and the singlet line is $\ge0$ throughout. The tightest point is the $N=\tfrac12$ spinor class, whose margin shrinks like $n^{-4}$ while $E$ grows exponentially. (Note 2026-12-04, audit hygiene: superseded wording, as in the 2026-12-02 note above. $n^{-4}$ is a local slope at $n\le70$, not a stable exponent, and the growth ratio keeps falling (1.274 at $n=150$), consistent with $e^{c\sqrt n}$, not exponential growth. See `../SUMMARY.md` §3 and §7.5.) The restriction identity $\mathrm{Res}\,A_n=R^9_n$ holds, with no data read, for every $n\le60$.

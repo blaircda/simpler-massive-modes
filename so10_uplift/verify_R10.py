@@ -58,8 +58,9 @@ def main():
 
     # 1. interlacing vs Sage
     count = 0
-    for lam in product(range(0, 7), repeat=5):
-        lam = (lam[0], lam[1], lam[2], lam[3], lam[4] - 3)
+    # doubled ambient coords: 0 <= 2l_1..2l_4 <= 6 and -6 <= 2l_5 <= 6 (2026-12-04 hygiene: the old
+    # range lam[4] - 3 covered only -3 <= 2l_5 <= 3 and skipped |l_5| in {2, 5/2, 3})
+    for lam in product(range(0, 7), range(0, 7), range(0, 7), range(0, 7), range(-6, 7)):
         if not is_dom_D(lam) or len({a % 2 for a in lam}) != 1 or lam[0] > 6:
             continue
         mine = B4(0)

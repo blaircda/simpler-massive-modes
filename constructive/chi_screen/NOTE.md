@@ -73,8 +73,32 @@ V5's n=9 mismatch: −1 singlet, +9, +2·16, +36 (excess dim 77, deficit 1).
 - V3, V4 and V7 use CI for odd relations. Calibration (c) shows this is not the χ of the honest quotient when the relation is not regular. Their χ is the χ of the stated virtual content, not of an algebra.
 - V2 (elimination) is the honest super-arc version of V3.
 
+**Stronger exclusion for V5: $H^{\ge2}=0$ is also impossible (2026-12-04, audit follow-up, `AUDIT_0312.md` §3.5; status: proved, given the stated χ).** This allows $H^1\ne0$.
+
+*Argument.* For a $P$-equivariant extension $\mathcal E$ of V5's content, $\chi=\sum_i(-1)^iH^i(\mathcal E)$ as SO(10) characters (§1). V5 has no relations, so its χ is that of the honest content.
+- If $H^{\ge2}(\mathcal E)=0$, then $H^0=\chi+H^1$ with $H^1$ a genuine module.
+- Restriction to SO(9) preserves non-negativity, so $\mathrm{Res}\,H^0-\mathrm{Res}\,\chi\ge0$.
+- If $\mathrm{Res}\,H^0=R^9_n$, the difference $D_n=\mathrm{Res}\,\chi-R^9_n$ must be $\le0$ at every SO(9) irrep. A single positive entry excludes the extension.
+- If only $H^{\ge3}=0$ is assumed, then $\mathrm{Res}\,H^2=\mathrm{Res}\,H^1+D_n\ge D_n^+$, so $\dim H^2\ge\dim D_n^+$.
+
+*Data* (`../../audit_followup/proofs/v5_h1_obstruction.py` on χ(V5) regenerated to $n=16$ → `results/v5_h1_obstruction_n16.txt`; the $n\le12$ part reproduces `results/verify_V1-V8_n12.txt` exactly):
+
+| $n$ | positive part $D_n^+$ (SO(9)) | $\dim D_n^+$ |
+|---|---|---|
+| 8 | $16$ | 16 |
+| 9 | $9+2\cdot16+36$ | 77 |
+| 10 | $2\cdot9+5\cdot16+2\cdot36+128$ | 298 |
+| 11 | $1+6\cdot9+10\cdot16+5\cdot36+44+2\cdot128+231$ | 926 |
+| 12–16 | — | 2 523, 6 025, 12 922, 24 083, 41 343 |
+
+- **Every level $8\le n\le16$ excludes $H^{\ge2}=0$.** The audit cites $n=8,9,11$; $n=10$ and $n\ge12$ exclude it too.
+- Its dimension bounds $16,77,298,926,2\,523,6\,025,12\,922$ for $n=8..14$ are confirmed.
+- Control: $D_n=0$ for $n\le7$, so the test excludes nothing there.
+
+So a V5-type extension would need $H^2\ne0$, and $\dim H^2$ would have to grow at least as fast as the table.
+
 **Not excluded:**
-- contents with non-vanishing $H^{>0}$ (the screen is silent there);
+- contents with non-vanishing $H^{>0}$ (the screen is silent there; for V5, only $H^{\ge2}\ne0$ remains open, see above);
 - other per-mode twists;
 - mode-dependent chiralities;
 - non-bundle modules.

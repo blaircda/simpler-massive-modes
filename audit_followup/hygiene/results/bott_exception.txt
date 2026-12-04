@@ -1,0 +1,12 @@
+table nmax = 46 (S_k exact at doubled grades <= 92); KS = 2..91
+class (doubled) (85, 1, 1, -1), 2j = 1; Bott prediction: 1
+  p2 = 91: complex {1: 1, 2: 1}, chi = 0, admissible single degrees [0, 1, 2]
+  p2 = 93 (> 2*NMAX, not scanned by regge_complex.py): complex {1: 3, 2: 3, 3: 1}, chi = -1, admissible single degrees [1, 3]
+  scan stops at p2 = 95: hatS(2, c, 94) needs S_k beyond the table
+  p2 <= 2*NMAX: grades [91], all chi = 0: True -> classified exact
+  all exact grades: grades [91, 93], all chi = 0: False -> classified degree 1
+class (doubled) (87, 1, 1, -1), 2j = 1; Bott prediction: 1
+  p2 = 93 (> 2*NMAX, not scanned by regge_complex.py): complex {1: 1, 2: 1}, chi = 0, admissible single degrees [0, 1, 2]
+  scan stops at p2 = 95: hatS(2, c, 94) needs S_k beyond the table
+  p2 <= 2*NMAX: grades [], all chi = 0: True -> classified exact
+  all exact grades: grades [93], all chi = 0: True -> classified exact

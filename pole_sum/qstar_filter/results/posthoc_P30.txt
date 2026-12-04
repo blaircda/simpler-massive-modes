@@ -1,0 +1,40 @@
+(a) proxy (P), Q*, b_k = 4(k-1)
+   w=0: 85 fail {'unpaired, no edges': 4, 'infeasible': 14, 'negative piece': 67}; on the 42 conditions without a negative piece: 18 fail [(15, 'A+'), (9, 'A-'), (11, 'A-'), (10, 'B'), (12, 'B'), (12, 'C')]
+   w=1: 67 fail {'negative piece': 67}; on the 42 conditions without a negative piece: 0 fail []
+   w=2: 67 fail {'negative piece': 67}; on the 42 conditions without a negative piece: 0 fail []
+   w=inf: 67 fail {'negative piece': 67}; on the 42 conditions without a negative piece: 0 fail []
+
+(b) (H) for Q*, b_k = c(k-1)
+   c= -4: 101/109 fail; first (7, 'A+', 'unpaired, no edges')
+   c= -3: 101/109 fail; first (7, 'A+', 'unpaired, no edges')
+   c= -2: 101/109 fail; first (7, 'A+', 'unpaired, no edges')
+   c= -1: 101/109 fail; first (7, 'A+', 'unpaired, no edges')
+   c=  0: 100/109 fail; first (7, 'A+', 'unpaired, no edges')
+   c=  1: 101/109 fail; first (7, 'A+', 'unpaired, no edges')
+   c=  2:  91/109 fail; first (7, 'A+', 'unpaired, no edges')
+   c=  3: 101/109 fail; first (7, 'A+', 'unpaired, no edges')
+   c=  4:   0/109 fail
+   c=  5: 101/109 fail; first (7, 'A+', 'unpaired, no edges')
+   c=  6:   0/109 fail
+   c=  7: 101/109 fail; first (7, 'A+', 'unpaired, no edges')
+   c=  8:   0/109 fail
+   c=  9: 101/109 fail; first (7, 'A+', 'unpaired, no edges')
+   c= 10:   0/109 fail
+   c= 11: 101/109 fail; first (7, 'A+', 'unpaired, no edges')
+   c= 12:   0/109 fail
+   c= 13: 101/109 fail; first (7, 'A+', 'unpaired, no edges')
+   c= 14:   0/109 fail
+   c= 15: 101/109 fail; first (7, 'A+', 'unpaired, no edges')
+   c= 16:   0/109 fail
+   c=1000 (c -> infinity limit, parity even): 0/109 fail
+   c=1001 (c -> infinity, parity odd): 101/109 fail
+
+(c) honest E_1 with Q forgotten (all adjacent-T pairings allowed)
+   0/109 fail
+   charges of the family passing (H) in the c -> infinity limit (even / odd parity):
+     parity 0: 4/49 [(1, -2, -1), (1, -2, 1), (1, 0, -1), (1, 2, -1)]
+     parity 1: 7/49 [(0, 1, -1), (1, -1, -2), (1, -1, 0), (1, 1, -2), (2, -1, -1), (2, -1, 1), (2, 1, -1)]
+
+(d) single-state inequalities for Q* with free offsets (Q_source - Q_target in 2Z_{>=0}):
+   A+ p=7: (1+4.. ) deg1 Q*=-3+b_2 >= deg0 Q*=1  ->  b_2 >= 4;  C p=8: -4+b_2 >= 0 -> b_2 >= 4;
+   A- p=9: -1+b_2 >= 1 -> b_2 >= 2;  A+ p=11: -3+b_2 >= 1 -> b_2 >= 4.  GKM b_2 = 4 saturates A+ p=7, C p=8, A+ p=11.

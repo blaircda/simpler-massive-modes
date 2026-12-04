@@ -1,0 +1,21 @@
+v5_h1_obstruction on V5_D15.json (V5: X=T TH=Q kappa=none twist=none), levels 1..16
+  n | chi<0 (SO(10))   | D_n^+ : dim, irreps (SO(9) dims)                 | D_n^- dim | H^{>=2}=0 ?
+  1 |                0 |      0 :                                            |         0 | not excluded
+  2 |                0 |      0 :                                            |         0 | not excluded
+  3 |                0 |      0 :                                            |         0 | not excluded
+  4 |                0 |      0 :                                            |         0 | not excluded
+  5 |                0 |      0 :                                            |         0 | not excluded
+  6 |                0 |      0 :                                            |         0 | not excluded
+  7 |                0 |      0 :                                            |         0 | not excluded
+  8 |                1 |     16 : 16                                         |         1 | EXCLUDED
+  9 |                0 |     77 : 9 + 2x16 + 36                              |         1 | EXCLUDED
+ 10 |                1 |    298 : 2x9 + 5x16 + 2x36 + 128                    |         1 | EXCLUDED
+ 11 |                0 |    926 : 1 + 6x9 + 10x16 + 5x36 + 44 + ...          |         0 | EXCLUDED
+ 12 |                0 |   2523 : 5x1 + 12x9 + 20x16 + 9x36 + 2x44 + ...     |       126 | EXCLUDED
+ 13 |                0 |   6025 : 14x1 + 26x9 + 32x16 + 18x36 + 5x44 + ...   |       894 | EXCLUDED
+ 14 |                0 |  12922 : 28x1 + 42x9 + 52x16 + 27x36 + 9x44 + ...   |      4716 | EXCLUDED
+ 15 |                0 |  24083 : 49x1 + 70x9 + 70x16 + 39x36 + 15x44 + ...  |     19627 | EXCLUDED
+ 16 |                0 |  41343 : 78x1 + 93x9 + 81x16 + 39x36 + 17x44 + ...  |     74681 | EXCLUDED
+  control n <= 7 (exact match, no obstruction): PASS
+  first level excluding H^(>=2) = 0: n = 8
+  (with only H^(>=3) = 0 assumed, dim H^2 >= dim D_n^+ at each level)

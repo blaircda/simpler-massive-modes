@@ -4,7 +4,8 @@ Created 2026-11-28 by the `pole_sum/data_run/` session. Every dataset of the pro
 
 - Small datasets (under about 20 MB each) live in `data/`. Large ones live in `data/large/`, which is git-ignored (`data/.gitignore`).
 - Existing data files elsewhere in the repository were **not moved**; this manifest just points to them.
-- "commit: uncommitted" means the producing script was in the working tree at the time (2026-11-28, HEAD `88f47d5`) and had not yet been committed by the orchestrator.
+- Commit labels: "script X" is the commit that contains the producing script (none of the `pole_sum/data_run/` producers changed between their first commit `2890f73` and 2026-12-04); "file Y" is the commit that added the data file itself, or "git-ignored" for `data/large/`. "(run predates commit)" means the file was produced from the working tree on 2026-11-28 before `2890f73` (21:12 that day), so the exact script state of that run is not recorded; the committed script is what reproduces it.
+- 2026-12-04 (audit hygiene, `audit_followup/hygiene/STATUS.md`): the 40 labels that read "commit: uncommitted (`pole_sum/data_run/`)" (meaning: script in the working tree at HEAD `88f47d5`, 2026-11-28) were replaced by the commits above; dates were set to the file modification date (three files produced after midnight now read 2026-11-29); `S46_full.json.gz` and `F46_cases.tsv.gz` were added; all sizes and sha256 were recomputed and the 57 existing ones were unchanged.
 
 ## Provenance of external data (GMSZ)
 

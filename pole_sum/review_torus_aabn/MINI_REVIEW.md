@@ -38,7 +38,7 @@ At $d_0=0$, a lone degree-1 state must inject into a lone degree-0 state of the 
 
 ## 2. torus_z1: scope and the $Q^*$ lemma
 
-**Excluded.** Any Regge differential homogeneous in $h\,n_h+\beta N_B+a_2N_2+c\,\ell$, for any integer offsets. This holds both on the $K_8$-projected terms and on the honest $E_1$ (Kostant) double complex.
+**Excluded.** Any Regge differential homogeneous in $h\,n_h+\beta N_B+a_2N_2+c\,\ell$, for any integer offsets. *(Correction 2026-12-04, `../qstar_filter/review/MINI_REVIEW.md` §3: this holds honestly only for $a_2=0$; for $a_2\ne0$ it was a $K_8$-proxy kill, and the homogeneous $Q^*$ and 12/49 charges pass the honest $E_1$ condition.)* This holds both on the $K_8$-projected terms and on the honest $E_1$ (Kostant) double complex.
 
 **Not excluded.**
 - *Separate charges for $x$, $6$ and $x^{-1}$ bosons, or for $v4$ and $v^{-1}\bar4$ high fermions.* Redoing A−, $p=9$ with $\beta_x\ne\beta_6$ and $a_2\ne0$ leaves a negative piece $-[g=3,\beta_x]$ in degree 1, so that combination dies. The four states do **not** exclude charges with $a_2=0$ and $\beta_x\ne\beta_6$. These charges are not $\mathfrak n$-homogeneous (the §1.2 mechanism) and no natural map attaches to them. Not worth a session.

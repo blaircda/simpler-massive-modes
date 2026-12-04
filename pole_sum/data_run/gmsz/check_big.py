@@ -52,14 +52,17 @@ def dims(summary, kind):
 
 def overlap(a, b):
     n = 0
+    la = None
     with gzip.open(a, "rt") as fa, gzip.open(b, "rt") as fb:
-        La = None
         for la in fa:
             lb = fb.readline()
             if la != lb:
                 print(f"(b) first difference at line {n + 1}: {la.strip()!r} vs {lb.strip()!r}")
                 return False
             n += 1
+        if la is None:  # 2026-12-04 hygiene: empty A used to leave `la` unbound (NameError)
+            print(f"(b) {a} is empty: nothing to compare")
+            return False
         # b must continue with a higher level
         lb = fb.readline()
         La = int(la.split("\t")[0])

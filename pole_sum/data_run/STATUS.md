@@ -50,7 +50,7 @@ Exactly the criterion (P) of `../positivity_scan/STATUS.md`: at every level $n\l
 
 ### Tight series (light track)
 
-The $N=\tfrac12$ spinor edge head and the singlet line, as far as practical (target $n\approx150$–$200$), from the residue forms (`../positivity_proof/PROOF_POS.md` Cor. 4; `../PROOF_Z.md` Lemma 7.0). Validation (separate step): equal to `../positivity_proof/results/tight_series_n70.json` for $n\le70$. A negative value at any $n$ is reported as a failure of Conjecture C. Margin and asymptotic trend recorded.
+The $N=\tfrac12$ spinor edge head and the singlet line, as far as practical (note 2026-12-04, audit hygiene: throughout this file and its outputs, "spinor" is the **chirality-merged** class $(\tfrac12;\tfrac12^3,\pm\tfrac12)$, i.e. the sum of the signed classes $(\tfrac12;\tfrac12^4)$ and $(\tfrac12;\tfrac12^3,-\tfrac12)$; at $n=12$, $7=4+3$. Both chiralities are separately $\ge0$ for $n\le80$: `../../audit_followup/hygiene/results/spinor_merged.txt`) (target $n\approx150$–$200$), from the residue forms (`../positivity_proof/PROOF_POS.md` Cor. 4; `../PROOF_Z.md` Lemma 7.0). Validation (separate step): equal to `../positivity_proof/results/tight_series_n70.json` for $n\le70$. A negative value at any $n$ is reported as a failure of Conjecture C. Margin and asymptotic trend recorded.
 
 ### GMSZ cross-checks (light track)
 
@@ -222,6 +222,7 @@ The growth ratio keeps falling. The slope $\Delta\ln E/\Delta\sqrt n$ is 4.79, 5
 - **No negative value in either series** (spinor $n\le160$, singlet $n\le130$).
 - Both series equal `tight_series_n70.json` at every common level.
 - The largest values need 67 bits (spinor) and 53 bits (singlet), well inside the 93-bit modulus.
+  - (Note 2026-12-04, audit hygiene: the spinor values exceed the 2-prime signed limit, $M_2/2$ with 61 bits, for $n\ge143$ (62 bits at $n=143$, 67 at $n=160$). So for $143\le n\le160$ the three primes carry no redundancy: there is no independent fourth-prime check at these levels, unlike the $n\le130$ runs. A $\pm kM_3$ wrap is implausible given the smooth growth ratios and 25 bits of headroom, but it is not excluded by a check. Recomputed in `../../audit_followup/hygiene/STATUS.md`.)
 
 | $n$ | spinor $E$ | spinor $E_n/E_{n-1}$ | singlet | singlet $E_n/E_{n-1}$ | singlet residue margin |
 |---|---|---|---|---|---|

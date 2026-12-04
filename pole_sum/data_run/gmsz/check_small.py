@@ -177,7 +177,6 @@ def main():
                 if key[1] in reps:
                     seen[key] = int(m)
         mis = [(k, want[k][0], seen.get(k)) for k in want if seen.get(k) != want[k][0]]
-        extra = [k for k in seen if k not in want and k[1] in {w for (_, w) in want if True}]
         # entries present in the big table but absent (zero) in a per-rep file covering that rep
         covered = {}
         for f in files:

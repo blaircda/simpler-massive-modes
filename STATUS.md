@@ -12,9 +12,9 @@ We have an explicit closed-form SO(10) virtual character $A_n$: the pole-sum upl
 
 - **Proved for every $n$:** $\mathrm{Res}^{SO(10)}_{SO(9)}A_n=R^9_n$, as virtual characters ([`pole_sum/PROOF_A_B.md`](pole_sum/PROOF_A_B.md) §4.6, with `PROOF_Z.md`).
 - **Verified for $n\le80$:** $A_n\ge0$, so $A_n$ is a genuine uplift and **existence holds for every $n\le80$**, in closed form with no choices. The coefficients are integers by construction; only non-negativity is in question. The two tightest series are positive further out: the spinor to $n=160$, the singlet line to $n=130$.
-- **Open:** $A_n\ge0$ for all $n$. The crux is the two Weyl-tight edge classes, the singlet line $(0;0)$ and the spinor $(\tfrac12;\tfrac12^4)$. Every proof attempt reduces to these two all-pole alternating sums.
+- **Open:** $A_n\ge0$ for all $n$. The crux is the two Weyl-tight edge classes, the singlet line $(0;0)$ and the spinor $(\tfrac12;\tfrac12^4)$ (the tight \"spinor\" series is the chirality-merged class $(\tfrac12;\tfrac12^3,\pm\tfrac12)$; both chiralities are separately non-negative to $n=80$). Every proof attempt reduces to these two all-pole alternating sums.
 
-**State of the proof search: paused (2026-12-02).** Every route with a cheap falsifier has been killed: termwise/involution arguments, the sign rule (S), honest sheaves on $\mathrm{Fl}(1,2;V)$, Regge differentials (fermion, boson and torus gradings), a pure-spinor (AABN) module, and manifestly positive constructive modules over the SO(10) null cone. Witnesses and scopes are in [`pole_sum/SUMMARY.md`](pole_sum/SUMMARY.md) §4 and [`constructive/`](constructive/STATUS.md). Do not open a new route without an idea that handles the two edge classes a priori.
+**State of the proof search: paused (2026-12-02).** Every route with a cheap falsifier has been killed: termwise/involution arguments, the sign rule (S), honest sheaves on $\mathrm{Fl}(1,2;V)$, Regge differentials graded by SO(8)$'$-invariant charges (fermion, boson, occupation; $N_2$-gradings are *not* excluded by counting, correction 2026-12-04), a pure-spinor (AABN) module, and manifestly positive constructive modules over the SO(10) null cone. Witnesses and scopes are in [`pole_sum/SUMMARY.md`](pole_sum/SUMMARY.md) §4 and [`constructive/`](constructive/STATUS.md). Do not open a new route without an idea that handles the two edge classes a priori.
 
 ## Proved, verified, open
 
@@ -26,10 +26,11 @@ We have an explicit closed-form SO(10) virtual character $A_n$: the pole-sum upl
 | proved | the kernel of restriction is the principal ideal $(\delta)$, so existence is a class-level question and chirality is only a selection question | `uplift_structure/` S4 |
 | proved | Regge monotonicity for spin $\ge(n-1)/3$; at all weights it follows from $W_d\ge0$, $d\ge8$ | `uplift_structure/` S18, S19 |
 | proved | the cumulative *bosonic* spectrum is the coordinate ring of the arc space of the null cone (a genuine character) | `uplift_structure/` S6(ii); `constructive/` |
-| proof sketch | Corollary D: the untruncated pole sum is a $W(D_5)$-antisymmetric difference of $A$ (verified on all 375 864 F46 cases) | `pole_sum/review/REVIEW.md` §2.2 |
+| proved | Corollary D: the untruncated pole sum is a $W(D_5)$-antisymmetric difference of $A$, every $N\ge0$ (also verified on all 375 864 F46 cases) | `pole_sum/positivity_proof/PROOF_POS.md` §7.2a |
 | verified | $A_n\ge0$ for $n\le80$ (no negative class, singlet line $\ge0$) | `pole_sum/data_run/` (P80) |
 | verified | $r^9_n$ closed form for $n\le70$, equal to the data and to GMSZ | `pole_sum/data_run/` |
 | verified | $W_d\ge0$ for $8\le d\le39$ | `uplift_structure/` S19 |
+| proved | physics context: 256 has no one-sided SO(10) lift; the level-matched closed-string target has no non-negative uplift (exact Farkas certificate at $n=2$), so Bars' scheme needs $N_L\ne N_R$ states; III.C follows from III.B | [`PHYSICS.md`](PHYSICS.md) |
 | open | $A_n\ge0$ for all $n$ (equivalently, positivity at the two edge classes) | `pole_sum/SUMMARY.md` §1, §6 |
 
 ## Research directions
@@ -58,6 +59,7 @@ Each folder keeps its own detailed STATUS. Root entries stay short.
 ## References
 
 - History: [`STATUS_HISTORY.md`](STATUS_HISTORY.md) holds the full chronological root STATUS up to 2026-12-03, verbatim.
+- Independent audit: [`AUDIT_0312.md`](AUDIT_0312.md) (2026-12-03). Follow-up (2026-12-04, [`audit_followup/`](audit_followup/proofs/STATUS.md)): all its new results re-derived and confirmed (Corollary D incl. $N=0$, the fpmatch block formula and the $Q^*$ GKM congruence now proved, V5 obstruction sharpened, Theorem B5's proof repaired); code, manifest and doc debts fixed ([`audit_followup/hygiene/STATUS.md`](audit_followup/hygiene/STATUS.md)). The Q*-filtered test ([`pole_sum/qstar_filter/`](pole_sum/qstar_filter/STATUS.md)) passes only a weak counting condition and is parked; its review found that the earlier torus_z1 kill of $N_2$-graded charges was a proxy kill (`pole_sum/SUMMARY.md` §4 item 6).
 - Data catalogue: [`data/MANIFEST.md`](data/MANIFEST.md). Large tables (GMSZ, $\mathcal S_k$ to $n=80$) are in git-ignored `data/large/`.
 - Literature: [`LITERATURE_SEARCH.md`](LITERATURE_SEARCH.md). Earlier efforts and traps: [`PREVIOUS_EFFORTS.md`](PREVIOUS_EFFORTS.md), [`IDEAS_FROM_WISER_MASSIVE_MODES.md`](IDEAS_FROM_WISER_MASSIVE_MODES.md), [`FABLE_ASSESSMENT_NOVEMBER.md`](FABLE_ASSESSMENT_NOVEMBER.md).
 

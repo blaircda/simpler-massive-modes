@@ -63,7 +63,7 @@ def main():
         hist = " ".join(f"{g}{s}:{c}" for (g, s), c in sorted(gaps.items()))
         lines.append(f"level {n:2d}: unique {rec['unique_in_domain']}, max gap "
                      f"{max(g for g, _ in gaps)}; N_n {tot} (S1 invariant {inv}, "
-                     f"{'ok' if tot == inv else 'MISMATCH'}); #classes {len(R)}; "
+                     f"{'ok' if tot == inv else 'MISMATCH'}); #irreps {len(R)}; "
                      f"min mult {mn} (x{nmin}), #negative {negres}; classes: min {cmn} "
                      f"{'NONNEG' if cmn >= 0 else 'NEGATIVE'}; gaps {hist}")
     out = "\n".join(lines) + "\n"

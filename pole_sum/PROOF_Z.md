@@ -135,6 +135,37 @@ So $|a_{m,k}|\le C'$ uniformly. These exponents match the numerics.
 
 **Remark (2026-12-02, verified, not part of the proof chain).** Theorem Z refines by the torus charge $Q^*=n_h-N_2$, where $n_h$ counts the high $8_s$ fermions and $N_2$ is the occupation of the $v\cdot\bar4$ family $G_k$ of Lemma Z1 (definitions in `torus_z1/NOTE.md` §1). With sector offsets $b_k=4(k-1)$, the $Q^*$-graded version of $H_{l_2}=0$ holds on 59/59 singular conditions to doubled grade 30, and the control $b_k=-4(k-1)$ fails all 59 (`torus_z1/qstar_check.py`). $Q^*$ is the unique charge of 145 tested whose adjacent-sector GKM congruences hold (36/36 pairs, $\delta=4$; `torus_z1/gkm_check.py`). Proof sketch: Lemma Z1 refines with fugacity $\tau_2^{N_2}$ and no extra monomial; reflecting a factor of $G_k$ cancels a factor of $H_{k'}$ iff $\tau_2=\tau_h^{-1}$; with no new $x$-poles the contour argument of §4–6 carries over, and the class statement follows by linearity of the $K_8$ projection. It does not bear on positivity: $Q^*$ fails one-degree concentration (85/109 conditions).
 
+*The GKM congruence (proved 2026-12-04, audit follow-up; `AUDIT_0312.md` §3.5).* Take the refined $W_k$ of `torus_z1/NOTE.md` §1.1 at $\sigma=1$, with $\tau_h=\tau$ and $\tau_2=\tau^{-1}$. This is Lemma Z1's $W_k$ with $G_k\to G_k(\tau^{-1})$ and $H_k\to H_k(\tau)$. Then for every $m\ge2$, every $1\le k<k'=m+1-k$ and both roots $v=\pm q^{-m/2}$,
+
+$$\frac{W_k(q^{-m})}{W_{k'}(q^{-m})}=-\tau^{4(k'-k)},\qquad\text{so}\qquad \tau^{4(k-1)}W_k(q^{-m})+\tau^{4(k'-1)}W_{k'}(q^{-m})=0 .$$
+
+*Proof.*
+- *The factors without $\tau$.* They are those of Lemma Z3, which give $W_k/W_{k'}=-q^{-2(k'-k)}$ on them ($k'-k=m+1-2k$).
+- *The fermion ratio.* Write $v=\epsilon q^{-m/2}$; $\epsilon$ is absorbed by $y\to\epsilon y$, since $\prod_y\epsilon=1$. Then
+
+  $$\frac{G_{k'}}{G_k}=\prod_{i=k-1}^{k'-2}\prod_y\big(1+\tau^{-1}q^{e_i}y^{-1}\big),\qquad e_i=i+\tfrac12-\tfrac m2 .$$
+
+- *Reflection.* Write each factor as $1+\tau^{-1}q^{e_i}y^{-1}=\tau^{-1}q^{e_i}y^{-1}\big(1+\tau q^{-e_i}y\big)$. Here $-e_i=j+\tfrac12-\tfrac m2$ with $j=m-1-i$, and $i\mapsto j$ maps $[k-1,k'-2]$ onto $[k,k'-1]$, which is exactly the range of
+
+  $$\frac{H_{k'}}{H_k}=\prod_{j=k}^{k'-1}\prod_y\big(1+\tau q^{\,j+1/2-m/2}y\big).$$
+
+- *The prefactors.* Use $\prod_yy^{-1}=1$. There are $k'-k$ values of $i$, and $\sum_ie_i=-\tfrac{k'-k}2$. Hence
+
+  $$\frac{G_{k'}}{G_k}=\tau^{-4(k'-k)}q^{-2(k'-k)}\,\frac{H_{k'}}{H_k},\qquad\text{i.e.}\qquad\frac{G_k/H_k}{G_{k'}/H_{k'}}=\tau^{4(k'-k)}q^{2(k'-k)}.$$
+
+- *Conclusion.* Multiplying by the non-fermion ratio gives $-\tau^{4(k'-k)}$. $\square$
+
+The same computation with general $(\tau_h,\tau_2)=(\tau^h,\tau^{a_2})$ at $\sigma=1$ reflects $G_{k'}/G_k$ onto $\prod(1+\tau_2^{-1}q^{\cdots}y)$. So the ratio is a monomial in $\tau$ exactly when $\tau_2=\tau_h^{-1}$, i.e. $a_2=-h$. Among the boson-free charges, $Q^*$ (up to scale) is therefore the only one; the scan in `gkm_check.py` also covered $\sigma\ne1$.
+
+*What is proved and what is not.* The residue congruence is proved, and so is $b_k=4(k-1)$. The refined Lemma Z1 is derived by factor tracking in `torus_z1/NOTE.md` §1.1 and checked numerically. The class-level $Q^*$-refined Theorem Z (59/59) remains a **proof sketch**: the contour estimates of §4–6 have not been redone with $\tau$.
+
+*Checks.* `../audit_followup/proofs/qstar_gkm_proof.py` (`results/qstar_gkm_proof.txt`):
+- the index bookkeeping, symbolically in $(m,k)$;
+- the full ratio in exact rational arithmetic for all 64 pairs with $m\le16$, 3 points, both roots: 384/384;
+- the rational-function identity symbolically for $m\le8$.
+
+Controls: $\tau_2=\tau$ is never a monomial (384/384), and the offsets $b_k=-4(k-1)$ never cancel (384/384).
+
 ## 7. The singlet line (proved 2026-11-27)
 
 At $l=0$ the terms $a_{m,k}$ are bounded but do not decay. The region $k\approx m/2$ contributes $O(1)$ for every $m$, so the double series converges only conditionally.

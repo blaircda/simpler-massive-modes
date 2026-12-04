@@ -244,13 +244,114 @@ $$(-1)^j\,G_N(\lambda')\ge0\qquad\text{for every }\lambda'\in I_N,\ 2N\ge1.\qqua
   - data run (P80) build, $\Delta=0$ region: 0 violations;
   - pre-registered Tier F to $n=46$ (full ball, 2026-11-29): 0 violations among 68 354 image cases, 29 933 of them in a region not examined before. $j=3$ is non-trivial there for the first time: 246 negatives, 0 positives. Details are in `STATUS.md`.
 - So a weight-level, SO(6)-equivariant sign-reversing involution is not excluded by any sign. But its fixed points would also carry the out-of-truncation part $(-1)^jG_l(\lambda')$. **An involution or cohomology proof would prove head positivity and (S′) together.** ~~(S′) is not implied by head positivity.~~
-- **Correction 2026-11-29 (Corollary D, [`../review/REVIEW.md`](../review/REVIEW.md) §2.2).** Extend $A_n$ to all SO(10) weights by $W(D_5)$ antisymmetry in $\rho_{10}$-shifted coordinates, calling the extension $f_n$. Then $G^{(n)}_N(\lambda')=f_n(N;\lambda')-f_{n-1}(N-1;\lambda')$ for every $l_2'>N$. The proof sketch combines Prop. 1, the GL(2) swap $H_j(l;\nu)=-q^{l-j}H_l(j;\nu)$ (odd under $s_{\varepsilon_1-\varepsilon_2}$) and Prop. 5's Kostant step (odd under $W(D_4)$); it needs $2N\ge1$ for convergence. It is verified on all 375 864 F46 cases, $N=0$ included (`../review/d5_dictionary_check.py`). On the image the second term is singular, so $(-1)^jG=A_n(\mu)$ at a dominant weight on the wall $\mu_2=\mu_3$, $\mu_3=\mu_4$ or $\mu_4=|\mu_5|$ ($j=1,2,3$). **So (S′) is implied by head positivity**, and so is $\Psi_l\ge0$ as a full character, which reduces to the edge heads plus that sub-case. Writing out the convergence details is still to do.
+- **Correction 2026-11-29 (Corollary D, [`../review/REVIEW.md`](../review/REVIEW.md) §2.2).** Extend $A_n$ to all SO(10) weights by $W(D_5)$ antisymmetry in $\rho_{10}$-shifted coordinates, calling the extension $f_n$. Then $G^{(n)}_N(\lambda')=f_n(N;\lambda')-f_{n-1}(N-1;\lambda')$ for every $l_2'>N$. The proof sketch combines Prop. 1, the GL(2) swap $H_j(l;\nu)=-q^{l-j}H_l(j;\nu)$ (odd under $s_{\varepsilon_1-\varepsilon_2}$) and Prop. 5's Kostant step (odd under $W(D_4)$); it needs $2N\ge1$ for convergence. It is verified on all 375 864 F46 cases, $N=0$ included (`../review/d5_dictionary_check.py`). On the image the second term is singular, so $(-1)^jG=A_n(\mu)$ at a dominant weight on the wall $\mu_2=\mu_3$, $\mu_3=\mu_4$ or $\mu_4=|\mu_5|$ ($j=1,2,3$). **So (S′) is implied by head positivity**, and so is $\Psi_l\ge0$ as a full character, which reduces to the edge heads plus that sub-case. ~~Writing out the convergence details is still to do.~~ (2026-12-04: full proof, $N=0$ included, in §7.2a below.)
 - Classes with $l_2>N$ outside $I_N$ have both signs. They are irrelevant to Corollary 4.
 - The $N=0$ family ($l=0$, outside Propositions 2 and 5, which assume $l>0$) shows the same pattern in the data run: $(-1)^jG\ge0$ on its image, both signs outside it.
 
 **Vanishing in a strip.** For $l<\nu_1\le l+2$ the partner has $l_2(\lambda')=l_3(\lambda')=l+1$ or is singular, and there $\Psi_l(\nu)=0$ exactly.
 - `involution_check.py 30 14` (a) checks this for $2l=1..4$, every non-dominant $\nu$ with $\nu_1\le3$ (71 weights), at every doubled grade $\le30$. It also checks that all 29 dominant $\nu$ give $\Psi_l\ge0$.
 - Beyond the strip $\Psi_l$ is non-zero (§7.1). So the strip vanishing is the statement $G_N(\lambda)=0$ on $l_2=l_3=N+1$, not a general support property.
+
+### 7.2a Corollary D: full proof (2026-12-04, audit follow-up)
+
+**Status: proved, for every $N\ge0$ ($N=0$ included).** This writes out the sketch of [`../review/REVIEW.md`](../review/REVIEW.md) §2.2, following the gap list of `AUDIT_0312.md` §3.4. Checks are in [`../../audit_followup/proofs/`](../../audit_followup/proofs/STATUS.md).
+
+*Notation.* For an SO(10) weight $(N;\lambda)$ put $u=(N+4,\ l_2+3,\ l_3+2,\ l_4+1,\ l_5)=(N;\lambda)+\rho_{10}$. If $u$ is $W(D_5)$-regular, let $w$ sort it to dominant form and put $f_n(N;\lambda)=\det(w)\,A_n(wu-\rho_{10})$; otherwise $f_n(N;\lambda)=0$. As in §7.1, $\det(w)$ is the determinant of $w$ as a signed permutation matrix. $G^{(n)}_N(\lambda')=[q^{n-N}]\,G_N(\lambda')$.
+
+**Corollary D.** For every $n$, every $N\ge0$ and every SO(8)′-dominant $\lambda'$ with $l_2'>N$ and $l_2'\equiv N\pmod 1$:
+
+$$G^{(n)}_N(\lambda')=f_n(N;\lambda')-f_{n-1}(N-1;\lambda').$$
+
+**Definitions.** Fix $j>-\tfrac12$.
+- For a class $\lambda$ with $l_2\equiv j\pmod1$, let $H_j(\lambda)=-\sum_{k\ge1}(-1)^kq^{(k-1)j}\widehat{\mathcal S}_k(\lambda)$, the series of §1, now for every such $j$, including $j<l_2$. It is a formal series, since $\widehat{\mathcal S}_k$ has valuation $\ge e_k\ge k/2$ and $(k-1)j+k/2\to\infty$.
+- Prop. 1(2) is algebraic, so $G_N=H_{N+1}-H_N$ for every $N\ge0$.
+- Let $\mathcal H_j=\sum_\lambda H_j(\lambda)\chi_\lambda$, the sum over the SO(8)′ classes with $l_2\equiv j$. For $l\equiv j$, $l>-\tfrac12$ and $\nu$ SO(6)-dominant (no condition $\nu_1\le l$), put
+
+$$\mathbb H_j(l,\nu)=[x^l\chi_\nu]\,K_8\,\mathcal H_j .$$
+
+- At SO(8)-dominant $(l,\nu)$, parabolic BGG gives $\mathbb H_j(l,\nu)=H_j(l,\nu)$.
+
+**Step 0 (residue form; no dominance needed).** For $l>-\tfrac12$ and every $\nu$,
+
+$$\mathbb H_j(l,\nu)=\sum_{k\ge1}\ \sum_{m\ge\max(k,2)}q^{(k-1)j+(m-k+1)l}\,[\chi_\nu]\,a_{m,k},\qquad a_{m,k}=\pi_{2l}\big(\zeta_mW_k(q^{-m})\big),$$
+
+with $k$ summed outside. This is the computation in the proof of Prop. 2, which, as Prop. 5 step 1 notes, never used $\nu_1\le l$. By §2 of `PROOF_Z.md` and Lemma Z2 (valid for every $l>-\tfrac12$ and every SO(6) weight),
+
+$$[x^l\chi_\nu]K_8\widehat{\mathcal S}_k=-(-1)^kq^{-(k-1)l}\sum_mq^{ml}[\chi_\nu]a_{m,k}.$$
+
+Multiply by $-(-1)^kq^{(k-1)j}$ and sum over $k$.
+
+**Step 1 (Kostant step on $\mathcal H_j$).** This is Prop. 5 step 2 with $\mathcal G_l$ replaced by the SO(8)′ character $\mathcal H_j$, at fixed $j$. Let $v=(l+3,\nu_1+2,\nu_2+1,\nu_3)$.
+- If $v$ is $W(D_4)$-singular, then $\mathbb H_j(l,\nu)=0$.
+- Otherwise $\mathbb H_j(l,\nu)=\det(w')\,H_j(\lambda'')$, where $\lambda''+\rho_8=w'v$ is dominant.
+
+All entries of $\lambda''$ have the integrality of $l$, so $l_2''\equiv j$.
+
+**Step 2 (GL(2) swap, $j,l>0$, unrestricted $\nu$).** For $j,l>0$ with $j\equiv l$ and every $\nu$,
+
+$$\mathbb H_j(l,\nu)=-q^{\,l-j}\,\mathbb H_l(j,\nu).$$
+
+This is `../complex/NOTE.md` §4(b). Prop. 2 itself covers only $j\ge l>0$, $\nu_1\le l$.
+
+*Proof.* Write $k'=m+1-k$, so the exponent in Step 0 is $(k-1)j+k'l$.
+- *Convergence.* Fix a compact set of $q$ in $0<|q|<1$. Corollary 7.0 gives $|a_{m,k}|\le C$ on the torus, so $|[\chi_\nu]a_{m,k}|\le C$ (Weyl integration against $\bar\chi_\nu$, with $\int|\chi_\nu|^2=1$). For $1\le k\le m$, $(k-1)j+(k'-1)l\ge(m-1)\min(j,l)$. Hence
+
+  $$\sum_{m\ge2}\sum_{k=1}^m|q|^{(k-1)j+k'l}\,|[\chi_\nu]a_{m,k}|\le C\sum_m m\,|q|^{\,l+(m-1)\min(j,l)}<\infty .$$
+
+  The same bound with $j\leftrightarrow l$ holds for $\mathbb H_l(j,\nu)$.
+- *Reordering.* Both double series converge absolutely. So each equals its $m$-outer sum.
+- *Reflection.* At fixed $m$, substitute $k\to k'$ (a bijection of $\{1,\dots,m\}$) and use Lemma Z3, $a_{m,k'}=-a_{m,k}$ (it holds at both roots, hence after $\pi_{2l}$):
+
+  $$\sum_kq^{(k-1)j+k'l}a_{m,k}=-q^{\,l-j}\sum_kq^{(k-1)l+k'j}a_{m,k}.$$
+
+- *Conclusion.* The right side, summed over $m$, is $-q^{l-j}$ times the residue form of $\mathbb H_l(j,\nu)$. The projection is the same, because $j\equiv l$. The identity of analytic functions on a punctured disc gives the identity of formal series, as in Theorem A step 8. $\square$
+
+**Step 2′ (the swap at $j=0$).** For integer $l\ge1$ and every tensor $\nu$,
+
+$$\mathbb H_0(l,\nu)=-q^{\,l}\,\mathbb H_l(0,\nu).$$
+
+*Proof.* Here $|a_{m,k}|\le C$ is not enough, since there is no decay in $m$ at $j=0$. Use the sharper bound of Corollary 7.0(i), $|a_{m,k}|=|b_{k,m-2k}|\le C|q|^{|m-2k|/2}$.
+- *Left side.* The exponent is $k'l=(m-k+1)l$. For $l\ge1$, $(m-k)l+\tfrac{|m-2k|}2\ge\tfrac m2$, so the terms are $\le C|q|^{l+m/2}$.
+- *Right side.* The exponent is $(k-1)l$, and $(k-1)l+\tfrac{|m-2k|}2\ge\tfrac m2-1$, so the terms are $\le C|q|^{m/2-1}$.
+- Both double series therefore converge absolutely, since $\sum_m m|q|^{m/2}<\infty$. The reflection step is then the same as in Step 2. $\square$
+
+At $\nu=0$, Step 2′ reads $H_0(l;0)=-q^lH_l(0)$, so $[q^n]H_0(l;0)=-A_{n-1}(l-1;0)$ by Prop. 1(3).
+
+*Where it stops.* At $(j,l)=(0,0)$ neither bound decays. This is the singlet line, where the order of summation matters (`PROOF_Z.md` §7: the $k$-outer sum is $\sum_s(s+1)\alpha_s$ and the $m$-outer sum is 0).
+
+**Lemma D′.** Take $n\ge1$, an SO(8)′-dominant $\lambda$, and $j>-\tfrac12$ with $j\equiv l_2$ and $(j,\lambda)\ne(0,0)$. Then
+
+$$[q^{\,n-j+1}]\,H_j(\lambda)=f_n(j-1;\lambda).$$
+
+*Proof.* Put $N=j-1$, so $u=(j+3,l_2+3,l_3+2,l_4+1,l_5)$.
+- *(i) $j\ge l_2+1$.* $(N;\lambda)$ is SO(10)-dominant, $f_n=A_n$, and this is Prop. 1(3).
+- *(ii) $j=l_2$.* Then $\lambda\ne0$. By Prop. 1(1) (Theorem Z), $H_{l_2}(\lambda)=0$. Also $u_1=u_2$, so $u$ is singular and $f_n=0$.
+- *(iii) $j<l_2$.* Then $l_2>0$, and $j\ge0$ or $j\ge\tfrac12$. The steps:
+  - By Step 2 ($j>0$) or Step 2′ ($j=0$, which forces $l_2\ge1$), $H_j(\lambda)=\mathbb H_j(l_2,\nu)=-q^{l_2-j}\,\mathbb H_{l_2}(j,\nu)$, with $\nu=(l_3,l_4,l_5)$.
+  - By Step 1, $\mathbb H_{l_2}(j,\nu)=\det(w')H_{l_2}(\lambda'')$, where $\lambda''+\rho_8$ is the $W(D_4)$-sort of $(j+3,l_3+2,l_4+1,l_5)$; or it is $0$ if that vector is singular.
+  - So $[q^{n-j+1}]H_j(\lambda)=-\det(w')\,[q^{\,n-l_2+1}]H_{l_2}(\lambda'')$.
+  - Now $l_2''+3=\max(j+3,\,l_3+2)\le l_2+2$, so $(l_2-1;\lambda'')$ is SO(10)-dominant. By (i) the coefficient is $-\det(w')\,A_n(l_2-1;\lambda'')$.
+  - *The $W(D_5)$ sorting.* Sorting $u$ means first applying $s_{\varepsilon_1-\varepsilon_2}$, giving $(l_2+3,\,j+3,\,l_3+2,\,l_4+1,\,l_5)$, then $w'$ on coordinates 2–5. The first entry, $l_2+3$, already exceeds every other entry. So $w=w's_{\varepsilon_1-\varepsilon_2}$, $\det(w)=-\det(w')$, and $wu-\rho_{10}=(l_2-1;\lambda'')$.
+  - If the tail is singular, so is $u$, and both sides vanish. Hence the coefficient is $f_n(j-1;\lambda)$. $\square$
+
+*Proof of Corollary D.* By Prop. 1(2), $G_N(\lambda')=H_{N+1}(\lambda')-H_N(\lambda')$.
+- *First term.* Lemma D′ with $j=N+1\ge1$ gives $[q^{n-N}]H_{N+1}(\lambda')=f_n(N;\lambda')$.
+- *Second term: the shift $n\to n-1$.* Write $[q^{n-N}]H_N(\lambda')=[q^{(n-1)-N+1}]H_N(\lambda')$. This is Lemma D′ at level $n-1$ with $j=N$, which is allowed because $\lambda'\ne0$. It gives $f_{n-1}(N-1;\lambda')$.
+- For $2N\ge1$ only Step 2 is used. For $N=0$ the second term needs Step 2′. $\square$
+
+**The BGG image, refined.** Let $l=N$ and let $\lambda'$ be in Prop. 5's class $j$. Then $u(N-1;\lambda')$ is singular, and $(-1)^jG^{(n)}_N(\lambda')=A_n(\mu)$ with $\mu$ as in `REVIEW.md` §2.2:
+- $j=1$: $\mu=(l_2'-1;\,l+1,l+1,l_4',l_5')$;
+- $j=2$: $\mu=(l_2'-1;\,l_3'-1,l+2,l+2,l_5')$;
+- $j=3$: $\mu=(l_2'-1;\,l_3'-1,l_4'-1,l+3,\pm(l+3))$.
+
+This holds **provided $\mu$ is dominant**. If it is not ($l_2'=l_3'=l+1$; $l_3'=l_4'=l+2$; $l_4'=|l_5'|=l+3$), then $u(N;\lambda')$ is singular too, and $G=0$. This is the strip vanishing above. `REVIEW.md` §2.2 omits this proviso; the statement (S′) $\Leftrightarrow A\ge0$ on the walls is unaffected.
+
+**Checks** (in `../../audit_followup/proofs/`):
+- `../review/d5_dictionary_check.py` (re-run 2026-12-04, output identical) confirms Corollary D on all 375 864 F46 cases: 93 393 in the image and 282 471 outside; 62 840 have $N=0$.
+- `cor_d_sorting.py` (`results/cor_d_sorting.txt`): on 33 427 weights with $j<l_2$ ($2N\le12$), the route "swap, then $D_4$ Kostant" equals the direct $W(D_5)$ sort, with the same representative, $\det(w)=-\det(w')$, and Prop. 1(3) applicable. On the 4 879 image weights it checks the wall table, with the proviso. Control: dropping the swap sign fails on every regular case.
+- `cor_d_n0_convergence.py` (`results/cor_d_n0_convergence.txt`): Step 2′ as an identity of functions on the SO(6) torus, at $|q|=0.3$, with $a_{m,k}$ built from the defining products. Both sides are summed $k$-outer, the defining order.
+  - For $l=1,2,3$ the residual falls like $|q|^{K/2}$, to $8.9\times10^{-9}$ at $K=28$ ($9.9\times10^{-8}$ at $K=24$ for $l=1$; the audit reports $6.2\times10^{-8}$ at its own sample point).
+  - Control $l=0$ (singlet line): the residual stays at $0.80$.
 
 ### 7.3 Involutions that keep one removed boson mode fixed are impossible
 

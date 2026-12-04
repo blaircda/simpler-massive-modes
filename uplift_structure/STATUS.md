@@ -400,6 +400,8 @@ GMSZ's $a_{[\ell,m,r,s],n}$ is our $r^9_n$, with the same level convention (top 
 
 ### S11. Half (b): liftability of the residual $\rho_n$ (2026-10-12) (`half_b.py`)
 
+> **Caveat (2026-12-04, audit hygiene; applies to S11–S13).** The *negative* results of S11–S13 rest on floating-point GLPK (Sage `MixedIntegerLinearProgram(solver="GLPK")`) with no exact certificate: the infeasibility verdicts (e.g. no $l_5$-extremal lift of $\rho_n$ for $n=34..40$; the infeasibility at $K-1$ that makes $K_L(n)$, $K_J(n)$ minimal) have no rational Farkas certificate, and the minimal or maximal repair counts (`repair_levels.py`, `repair_capacity.py`) are GLPK objective values with no exact optimality certificate. The *positive* results, the explicit lifts, are exact-checked: `assert restrict(sol) == m` in `repair_levels.py` and `beyond32.py`, `restrict(E) == rho` in `half_b.py`, `restrict(E) == R9[n]` in `cumulative_lift.py`. These verdicts have not been re-certified.
+
 > **Correction (2026-10-12, `beyond32.py`, data to $n=40$).** The $l_5$-extremal property below holds only up to $n=33$.
 > - From $n=34$ on, $\rho_n$ (max-height induction) has **no** $l_5$-extremal lift: the global ILP is infeasible for every $n=34..40$.
 > - The no-lookahead level recursion fails accordingly.
@@ -491,6 +493,8 @@ Idea: lift $R^9_n$ directly, through the S11 level recursion, with no Regge indu
 
 ### S13. Mapping the repair levels (2026-10-12) (`repair_levels.py`, `repair_asymptotics.py`, `repair_capacity.py`)
 
+> Infeasibility and minimality verdicts here rest on floating-point GLPK; see the 2026-12-04 caveat at the top of S11.
+
 **Definitions.**
 - A class is *full* when $l_5$ is minimal (0 for tensors, ½ for spinors).
 - A non-full class skips the bottom $J=l_5-\text{floor}$ levels of $\mu_4$ and reaches up to level $L=l_4-\text{floor}$.
@@ -500,6 +504,7 @@ Idea: lift $R^9_n$ directly, through the S11 level recursion, with no Regge indu
 - The onset $n_K$ of repair level $K$ is the first $n$ with $K_L(n)\ge K$.
 
 **The map.** Data: both rules for $n\le40$; max-height also for $n\le44$, using data from `so10_uplift/derive_r9.py --max-level 44` (15 min, not stored in the repo).
+  - (Note 2026-12-04, audit hygiene: that `r9_to44.json` was never committed. It is now regenerated as `data/r9_to44.json`, the first 44 levels of the closed form `../data/large/r9/r9_closed_n70.json.gz` (Cor. A1, verified against GMSZ for $41\le n\le70$), by `../audit_followup/hygiene/make_r9_to44.py`. It has $r^9_n$ only, no $r^8$. Its levels 1–40 are identical, entry by entry and in order, to `r9_to40.json`, and every level $\le44$ passes the partition-function dimension check (`../audit_followup/hygiene/results/verify_r9_to44.txt`). With it, `regge_scaling.py`, `transition_region.py` and `repair_asymptotics.py --data data/r9_to44.json` reproduce the committed `results/*_44.txt` byte for byte. `bin/sage-run repair_levels.py --data data/r9_to44.json --nmin 33 --rules max-height` reproduces `results/repair_levels_44.txt` except for its elapsed-time stamps.)
 - **Max-height rule.**
   - No repairs at all for $n\le5$ and $n=7$.
   - Level 1 from $n=6$.

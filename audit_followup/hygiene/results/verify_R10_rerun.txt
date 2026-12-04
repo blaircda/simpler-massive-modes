@@ -1,0 +1,17 @@
+1. interlacing rule == Sage branching on 119 D5 irreps
+2. R9_B4 = cumulative sum of r^9, levels 1..24
+3. level 1: Sage branching of 4 stored uplifts (+ conjugate) == R^9_1
+3. level 2: Sage branching of 4 stored uplifts (+ conjugate) == R^9_2
+3. level 3: Sage branching of 4 stored uplifts (+ conjugate) == R^9_3
+3. level 4: Sage branching of 4 stored uplifts (+ conjugate) == R^9_4
+3. level 5: Sage branching of 4 stored uplifts (+ conjugate) == R^9_5
+3. level 6: Sage branching of 4 stored uplifts (+ conjugate) == R^9_6
+3. level 7: Sage branching of 4 stored uplifts (+ conjugate) == R^9_7
+3. level 8: Sage branching of 4 stored uplifts (+ conjugate) == R^9_8
+3. level 9: Sage branching of 4 stored uplifts (+ conjugate) == R^9_9
+3. level 10: Sage branching of 4 stored uplifts (+ conjugate) == R^9_10
+3. level 11: Sage branching of 4 stored uplifts (+ conjugate) == R^9_11
+3. level 12: Sage branching of 4 stored uplifts (+ conjugate) == R^9_12
+4. canonical R^10_n == hardcoded baseline for n = 1..10
+ALL OK
+exit 0

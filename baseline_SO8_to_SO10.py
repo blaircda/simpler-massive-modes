@@ -53,7 +53,7 @@ for n in range(N+1):
 r_list = []
 
 print("\n============================================================")
-print("Result of factoring out SUSY multiplet}")
+print("Result of factoring out SUSY multiplet")
 print("============================================================")
 
 for n in range(1, N+1):
@@ -61,7 +61,7 @@ for n in range(1, N+1):
     r_list.append(r)
 
     print(f"r_{n}^8 =", r)
-    assert susy_factor * r == F[n], f"SUSY factor reconstruction does not match at level {i+1}"
+    assert susy_factor * r == F[n], f"SUSY factor reconstruction does not match at level {n}"
     print()
 
 # ------------------------------------------------------------
@@ -85,7 +85,7 @@ for n, r in enumerate(r_list, start=1):
     print(f"r^9_{n} =", R)
     print("degree =", R.degree())
     print("branch =", R.branch(D4))
-    assert R.branch(D4) == r, f"SO(9) reconstruction does not match at level {i+1}"
+    assert R.branch(D4) == r, f"SO(9) reconstruction does not match at level {n}"
     R_list.append(R)
 
 # ------------------------------------------------------------
@@ -93,11 +93,11 @@ for n, r in enumerate(r_list, start=1):
 # ------------------------------------------------------------
 
 print("\n============================================================")
-print("Verifying hardcoded previously computed SO(10) uplift}")
+print("Verifying hardcoded previously computed SO(10) uplift")
 print("============================================================")
 
 proposed_SO10 = [ get_so10_character(n) for n in range(1,N+1) ]
-proposed_SO9 = [ sum(R_list[:n]) for n in range(1,N+1) ]
+proposed_SO9 = [ sum(R_list[:n], B4(0)) for n in range(1,N+1) ]
 
 for i, S in enumerate(proposed_SO10):
     R = S.branch(B4, rule="default")

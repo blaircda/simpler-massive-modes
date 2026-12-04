@@ -1,0 +1,5 @@
+(a) n <= 40 vs r9_to40.json (entries, order, level dim): 40/40 identical
+(b) dimension vs partition function, n = 1..44: 44/44 equal
+(c) dominance / Dynkin labels / positive multiplicities: 0 bad
+irreps at 41 <= n <= 44: 15724
+PASS

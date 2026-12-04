@@ -136,13 +136,13 @@ def main():
                    "signed_negatives": [[list(c), t] for t, c in negs]}
             fP.write(json.dumps(rec) + "\n")
             fP.flush()
-            if neg or s < 0:
+            if neg or negs or s < 0:  # 2026-12-04 hygiene: also fail on chirality-resolved negatives
                 negP.append(n)
             log(f"(P) n={n}: {len(nz)} classes, heads {rec['heads']}, min {rec['min']}, {len(neg)} negative, "
                 f"singlet {s}{'  NEGATIVE SINGLET' if s < 0 else ''}, signed negatives {len(negs)}")
         fP.close()
         del M
-        log("RESULT (P): " + ("PASS: no negative class (2N>=1) and singlet line >= 0 for n <= %d" % args.nmax
+        log("RESULT (P): " + ("PASS: no negative class (2N>=1, merged and chirality-resolved) and singlet line >= 0 for n <= %d" % args.nmax
                               if not negP else f"FAIL at n = {negP}"))
 
     # ---------------------------------------------------------------- (S)

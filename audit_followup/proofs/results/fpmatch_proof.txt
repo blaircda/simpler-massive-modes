@@ -1,0 +1,18 @@
+(a) symbolic steps for general (k, s), s >= 0, k >= 1 (sympy):
+    z flip power C(k,2): True
+    x flip power C(k',2): True
+    flip count = m-1: True
+    kernel factor: True
+    k+k' = m+1: True
+    1 <= k < k' <= m: True
+    (zx)^-1/2 = q^((m+1)/2): True
+    r-(s+1)/2 = (1-s)/2 + (r-1): True
+    (m+1)/2 = (s+1)/2 + k  (ghost t <-> r = t+k): True
+    window r=1..k-1 -> (s+3)/2 + (r-1): True
+    monomial identity: True
+    (-1)^(s+m) = +1: True
+(b) exact untruncated product identities, all (m,k) with 2 <= m <= 40, 1 <= k <= m/2: 400 blocks
+    DEF == (-1)^s * Lemma 3: 400/400
+    DEF == q^(1-(k-1)k') * COV-LC: 400/400
+(c) controls (must all differ): ghost from t=1: 400/400;  monomial q^(-(k-1)k'): 400/400;  without 1/(1-q): 400/400
+RESULT: PASS

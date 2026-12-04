@@ -1,0 +1,31 @@
+(P1) 256 = 44 + 84 + 128 (SO(9)) and SO(10)
+  no D5 irrep (lam_1 <= 3; GT forces lam_1 <= 2) has all GT components in supp(256): candidates = []: True
+  Res[54 + 120 + 144 - 45 - 16 - 1] = 44 + 84 + 128 (signed sum of multiplicities 0): True
+(P2) Lambda^.(16)
+    dim 65536, 23 D5 irreps, multiplicity sum 27
+  sigma-invariant (l5 -> -l5): True
+  Res Lambda^.(16) = (44+84+128)^2  (27 B4 irreps, multiplicity sum 78): True
+  GT restriction == weight restriction for Lambda^.(16): True
+(P3) level matching at n = 2
+    b = (1 + 9x9) x 256^2: 64 B4 irreps, dim 5373952
+    candidates (all GT components in supp b): 121 D5 irreps, 81 sigma-classes (lam_1 <= 6 scanned)
+  certificate support lies in supp b: True
+    min(A^T y) = 0 (attained on 117 candidates), b^T y = -1
+  Farkas: A^T y >= 0 and b^T y < 0  =>  no rational c >= 0 with A c = b: True
+  independent exact LP (PPL) on the same candidates: infeasible: True
+    b' = 9x9 x 256^2: 64 B4 irreps, 121 candidates; same y: min(A^T y) = 0, b'^T y = -1
+  b' has no non-negative rational uplift (exact LP, PPL): True
+  control: Res(10 x 10 x Lambda^.(16)) = (1+9)^2 x 256^2, all multiplicities >= 0: True
+  control: the certificate does not separate the unmatched target (b''^T y = 5 >= 0): True
+(P4) O(10)
+  R^9_3 = 1 + 9 + 44 + 16 (stored r^9): True
+  every spinor-class D5 irrep (lam_1 <= 3, 42 of them) has lam_5 != 0 and Res V_lam = Res V_sigma(lam): True
+  hence spinor multiplicities in Res chi are even for integral sigma-invariant chi; 16 has odd multiplicity 1 in R^9_3: no integral O(10)-invariant uplift at n = 3: True
+  Res A_3 = R^9_3 for A_3 = 54 + 16: True
+  A_3 x sigma(A_3) x Lambda^.(16) takes the same value at g and sigma g: True
+  A_3 x A_3 x Lambda^.(16) does not (IIB-like choice is not O(10)-invariant): True
+(P5) III.C (Bars eqs. (47)-(48), p = partition function)
+  Bars eq. (48) multiplicities 1,1,2,3,5 = p(0..4): True
+  p(k) - p(k-1) >= 0 for 0 <= k <= 500 (it counts partitions of k with no part 1): True
+  sum_{l'} p(l') r^9_{n-l'} == sum_k (p(k)-p(k-1)) R^9_{n-k}, n <= 40: True
+RESULT: PASS (20/20)
