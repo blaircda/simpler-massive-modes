@@ -1,0 +1,11 @@
+D=7.5 N=1.5 n=10: 10 classes run, 8 nonzero, k=3 term nonzero in 4, mismatches 0 []
+D=9.0 N=3.0 n=13: 50 classes run, 18 nonzero, k=3 term nonzero in 1, mismatches 0 []
+D=9.5 N=2.5 n=13: 30 classes run, 15 nonzero, k=3 term nonzero in 4, mismatches 0 []
+D=9.5 N=3.5 n=14: 70 classes run, 18 nonzero, k=3 term nonzero in 0, mismatches 0 []
+D=10.0 N=2.0 n=13: 20 classes run, 14 nonzero, k=3 term nonzero in 9, mismatches 0 []
+D=10.0 N=3.0 n=14: 50 classes run, 20 nonzero, k=3 term nonzero in 3, mismatches 0 []
+D=10.5 N=2.5 n=14: 30 classes run, 18 nonzero, k=3 term nonzero in 7, mismatches 0 []
+D=10.5 N=3.5 n=15: 70 classes run, 22 nonzero, k=3 term nonzero in 1, mismatches 0 []
+D=11.0 N=3.0 n=15: 50 classes run, 24 nonzero, k=3 term nonzero in 7, mismatches 0 []
+D=11.5 N=2.5 n=15: 30 classes run, 19 nonzero, k=3 term nonzero in 9, mismatches 0 []
+nonzero classes 176 with k=3 term 45

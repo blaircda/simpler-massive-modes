@@ -1,0 +1,72 @@
+N=3.5, D=8.5, K=9: E_1 monomials 24, module kernel dimension 2
+free-coordinate rows: model multiplicity 2 | module 2
+   (v, S'_1) level 3 : 0
+   (v, S'_2) level 4 : 0
+   (y_3, vslash T) level 4 : 0
+   Gamma_{3,2} via ell : 0
+module invariant killed by every free-coordinate row: True
+old rows (slice coordinate x_1), for comparison:
+   (lead_x, S'_1) level 3 : 0
+   (lead_x, S'_2) level 4 : 0
+   (y_3, lead_S) level 4 : 1047565
+
+N=3.5, D=9.5, K=10: E_1 monomials 28, module kernel dimension 1
+free-coordinate rows: model multiplicity 1 | module 1
+   (v, S'_1) level 3 : 0
+   (v, S'_2) level 4 : 0
+   (v, S'_3) level 5 : 0
+   (y_3, vslash T) level 4 : 0
+   (y_4, vslash T) level 5 : 0
+   Gamma_{3,2} via ell : 0
+module invariant killed by every free-coordinate row: True
+old rows (slice coordinate x_1), for comparison:
+   (lead_x, S'_1) level 3 : 0
+   (lead_x, S'_2) level 4 : 0
+   (lead_x, S'_3) level 5 : 0
+   (y_3, lead_S) level 4 : 5376
+   (y_4, lead_S) level 5 : 1044989
+
+N=3.5, D=10.5, K=11: E_1 monomials 32, module kernel dimension 1
+free-coordinate rows: model multiplicity 1 | module 1
+   (v, S'_1) level 3 : 0
+   (v, S'_2) level 4 : 0
+   (v, S'_3) level 5 : 0
+   (v, S'_4) level 6 : 0
+   (y_3, vslash T) level 4 : 0
+   (y_4, vslash T) level 5 : 0
+   (y_5, vslash T) level 6 : 0
+   Gamma_{3,2} via ell : 0
+module invariant killed by every free-coordinate row: True
+old rows (slice coordinate x_1), for comparison:
+   (lead_x, S'_1) level 3 : 0
+   (lead_x, S'_2) level 4 : 0
+   (lead_x, S'_3) level 5 : 0
+   (lead_x, S'_4) level 6 : 0
+   (y_3, lead_S) level 4 : 1041661
+   (y_4, lead_S) level 5 : 4608
+   (y_5, lead_S) level 6 : 1045693
+
+N=4.5, D=12.5, K=13: E_1 monomials 40, module kernel dimension 1
+free-coordinate rows: model multiplicity 1 | module 1
+   (v, S'_1) level 3 : 0
+   (v, S'_2) level 4 : 0
+   (v, S'_3) level 5 : 0
+   (v, S'_4) level 6 : 0
+   (v, S'_5) level 7 : 0
+   (y_3, vslash T) level 4 : 0
+   (y_4, vslash T) level 5 : 0
+   (y_5, vslash T) level 6 : 0
+   (y_6, vslash T) level 7 : 0
+   Gamma_{3,2} via ell : 0
+module invariant killed by every free-coordinate row: True
+old rows (slice coordinate x_1), for comparison:
+   (lead_x, S'_1) level 3 : 0
+   (lead_x, S'_2) level 4 : 0
+   (lead_x, S'_3) level 5 : 0
+   (lead_x, S'_4) level 6 : 0
+   (lead_x, S'_5) level 7 : 0
+   (y_3, lead_S) level 4 : 126720
+   (y_4, lead_S) level 5 : 964093
+   (y_5, lead_S) level 6 : 52800
+   (y_6, lead_S) level 7 : 1016893
+
