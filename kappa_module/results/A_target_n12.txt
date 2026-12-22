@@ -1,0 +1,12 @@
+1 1 1 singlet 1 spinor 0 0
+2 1 1 singlet 0 spinor 0 0
+3 2 1 singlet 0 spinor 1 0
+4 3 1 singlet 0 spinor 0 0
+5 6 1 singlet 1 spinor 0 0
+6 11 1 singlet 0 spinor 0 1
+7 20 1 singlet 0 spinor 1 0
+8 33 1 singlet 0 spinor 1 0
+9 52 1 singlet 1 spinor 1 1
+10 74 1 singlet 0 spinor 1 2
+11 100 1 singlet 1 spinor 2 3
+12 131 1 singlet 0 spinor 4 3

@@ -1,0 +1,6 @@
+H_all_n11-12.json: mode all, prime 1048573, c 777
+  n=11: classes tested 9009, nonzero A 100, sum of mult 266, MISMATCHES 0 []
+  n=12: classes tested 13377, nonzero A 131, sum of mult 495, MISMATCHES 0 []
+H_edge_n15-16_p2.json: mode edge, prime 1048571, c 777
+  n=15: singlet 4 (stored 4), spinor 12+13=25 (stored 25)  MATCH
+  n=16: singlet 3 (stored 3), spinor 18+19=37 (stored 37)  MATCH

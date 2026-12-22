@@ -1,0 +1,5 @@
+D=7.5: levels n=12..14, nonzero classes 36, largest multiplicity 10, mismatches 0 []
+D=8.0: levels n=12..15, nonzero classes 63, largest multiplicity 15, mismatches 0 []
+D=8.5: levels n=13..16, nonzero classes 60, largest multiplicity 20, mismatches 0 []
+D=9.0: levels n=14..17, nonzero classes 79, largest multiplicity 28, mismatches 0 []
+N<=5/2, n<=3N+3, exact over Q: classes 59 mismatches 0

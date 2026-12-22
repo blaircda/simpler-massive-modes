@@ -1,0 +1,102 @@
+# kappa_module — STATUS (opened 2026-12-22)
+
+**Claim under test (Conjecture K).** The closed-form lift $A_n$ is the character of an explicit genuine Spin(10)-module $\mathcal H_n$: the $\kappa$-invariant functions on a chiral Green–Schwarz arc space over the null cone of $\mathbb C^{10}$. If true, $A_n\ge0$ for every $n$.
+
+**State.** Verified, no fitted parameter: every class for $n\le12$ (also with the extra grading $\nu$, 507 entries), and the two tight edge classes for $n\le16$. Route 1 is started: see [`PROOF.md`](PROOF.md). It reduces the claim to one exactness statement (V) and one local gap (L). For $n\le3N+3$ there is now a complete argument, [`PROOF_RANGE.md`](PROOF_RANGE.md), reviewed once by a referee agent and repaired (`review/REVIEW_RANGE.md`; its scripts are kept in `review/scripts/`). **The conjecture as a whole, and the edge classes, are not proved.** Nothing here extends the proved range of existence ($n\le80$, by the $\mathcal S_k$ computation).
+
+## 1. The module
+
+Fields: $x(t)=\sum_{n\ge1}x_nt^n$ in the vector $10$, $\theta(t)=\sum_{n\ge1}\theta_nt^n$ in a chiral $16$, with $q$-degree the mode number and $\partial=t\,d/dt$. Constraint and gauge symmetry ($\kappa(t)$ regular at $t=0$):
+
+$$x(t)^2=0,\qquad \delta\theta=\slashed x\,\kappa,\qquad \delta x^m=-(\slashed x\kappa)\gamma^m\partial\theta .$$
+
+- $\delta(x^2)=0$ on the constraint. Two $\kappa$'s close on a diffeomorphism $\xi=\kappa_1\slashed x\kappa_2$, so $t$-reparametrisations $t^{j+1}d/dt$, $j\ge1$, are gauged automatically [argument].
+- Light-cone slice: $x^+=\phi t$, $\gamma^+\theta=0$. This leaves $M=\mathbb C[\phi^{\pm1},x_n^i,S_n^a]$ with $x_n\in8_v$, $S_n\in8_s$, $n\ge1$.
+- so(10) acts on $M$ by derivations. Raising: $\phi\,\partial/\partial x_1^i$. Lowering, for $b\in8_v$, with $\xi=-\phi^{-1}\sum_{n\ge2}(b\cdot x_n)t^{n-1}/n$:
+
+$$f_b\phi=b\cdot x_1$$
+
+$$f_bx=\frac{b\,(x\cdot x)}{2\phi t}+\partial(\xi x)+c\,\langle S,\slashed b\gamma\,\partial S\rangle$$
+
+$$f_bS=-\frac{\slashed x\slashed bS}{2\phi t}+\xi\,\partial S$$
+
+- This is the creation part of the light-cone Lorentz generator $J^{i-}$. Any $c\ne0$ is equivalent to any other (rescale $S$).
+- $\mathcal H$ = the so(10)-finite vectors of $M$; $\mathcal H_n$ = its part of $q$-degree $n-1$.
+- **Multiplicity formula.** Highest-weight vectors do not depend on $x_1$, so they lie in the Fock space $Z_8$ of Theorem Z. The multiplicity of $(N;\lambda)$ is the dimension of the kernel of $f_{\varepsilon_1-\varepsilon_2}^{\,N-l_2+1}$ on the $Z_8(\lambda)$ highest-weight vectors of depth $n-N$. At an edge class this is the kernel of one operator.
+
+## 2. What Conjecture K would give [argument, given K]
+
+$M$ is a supercommutative algebra, so(10) acts by derivations, so $\mathcal H$ is an algebra.
+- $A_n\ge0$: it is a kernel dimension.
+- **Head positivity (H)**: $\phi\in\mathcal H$ is a highest-weight vector and invertible in $M$, so multiplying by it embeds $(N-1;\lambda)$ at level $n-1$ into $(N;\lambda)$ at level $n$. Hence $E_n\ge0$.
+- **Regge tail, $a=2$**: $A\le Z_8$ along trajectories.
+- **Why the sum is cumulative.** The SO(9)-singlet component $X$ of $x_1$ is a non-zero-divisor of degree 1. So $\mathcal H_{n-1}\hookrightarrow\mathcal H_n$ as SO(9)-modules, and $r^9_n$ is the genuine quotient $\mathcal H_n/X\mathcal H_{n-1}$.
+
+## 3. Where the pole terms come from [argument; exponents checked]
+
+At a base point $x(t)=t^ke_+$ of order $k-1$, two pieces of the $16$ matter:
+- $\ker\slashed x$: $8_s$ at $q^{k/2+i}$, $i\ge1$. This is the "high" product of $\mathcal S_k$.
+- the torsion $8_c\otimes\{q^{m-k/2}:1\le m\le k-1\}$, with a non-degenerate symmetric form pairing $m\leftrightarrow k-m$. Its spinor module is the "window" times $8_v+8_s$ for even $k$.
+
+With the bosonic residue this reproduces $\mathcal S_k$, including $e_k$, because (checked for $k<200$)
+
+$$\lfloor k/2\rfloor+1=1+\frac{k(k-1)}2-4\sum_{1\le m<k/2}\Big(\frac k2-m\Big).$$
+
+So `scs`, the window and the half-integer modding have a reading: $\sum_k$ is a sum over base-point strata. Why the spinor module (not the full Clifford algebra) appears is explained by the pure-spinor line of `PROOF.md`, Lemmas 4–5, up to gap (L).
+
+**Relation to V5** (`../constructive/chi_screen/`). V5's content is the open stratum $k=1$ alone. It fails at $n=8$, at the two edge classes, where base-point strata can first contribute. V5's kill assumed no higher cohomology on the open stratum; here that cohomology is expected.
+
+## 4. Evidence
+
+| check | result | file |
+|---|---|---|
+| all dominant $(N;\lambda)$, $n\le10$ | 0 mismatches with $A_n$ | `results/verify_a.txt` |
+| all dominant $(N;\lambda)$, $n=11,12$ (22 386 classes) | 0 mismatches | `results/verify_b.txt` |
+| singlet and both spinor chiralities, $n\le14$ | equal to the stored tight series | `results/verify_a.txt` |
+| same, $n=15,16$, second prime | equal (singlet 4, 3; spinor 25, 37) | `results/verify_b.txt` |
+| $\nu$-refined pole formula, all classes, $n\le12$ | 507/507 entries, 0 mismatches | `results/verify_refined.txt` |
+| module vs two-term formula, all classes with $D=n-1-N\in\{7.5,8,8.5,9\}$ and $\frac D2-1\le N\le D-2$ ($n=12$–$17$) | 238 nonzero classes, 0 mismatches | `results/verify_range.txt` |
+| $N\le\frac52$, $n\le3N+3$, exact over $\mathbb Q$ | 59 nonzero classes, 0 mismatches | `results/verify_range.txt` |
+| independence lemmas, $d\le6$ | Lemma I 260/260; I⁺ in every case its hypothesis allows | `results/slot_lemma_check.txt` |
+| Lagrangian lemma, $k\le7$, with a non-null control | holds; control fails | `results/lagrangian_check.txt` |
+| negative control $c=0$ (split) | fails at $n=5,8,9$ | `results/verify_a.txt` |
+| so(10) relations on random monomials | 0 failures (60 per value of $c$, modes $\le4$) | `results/algebra_check.txt` |
+
+- `pole_sum_target.py` builds $A_n$ from its definition, independently of the module; its dimensions equal $\sum_{i\le n}\dim r^9_i$ for $n\le11$.
+- Ranks are mod $p$, so a computed kernel can only be too large.
+- $c\ne0$ was forced by the $n=5$ failure of $c=0$ and by the $\kappa$-symmetry; it is not a fit. Levels above that were not used.
+
+**Caveats.** Patterns in this project have held to $n=32$ and failed at $n=34$. The range here is much shorter. A $D=3$ analogue tried in scratch does not match a naive target (excess from $n=3$); there the base locus has codimension 1 and the target itself was not derived, so it says little either way.
+
+## 5. What a proof needs
+
+Superseded by [`PROOF.md`](PROOF.md) §3. In short: exactness of the strata complex at $k\ge2$ (V), and the local step (L). The direct comparison with the quantum string does not avoid (V). The range $n\le3N+3$, where only $k\le2$ contribute, is done in [`PROOF_RANGE.md`](PROOF_RANGE.md). Next: the stratum $k=3$.
+
+Still open from the first plan:
+- **Falsifier not yet run**: edge classes at $n=17$–$20$ (needs a sparser builder), then all classes to $n\approx16$.
+- Closure of the $\kappa$-algebra is now written out on both $\theta$ and $x$ (`PROOF.md`, Lemma 0).
+
+## Re-run (from this folder)
+
+```
+python3 algebra_check.py
+python3 pole_sum_target.py 12 results/A_target_n12.json
+python3 kappa_module.py edge 1 14 results/H_edge_n1-14.json                      # ~10 s
+python3 kappa_module.py edge 1 9 results/H_edge_c0_control.json --c 0
+python3 kappa_module.py all 1 10 results/H_all_n1-10.json                        # ~5 s
+python3 kappa_module.py all 11 12 results/H_all_n11-12.json                      # ~75 s
+KAPPA_PRIME=1048571 python3 kappa_module.py edge 15 16 results/H_edge_n15-16_p2.json --procs 3   # ~90 s
+python3 verify.py results/A_target_n12.json results/H_*.json
+python3 lagrangian_check.py
+python3 refined_poles.py 12 results/refined_poles_n12.json
+python3 refined_H.py 1 12 results/refined_H_n12.json 3                           # ~80 s
+python3 verify_refined.py results/refined_poles_n12.json results/refined_H_n12.json
+python3 d_algebra_check.py; python3 function_class_check.py; python3 missing_families_check.py
+python3 slot_lemma_check.py 1 3 20; python3 slot_lemma_check.py 4 4 18; python3 slot_lemma_check.py 5 6 17
+python3 low_N_exact.py results/low_N_exact.json 4
+for d in 15 16 17 18; do python3 range_H.py $d results/range_H_D2_$d.json 2; done      # up to ~90 s each
+python3 range_target.py results/range_target.json 15 16 17 18
+python3 verify_range.py results/range_target.json results/range_H_D2_1?.json
+```
+
+`kappa_module.py`, `refined_H.py`, `refined_poles.py` and `pole_sum_target.py` read no data. Only `verify.py` reads the stored series; `verify_refined.py` and `verify_range.py` only compare outputs.

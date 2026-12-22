@@ -1,0 +1,2 @@
+c= 0 tests 60 so8-raise commutator failures 0 [f,f'] failures 0 [e,f]=h failures 0
+c= 777 tests 60 so8-raise commutator failures 0 [f,f'] failures 0 [e,f]=h failures 0

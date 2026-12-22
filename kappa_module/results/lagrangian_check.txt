@@ -1,0 +1,12 @@
+null    k=2: dim V=8, dim W=4, isotropic True, Lagrangian True
+null    k=3: dim V=16, dim W=8, isotropic True, Lagrangian True
+null    k=4: dim V=24, dim W=12, isotropic True, Lagrangian True
+null    k=5: dim V=32, dim W=16, isotropic True, Lagrangian True
+null    k=6: dim V=40, dim W=20, isotropic True, Lagrangian True
+null    k=7: dim V=48, dim W=24, isotropic True, Lagrangian True
+control k=2: dim V=8, dim W=8, isotropic False, Lagrangian False
+control k=3: dim V=16, dim W=16, isotropic False, Lagrangian False
+control k=4: dim V=24, dim W=24, isotropic False, Lagrangian False
+control k=5: dim V=32, dim W=32, isotropic False, Lagrangian False
+control k=6: dim V=40, dim W=40, isotropic False, Lagrangian False
+control k=7: dim V=48, dim W=48, isotropic False, Lagrangian False

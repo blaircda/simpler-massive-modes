@@ -1,0 +1,5 @@
+lead: t^2/(1+2t) / t^2 = k-1: True
+lead: t^3/(1+2t) / t^2 = -(k-2)/2: True
+dim V_m = m-1: True | (a): True | (b): True  for m=3..13, k<=40
+(c): True | (d): True | (e): True | (f): True
+(g): True
