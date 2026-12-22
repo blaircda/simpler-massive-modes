@@ -36,6 +36,12 @@ Notation below follows `STATUS.md`:
   - If the chiral factor can be isolated, it would give an SO(10)×SO(2)-covariant generating function for the $\mathrm{vac}_\ell$ at all levels.
   - Caveats: they only check the L×R product, they note an SO(10) spinor-chirality ambiguity in the lift, and positivity of the partial sums would still need proof.
 
+**Update 2026-12-22 (second reading, see `kappa_module/GRADED.md`).**
+- Our refined pole sum equals the lift of their App. B at levels 1–10, and with it their string = SYM formula (3.14) holds to $\Delta=12.5$.
+- Morales–Samtleben, hep-th/0411246, eqs. (3.2)–(3.3): the one-letter function of maximal SYM in $d$ dimensions is $1-Z_S/(1-t)^d$, with $Z_S$ the pure-spinor numerator.
+- Movshev–Schwarz, *Algebraic structure of Yang–Mills theory*, [hep-th/0404183](https://arxiv.org/abs/hep-th/0404183), Theorems 8 and 9: the algebraic version (one relation for $d=1$, free for $d\ge2$, up to completion).
+- Not found: a definition of the string level on SYM words; an all-level SO(10) lift; a paper joining the Yang–Mills algebra to the tensionless string spectrum. The search covered titles, abstracts and citations, not full texts.
+
 ### ★ A2. Bianchi — *Higher spins and stringy AdS₅×S⁵* (2004, lectures) — **cites Bars 1995**
 [hep-th/0409304](https://arxiv.org/abs/hep-th/0409304) · [INSPIRE 660702](https://inspirehep.net/literature/660702)
 

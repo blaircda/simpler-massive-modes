@@ -12,9 +12,11 @@ SO(10) uplifts of $R^9_n$ are unique only for $n\le6$ (paper, introduction). So 
 2. **$\mathrm{Res}\,\mathcal H_n=R^9_n$.** $\mathcal H_n$ is genuine by construction (`PROOF.md`, Prop. 2), so this implies 1. **This is the main target.** It does not mention the pole sum.
 3. **Conjecture K, $\mathcal H_n=A_n$.** It implies 2, because $\mathrm{Res}\,A_n=R^9_n$ is proved for all $n$. It is sufficient, not necessary. If $A_n$ had a negative coefficient at some $n$, 3 would fail there and 2 could still hold.
 
-- *What we prove at present is 3*, class by class, because $A_n$ is the only formula for all $n$ whose restriction is known.
+- *Working policy* (agreed 2026-12-22). We work with 3, because $A_n$ is the only formula for all $n$ whose restriction is known. If $\mathcal H_n\ne A_n$ shows up at some class, the first thing to do is the direct comparison 2 at that level, to see whether $\mathcal H_n$ is a different valid uplift.
+- *With the $\nu$-grading the comparison is much sharper* ([`GRADED.md`](GRADED.md)). The refined pole sum is an exact $\Delta$-graded lift in the sense of Beisert et al. for $n\le18$. Graded lifts are unique for $n\le10$, and for $n\le14$ the graded form of 2 already implies 3.
+- *The pole sum is not an arbitrary choice.* Put into the conjecture of Beisert et al. that free $\mathcal N=4$ SYM equals the string spectrum, it works to $\Delta=12.5$; the other graded candidate we have (the window lift) fails at once from level 14 (`GRADED.md` §7).
 - *How much weaker 2 is.* The kernel of restriction is the principal ideal of $16-16'$ (paper, Remark on the kernel). So if 2 holds and 3 fails, $\mathcal H_n-A_n$ is a non-zero multiple of $16-16'$ and has both signs.
-- *The agreement is not forced.* For $7\le n\le12$ other uplifts exist, and the module agrees with $A_n$ in every class.
+- *The agreement is not forced by the ungraded restriction.* For $7\le n\le12$ other uplifts exist, and the module agrees with $A_n$ in every class.
 - *Fallback.* If 2 fails, 1 stays open. Nothing about $\mathcal H$ restricts the other uplifts.
 
 ## 1. The module
@@ -74,6 +76,9 @@ So `scs`, the window and the half-integer modding have a reading: $\sum_k$ is a 
 | part of $\nu$-degree $N+p$, $p=1,2$: module vs refined formula, all so(8) types | $N\le\frac52$, $D\le10.5$, exact over $\mathbb Q$: 198 classes; $N=3$–$4.5$, mod $p$: 96 classes; 0 mismatches | `results/p2_lowN.txt`, `results/p2_high_a.txt`, `results/p2_high_b.txt` |
 | $\nu$-degree $N+3$ (three variables): module vs refined formula | $N=\frac12$–$2$, $n\le15$, mod $p$: 36 classes, 0 mismatches | `results/p3_module.txt` |
 | classes with $p\ge3$ at $\nu\le4$, to $n=18$ ($p=3$) and $n=15$ ($p=4$) | 59 classes, non-zero only at $N=0$, $p=4$, $n=9,11,13$; 0 mismatches | `results/nu4_module.txt` |
+| refined pole sum is a $\Delta$-graded lift, (G) of `GRADED.md` | $n\le18$, exact; controls fail | `results/graded_lift.txt`, `results/graded_window_compare.txt` |
+| free $\mathcal N=4$ SYM spectrum = string spectrum with this lift | full SO(10) characters to $\Delta=12.5$; window lift fails | `results/sym_spectrum_check.txt` |
+| level rule $n-1=\#\nabla+2\#\chi+\mathrm{maj}$ | $\nu\le\frac92$: exact in 20 of the 21 irreps untouched by relations | `results/maj_rule.txt` |
 | $\lambda=(p,0,0,0)$, $\nu=N+p$: module vs closed form | $p\le4$, 11 pairs $(p,N)$, every $D$, $n$ up to 32: all equal | `results/allp_family.txt` |
 | pole sum summed over $n$ vs super-Yang–Mills algebra, dominant weights | $\nu\le6$, $n\le47$: 84 irreps, 0 mismatches; controls fail | `results/sym_match.txt`, `results/sym_match_control.txt` |
 | $N\le\frac52$, $n\le3N+3$, exact over $\mathbb Q$ | 59 nonzero classes, 0 mismatches | `results/verify_range.txt` |
@@ -133,6 +138,9 @@ python3 sym_match.py 12 47; python3 sym_match.py 8 16 control                  #
 for k in 1 2 3 4 5 6 7; do python3 degree_bound_check.py $k 6 46; done         # SYM.md sec. 2: nothing after n=25 for nu<=6
 for a in "1 5 14" "2 13 15" "3 13 14" "4 13 15"; do python3 p3_module_check.py /tmp/p3.txt $a 300; done     # out, 2N, n range, seconds
 for a in "1 3 13 18" "2 3 13 18" "0 4 5 13" "0 4 14 15"; do python3 nu4_module_check.py /tmp/nu4.txt $a 300; done   # out, 2N, p, n range, seconds
+python3 letters_check.py; python3 abel_check.py; python3 maj_rule.py 9 16      # GRADED.md secs. 5, 6, 8
+python3 graded_window_compare.py 18 2 /tmp/diff.json; for s in 1 2; do python3 sym_spectrum_check.py 25 $s; done   # secs. 2, 7
+(cd .. && bin/sage-run kappa_module/graded_lift_check.py 1 12 /tmp/g.txt; bin/sage-run kappa_module/graded_kernel_check.py /tmp/diff.json)   # sec. 1
 (cd review/scripts_allp && export PYTHONPATH=../.. && python3 star.py 3 9 && python3 thmB_chars.py 4 && python3 controls.py 10 21 && python3 ul.py 8)   # referee's checks
 ```
 

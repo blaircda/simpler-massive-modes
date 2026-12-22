@@ -1,0 +1,12 @@
+seed 1: first Delta where string = SYM fails (None: holds to Delta=12.5)
+  levels <= 10: pole sum 10.0, window lift 10.0
+  levels <= 13: pole sum 11.0, window lift 11.0
+  levels <= 14: pole sum 11.0, window lift 2.0
+  levels <= 16: pole sum 12.0, window lift 2.0
+  levels <= 18: pole sum None, window lift 2.0
+seed 2: first Delta where string = SYM fails (None: holds to Delta=12.5)
+  levels <= 10: pole sum 10.0, window lift 10.0
+  levels <= 13: pole sum 11.0, window lift 11.0
+  levels <= 14: pole sum 11.0, window lift 2.0
+  levels <= 16: pole sum 12.0, window lift 2.0
+  levels <= 18: pole sum None, window lift 2.0

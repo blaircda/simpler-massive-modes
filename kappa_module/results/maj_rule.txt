@@ -1,0 +1,16 @@
+nu=0.5: irreps 0: exact 0, same total but other q-powers 0, totals differ 0 
+nu=1: irreps 1: exact 1, same total but other q-powers 0, totals differ 0 
+nu=1.5: irreps 1: exact 1, same total but other q-powers 0, totals differ 0 
+nu=2: irreps 3: exact 2, same total but other q-powers 1, totals differ 0   first failures (Lam, rule, pole sum): [((0.0, 0.0, 0.0, 0.0, 0.0), {2: 1}, {4: 1})]
+nu=2.5: irreps 2: exact 1, same total but other q-powers 0, totals differ 1   first failures (Lam, rule, pole sum): [((0.5, 0.5, 0.5, 0.5, -0.5), {3: 1, 4: 1}, {5: 1})]
+nu=3: irreps 5: exact 4, same total but other q-powers 0, totals differ 1   first failures (Lam, rule, pole sum): [((1.0, 0.0, 0.0, 0.0, 0.0), {3: 1, 4: 1, 5: 2}, {5: 1, 6: 1, 7: 1})]
+nu=3.5: irreps 4: exact 2, same total but other q-powers 0, totals differ 2   first failures (Lam, rule, pole sum): [((1.5, 0.5, 0.5, 0.5, -0.5), {4: 1, 5: 2, 6: 2, 7: 1}, {5: 1, 6: 1, 7: 1, 8: 1}), ((0.5, 0.5, 0.5, 0.5, 0.5), {4: 1, 5: 2, 6: 2, 7: 1}, {6: 1, 7: 1, 8: 1, 9: 1})]
+nu=4: irreps 9: exact 5, same total but other q-powers 0, totals differ 4   first failures (Lam, rule, pole sum): [((1.0, 1.0, 1.0, 1.0, 0.0), {5: 1, 6: 2, 7: 2, 8: 1, 10: 1}, {6: 1, 7: 1, 8: 1, 9: 1, 10: 1}), ((1.0, 1.0, 0.0, 0.0, 0.0), {5: 2, 6: 3, 7: 4, 8: 2, 9: 1}, {7: 2, 8: 2, 9: 2, 10: 1, 11: 1}), ((2.0, 0.0, 0.0, 0.0, 0.0), {4: 1, 5: 1, 6: 3, 7: 2, 8: 2}, {6: 2, 7: 1, 8: 2, 9: 1, 10: 1})]
+nu=4.5: irreps 8: exact 4, same total but other q-powers 0, totals differ 4   first failures (Lam, rule, pole sum): [((1.5, 1.5, 0.5, 0.5, -0.5), {6: 2, 7: 2, 8: 3, 9: 3, 10: 2, 11: 1}, {6: 1, 7: 1, 8: 2, 9: 2, 10: 2, 11: 1, 12: 1}), ((2.5, 0.5, 0.5, 0.5, -0.5), {5: 1, 6: 2, 7: 3, 8: 3, 9: 2, 10: 1}, {6: 1, 7: 2, 8: 2, 9: 2, 10: 1, 11: 1}), ((1.5, 0.5, 0.5, 0.5, 0.5), {5: 1, 6: 3, 7: 6, 8: 7, 9: 6, 10: 3, 11: 1}, {7: 2, 8: 3, 9: 4, 10: 4, 11: 3, 12: 2, 13: 1})]
+total [20, 1, 12] chi weight 2
+by gap nu-<Lam,xi> (0 = saturates the unitarity bound): {gap: [exact, not exact]} {0.0: [20, 6], 2.0: [0, 7], 4.0: [0, 1]}
+--- controls (nu<=3.5)
+total [5, 7, 4] chi weight 1
+by gap nu-<Lam,xi> (0 = saturates the unitarity bound): {gap: [exact, not exact]} {0.0: [5, 9], 2.0: [0, 3]}
+total [5, 7, 4] chi weight 3
+by gap nu-<Lam,xi> (0 = saturates the unitarity bound): {gap: [exact, not exact]} {0.0: [5, 9], 2.0: [0, 3]}

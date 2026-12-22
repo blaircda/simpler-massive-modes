@@ -10,7 +10,7 @@ Let $\mathfrak L$ be the 10D super-Yang–Mills algebra of Movshev and Schwarz (
 
 $$\sum_\nu y^\nu\,\mathrm{ch}\,U(\mathfrak L)^*_\nu=\frac1{1-10\,y-16'\,y^{3/2}+16\,y^{5/2}+10\,y^3-y^4}.$$
 
-Here $16'$ has highest weight $(\frac12)^5$, as in $\mathcal H$ at $\nu=\frac32$. It is the dual of $\chi$, so this is the series of the dual $U(\mathfrak L)^*$, which is what we compare with. I did not find the series written out in the two papers. The referee confirmed it from explicit generators and relations, weight by weight, to degree 5 (`review/scripts_allp/ul.py`; rerun here to degree 4). In degree 4 there are 712 relations of rank 711, which is the one identity.
+Here $16'$ has highest weight $(\frac12)^5$, as in $\mathcal H$ at $\nu=\frac32$. It is the dual of $\chi$, so this is the series of the dual $U(\mathfrak L)^*$, which is what we compare with. The denominator is the function $Z_S$ of Morales and Samtleben, [hep-th/0411246](https://arxiv.org/abs/hep-th/0411246), eq. (3.3), and the numerator of the pure spinor partition function (`../bbms_lift/STATUS.md` B4). The referee confirmed it from explicit generators and relations, weight by weight, to degree 5 (`review/scripts_allp/ul.py`; rerun here to degree 4). In degree 4 there are 712 relations of rank 711, which is the one identity.
 
 > **Conjecture S.** For each $\nu$, $\bigoplus_n\mathcal H_n$ at $\nu$-degree $\nu$ is isomorphic to $U(\mathfrak L)_\nu^*$ as a Spin(10)-module.
 
@@ -69,7 +69,8 @@ If the same argument runs, it gives exactness in all degrees at once, hence Conj
 
 $$\sum_\nu y^\nu\,\mathrm{ch}\,U(\mathfrak L_0)_\nu=\frac{1-y}{1-(9+1)y-16\,y^{3/2}+16\,y^{5/2}+(9+1)\,y^3-y^4}=\frac1{1-9\,y-16\,y^{3/2}-9\,y^2+y^3}.$$
 
-- The last form is what one gets from generators $\nabla_i$ (9), $\chi$ (16), $E_i=[\nabla_{10},\nabla_i]$ (9) with a single relation in degree 3, the Gauss law. The identity of the two fractions is elementary; the presentation is an **argument** from the series, not proved.
+- The last form is what one gets from generators $\nabla_i$ (9), $\chi$ (16), $E_i=[\nabla_{10},\nabla_i]$ (9) with a single relation in degree 3, the Gauss law. The identity of the two fractions is elementary. The presentation is Theorem 8 of Movshev and Schwarz, [hep-th/0404183](https://arxiv.org/abs/hep-th/0404183), stated there up to completion (statement read, proof not checked).
+- The sharper form of this comparison keeps the $\nu$-grading: [`GRADED.md`](GRADED.md) §4.
 - This is unlikely to avoid (V) by itself: `PROOF.md` §3.
 
 ## 5. Three variables

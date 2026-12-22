@@ -1,0 +1,1 @@
+factorisation exact at 10 points: True ; control (chiralities exchanged): exact at 0 of 10 points

@@ -1,0 +1,17 @@
+n=2: terms in X_n 2, gap Delta-b in 0.0..2.0, terms with gap>8: 0, differs from window lift in 0 terms, min coefficient of A_n(nu) 1  21s
+n=3: terms in X_n 3, gap Delta-b in 0.0..2.0, terms with gap>8: 0, differs from window lift in 0 terms, min coefficient of A_n(nu) 1  21s
+n=4: terms in X_n 5, gap Delta-b in 0.0..2.0, terms with gap>8: 0, differs from window lift in 0 terms, min coefficient of A_n(nu) 1  21s
+n=5: terms in X_n 9, gap Delta-b in 0.0..2.0, terms with gap>8: 0, differs from window lift in 0 terms, min coefficient of A_n(nu) 1  21s
+n=6: terms in X_n 17, gap Delta-b in 0.0..4.0, terms with gap>8: 0, differs from window lift in 0 terms, min coefficient of A_n(nu) 1  21s
+n=7: terms in X_n 31, gap Delta-b in 0.0..4.0, terms with gap>8: 0, differs from window lift in 0 terms, min coefficient of A_n(nu) 1  21s
+n=8: terms in X_n 53, gap Delta-b in 0.0..4.0, terms with gap>8: 0, differs from window lift in 0 terms, min coefficient of A_n(nu) 1  21s
+n=9: terms in X_n 81, gap Delta-b in 0.0..4.0, terms with gap>8: 0, differs from window lift in 0 terms, min coefficient of A_n(nu) 1  21s
+n=10: terms in X_n 121, gap Delta-b in 0.0..6.0, terms with gap>8: 0, differs from window lift in 0 terms, min coefficient of A_n(nu) 1  21s
+n=11: terms in X_n 176, gap Delta-b in 0.0..6.0, terms with gap>8: 0, differs from window lift in 0 terms, min coefficient of A_n(nu) 1  21s
+n=12: terms in X_n 244, gap Delta-b in 0.0..6.0, terms with gap>8: 0, differs from window lift in 0 terms, min coefficient of A_n(nu) 1  21s
+n=13: terms in X_n 330, gap Delta-b in 0.0..8.0, terms with gap>8: 0, differs from window lift in 0 terms, min coefficient of A_n(nu) 1  21s
+n=14: terms in X_n 438, gap Delta-b in 0.0..10.0, terms with gap>8: 1, differs from window lift in 12 terms, min coefficient of A_n(nu) 1  21s
+n=15: terms in X_n 567, gap Delta-b in 0.0..10.0, terms with gap>8: 1, differs from window lift in 22 terms, min coefficient of A_n(nu) 1  21s
+n=16: terms in X_n 731, gap Delta-b in 0.0..10.0, terms with gap>8: 3, differs from window lift in 49 terms, min coefficient of A_n(nu) 1  21s
+n=17: terms in X_n 923, gap Delta-b in 0.0..10.0, terms with gap>8: 5, differs from window lift in 113 terms, min coefficient of A_n(nu) 1  21s
+n=18: terms in X_n 1155, gap Delta-b in 0.0..12.0, terms with gap>8: 10, differs from window lift in 196 terms, min coefficient of A_n(nu) 1  21s

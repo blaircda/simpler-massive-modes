@@ -1,0 +1,3 @@
+x=0.4: exponent sum_k psi^k/k^2 = -2.169 (must be <0); Abel sums at q=0.9,0.97,0.99: [0.264093, 0.264093, 0.264093]; x(1-x^2)/N = 0.264093
+x=0.3: exponent sum_k psi^k/k^2 = -1.231 (must be <0); Abel sums at q=0.9,0.97,0.99: [0.309389, 0.309395, 0.309395]; x(1-x^2)/N = 0.309395
+x=0.6: exponent sum_k psi^k/k^2 = -3.104 (must be <0); Abel sums at q=0.9,0.97,0.99: [0.333528, 0.333528, 0.333528]; x(1-x^2)/N = 0.333528

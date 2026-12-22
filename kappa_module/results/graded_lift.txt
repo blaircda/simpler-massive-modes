@@ -1,0 +1,12 @@
+n=1: (nu, SO(8) weight) entries in r_n(x) 1; graded lift exact: True; controls exact: flipped chirality True, x instead of x^2 True, 1 instead of x^2 True
+n=2: (nu, SO(8) weight) entries in r_n(x) 2; graded lift exact: True; controls exact: flipped chirality True, x instead of x^2 False, 1 instead of x^2 False
+n=3: (nu, SO(8) weight) entries in r_n(x) 7; graded lift exact: True; controls exact: flipped chirality False, x instead of x^2 False, 1 instead of x^2 False
+n=4: (nu, SO(8) weight) entries in r_n(x) 14; graded lift exact: True; controls exact: flipped chirality False, x instead of x^2 False, 1 instead of x^2 False
+n=5: (nu, SO(8) weight) entries in r_n(x) 29; graded lift exact: True; controls exact: flipped chirality False, x instead of x^2 False, 1 instead of x^2 False
+n=6: (nu, SO(8) weight) entries in r_n(x) 51; graded lift exact: True; controls exact: flipped chirality False, x instead of x^2 False, 1 instead of x^2 False
+n=7: (nu, SO(8) weight) entries in r_n(x) 89; graded lift exact: True; controls exact: flipped chirality False, x instead of x^2 False, 1 instead of x^2 False
+n=8: (nu, SO(8) weight) entries in r_n(x) 140; graded lift exact: True; controls exact: flipped chirality False, x instead of x^2 False, 1 instead of x^2 False
+n=9: (nu, SO(8) weight) entries in r_n(x) 219; graded lift exact: True; controls exact: flipped chirality False, x instead of x^2 False, 1 instead of x^2 False
+n=10: (nu, SO(8) weight) entries in r_n(x) 323; graded lift exact: True; controls exact: flipped chirality False, x instead of x^2 False, 1 instead of x^2 False
+n=11: (nu, SO(8) weight) entries in r_n(x) 470; graded lift exact: True; controls exact: flipped chirality False, x instead of x^2 False, 1 instead of x^2 False
+n=12: (nu, SO(8) weight) entries in r_n(x) 657; graded lift exact: True; controls exact: flipped chirality False, x instead of x^2 False, 1 instead of x^2 False
