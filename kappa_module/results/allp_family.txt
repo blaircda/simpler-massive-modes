@@ -1,0 +1,25 @@
+A. r=1: graded dimension [1, 0, 0] = [r]_q!: True total 1
+A. r=2: graded dimension [1, 1, 0, 0] = [r]_q!: True total 2
+A. r=3: graded dimension [1, 2, 2, 1, 0, 0] = [r]_q!: True total 6
+A. r=4: graded dimension [1, 3, 5, 6, 5, 3, 1, 0, 0] = [r]_q!: True total 24
+B. pole sum = q^p([N+p,p]-[N+p,p-1]) for p<=8, p<=N<=14: cases 84, wrong 0, with a negative coefficient 0
+C. p=1 N=1: D=2..4 module [1, 0, 0] closed form equal: True | n up to 6 | skipped 0
+C. p=1 N=2: D=2..5 module [1, 1, 0, 0] closed form equal: True | n up to 8 | skipped 0
+C. p=1 N=3: D=2..6 module [1, 1, 1, 0, 0] closed form equal: True | n up to 10 | skipped 0
+C. p=2 N=2: D=4..8 module [1, 0, 1, 0, 0] closed form equal: True | n up to 11 | skipped 0
+C. p=2 N=3: D=4..10 module [1, 1, 1, 1, 1, 0, 0] closed form equal: True | n up to 14 | skipped 0
+C. p=2 N=4: D=4..12 module [1, 1, 2, 1, 2, 1, 1, 0, 0] closed form equal: True | n up to 17 | skipped 0
+C. p=3 N=3: D=6..14 module [1, 0, 1, 1, 1, 0, 1, 0, 0] closed form equal: True | n up to 18 | skipped 0
+C. p=3 N=4: D=6..17 module [1, 1, 1, 2, 2, 2, 2, 1, 1, 1, 0, 0] closed form equal: True | n up to 22 | skipped 0
+C. p=3 N=5: D=6..20 module [1, 1, 2, 2, 3, 3, 4, 3, 3, 2, 2, 1, 1, 0, 0] closed form equal: True | n up to 26 | skipped 0
+C. p=4 N=4: D=8..22 module [1, 0, 1, 1, 2, 1, 2, 1, 2, 1, 1, 0, 1, 0, 0] closed form equal: True | n up to 27 | skipped 0
+C. p=4 N=5: D=8..26 module [1, 1, 1, 2, 3, 3, 4, 4, 4, 4, 4, 3, 3, 2, 1, 1, 1, 0, 0] closed form equal: True | n up to 32 | skipped 0
+D. r=2 m=2: graded dimension of N_m, degrees 0..6, as predicted: True
+D. r=2 m=1: graded dimension of N_m, degrees 0..6, as predicted: True
+D. r=2 m=0: graded dimension of N_m, degrees 0..6, as predicted: True
+D. r=2: integral identities over all regions, 32 checks: True
+D. r=3 m=3: graded dimension of N_m, degrees 0..7, as predicted: True
+D. r=3 m=2: graded dimension of N_m, degrees 0..7, as predicted: True
+D. r=3 m=1: graded dimension of N_m, degrees 0..7, as predicted: True
+D. r=3 m=0: graded dimension of N_m, degrees 0..7, as predicted: True
+D. r=3: integral identities over all regions, 168 checks: True

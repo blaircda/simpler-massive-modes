@@ -1,0 +1,10 @@
+nu=0: irreps 1, total multiplicity 1, largest n with an entry 1 (cap 16), min coefficient of A 0, mismatches 0 []
+nu=0.5: irreps 0, total multiplicity 0, largest n with an entry 0 (cap 16), min coefficient of A 0, mismatches 0 []
+nu=1: irreps 1, total multiplicity 1, largest n with an entry 2 (cap 16), min coefficient of A 0, mismatches 0 []
+nu=1.5: irreps 1, total multiplicity 1, largest n with an entry 3 (cap 16), min coefficient of A 0, mismatches 0 []
+nu=2: irreps 3, total multiplicity 3, largest n with an entry 5 (cap 16), min coefficient of A 0, mismatches 0 []
+nu=2.5: irreps 2, total multiplicity 4, largest n with an entry 6 (cap 16), min coefficient of A 0, mismatches 1 [((1, 1, 1, 1, -1), 1, 2)]
+nu=3: irreps 5, total multiplicity 9, largest n with an entry 8 (cap 16), min coefficient of A 0, mismatches 0 []
+nu=3.5: irreps 4, total multiplicity 18, largest n with an entry 10 (cap 16), min coefficient of A 0, mismatches 2 [((3, 1, 1, 1, -1), 4, 6), ((1, 1, 1, 1, 1), 4, 6)]
+nu=4: irreps 9, total multiplicity 44, largest n with an entry 13 (cap 16), min coefficient of A 0, mismatches 3 [((2, 2, 2, 2, 0), 5, 7), ((0, 0, 0, 0, 0), 3, 5), ((2, 2, 0, 0, 0), 8, 10)]
+irreps compared 26 mismatches 6 (control: relation dropped)

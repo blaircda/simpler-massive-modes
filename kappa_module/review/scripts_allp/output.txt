@@ -1,0 +1,70 @@
+r=3 m=3 full: dims [1, 4, 10, 20, 35, 56, 84, 120, 165, 220] as predicted True
+r=3 m=3 bar: dims [1, 1, 1, 1, 1, 1, 1, 1, 1, 1] as predicted True | nabla-bar injective in degrees 0..6: True
+r=3 m=3 pt: dims [1, 0, 0, 0, 0, 0, 0, 0, 0, 0] as predicted True
+r=3 m=2 full: dims [1, 4, 10, 19, 31, 46, 64, 85, 109, 136] as predicted True
+r=3 m=2 bar: dims [1, 2, 3, 3, 3, 3, 3, 3, 3, 3] as predicted True | nabla-bar injective in degrees 0..7: True
+r=3 m=2 pt: dims [1, 1, 1, 0, 0, 0, 0, 0, 0, 0] as predicted True
+r=3 m=1 full: dims [1, 4, 9, 15, 21, 27, 33, 39, 45, 51] as predicted True
+r=3 m=1 bar: dims [1, 3, 5, 6, 6, 6, 6, 6, 6, 6] as predicted True | nabla-bar injective in degrees 0..8: True
+r=3 m=1 pt: dims [1, 2, 2, 1, 0, 0, 0, 0, 0, 0] as predicted True
+r=3 m=0 full: dims [1, 3, 5, 6, 6, 6, 6, 6, 6, 6] as predicted True
+r=3 m=0 pt: dims [1, 2, 2, 1, 0, 0, 0, 0, 0, 0] as predicted True
+r=4 m=4 full: dims [1, 5, 15, 35, 70, 126, 210] as predicted True
+r=4 m=4 bar: dims [1, 1, 1, 1, 1, 1, 1] as predicted True | nabla-bar injective in degrees 0..2: True
+r=4 m=4 pt: dims [1, 0, 0, 0, 0, 0, 0] as predicted True
+r=4 m=3 full: dims [1, 5, 15, 35, 69, 121, 195] as predicted True
+r=4 m=3 bar: dims [1, 2, 3, 4, 4, 4, 4] as predicted True | nabla-bar injective in degrees 0..3: True
+r=4 m=3 pt: dims [1, 1, 1, 1, 0, 0, 0] as predicted True
+r=4 m=2 full: dims [1, 5, 15, 34, 64, 106, 160] as predicted True
+r=4 m=2 bar: dims [1, 3, 6, 9, 11, 12, 12] as predicted True | nabla-bar injective in degrees 0..4: True
+r=4 m=2 pt: dims [1, 2, 3, 3, 2, 1, 0] as predicted True
+r=4 m=1 full: dims [1, 5, 14, 29, 49, 72, 96] as predicted True
+r=4 m=1 bar: dims [1, 4, 9, 15, 20, 23, 24] as predicted True | nabla-bar injective in degrees 0..5: True
+r=4 m=1 pt: dims [1, 3, 5, 6, 5, 3, 1] as predicted True
+r=4 m=0 full: dims [1, 4, 9, 15, 20, 23, 24] as predicted True
+r=4 m=0 pt: dims [1, 3, 5, 6, 5, 3, 1] as predicted True
+(4,) True 1 [1, 0, 0, 0, 0, 0, 0, 0, 0] 0.0s
+(3, 1) True 4 [1, 1, 1, 1, 0, 0, 0, 0, 0] 0.0s
+(2, 2) True 6 [1, 1, 2, 1, 1, 0, 0, 0, 0] 0.0s
+(2, 1, 1) True 12 [1, 2, 3, 3, 2, 1, 0, 0, 0] 0.0s
+(1, 1, 1, 1) True 24 [1, 3, 5, 6, 5, 3, 1, 0, 0] 0.1s
+(5,) True 1 [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] 0.0s
+(4, 1) True 5 [1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0] 0.1s
+(3, 2) True 10 [1, 1, 2, 2, 2, 1, 1, 0, 0, 0, 0, 0, 0] 0.3s
+(3, 1, 1) True 20 [1, 2, 3, 4, 4, 3, 2, 1, 0, 0, 0, 0, 0] 0.7s
+(2, 2, 1) True 30 [1, 2, 4, 5, 6, 5, 4, 2, 1, 0, 0, 0, 0] 1.4s
+(2, 1, 1, 1) True 60 [1, 3, 6, 9, 11, 11, 9, 6, 3, 1, 0, 0, 0] 4.1s
+(1, 1, 1, 1, 1) True 120 [1, 4, 9, 15, 20, 22, 20, 15, 9, 4, 1, 0, 0] 20.2s
+nu 1.0 n needed 4.0
+nu 1.5 n needed 4.5
+nu 2.0 n needed 9.0
+nu 2.5 n needed 10.5
+nu 3.0 n needed 15.0
+nu 3.5 n needed 16.5
+nu 4.0 n needed 24.0
+nu 4.5 n needed 26.5
+nu 5.0 n needed 34.0
+nu 5.5 n needed 36.5
+nu 6.0 n needed 47.0
+nu 6.5 n needed 50.5
+nu 7.0 n needed 61.0
+nu 7.5 n needed 64.5
+last n {0: 1, 2: 2, 4: 5, 6: 8, 8: 13, 10: 18, 3: 3, 5: 6, 7: 10, 9: 15} min 0
+as claimed : irreps 48 mismatches by nu: []
+no 16 of relations : irreps 48 mismatches by nu: [(2.5, 1), (3.5, 2), (4.0, 3), (4.5, 4), (5.0, 6)]
+no 10 of relations : irreps 48 mismatches by nu: [(3.0, 1), (4.0, 3), (4.5, 2), (5.0, 4)]
+no identity : irreps 48 mismatches by nu: [(4.0, 1), (5.0, 1)]
+free on 10+16 : irreps 48 mismatches by nu: [(2.5, 1), (3.0, 1), (3.5, 2), (4.0, 4), (4.5, 4), (5.0, 7)]
+generators flipped (chi=SC, rel SC) : irreps 76 mismatches by nu: [(1.5, 2), (2.5, 4), (3.0, 2), (3.5, 8), (4.0, 8), (4.5, 16), (5.0, 15)]
+relation chirality wrong (chi=SP, rel SP) : irreps 64 mismatches by nu: [(2.5, 2), (3.5, 4), (4.0, 6), (4.5, 8), (5.0, 12)]
+full mirror : irreps 67 mismatches by nu: [(1.5, 2), (2.5, 4), (3.0, 2), (3.5, 8), (4.0, 2), (4.5, 16), (5.0, 6)]
+pure YM (no chi) : irreps 48 mismatches by nu: [(1.5, 1), (2.5, 2), (3.0, 3), (3.5, 4), (4.0, 6), (4.5, 8), (5.0, 11)]
+series dims [1, 0, 10, 16, 100, 304, 1246, 4480, 16969]
+degree 2.5: dim from generators and relations 304, relations 16 rank 16, dominant weights wrong 0  0s
+degree 3.0: dim from generators and relations 1246, relations 10 rank 10, dominant weights wrong 0  0s
+degree 3.5: dim from generators and relations 4480, relations 320 rank 320, dominant weights wrong 0  0s
+degree 4.0: dim from generators and relations 16969, relations 712 rank 711, dominant weights wrong 0  0s
+singlet n=5 p=2 c 777 (((0, 0, 0, 0), 0, 8, 2, 777), 12, 2, 1, 0.0009148120880126953)
+singlet n=5 p=2 c 0 (((0, 0, 0, 0), 0, 8, 2, 0), 12, 2, 1, 0.0007879734039306641)
+8_v p=3 N 3.0 D 10.0 module 13 formula 13 basis 264 2s
+8_v p=3 N 4.0 D 12.0 module 21 formula 21 basis 460 11s

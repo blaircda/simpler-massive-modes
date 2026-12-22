@@ -1,0 +1,4 @@
+N=0.5 p=3 nu=3.5, n=13..18, all dominant lam: classes 12, non-zero (n, lam doubled, module, formula) [], mismatches 0, skipped for time 0
+N=1 p=3 nu=4, n=13..18, all dominant lam: classes 36, non-zero (n, lam doubled, module, formula) [], mismatches 0, skipped for time 0
+N=0 p=4 nu=4, n=5..13, all dominant lam: classes 9, non-zero (n, lam doubled, module, formula) [(9, (0, 0, 0, 0), 1, 1), (11, (0, 0, 0, 0), 1, 1), (13, (0, 0, 0, 0), 1, 1)], mismatches 0, skipped for time 0
+N=0 p=4 nu=4, n=14..15, all dominant lam: classes 2, non-zero (n, lam doubled, module, formula) [], mismatches 0, skipped for time 0

@@ -2,7 +2,20 @@
 
 **Claim under test (Conjecture K).** The closed-form lift $A_n$ is the character of an explicit genuine Spin(10)-module $\mathcal H_n$: the $\kappa$-invariant functions on a chiral Green–Schwarz arc space over the null cone of $\mathbb C^{10}$. If true, $A_n\ge0$ for every $n$.
 
-**State.** Verified, no fitted parameter: every class for $n\le12$ (also with the extra grading $\nu$, 507 entries), and the two tight edge classes for $n\le16$. Route 1 is started: see [`PROOF.md`](PROOF.md). It reduces the claim to one exactness statement (V) and one local gap (L). For $n\le3N+3$ there is now a complete argument, [`PROOF_RANGE.md`](PROOF_RANGE.md), reviewed once by a referee agent and repaired (`review/REVIEW_RANGE.md`; its scripts are kept in `review/scripts/`). For $3N+3<n\le4N+5$ (the stratum $k=3$) there is no proof yet; see [`K3.md`](K3.md), refereed once and repaired (`review/REVIEW_K3.md`). It has new evidence to $n=15$, a reduction to a deficit count, and, in two-variable blocks, the §5 lower-bound mechanism reproducing the $k=3$ deficit (40/40 blocks). An "obstruction" claimed in its first version was a coordinate error and is withdrawn. The two-variable part of $\mathcal H$ ($\nu$-degree $N+2$) is settled at every level: [`PROOF_P2.md`](PROOF_P2.md), complete argument, refereed once and repaired (`review/REVIEW_P2.md`). It is a small part of the character. At the edge classes it is zero except for one singlet at $n=5$ and one $8_c$ at $n=6$. **The conjecture as a whole, and the edge classes, are not proved.** Nothing here extends the proved range of existence ($n\le80$, by the $\mathcal S_k$ computation).
+**State.** Verified, no fitted parameter: every class for $n\le12$ (also with the extra grading $\nu$, 507 entries), and the two tight edge classes for $n\le16$. Route 1 is started: see [`PROOF.md`](PROOF.md). It reduces the claim to one exactness statement (V) and one local gap (L). For $n\le3N+3$ there is now a complete argument, [`PROOF_RANGE.md`](PROOF_RANGE.md), reviewed once by a referee agent and repaired (`review/REVIEW_RANGE.md`; its scripts are kept in `review/scripts/`). For $3N+3<n\le4N+5$ (the stratum $k=3$) there is no proof yet; see [`K3.md`](K3.md), refereed once and repaired (`review/REVIEW_K3.md`). It has new evidence to $n=15$, a reduction to a deficit count, and, in two-variable blocks, the §5 lower-bound mechanism reproducing the $k=3$ deficit (40/40 blocks). An "obstruction" claimed in its first version was a coordinate error and is withdrawn. The two-variable part of $\mathcal H$ ($\nu$-degree $N+2$) is settled at every level: [`PROOF_P2.md`](PROOF_P2.md), complete argument, refereed once and repaired (`review/REVIEW_P2.md`). It is a small part of the character. At the edge classes it is zero except for one singlet at $n=5$ and one $8_c$ at $n=6$. One family is proved for every number of variables and every level, $\lambda=(p,0,0,0)$ at $\nu=N+p$: $N\ge p$: [`PROOF_ALLP.md`](PROOF_ALLP.md), complete argument given the inputs listed there, refereed once (`review/REVIEW_ALLP.md`). New observation: summed over $n$ at fixed $\nu$, the pole sum on dominant weights equals the dual of the enveloping algebra of the 10D super-Yang–Mills algebra, irrep by irrep, for $\nu\le6$ (referee: $\nu\le\frac{15}2$): [`SYM.md`](SYM.md), conjecture with evidence, same review. **The conjecture as a whole, and the edge classes, are not proved.** Nothing here extends the proved range of existence ($n\le80$, by the $\mathcal S_k$ computation).
+
+## 0. Targets, weakest first
+
+SO(10) uplifts of $R^9_n$ are unique only for $n\le6$ (paper, introduction). So matching one particular uplift is more than existence needs.
+
+1. **Existence at level $n$**: some genuine Spin(10)-module restricts to $R^9_n$. Any positive uplift will do.
+2. **$\mathrm{Res}\,\mathcal H_n=R^9_n$.** $\mathcal H_n$ is genuine by construction (`PROOF.md`, Prop. 2), so this implies 1. **This is the main target.** It does not mention the pole sum.
+3. **Conjecture K, $\mathcal H_n=A_n$.** It implies 2, because $\mathrm{Res}\,A_n=R^9_n$ is proved for all $n$. It is sufficient, not necessary. If $A_n$ had a negative coefficient at some $n$, 3 would fail there and 2 could still hold.
+
+- *What we prove at present is 3*, class by class, because $A_n$ is the only formula for all $n$ whose restriction is known.
+- *How much weaker 2 is.* The kernel of restriction is the principal ideal of $16-16'$ (paper, Remark on the kernel). So if 2 holds and 3 fails, $\mathcal H_n-A_n$ is a non-zero multiple of $16-16'$ and has both signs.
+- *The agreement is not forced.* For $7\le n\le12$ other uplifts exist, and the module agrees with $A_n$ in every class.
+- *Fallback.* If 2 fails, 1 stays open. Nothing about $\mathcal H$ restricts the other uplifts.
 
 ## 1. The module
 
@@ -59,6 +72,10 @@ So `scs`, the window and the half-integer modding have a reading: $\sum_k$ is a 
 | module vs three-term formula, $3N+3<n\le4N+5$, all classes at every $(D,N)$ with $13\le n\le15$, $N\ge1.5$, plus $(7.5,1.5)$ (one prime) | 176 nonzero classes (45 with a $k=3$ term), 0 mismatches | `results/verify_range3.txt` |
 | two-variable blocks, singlet and 28 ($N=3,4$) and $8_c$ ($N=3.5,4.5$), up to 3 levels above $D/2$ | module = formula = leading-order model of `PROOF_RANGE.md` §5 (free null coordinate) in 40/40 | `results/two_variable_test.txt` |
 | part of $\nu$-degree $N+p$, $p=1,2$: module vs refined formula, all so(8) types | $N\le\frac52$, $D\le10.5$, exact over $\mathbb Q$: 198 classes; $N=3$–$4.5$, mod $p$: 96 classes; 0 mismatches | `results/p2_lowN.txt`, `results/p2_high_a.txt`, `results/p2_high_b.txt` |
+| $\nu$-degree $N+3$ (three variables): module vs refined formula | $N=\frac12$–$2$, $n\le15$, mod $p$: 36 classes, 0 mismatches | `results/p3_module.txt` |
+| classes with $p\ge3$ at $\nu\le4$, to $n=18$ ($p=3$) and $n=15$ ($p=4$) | 59 classes, non-zero only at $N=0$, $p=4$, $n=9,11,13$; 0 mismatches | `results/nu4_module.txt` |
+| $\lambda=(p,0,0,0)$, $\nu=N+p$: module vs closed form | $p\le4$, 11 pairs $(p,N)$, every $D$, $n$ up to 32: all equal | `results/allp_family.txt` |
+| pole sum summed over $n$ vs super-Yang–Mills algebra, dominant weights | $\nu\le6$, $n\le47$: 84 irreps, 0 mismatches; controls fail | `results/sym_match.txt`, `results/sym_match_control.txt` |
 | $N\le\frac52$, $n\le3N+3$, exact over $\mathbb Q$ | 59 nonzero classes, 0 mismatches | `results/verify_range.txt` |
 | independence lemmas, $d\le6$ | Lemma I 260/260; I⁺ in every case its hypothesis allows | `results/slot_lemma_check.txt` |
 | Lagrangian lemma, $k\le7$, with a non-null control | holds; control fails | `results/lagrangian_check.txt` |
@@ -110,6 +127,13 @@ python3 p2_theorem.py 1247 & python3 p2_theorem.py 3 & python3 p2_theorem.py 56 
 python3 p2_module_check.py zero results/p2_zero.txt; python3 p2_module_check.py lowN results/p2_lowN.txt 2
 python3 p2_module_check.py high results/p2_high_a.txt 2 6,7 7; python3 p2_module_check.py high results/p2_high_b.txt 1 8,9 5   # a few min
 for a in "4 3" "6 3" "6 4" "8 3"; do python3 p2_pointwise.py $a; done
+python3 allp_family.py A 4; python3 allp_family.py B 8 14; python3 allp_family.py D 2 6; python3 allp_family.py D 3 7     # PROOF_ALLP.md
+python3 allp_family.py C 1 3 2 90; python3 allp_family.py C 4 4 1 90          # module, ~2 min
+python3 sym_match.py 12 47; python3 sym_match.py 8 16 control                  # SYM.md, ~40 s
+for k in 1 2 3 4 5 6 7; do python3 degree_bound_check.py $k 6 46; done         # SYM.md sec. 2: nothing after n=25 for nu<=6
+for a in "1 5 14" "2 13 15" "3 13 14" "4 13 15"; do python3 p3_module_check.py /tmp/p3.txt $a 300; done     # out, 2N, n range, seconds
+for a in "1 3 13 18" "2 3 13 18" "0 4 5 13" "0 4 14 15"; do python3 nu4_module_check.py /tmp/nu4.txt $a 300; done   # out, 2N, p, n range, seconds
+(cd review/scripts_allp && export PYTHONPATH=../.. && python3 star.py 3 9 && python3 thmB_chars.py 4 && python3 controls.py 10 21 && python3 ul.py 8)   # referee's checks
 ```
 
-`kappa_module.py`, `refined_H.py`, `refined_poles.py`, `pole_sum_target.py` and the `range3_*`, `two_*`, `p2_*` and `first_level_8c.py` scripts read no data. Only `verify.py` reads the stored series; `verify_refined.py` and `verify_range.py` only compare outputs.
+`kappa_module.py`, `refined_H.py`, `refined_poles.py`, `pole_sum_target.py` and the `range3_*`, `two_*`, `p2_*`, `p3_*`, `nu4_module_check.py`, `allp_family.py`, `sym_match.py` and `first_level_8c.py` scripts read no data. Only `verify.py` reads the stored series; `verify_refined.py` and `verify_range.py` only compare outputs.

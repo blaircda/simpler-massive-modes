@@ -1,0 +1,22 @@
+N=0.5 n=5 D-2N=2.5: (lam doubled, module, formula) [((1, 1, 1, 1), 0, 0)]
+N=0.5 n=6 D-2N=3.5: (lam doubled, module, formula) [((1, 1, 1, 1), 0, 0)]
+N=0.5 n=7 D-2N=4.5: (lam doubled, module, formula) [((1, 1, 1, 1), 1, 1)]
+N=0.5 n=8 D-2N=5.5: (lam doubled, module, formula) [((1, 1, 1, 1), 1, 1)]
+N=0.5 n=9 D-2N=6.5: (lam doubled, module, formula) [((1, 1, 1, 1), 1, 1)]
+N=0.5 n=10 D-2N=7.5: (lam doubled, module, formula) [((1, 1, 1, 1), 1, 1)]
+N=0.5 n=11 D-2N=8.5: (lam doubled, module, formula) [((1, 1, 1, 1), 0, 0)]
+N=0.5 n=12 D-2N=9.5: (lam doubled, module, formula) [((1, 1, 1, 1), 0, 0)]
+N=0.5 n=13 D-2N=10.5: (lam doubled, module, formula) [((1, 1, 1, 1), 0, 0)]
+N=0.5 n=14 D-2N=11.5: (lam doubled, module, formula) [((1, 1, 1, 1), 0, 0)]
+N=0.5 p=3 classes 10 nonzero 4 mismatches 0 skipped for time 0
+N=1 n=13 D-2N=9: (lam doubled, module, formula) [((2, 0, 0, 0), 0, 0), ((2, 2, 2, 0), 0, 0)]
+N=1 n=14 D-2N=10: (lam doubled, module, formula) [((2, 0, 0, 0), 0, 0), ((2, 2, 2, 0), 0, 0)]
+N=1 n=15 D-2N=11: (lam doubled, module, formula) [((2, 0, 0, 0), 0, 0), ((2, 2, 2, 0), 0, 0)]
+N=1 p=3 classes 6 nonzero 0 mismatches 0 skipped for time 0
+N=1.5 n=13 D-2N=7.5: (lam doubled, module, formula) [((1, 1, 1, 1), 2, 2), ((3, 1, 1, -1), 1, 1), ((3, 3, 1, 1), 0, 0), ((3, 3, 3, 3), 0, 0)]
+N=1.5 n=14 D-2N=8.5: (lam doubled, module, formula) [((1, 1, 1, 1), 1, 1), ((3, 1, 1, -1), 0, 0), ((3, 3, 1, 1), 0, 0), ((3, 3, 3, 3), 0, 0)]
+N=1.5 p=3 classes 8 nonzero 3 mismatches 0 skipped for time 0
+N=2 n=13 D-2N=6: (lam doubled, module, formula) [((2, 0, 0, 0), 5, 5), ((2, 2, 2, 0), 3, 3), ((4, 2, 0, 0), 1, 1), ((4, 2, 2, 2), 1, 1)]
+N=2 n=14 D-2N=7: (lam doubled, module, formula) [((2, 0, 0, 0), 3, 3), ((2, 2, 2, 0), 2, 2), ((4, 2, 0, 0), 1, 1), ((4, 2, 2, 2), 0, 0)]
+N=2 n=15 D-2N=8: (lam doubled, module, formula) [((2, 0, 0, 0), 2, 2), ((2, 2, 2, 0), 1, 1), ((4, 2, 0, 0), 0, 0), ((4, 2, 2, 2), 0, 0)]
+N=2 p=3 classes 12 nonzero 9 mismatches 0 skipped for time 0

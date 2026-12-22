@@ -1,0 +1,7 @@
+k=1 p<=6 D<=46: series tested 119, too long to test 0, above the bound 0, largest (exponent - bound) 0.0
+k=2 p<=6 D<=46: series tested 118, too long to test 0, above the bound 0, largest (exponent - bound) 0.0
+k=3 p<=6 D<=46: series tested 116, too long to test 0, above the bound 0, largest (exponent - bound) 0.0
+k=4 p<=6 D<=46: series tested 110, too long to test 0, above the bound 0, largest (exponent - bound) 0.0
+k=5 p<=6 D<=46: series tested 100, too long to test 0, above the bound 0, largest (exponent - bound) 0.0
+k=6 p<=6 D<=46: series tested 80, too long to test 0, above the bound 0, largest (exponent - bound) 0.0
+k=7 p<=6 D<=46: series tested 50, too long to test 0, above the bound 0, largest (exponent - bound) 0.0
