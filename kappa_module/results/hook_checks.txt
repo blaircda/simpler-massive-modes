@@ -1,0 +1,77 @@
+--- pole sum, hook_poles.py 12 30
+nu=0.5: irreps 0 (with fermion pairs b>=2: 0), wrong 0, cap too low 0, largest n 0 
+nu=1: irreps 1 (with fermion pairs b>=2: 0), wrong 0, cap too low 0, largest n 2 
+nu=1.5: irreps 1 (with fermion pairs b>=2: 0), wrong 0, cap too low 0, largest n 3 
+nu=2: irreps 2 (with fermion pairs b>=2: 0), wrong 0, cap too low 0, largest n 4 
+nu=2.5: irreps 1 (with fermion pairs b>=2: 0), wrong 0, cap too low 0, largest n 5 
+nu=3: irreps 4 (with fermion pairs b>=2: 2), wrong 0, cap too low 0, largest n 7 
+nu=3.5: irreps 2 (with fermion pairs b>=2: 0), wrong 0, cap too low 0, largest n 8 
+nu=4: irreps 5 (with fermion pairs b>=2: 2), wrong 0, cap too low 0, largest n 10 
+nu=4.5: irreps 4 (with fermion pairs b>=2: 2), wrong 0, cap too low 0, largest n 12 
+nu=5: irreps 7 (with fermion pairs b>=2: 4), wrong 0, cap too low 0, largest n 14 
+nu=5.5: irreps 5 (with fermion pairs b>=2: 2), wrong 0, cap too low 0, largest n 16 
+nu=6: irreps 11 (with fermion pairs b>=2: 7), wrong 0, cap too low 0, largest n 19 
+--- control, hook_poles.py 9 20 mirror
+nu=0.5: irreps 0 (with fermion pairs b>=2: 0), wrong 0, cap too low 0, largest n 0 
+nu=1: irreps 0 (with fermion pairs b>=2: 0), wrong 0, cap too low 0, largest n 0 
+nu=1.5: irreps 1 (with fermion pairs b>=2: 0), wrong 1, cap too low 0, largest n 3 
+nu=2: irreps 0 (with fermion pairs b>=2: 0), wrong 0, cap too low 0, largest n 0 
+nu=2.5: irreps 1 (with fermion pairs b>=2: 0), wrong 1, cap too low 0, largest n 5 
+nu=3: irreps 1 (with fermion pairs b>=2: 2), wrong 1, cap too low 0, largest n 6 
+nu=3.5: irreps 2 (with fermion pairs b>=2: 0), wrong 2, cap too low 0, largest n 8 
+nu=4: irreps 1 (with fermion pairs b>=2: 2), wrong 1, cap too low 0, largest n 9 
+nu=4.5: irreps 4 (with fermion pairs b>=2: 2), wrong 4, cap too low 0, largest n 12 
+--- full module, hook_module.py (mod p)
+Lam=(1.5,1.5,1.5,0.5,0.5) nu=4.5: (n,module,formula) [(7, 0, 0), (8, 1, 1), (9, 2, 2), (10, 1, 1), (11, 1, 1), (12, 1, 1), (13, 0, 0), (14, 0, 0)] equal True levels skipped for time []  0s
+Lam=(2,1,1,0,0) nu=4: (n,module,formula) [(5, 0, 0), (6, 1, 1), (7, 1, 1), (8, 2, 2), (9, 1, 1), (10, 1, 1), (11, 0, 0), (12, 0, 0)] equal True levels skipped for time []  0s
+Lam=(1,1,1,0,0) nu=3: (n,module,formula) [(4, 0, 0), (5, 1, 1), (6, 0, 0), (7, 1, 1), (8, 0, 0), (9, 0, 0)] equal True levels skipped for time []  0s
+Lam=(1,1,1,1,1) nu=3: (n,module,formula) [(5, 0, 0), (6, 1, 1), (7, 0, 0), (8, 0, 0)] equal True levels skipped for time []  0s
+Lam=(2.5,1.5,0.5,0.5,0.5) nu=4.5: (n,module,formula) [(6, 0, 0), (7, 1, 1), (8, 2, 2), (9, 2, 2), (10, 2, 2), (11, 1, 1), (12, 0, 0), (13, 0, 0)] equal True levels skipped for time []  0s
+--- full module
+Lam=(2,2,1,0,0) nu=5: (n,module,formula) [(7, 0, 0), (8, 1, 1), (9, 1, 1), (10, 3, 3), (11, 2, 2), (12, 2, 2), (13, 1, 1), (14, 1, 1), (15, 0, 0), (16, 0, 0)] equal True levels skipped for time []  0s
+Lam=(2,2,1,1,1) nu=5: (n,module,formula) [(8, 0, 0), (9, 1, 1), (10, 1, 1), (11, 2, 2), (12, 1, 1), (13, 1, 1), (14, 0, 0), (15, 0, 0)] equal True levels skipped for time []  1s
+--- full module (a further case, 5 5 5 1, ran out of memory at a 1.8 GB limit in this run)
+Lam=(2,2,2,0,0) nu=6: (n,module,formula) [(10, 0, 0), (11, 2, 2), (12, 1, 1), (13, 4, 4), (14, 2, 2), (15, 3, 3), (16, 2, 2), (17, 2, 2), (18, 0, 0), (19, 1, 1), (20, 0, 0), (21, 0, 0)] equal True levels skipped for time []  8s
+Lam=(2,2,2,1,1) nu=6: (n,module,formula) [(11, 0, 0), (12, 2, 2), (13, 2, 2), (14, 3, 3), (15, 2, 2), (16, 2, 2), (17, 1, 1), (18, 1, 1), (19, 0, 0), (20, 0, 0)] equal True levels skipped for time []  13s
+Lam=(2,2,2,2,2) nu=6: (n,module,formula) [(14, 0, 0), (15, 1, 1), (16, 0, 0), (17, 0, 0)] equal True levels skipped for time []  14s
+Lam=(2.5,2.5,1.5,0.5,0.5) nu=6.5: (n,module,formula) [(10, 0, 0), (11, 1, 1), (12, 3, 3), (13, 5, 5), (14, 7, 7), (15, 8, 8), (16, 8, 8), (17, 7, 7), (18, 5, 5), (19, 3, 3), (20, 2, 2), (21, 1, 1), (22, 0, 0), (23, 0, 0)] equal True levels skipped for time []  28s
+Lam=(2.5,1.5,1.5,0.5,0.5) nu=5.5: (n,module,formula) [(8, 0, 0), (9, 1, 1), (10, 3, 3), (11, 4, 4), (12, 5, 5), (13, 4, 4), (14, 3, 3), (15, 2, 2), (16, 1, 1), (17, 0, 0), (18, 0, 0)] equal True levels skipped for time []  30s
+Lam=(3,2,1,0,0) nu=6: (n,module,formula) [(8, 0, 0), (9, 1, 1), (10, 2, 2), (11, 4, 4), (12, 6, 6), (13, 6, 6), (14, 6, 6), (15, 5, 5), (16, 3, 3), (17, 2, 2), (18, 1, 1), (19, 0, 0), (20, 0, 0)] equal True levels skipped for time []  31s
+Lam=(3,2,1,1,1) nu=6: (n,module,formula) [(9, 0, 0), (10, 1, 1), (11, 2, 2), (12, 3, 3), (13, 4, 4), (14, 4, 4), (15, 3, 3), (16, 2, 2), (17, 1, 1), (18, 0, 0), (19, 0, 0)] equal True levels skipped for time []  31s
+--- that case with a higher limit, stopped by time after n=23
+Lam=(2.5,2.5,2.5,0.5,0.5) nu=7.5: (n,module,formula) [(13, 0, 0), (14, 1, 1), (15, 4, 4), (16, 5, 5), (17, 8, 8), (18, 10, 10), (19, 11, 11), (20, 10, 10), (21, 10, 10), (22, 7, 7), (23, 6, 6)] equal True levels skipped for time [24, 25, 26, 27, 28, 29]  107s
+--- reduced model c=1
+c=1 weight (1,1,0; 0): (n-1, invariants, words) [(1, 0, 0), (2, 1, 1), (3, 1, 1), (4, 0, 0), (5, 0, 0)] equal True skipped [] largest basis 44  0s
+c=1 weight (0.5,0.5,0.5; 1): (n-1, invariants, words) [(1, 0, 0), (2, 1, 1), (3, 0, 0), (4, 0, 0)] equal True skipped [] largest basis 18  0s
+c=1 weight (1,1,1; 0): (n-1, invariants, words) [(2, 0, 0), (3, 1, 1), (4, 3, 3), (5, 3, 3), (6, 1, 1), (7, 0, 0), (8, 0, 0)] equal True skipped [] largest basis 600  4s
+c=1 weight (1,1,1; 2): (n-1, invariants, words) [(4, 0, 0), (5, 1, 1), (6, 0, 0), (7, 0, 0)] equal True skipped [] largest basis 147  4s
+c=1 weight (1.5,0.5,0.5; 1): (n-1, invariants, words) [(2, 0, 0), (3, 1, 1), (4, 1, 1), (5, 0, 0), (6, 0, 0)] equal True skipped [] largest basis 89  4s
+--- reduced model c=1
+c=1 weight (1.5,1.5,0.5; 1): (n-1, invariants, words) [(3, 0, 0), (4, 1, 1), (5, 2, 2), (6, 2, 2), (7, 1, 1), (8, 0, 0), (9, 0, 0)] equal True skipped [] largest basis 911  4s
+c=1 weight (2,1,1; 2): (n-1, invariants, words) [(5, 0, 0), (6, 1, 1), (7, 1, 1), (8, 1, 1), (9, 0, 0), (10, 0, 0)] equal True skipped [] largest basis 1194  8s
+c=1 weight (1.5,1.5,1.5; 3): (n-1, invariants, words) [(8, 0, 0), (9, 1, 1), (10, 0, 0), (11, 0, 0)] equal True skipped [] largest basis 1239  12s
+c=1 weight (2,1,1; 0): (n-1, invariants, words) [(3, 0, 0), (4, 1, 1), (5, 3, 3), (6, 5, 5), (7, 5, 5), (8, 3, 3), (9, 1, 1), (10, 0, 0), (11, 0, 0)] equal True skipped [] largest basis 4320  510s
+--- reduced model c=0 (control, must fail)
+c=0 weight (0.5,0.5,0.5; 1): (n-1, invariants, words) [(1, 0, 0), (2, 1, 1), (3, 1, 0), (4, 1, 0)] equal False skipped [] largest basis 18  0s
+c=0 weight (1.5,0.5,0.5; 1): (n-1, invariants, words) [(2, 0, 0), (3, 1, 1), (4, 2, 1), (5, 3, 0), (6, 4, 0)] equal False skipped [] largest basis 89  0s
+c=0 weight (1,1,1; 0): (n-1, invariants, words) [(2, 0, 0), (3, 1, 1), (4, 4, 3), (5, 8, 3), (6, 13, 1), (7, 19, 0), (8, 26, 0)] equal False skipped [] largest basis 600  1s
+--- twisted Theorem B
+B: r=2 b=1: graded dimension [1, 1, 0] = [r]! True; S_a x S_b invariants [1, 1, 0] = [r,b] True
+B: r=3 b=1: graded dimension [1, 2, 2, 1, 0] = [r]! True; S_a x S_b invariants [1, 1, 1, 0, 0] = [r,b] True
+B: r=3 b=2: graded dimension [1, 2, 2, 1, 0] = [r]! True; S_a x S_b invariants [1, 1, 1, 0, 0] = [r,b] True
+B: r=3 b=3: graded dimension [1, 2, 2, 1, 0] = [r]! True; S_a x S_b invariants [1, 0, 0, 0, 0] = [r,b] True
+B: r=4 b=1: graded dimension [1, 3, 5, 6, 5, 3, 1, 0] = [r]! True; S_a x S_b invariants [1, 1, 1, 1, 0, 0, 0, 0] = [r,b] True
+B: r=4 b=2: graded dimension [1, 3, 5, 6, 5, 3, 1, 0] = [r]! True; S_a x S_b invariants [1, 1, 2, 1, 1, 0, 0, 0] = [r,b] True
+--- Saalschuetz identity
+S: j<= 14: 60 points, wrong 0; control (argument q^2) fails at 56
+--- algebra
+derivation identities wrong: 0 of 180; control with the wrong sign: 48 ; DDD Jacobi violations: 0 of 216
+--- holonomy leading terms (c=-2 is a control)
+split endpoint, weight (1,1,0; 0), c=2: words 2 (formula 2); leading terms per level {2: 1, 3: 1}, formula {2: 1, 3: 1}; non-invariant (leading term, kappa mode) pairs 0  0s
+split endpoint, weight (0.5,0.5,0.5; 1), c=2: words 1 (formula 1); leading terms per level {2: 1}, formula {2: 1}; non-invariant (leading term, kappa mode) pairs 0  0s
+split endpoint, weight (1,1,1; 0), c=2: words 8 (formula 8); leading terms per level {3: 1, 4: 3, 5: 3, 6: 1}, formula {3: 1, 4: 3, 5: 3, 6: 1}; non-invariant (leading term, kappa mode) pairs 0  0s
+split endpoint, weight (1.5,0.5,0.5; 1), c=2: words 2 (formula 2); leading terms per level {3: 1, 4: 1}, formula {3: 1, 4: 1}; non-invariant (leading term, kappa mode) pairs 0  0s
+split endpoint, weight (1,1,1; 2), c=2: words 1 (formula 1); leading terms per level {5: 1}, formula {5: 1}; non-invariant (leading term, kappa mode) pairs 0  0s
+split endpoint, weight (1,1,0; 0), c=-2: words 2 (formula 2); leading terms per level {2: 1, 3: 1}, formula {2: 1, 3: 1}; non-invariant (leading term, kappa mode) pairs 4  0s
+naive endpoint, weight (1,1,0; 0), c=2: words 2 (formula 2); leading terms per level {2: 1, 3: 1}, formula {2: 1, 3: 1}; non-invariant (leading term, kappa mode) pairs 0  0s
+naive endpoint, weight (1,1,1; 0), c=2: words 8 (formula 8); leading terms per level {3: 1, 4: 3, 5: 3, 6: 1}, formula {3: 1, 4: 3, 5: 3, 6: 1}; non-invariant (leading term, kappa mode) pairs 0  0s

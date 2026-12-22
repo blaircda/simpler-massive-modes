@@ -118,6 +118,6 @@ with maj the graded major index. `maj_rule.py` compares this statistic on free w
 - All 20 exact cases saturate the BBMS bound: $\nu=\langle\Lambda,\xi\rangle$, $\xi=(1,1,1,1,-1)$.
 - *Theorem A is the two-row case.* $[N+p,p]_q-[N+p,p-1]_q$ is the sum of $q^{\rm maj}$ over standard tableaux of shape $(N,p)$, by the hook formula. So the rule is proved there (`PROOF_ALLP.md`), for all $N\ge p\ge1$.
 - With $\nabla$ alone the rule fails for every shape with three or more rows (checked for $\nu\le7$). In the exact cases above, words with $\chi$ supply what is missing.
-- *Natural next step:* Theorem B already gives the full $S_r$-character. So the proof of Theorem A may extend from two rows to all irreps that saturate the bound, with $\chi$ included.
+- *Done since:* [`PROOF_HOOK.md`](PROOF_HOOK.md), Theorem C, proves the rule for all $\Lambda=(l_1,l_2,l_3,m,m)$ at $\nu=l_1+l_2+l_3$, for every level, for the module and for the pole sum. These are the 20 exact irreps of the table and their continuation to all $\nu$ (complete argument, not reviewed).
 - *Open:* how the relations and the traces change the statistic.
 

@@ -73,6 +73,8 @@ $$\sum_\nu y^\nu\,\mathrm{ch}\,U(\mathfrak L_0)_\nu=\frac{1-y}{1-(9+1)y-16\,y^{3
 - The sharper form of this comparison keeps the $\nu$-grading: [`GRADED.md`](GRADED.md) §4.
 - This is unlikely to avoid (V) by itself: `PROOF.md` §3.
 
+**Progress.** For the sector untouched by the relations of $\mathfrak L$, statements 1–3 are all proved in [`PROOF_HOOK.md`](PROOF_HOOK.md) (not reviewed). The endpoint problem of §3 is solved there by giving the two fermion flavours opposite endpoint conditions.
+
 ## 5. Three variables
 
 - **Module against the full formula** ($k\le4$), $p=3$ (`p3_module_check.py`, mod $p$): $N=\frac12$, $5\le n\le14$; $N=1$, $13\le n\le15$; $N=\frac32$, $n=13,14$; $N=2$, $13\le n\le15$. All dominant $\lambda$: 36 classes, 16 non-zero, 0 mismatches. Of these, 28 classes (12 non-zero) are new, at $n\ge13$; the rest was already in the all-class check.
