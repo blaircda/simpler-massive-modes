@@ -1,4 +1,4 @@
-"""PROOF_ONEREL.md sec. 7: closed formula for the pole sum in the whole sector nu=<Lambda,(1,1,1,1,-1)>, any g=w4+w5 (pole side only).
+"""PROOF_ONEREL.md sec. 5: closed formula for the pole sum in the whole sector nu=<Lambda,(1,1,1,1,-1)>, any g=w4+w5 (pole side only).
  T_g(w) = sum (-1)^p  prod_i q^(m_i(m_i+1)/2)/(q)_{m_i}  prod_B q^(j_B)/(q)_{j_B}  1/(q)_p  M(c),   sum m_i + sum j_B + p = g,   w = g S + weight(c) + sum m_i e_i + sum j_B (h-e_B)
  i.e. M(c) (g=0 invariants) times the modes of the tangent fields P^i (odd, >=1), X^B (even, >=1) minus the modes >=0 of the parameter lambda.  Multiplicities by the Weyl numerator of gl_5.
 Usage: onerel_allg.py NU2 Q : against onerel_pole.mults"""

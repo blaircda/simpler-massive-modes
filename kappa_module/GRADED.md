@@ -119,6 +119,6 @@ with maj the graded major index. `maj_rule.py` compares this statistic on free w
 - *Theorem A is the two-row case.* $[N+p,p]_q-[N+p,p-1]_q$ is the sum of $q^{\rm maj}$ over standard tableaux of shape $(N,p)$, by the hook formula. So the rule is proved there (`PROOF_ALLP.md`), for all $N\ge p\ge1$.
 - With $\nabla$ alone the rule fails for every shape with three or more rows (checked for $\nu\le7$). In the exact cases above, words with $\chi$ supply what is missing.
 - *Done since:* [`PROOF_HOOK.md`](PROOF_HOOK.md), Theorem C, proves the rule for all $\Lambda=(l_1,l_2,l_3,m,m)$ at $\nu=l_1+l_2+l_3$, for every level, for the module and for the pole sum. These are the 20 exact irreps of the table and their continuation to all $\nu$ (refereed once).
-- *With one relation:* [`PROOF_ONEREL.md`](PROOF_ONEREL.md), Theorem D (not yet reviewed). For $\Lambda=(l_1,l_2,l_3,m+1,m)$ the rule holds after subtracting $q^3[r+2]_q-q^{2r+5}$ for each way of putting the relation at $\nu=\frac52$ into a word with $r$ letters.
+- *With one relation:* [`PROOF_ONEREL.md`](PROOF_ONEREL.md), Theorem D (refereed once). For $\Lambda=(l_1,l_2,l_3,m+1,m)$ the rule holds after subtracting $q^3[r+2]_q-q^{2r+5}$ for each word with $r$ letters into which the relation at $\nu=\frac52$ is put. This one term covers all $r+1$ positions.
 - *Open:* the same for the other relations, and for the traces.
 

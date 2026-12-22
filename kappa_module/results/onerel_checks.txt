@@ -99,3 +99,51 @@ Lambda (3.0, 1.0, 1.0, 1.0, 0.0) nu 6.0 (n, module, formula) [(8, 0, 0), (9, 1, 
 Lambda (2.5, 1.5, 0.5, 0.5, -0.5) nu 5.5 (n, module, formula) [(7, 0, 0), (8, 1, 1), (9, 2, 2), (10, 4, 4), (11, 6, 6), (12, 6, 6), (13, 6, 6), (14, 5, 5), (15, 3, 3), (16, 2, 2), (17, 1, 1), (18, 0, 0), (19, 0, 0)] equal True skipped n [] 51s
 Lambda (3.5, 0.5, 0.5, 0.5, -0.5) nu 5.5 (n, module, formula) [(7, 0, 0), (8, 1, 1), (9, 2, 2), (10, 3, 3), (11, 3, 3), (12, 3, 3), (13, 2, 2), (14, 1, 1), (15, 1, 1), (16, 0, 0), (17, 0, 0)] equal True skipped n [] 57s
 irreps 4 wrong 0
+
+# --- added during the review of 2026-12-22 ---
+$ python3 onerel_holonomy.py 3 3 -1 1 1
+weight (1.5, 1.5, -0.5, 0.5, 0.5) family I 6, II 0 (h-words 0); algebra 6; leading terms per level {4: 1, 5: 2, 6: 2, 7: 1}, count {4: 1, 5: 2, 6: 2, 7: 1}, equal True
+  deformed invariance violated by 0 of 6 series; undeformed invariance violated by 0 of 6 leading terms 9s
+  control (no condition on nabla_4 T): 0 of 6 series not invariant 9s
+$ python3 onerel_holonomy.py 3 1 -1 1 1
+weight (1.5, 0.5, -0.5, 0.5, 0.5) family I 2, II 0 (h-words 0); algebra 2; leading terms per level {3: 1, 4: 1}, count {3: 1, 4: 1}, equal True
+  deformed invariance violated by 0 of 2 series; undeformed invariance violated by 0 of 2 leading terms 0s
+  control (no condition on nabla_4 T): 0 of 2 series not invariant 0s
+$ python3 onerel_holonomy.py 1 1 1 -1 3
+weight (0.5, 0.5, 0.5, -0.5, 1.5) family I 2, II 0 (h-words 0); algebra 2; leading terms per level {3: 1, 4: 1}, count {3: 1, 4: 1}, equal True
+  deformed invariance violated by 0 of 2 series; undeformed invariance violated by 0 of 2 leading terms 0s
+  control (no condition on nabla_4 T): 0 of 2 series not invariant 0s
+$ python3 onerel_holonomy.py 2 0 0 2 0
+weight (1.0, 0.0, 0.0, 1.0, 0.0) family I 1, II 1 (h-words 1); algebra 2; leading terms per level {2: 1, 3: 1}, count {2: 1, 3: 1}, equal True
+  deformed invariance violated by 0 of 2 series; undeformed invariance violated by 0 of 2 leading terms 0s
+  control (no condition on nabla_4 T): 1 of 2 series not invariant 0s
+$ python3 onerel_holonomy.py 3 1 1 3 -1
+weight (1.5, 0.5, 0.5, 1.5, -0.5) family I 4, II 2 (h-words 2); algebra 6; leading terms per level {4: 1, 5: 2, 6: 2, 7: 1}, count {4: 1, 5: 2, 6: 2, 7: 1}, equal True
+  deformed invariance violated by 0 of 6 series; undeformed invariance violated by 0 of 6 leading terms 11s
+  control (no condition on nabla_4 T): 2 of 6 series not invariant 12s
+$ python3 onerel_holonomy.py 2 2 2 4 -2
+weight (1.0, 1.0, 1.0, 2.0, -1.0) family I 2, II 1 (h-words 1); algebra 3; leading terms per level {6: 1, 7: 1, 8: 1}, count {6: 1, 7: 1, 8: 1}, equal True
+  deformed invariance violated by 0 of 3 series; undeformed invariance violated by 0 of 3 leading terms 53s
+  control (no condition on nabla_4 T): 1 of 3 series not invariant 53s
+$ python3 onerel_gforms.py 0 0 0 2 2 12 40
+w (0.0, 0.0, 0.0, 1.0, 1.0) g 2 contents [(1, 1, 1, 0, 0), (0, 0, 0, 1, 1)] (level, basic g-forms, T_g) [(1, 0, 0), (2, 1, 1), (3, 1, 1), (4, 0, 0)] equal True last level of T_g 3 0s
+$ python3 onerel_gforms.py 2 0 0 2 2 12 40
+w (1.0, 0.0, 0.0, 1.0, 1.0) g 2 contents [(2, 1, 1, 0, 0), (1, 0, 0, 1, 1)] (level, basic g-forms, T_g) [(2, 0, 0), (3, 1, 1), (4, 3, 3), (5, 3, 3), (6, 1, 1), (7, 0, 0)] equal True last level of T_g 6 0s
+$ python3 onerel_gforms.py 1 1 1 3 1 12 40
+w (0.5, 0.5, 0.5, 1.5, 0.5) g 2 contents [(1, 1, 1, 0, 1), (0, 0, 0, 1, 2)] (level, basic g-forms, T_g) [(3, 0, 0), (4, 4, 4), (5, 8, 8), (6, 8, 8), (7, 4, 4), (8, 1, 1), (9, 0, 0)] equal True last level of T_g 8 0s
+$ python3 onerel_gforms.py 2 2 0 2 2 12 40
+w (1.0, 1.0, 0.0, 1.0, 1.0) g 2 contents [(2, 2, 1, 0, 0), (1, 1, 0, 1, 1)] (level, basic g-forms, T_g) [(3, 0, 0), (4, 1, 1), (5, 6, 6), (6, 13, 13), (7, 14, 14), (8, 10, 10), (9, 4, 4), (10, 1, 1), (11, 0, 0)] equal True last level of T_g 10 0s
+$ python3 onerel_gforms.py 2 2 2 2 2 12 40
+w (1.0, 1.0, 1.0, 1.0, 1.0) g 2 contents [(2, 2, 2, 0, 0), (1, 1, 1, 1, 1), (0, 0, 0, 2, 2)] (level, basic g-forms, T_g) [(4, 0, 0), (5, 1, 1), (6, 10, 10), (7, 35, 35), (8, 60, 60), (9, 79, 79), (10, 72, 72), (11, 55, 55), (12, 30, 30)] equal True last level of T_g 15 1s
+$ python3 onerel_gforms.py 3 1 1 3 1 12 40
+w (1.5, 0.5, 0.5, 1.5, 0.5) g 2 contents [(2, 1, 1, 0, 1), (1, 0, 0, 1, 2)] (level, basic g-forms, T_g) [(4, 0, 0), (5, 4, 4), (6, 12, 12), (7, 21, 21), (8, 24, 24), (9, 19, 19), (10, 11, 11), (11, 4, 4), (12, 1, 1)] equal True last level of T_g 12 0s
+$ python3 onerel_gforms.py 2 2 2 4 0 12 40
+w (1.0, 1.0, 1.0, 2.0, 0.0) g 2 contents [(1, 1, 1, 0, 2), (0, 0, 0, 1, 3)] (level, basic g-forms, T_g) [(4, 0, 0), (5, 1, 1), (6, 6, 6), (7, 16, 16), (8, 27, 27), (9, 33, 33), (10, 30, 30), (11, 21, 21), (12, 11, 11)] equal True last level of T_g 14 0s
+$ python3 onerel_gforms.py 1 1 1 3 3 12 40
+w (0.5, 0.5, 0.5, 1.5, 1.5) g 3 contents [(2, 2, 2, 0, 0), (1, 1, 1, 1, 1), (0, 0, 0, 2, 2)] (level, basic g-forms, T_g) [(4, 0, 0), (5, 4, 4), (6, 12, 12), (7, 21, 21), (8, 24, 24), (9, 19, 19), (10, 11, 11), (11, 4, 4), (12, 1, 1)] equal True last level of T_g 12 1s
+$ python3 onerel_gforms.py 2 2 2 2 2 17 90
+w (1.0, 1.0, 1.0, 1.0, 1.0) g 2 contents [(2, 2, 2, 0, 0), (1, 1, 1, 1, 1), (0, 0, 0, 2, 2)] (level, basic g-forms, T_g) [(4, 0, 0), (5, 1, 1), (6, 10, 10), (7, 35, 35), (8, 60, 60), (9, 79, 79), (10, 72, 72), (11, 55, 55), (12, 30, 30), (13, 14, 14), (14, 4, 4), (15, 1, 1), (16, 0, 0)] equal True last level of T_g 15 17s
+$ python3 onerel_gforms.py 4 2 2 2 2 20 45
+w (2.0, 1.0, 1.0, 1.0, 1.0) g 2 contents [(3, 2, 2, 0, 0), (2, 1, 1, 1, 1), (1, 0, 0, 2, 2)] (level, basic g-forms, T_g) [(5, 0, 0), (6, 1, 1), (7, 10, 10), (8, 39, 39), (9, 88, 88), (10, 153, 153), (11, 206, 206), (12, 233, 233), (13, 218, 218), (14, 177, 177), (15, 120, 120), (16, 71, 71)] equal True last level of T_g 20 65s
+$ python3 onerel_gforms.py 3 3 3 3 1 20 45
+w (1.5, 1.5, 1.5, 1.5, 0.5) g 2 contents [(2, 2, 2, 0, 1), (1, 1, 1, 1, 2), (0, 0, 0, 2, 3)] (level, basic g-forms, T_g) [(6, 0, 0), (7, 4, 4), (8, 20, 20), (9, 65, 65), (10, 144, 144), (11, 254, 254), (12, 362, 362), (13, 441, 441), (14, 460, 460), (15, 421, 421), (16, 336, 336)] equal True last level of T_g 23 48s
