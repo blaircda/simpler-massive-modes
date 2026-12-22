@@ -73,7 +73,7 @@ $$\sum_\nu y^\nu\,\mathrm{ch}\,U(\mathfrak L_0)_\nu=\frac{1-y}{1-(9+1)y-16\,y^{3
 - The sharper form of this comparison keeps the $\nu$-grading: [`GRADED.md`](GRADED.md) §4.
 - This is unlikely to avoid (V) by itself: `PROOF.md` §3.
 
-**Progress.** For $\Lambda=(l_1,l_2,l_3,m,m)$ at $\nu=l_1+l_2+l_3$, where the relations of $\mathfrak L$ do not act, statements 2 and 3 are proved in [`PROOF_HOOK.md`](PROOF_HOOK.md) (refereed once). Statement 1 is proved only in the weaker form that the count needs: the map respects the torus and $\mathfrak{gl}_3$, but not the $\mathfrak{sl}_2$ rotating the two fermion flavours, because these get opposite endpoint conditions. This is how the endpoint problem of §3 is avoided there. The equivariant map of statement 1 is still not constructed, even in this sector.
+**Progress.** For $\Lambda=(l_1,l_2,l_3,m,m)$ at $\nu=l_1+l_2+l_3$, where the relations of $\mathfrak L$ do not act, statements 2 and 3 are proved in [`PROOF_HOOK.md`](PROOF_HOOK.md) (refereed once). Statement 1 is proved only in the weaker form that the count needs: the map respects the torus and $\mathfrak{gl}_3$, but not the $\mathfrak{sl}_2$ rotating the two fermion flavours, because these get opposite endpoint conditions. This is how the endpoint problem of §3 is avoided there. The equivariant map of statement 1 is still not constructed, even in this sector. [`PROOF_ONEREL.md`](PROOF_ONEREL.md) (not yet reviewed) does the same for $\Lambda=(l_1,l_2,l_3,m+1,m)$ at $\nu=l_1+l_2+l_3+1$, where one relation acts once. There the relation does come from the diagonals $t_i=t_j$, as expected above.
 
 ## 5. Three variables
 

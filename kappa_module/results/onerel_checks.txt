@@ -1,0 +1,101 @@
+$ python3 onerel_formula.py identity 14
+T1 = R1 (one-forms = algebra with one relation), all torus weights with N<=14: 7259, wrong 0, with a negative coefficient 0
+$ python3 onerel_formula.py poles 14 40
+g=1 irreps nu<=7, n-1<=40: 21; pole sum differs from the count in 0; controls (M(c) added to D(c); relation inserted like a letter) wrong in [21, 21]; largest n 26
+$ python3 onerel_algebra.py
+1. D R != 0 for 0 of 10
+2. {D,D} identity violated in 0 of 1000; control sign +2: 270 ; without the relation: 30
+3. DDD Jacobi violated in 0 of 1000
+4. g-degree of {D,D}:  [(0, 0), (1, 1)] = pairs (g of D's, g of nabla)
+$ python3 onerel_pole.py 11 26
+entries compared with sym_match.pole_side (nu<=5, n<=22): 35 differ 0 []
+nu=0.5: irreps 0, relation acts on 0, total != algebra 0, min coefficient None, largest n 0
+nu=1: irreps 1, relation acts on 0, total != algebra 0, min coefficient 1, largest n 2
+nu=1.5: irreps 1, relation acts on 0, total != algebra 0, min coefficient 1, largest n 3
+nu=2: irreps 2, relation acts on 0, total != algebra 0, min coefficient 1, largest n 4
+nu=2.5: irreps 2, relation acts on 1, total != algebra 0, min coefficient 1, largest n 6
+nu=3: irreps 4, relation acts on 0, total != algebra 0, min coefficient 1, largest n 7
+nu=3.5: irreps 3, relation acts on 1, total != algebra 0, min coefficient 1, largest n 9
+nu=4: irreps 6, relation acts on 1, total != algebra 0, min coefficient 1, largest n 11
+nu=4.5: irreps 6, relation acts on 2, total != algebra 0, min coefficient 1, largest n 13
+nu=5: irreps 9, relation acts on 2, total != algebra 0, min coefficient 1, largest n 16
+nu=5.5: irreps 9, relation acts on 4, total != algebra 0, min coefficient 1, largest n 18
+$ python3 onerel_twist.py 1
+r=1: twists of the proof 5, not [r]! = [1]: 0
+$ python3 onerel_twist.py 2
+r=2: twists of the proof 16, not [r]! = [1, 1]: 0
+$ python3 onerel_twist.py 3
+r=3: twists of the proof 44, not [r]! = [1, 2, 2, 1]: 0
+$ python3 onerel_twist.py 4
+r=4: twists of the proof 72, not [r]! = [1, 3, 5, 6, 5, 3, 1]: 0
+$ python3 onerel_twist.py 2 bad
+r=2, exponent 1 on one pair (others 0): [1, 1, 0, 0] equal True
+r=2, exponent 0 on one pair (others 0): [1, 1, 0, 0] equal True
+r=2, exponent -1 on one pair (others 0): [1, 1, 0, 0] equal True
+r=2, exponent -2 on one pair (others 0): [1, 2, 0, 0] equal False
+r=2, exponent -3 on one pair (others 0): [1, 1, 2, 0] equal False
+r=2, exponent -4 on one pair (others 0): [1, 1, 1, 2] equal False
+r=2, exponent -5 on one pair (others 0): [1, 1, 0, 1] equal False
+$ python3 onerel_forms.py 60 10000 01000 00010 11000 10010 00011 00020 11100 11010 10011 21000 11110 11020 21100 11011 22000 20011 10021 00022 31000 21010
+contents 21 (10000 01000 00010 11000 10010 00011 00020 11100 11010 10011 21000 11110 11020 21100 11011 22000 20011 10021 00022 31000 21010): wrong 0; control differs at 62 of 175 levels; not computed (time) []  8s
+$ python3 onerel_holonomy.py 1 1 1 1 1
+weight (0.5, 0.5, 0.5, 0.5, 0.5) family I 8, II 1 (h-words 1); algebra 9; leading terms per level {3: 4, 4: 4, 5: 1}, count {3: 4, 4: 4, 5: 1}, equal True
+  deformed invariance violated by 0 of 9 series; undeformed invariance violated by 0 of 9 leading terms 1s
+  control (no condition on nabla_4 T): 1 of 9 series not invariant 1s
+$ python3 onerel_holonomy.py 2 2 0 2 0
+weight (1.0, 1.0, 0.0, 1.0, 0.0) family I 6, II 2 (h-words 2); algebra 8; leading terms per level {3: 1, 4: 3, 5: 3, 6: 1}, count {3: 1, 4: 3, 5: 3, 6: 1}, equal True
+  deformed invariance violated by 0 of 8 series; undeformed invariance violated by 0 of 8 leading terms 3s
+  control (no condition on nabla_4 T): 2 of 8 series not invariant 3s
+$ python3 onerel_holonomy.py 1 1 1 3 -1
+weight (0.5, 0.5, 0.5, 1.5, -0.5) family I 1, II 1 (h-words 1); algebra 2; leading terms per level {3: 1, 4: 1}, count {3: 1, 4: 1}, equal True
+  deformed invariance violated by 0 of 2 series; undeformed invariance violated by 0 of 2 leading terms 0s
+  control (no condition on nabla_4 T): 1 of 2 series not invariant 0s
+$ python3 onerel_holonomy.py 2 2 0 0 2
+weight (1.0, 1.0, 0.0, 0.0, 1.0) family I 8, II 0 (h-words 0); algebra 8; leading terms per level {3: 1, 4: 3, 5: 3, 6: 1}, count {3: 1, 4: 3, 5: 3, 6: 1}, equal True
+  deformed invariance violated by 0 of 8 series; undeformed invariance violated by 0 of 8 leading terms 3s
+  control (no condition on nabla_4 T): 0 of 8 series not invariant 4s
+$ python3 onerel_holonomy.py 3 1 1 1 1
+weight (1.5, 0.5, 0.5, 0.5, 0.5) family I 23, II 2 (h-words 2); algebra 25; leading terms per level {4: 4, 5: 8, 6: 8, 7: 4, 8: 1}, count {4: 4, 5: 8, 6: 8, 7: 4, 8: 1}, equal True
+  deformed invariance violated by 0 of 25 series; undeformed invariance violated by 0 of 25 leading terms 78s
+  control (no condition on nabla_4 T): 2 of 25 series not invariant 102s
+$ python3 onerel_reduced.py 40 1 1 1 1 1 2 2 0 2 0 1 1 1 3 -1
+weight (0.5, 0.5, 0.5, 0.5, 0.5) (n-1, invariants, count) [(2, 0, 0), (3, 4, 4), (4, 4, 4), (5, 1, 1), (6, 0, 0), (7, 0, 0)] equal True skipped [] largest basis 669 ; (n-1, with Diff_+ added [closure: no change], Diff_+ alone, without kappa^45, control Qx=0): [(3, 4, 9, 4, 4), (4, 4, 39, 4, 9), (5, 1, 87, 1, 14), (6, 0, 144, 0, 19)] 2s
+weight (1.0, 1.0, 0.0, 1.0, 0.0) (n-1, invariants, count) [(2, 0, 0), (3, 1, 1), (4, 3, 3), (5, 3, 3), (6, 1, 1), (7, 0, 0), (8, 0, 0)] equal True skipped [] largest basis 1225 ; (n-1, with Diff_+ added [closure: no change], Diff_+ alone, without kappa^45, control Qx=0): [(3, 1, 1, 1, 1), (4, 3, 16, 3, 4), (5, 3, 58, 3, 8), (6, 1, 142, 1, 13)] 5s
+weight (0.5, 0.5, 0.5, 1.5, -0.5) (n-1, invariants, count) [(2, 0, 0), (3, 1, 1), (4, 1, 1), (5, 0, 0), (6, 0, 0)] equal True skipped [] largest basis 160 ; (n-1, with Diff_+ added [closure: no change], Diff_+ alone, without kappa^45, control Qx=0): [(3, 1, 3, 1, 1), (4, 1, 16, 1, 2), (5, 0, 42, 0, 3), (6, 0, 77, 0, 4)] 6s
+weights 3 wrong 0
+$ python3 onerel_reduced.py 40 3 3 -1 1 1
+weight (1.5, 1.5, -0.5, 0.5, 0.5) (n-1, invariants, count) [(3, 0, 0), (4, 1, 1), (5, 2, 2), (6, 2, 2), (7, 1, 1), (8, 0, 0), (9, 0, 0)] equal True skipped [] largest basis 1954 ; (n-1, with Diff_+ added [closure: no change], Diff_+ alone, without kappa^45, control Qx=0): [(4, 1, 4, 1, 1), (5, 2, 25, 2, 3), (6, 2, 84, 2, 6), (7, 1, 207, 1, 10)] 8s
+weights 1 wrong 0
+$ python3 onerel_reduced.py 45 3 1 1 1 1
+weight (1.5, 0.5, 0.5, 0.5, 0.5) (n-1, invariants, count) [(3, 0, 0), (4, 4, 4), (5, 8, 8), (6, 8, 8), (7, 4, 4), (8, 1, 1), (9, 0, 0), (10, 0, 0)] equal True skipped [] largest basis 6938 ; (n-1, with Diff_+ added [closure: no change], Diff_+ alone, without kappa^45, control Qx=0): [(4, 4, 9, 4, 4), (5, 8, 52, 8, 12), (6, 8, 164, 8, 25), (7, 4, 383, 4, 42)] 16s
+weights 1 wrong 0
+$ python3 onerel_reduced.py 50 2 2 2 2 0
+weight (1.0, 1.0, 1.0, 1.0, 0.0) (n-1, invariants, count) [(3, 0, 0), (4, 1, 1), (5, 6, 6), (6, 13, 13), (7, 14, 14), (8, 10, 10), (9, 4, 4), (10, 1, 1)] equal True skipped [11, 12] largest basis 8157 ; (n-1, with Diff_+ added [closure: no change], Diff_+ alone, without kappa^45, control Qx=0): [(4, 1, 1, 1, 1), (5, 6, 24, 6, 7), (6, 13, 113, 13, 21), (7, 14, 352, 14, 43)] 22s
+weights 1 wrong 0
+$ python3 onerel_allg.py 14 42
+nu<=7, n-1<=42: irreps per g {0: 64, 1: 21, 2: 5}, formula wrong {0: 0, 1: 0, 2: 0}
+$ python3 onerel_module.py 75 1 1 1 -1 2 2 2 0 3 3 3 1 3 1 1 -1 3 3 1 -1 5 1 1 -1 4 2 2 0 4 4 2 0
+Lambda (0.5, 0.5, 0.5, 0.5, -0.5) nu 2.5 (n, module, formula) [(5, 0, 0), (6, 1, 1), (7, 0, 0), (8, 0, 0)] equal True skipped n [] 0s
+Lambda (1.0, 1.0, 1.0, 1.0, 0.0) nu 4.0 (n, module, formula) [(6, 0, 0), (7, 1, 1), (8, 1, 1), (9, 1, 1), (10, 1, 1), (11, 1, 1), (12, 0, 0), (13, 0, 0)] equal True skipped n [] 0s
+Lambda (1.5, 1.5, 1.5, 1.5, 0.5) nu 5.5 (n, module, formula) [(9, 0, 0), (10, 1, 1), (11, 2, 2), (12, 2, 2), (13, 3, 3), (14, 2, 2), (15, 2, 2), (16, 1, 1), (17, 1, 1), (18, 0, 0), (19, 0, 0)] equal True skipped n [] 7s
+Lambda (1.5, 0.5, 0.5, 0.5, -0.5) nu 3.5 (n, module, formula) [(5, 0, 0), (6, 1, 1), (7, 1, 1), (8, 1, 1), (9, 1, 1), (10, 0, 0), (11, 0, 0)] equal True skipped n [] 7s
+Lambda (1.5, 1.5, 0.5, 0.5, -0.5) nu 4.5 (n, module, formula) [(6, 0, 0), (7, 1, 1), (8, 1, 1), (9, 2, 2), (10, 2, 2), (11, 2, 2), (12, 1, 1), (13, 1, 1), (14, 0, 0), (15, 0, 0)] equal True skipped n [] 8s
+Lambda (2.5, 0.5, 0.5, 0.5, -0.5) nu 4.5 (n, module, formula) [(6, 0, 0), (7, 1, 1), (8, 2, 2), (9, 2, 2), (10, 2, 2), (11, 1, 1), (12, 1, 1), (13, 0, 0), (14, 0, 0)] equal True skipped n [] 9s
+Lambda (2.0, 1.0, 1.0, 1.0, 0.0) nu 5.0 (n, module, formula) [(7, 0, 0), (8, 1, 1), (9, 3, 3), (10, 4, 4), (11, 4, 4), (12, 4, 4), (13, 3, 3), (14, 2, 2), (15, 1, 1), (16, 0, 0), (17, 0, 0)] equal True skipped n [] 13s
+Lambda (2.0, 2.0, 1.0, 1.0, 0.0) nu 6.0 (n, module, formula) [(9, 0, 0), (10, 2, 2), (11, 4, 4), (12, 7, 7), (13, 8, 8), (14, 10, 10), (15, 9, 9), (16, 8, 8), (17, 5, 5), (18, 4, 4), (19, 2, 2), (20, 1, 1), (21, 0, 0), (22, 0, 0)] equal True skipped n [] 30s
+irreps 8 wrong 0
+$ python3 onerel_module.py 80 3 3 3 -1 5 3 1 -1 4 4 4 2
+Lambda (1.5, 1.5, 1.5, 0.5, -0.5) nu 5.5 (n, module, formula) [(8, 0, 0), (9, 1, 1), (10, 2, 2), (11, 3, 3), (12, 4, 4), (13, 4, 4), (14, 4, 4), (15, 3, 3), (16, 2, 2), (17, 1, 1), (18, 1, 1), (19, 0, 0), (20, 0, 0)] equal True skipped n [] 12s
+Lambda (2.5, 1.5, 0.5, 0.5, -0.5) nu 5.5 (n, module, formula) [(7, 0, 0), (8, 1, 1), (9, 2, 2), (10, 4, 4), (11, 6, 6), (12, 6, 6), (13, 6, 6), (14, 5, 5), (15, 3, 3), (16, 2, 2), (17, 1, 1), (18, 0, 0), (19, 0, 0)] equal True skipped n [] 18s
+Lambda (2.0, 2.0, 2.0, 2.0, 1.0) nu 7.0 (n, module, formula) [(13, 0, 0), (14, 1, 1), (15, 2, 2), (16, 4, 4), (17, 4, 4), (18, 5, 5), (19, 4, 4), (20, 4, 4)] equal True skipped n [21, 22, 23, 24, 25, 26] 46s
+irreps 3 wrong 0
+$ python3 onerel_allg.py 13 36
+nu<=6.5, n-1<=36: irreps per g {0: 51, 1: 17, 2: 3}, formula wrong {0: 0, 1: 0, 2: 0}
+$ python3 onerel_allg.py 15 48
+nu<=7.5, n-1<=48: irreps per g {0: 75, 1: 28, 2: 6, 3: 1}, formula wrong {0: 0, 1: 0, 2: 0, 3: 0}
+$ python3 onerel_module.py 70 4 4 2 0 6 2 2 0 5 3 1 -1 7 1 1 -1
+Lambda (2.0, 2.0, 1.0, 1.0, 0.0) nu 6.0 (n, module, formula) [(9, 0, 0), (10, 2, 2), (11, 4, 4), (12, 7, 7), (13, 8, 8), (14, 10, 10), (15, 9, 9), (16, 8, 8), (17, 5, 5), (18, 4, 4), (19, 2, 2), (20, 1, 1), (21, 0, 0), (22, 0, 0)] equal True skipped n [] 21s
+Lambda (3.0, 1.0, 1.0, 1.0, 0.0) nu 6.0 (n, module, formula) [(8, 0, 0), (9, 1, 1), (10, 3, 3), (11, 6, 6), (12, 8, 8), (13, 10, 10), (14, 9, 9), (15, 8, 8), (16, 6, 6), (17, 4, 4), (18, 2, 2), (19, 1, 1), (20, 0, 0)] equal True skipped n [21] 47s
+Lambda (2.5, 1.5, 0.5, 0.5, -0.5) nu 5.5 (n, module, formula) [(7, 0, 0), (8, 1, 1), (9, 2, 2), (10, 4, 4), (11, 6, 6), (12, 6, 6), (13, 6, 6), (14, 5, 5), (15, 3, 3), (16, 2, 2), (17, 1, 1), (18, 0, 0), (19, 0, 0)] equal True skipped n [] 51s
+Lambda (3.5, 0.5, 0.5, 0.5, -0.5) nu 5.5 (n, module, formula) [(7, 0, 0), (8, 1, 1), (9, 2, 2), (10, 3, 3), (11, 3, 3), (12, 3, 3), (13, 2, 2), (14, 1, 1), (15, 1, 1), (16, 0, 0), (17, 0, 0)] equal True skipped n [] 57s
+irreps 4 wrong 0
