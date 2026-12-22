@@ -2,7 +2,7 @@
 
 **Claim under test (Conjecture K).** The closed-form lift $A_n$ is the character of an explicit genuine Spin(10)-module $\mathcal H_n$: the $\kappa$-invariant functions on a chiral Green–Schwarz arc space over the null cone of $\mathbb C^{10}$. If true, $A_n\ge0$ for every $n$.
 
-**State.** Verified, no fitted parameter: every class for $n\le12$ (also with the extra grading $\nu$, 507 entries), and the two tight edge classes for $n\le16$. Route 1 is started: see [`PROOF.md`](PROOF.md). It reduces the claim to one exactness statement (V) and one local gap (L). For $n\le3N+3$ there is now a complete argument, [`PROOF_RANGE.md`](PROOF_RANGE.md), reviewed once by a referee agent and repaired (`review/REVIEW_RANGE.md`; its scripts are kept in `review/scripts/`). For $3N+3<n\le4N+5$ (the stratum $k=3$) there is no proof yet; see [`K3.md`](K3.md), refereed once and repaired (`review/REVIEW_K3.md`). It has new evidence to $n=15$, a reduction to a deficit count, and, in two-variable blocks, the §5 lower-bound mechanism reproducing the $k=3$ deficit (40/40 blocks). An "obstruction" claimed in its first version was a coordinate error and is withdrawn. **The conjecture as a whole, and the edge classes, are not proved.** Nothing here extends the proved range of existence ($n\le80$, by the $\mathcal S_k$ computation).
+**State.** Verified, no fitted parameter: every class for $n\le12$ (also with the extra grading $\nu$, 507 entries), and the two tight edge classes for $n\le16$. Route 1 is started: see [`PROOF.md`](PROOF.md). It reduces the claim to one exactness statement (V) and one local gap (L). For $n\le3N+3$ there is now a complete argument, [`PROOF_RANGE.md`](PROOF_RANGE.md), reviewed once by a referee agent and repaired (`review/REVIEW_RANGE.md`; its scripts are kept in `review/scripts/`). For $3N+3<n\le4N+5$ (the stratum $k=3$) there is no proof yet; see [`K3.md`](K3.md), refereed once and repaired (`review/REVIEW_K3.md`). It has new evidence to $n=15$, a reduction to a deficit count, and, in two-variable blocks, the §5 lower-bound mechanism reproducing the $k=3$ deficit (40/40 blocks). An "obstruction" claimed in its first version was a coordinate error and is withdrawn. The two-variable part of $\mathcal H$ ($\nu$-degree $N+2$) is settled at every level: [`PROOF_P2.md`](PROOF_P2.md), complete argument, refereed once and repaired (`review/REVIEW_P2.md`). It is a small part of the character. At the edge classes it is zero except for one singlet at $n=5$ and one $8_c$ at $n=6$. **The conjecture as a whole, and the edge classes, are not proved.** Nothing here extends the proved range of existence ($n\le80$, by the $\mathcal S_k$ computation).
 
 ## 1. The module
 
@@ -58,6 +58,7 @@ So `scs`, the window and the half-integer modding have a reading: $\sum_k$ is a 
 | module vs two-term formula, all classes with $D=n-1-N\in\{7.5,8,8.5,9\}$ and $\frac D2-1\le N\le D-2$ ($n=12$–$17$) | 238 nonzero classes, 0 mismatches | `results/verify_range.txt` |
 | module vs three-term formula, $3N+3<n\le4N+5$, all classes at every $(D,N)$ with $13\le n\le15$, $N\ge1.5$, plus $(7.5,1.5)$ (one prime) | 176 nonzero classes (45 with a $k=3$ term), 0 mismatches | `results/verify_range3.txt` |
 | two-variable blocks, singlet and 28 ($N=3,4$) and $8_c$ ($N=3.5,4.5$), up to 3 levels above $D/2$ | module = formula = leading-order model of `PROOF_RANGE.md` §5 (free null coordinate) in 40/40 | `results/two_variable_test.txt` |
+| part of $\nu$-degree $N+p$, $p=1,2$: module vs refined formula, all so(8) types | $N\le\frac52$, $D\le10.5$, exact over $\mathbb Q$: 198 classes; $N=3$–$4.5$, mod $p$: 96 classes; 0 mismatches | `results/p2_lowN.txt`, `results/p2_high_a.txt`, `results/p2_high_b.txt` |
 | $N\le\frac52$, $n\le3N+3$, exact over $\mathbb Q$ | 59 nonzero classes, 0 mismatches | `results/verify_range.txt` |
 | independence lemmas, $d\le6$ | Lemma I 260/260; I⁺ in every case its hypothesis allows | `results/slot_lemma_check.txt` |
 | Lagrangian lemma, $k\le7$, with a non-null control | holds; control fails | `results/lagrangian_check.txt` |
@@ -72,7 +73,7 @@ So `scs`, the window and the half-integer modding have a reading: $\sum_k$ is a 
 
 ## 5. What a proof needs
 
-Superseded by [`PROOF.md`](PROOF.md) §3. In short: exactness of the strata complex at $k\ge2$ (V), and the local step (L). The direct comparison with the quantum string does not avoid (V). The range $n\le3N+3$, where only $k\le2$ contribute, is done in [`PROOF_RANGE.md`](PROOF_RANGE.md). The stratum $k=3$ is started in [`K3.md`](K3.md). In two-variable blocks the §5 mechanism reproduces the $k=3$ deficit (a correction row falls into the span of the lead rows); proving those rank identities for all $N$, the multi-slot sectors, and the upper bound (local model at $Y_3$) remain open.
+Superseded by [`PROOF.md`](PROOF.md) §3. In short: exactness of the strata complex at $k\ge2$ (V), and the local step (L). The direct comparison with the quantum string does not avoid (V). The range $n\le3N+3$, where only $k\le2$ contribute, is done in [`PROOF_RANGE.md`](PROOF_RANGE.md). The stratum $k=3$ is started in [`K3.md`](K3.md). In two-variable blocks the §5 mechanism reproduces the $k=3$ deficit (a correction row falls into the span of the lead rows); for two variables this is proved for every dominant $(N;\lambda)$ and every $n$, given `PROOF.md` and `PROOF_RANGE.md` §0–§2, with the relations equal to the $k=3$ term ([`PROOF_P2.md`](PROOF_P2.md)). Sectors with three or more variables remain open; the first is $8_v$, $p=3$, $D-2N=4$.
 
 Still open from the first plan:
 - **Falsifier not yet run**: edge classes at $n=17$–$20$ (needs a sparser builder), then all classes to $n\approx16$.
@@ -105,6 +106,10 @@ python3 verify_range3.py results/range3_target.json results/range3_H_*.json
 python3 two_slot_check.py; python3 two_variable_test.py 3                       # ~2 min
 for a in "7 3" "7 5" "7 7" "9 7"; do python3 first_level_8c.py $a; done         # pointwise test, ~2 min
 (cd review/scripts_k3 && python3 corrected_model.py && python3 normcheck.py)     # referee's checks of K3.md
+python3 p2_theorem.py 1247 & python3 p2_theorem.py 3 & python3 p2_theorem.py 56 & wait                   # PROOF_P2.md, ~1 min
+python3 p2_module_check.py zero results/p2_zero.txt; python3 p2_module_check.py lowN results/p2_lowN.txt 2
+python3 p2_module_check.py high results/p2_high_a.txt 2 6,7 7; python3 p2_module_check.py high results/p2_high_b.txt 1 8,9 5   # a few min
+for a in "4 3" "6 3" "6 4" "8 3"; do python3 p2_pointwise.py $a; done
 ```
 
-`kappa_module.py`, `refined_H.py`, `refined_poles.py`, `pole_sum_target.py` and the `range3_*`, `two_*` and `first_level_8c.py` scripts read no data. Only `verify.py` reads the stored series; `verify_refined.py` and `verify_range.py` only compare outputs.
+`kappa_module.py`, `refined_H.py`, `refined_poles.py`, `pole_sum_target.py` and the `range3_*`, `two_*`, `p2_*` and `first_level_8c.py` scripts read no data. Only `verify.py` reads the stored series; `verify_refined.py` and `verify_range.py` only compare outputs.

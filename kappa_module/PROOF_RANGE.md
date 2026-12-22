@@ -42,7 +42,7 @@ $\phi$ is invariant under $\kappa$, the diffeomorphisms and $\mathfrak n^+$. So 
 
 For $N\le\frac52$, $n\le3N+3$: all 439 classes computed over $\mathbb Q$, equal to $A_n$ (`low_N_exact.py`).
 
-**Families.** By $T$-degree $f$ and $x_1$-degree $b$, $K$ consists of Spin(8)-irreducible families $\Gamma_{f,b}$ times polynomials in $y$ and $S'=S-\slashed yT/z$: $f=0,1$ with $b\ge1$, and $f=2,3,4$ with $b\ge2$. Here $\Gamma_{f,b}$ is spanned by $x_1^{b-f}(\slashed x_1T)^f$ when $b\ge f$. The exceptions are
+**Families.** (Proof of the list: [`PROOF_P2.md`](PROOF_P2.md), Lemma 1.) By $T$-degree $f$ and $x_1$-degree $b$, $K$ consists of Spin(8)-irreducible families $\Gamma_{f,b}$ times polynomials in $y$ and $S'=S-\slashed yT/z$: $f=0,1$ with $b\ge1$, and $f=2,3,4$ with $b\ge2$. Here $\Gamma_{f,b}$ is spanned by $x_1^{b-f}(\slashed x_1T)^f$ when $b\ge f$. The exceptions are
 
 $$\Gamma_{3,2}=8_c,\qquad\Gamma_{4,2}=1,\qquad\Gamma_{4,3}=8_v.$$
 

@@ -1,0 +1,12 @@
+F_xx kills all y rows: True
+linear system for F_SS: equations 3 unknowns 2 rank 2 consistent: True
+N=2 h=3 D=7: module F_xx = closed form (mod p): True (2 nonzero) | F_SS agrees: True (1 nonzero) | SS/xx constant: 170/33 /c or 1/1 *c
+F_xx kills all y rows: True
+linear system for F_SS: equations 4 unknowns 3 rank 3 consistent: True
+N=3 h=3 D=9: module F_xx = closed form (mod p): True (2 nonzero) | F_SS agrees: True (2 nonzero) | SS/xx constant: 170/33 /c or 1/1 *c
+F_xx kills all y rows: True
+linear system for F_SS: equations 5 unknowns 4 rank 4 consistent: True
+N=3 h=4 D=10: module F_xx = closed form (mod p): True (3 nonzero) | F_SS agrees: True (2 nonzero) | SS/xx constant: 170/33 /c or 1/1 *c
+F_xx kills all y rows: True
+linear system for F_SS: equations 5 unknowns 4 rank 4 consistent: True
+N=4 h=3 D=11: module F_xx = closed form (mod p): True (3 nonzero) | F_SS agrees: True (2 nonzero) | SS/xx constant: 170/33 /c or 1/1 *c

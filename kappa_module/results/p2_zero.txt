@@ -1,0 +1,2 @@
+cross-check of these generating functions with refined_poles, D<=10.5: classes 198 mismatches 0
+formula at N<=5/2, D from 11 (11.5) to 40, p=1,2: classes 532 nonzero 0

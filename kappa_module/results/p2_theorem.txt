@@ -1,0 +1,17 @@
+1. x slot closed form: True | S slot closed form: True
+   span{y_3..y_M}=U_x(M), no constant: True | span{S_1..S_(M-1)}=U_S(M): True
+   mixing T S_l in x slot = l tau^l + U_x(l+1): True | lim k w_l = l tau^l (from the closed form): True
+2. f1/f0=(k-1)/2: True | f2/f0=(k-1)(k-2)/24: True | g1/g0=(k'-2)/6: True (k<=33)
+   all k: X1=(th-1)X0/2: True | X2=(th-1)(th-2)X0/24: True | g1=(th-1)g0/6: True | f1,f2,g1 = -t**2*(t + 1)/(2*t + 1)**2 t**3*(t + 1)**2/(2*(2*t + 1)**4) t**2*(4*t + 3)/(6*(2*t + 1)**3)
+4. Z-Pi=(K+1)/4 (h=7/2): True | g_x+g_S=(D-1)(D-2)/8 (h=3,4): True  for R=3..59
+7. control h=3, N=3,4,5: f2 correct [1, 1, 1] | dropped [0, 0, 0] | doubled [0, 0, 0]
+7. control h=4, N=3,4,5: f2 correct [1, 1, 1] | dropped [0, 0, 0] | doubled [0, 0, 0]
+3. relation counts: cases 1030 wrong 0
+5. singlet with mixing, h=1, N=3..11: [2, 2, 2, 2, 2, 2, 2, 2, 2]
+5. singlet with mixing, h=2, N=3..11: [2, 2, 2, 2, 2, 2, 2, 2, 2]
+5. singlet with mixing, h=3, N=3..11: [1, 1, 1, 1, 1, 1, 1, 1, 1]
+5. singlet with mixing, h=4, N=3..11: [1, 1, 1, 1, 1, 1, 1, 1, 1]
+5. singlet with mixing, h=5, N=3..11: [0, 0, 0, 0, 0, 0, 0, 0, 0]
+5. singlet with mixing, h=6, N=3..11: [0, 0, 0, 0, 0, 0, 0, 0, 0]
+5. singlet with mixing, h=7, N=3..11: [0, 0, 0, 0, 0, 0, 0, 0, 0]
+6. (dim E_1, #rows, #relations) = (k=1,k=2,k=3) pole terms at nu^(N+2): cases 194 wrong 0 | only these lambda occur: True
