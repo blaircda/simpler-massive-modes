@@ -23,14 +23,15 @@ def fake(l):
     for i,a in enumerate(l):
         for j in range(a): num=pd(num,[1]*(a-j-1+sum(1 for b in l[i+1:] if b>j)+1))
     return [0]*sum(i*a for i,a in enumerate(l))+num
-def hook(L):
+def hook(L,chi=2,transpose=True,qshuffle=True,all_b=True):          # keyword arguments only for the negative controls of hook_poles.py
     l1,l2,l3,m,m5=L; assert m==m5>=0 and l1>=l2>=l3>=m and len({x%2 for x in L})==1
     out={}
     for b in range(m,l3+1,2):
-        al=((l1-b)//2,(l2-b)//2,(l3-b)//2); a=sum(al); bp=((b+m)//2,(b-m)//2); be=[(1 if bp[0]>i else 0)+(1 if bp[1]>i else 0) for i in range(bp[0])]
-        t=pm(pm(pd(fact(a+b),pm(fact(a),fact(b))),fake(al)),fake(be))
+        al=((l1-b)//2,(l2-b)//2,(l3-b)//2); a=sum(al); bp=((b+m)//2,(b-m)//2); be=[(1 if bp[0]>i else 0)+(1 if bp[1]>i else 0) for i in range(bp[0])] if transpose else bp
+        sh=pd(fact(a+b),pm(fact(a),fact(b))); t=pm(pm(sh if qshuffle else [sum(sh)],fake(al)),fake(be))
+        if b>m and not all_b: continue
         for i,c in enumerate(t):
-            if c: out[i+a+2*b]=out.get(i+a+2*b,0)+c
+            if c: out[i+a+chi*b]=out.get(i+a+chi*b,0)+c
     return out
 def family(nu2):
     for l1 in range(nu2,-1,-1):

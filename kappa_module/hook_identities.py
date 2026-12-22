@@ -4,7 +4,8 @@
       = q^(j+[k/2]+2 sum_i (k/2-i)) Y^(2M) prod_{1<=i<k/2} prod_{sig,tau}(1+q^(k/2-i) w^sig z^tau) * [ y2+y3+Y(z+1/z) if k even ],  d,e=-q^((3-j)/2) Y z^(+-1), M=ceil(k/2)-1
     at random rational points.   Control: argument q^2 instead of q in the sum.
  B: sec. 3, twisted Theorem B: graded dimension of C[t]/sum_j Delta_pi(sum_l t_l^(j+1) g d_l), pi = product of the last b variables, is [r]_q!; and the S_a x S_b-invariant
-    (S_a-invariant, S_b-invariant) part is [r,b]_q.        Usage: hook_identities.py S jmax | B r b"""
+    (S_a-invariant, S_b-invariant) part is [r,b]_q.   Control: exponent e instead of 1 for the last b variables; the last step of the proof degenerates exactly for integers e<=-(a+2), a=r-b, and there the count must fail.
+    Usage: hook_identities.py S jmax | B r b [e]"""
 import sys,random,itertools
 from fractions import Fraction as F
 from collections import defaultdict
@@ -30,7 +31,7 @@ if mode=='S':
             t+=1; bad+=lhs(q)!=r; ctl+=lhs(q*q)!=r
     print(f"S: j<= {sys.argv[2]}: {t} points, wrong {bad}; control (argument q^2) fails at {ctl}")
 else:
-    r,b=int(sys.argv[2]),int(sys.argv[3]); P=1048573; pi=lambda l:1 if l>=r-b else 0
+    r,b=int(sys.argv[2]),int(sys.argv[3]); EX=int(sys.argv[4]) if len(sys.argv)>4 else 1; P=1048573; pi=lambda l:EX if l>=r-b else 0
     def mon(d,n=r):
         if n==1: yield (d,); return
         for i in range(d+1):
@@ -68,4 +69,4 @@ else:
                 rin.append({k:v.numerator*pow(v.denominator,P-2,P) for k,v in x.items()})
         ms=list(mon(d)); full.append(len(ms)-rank(rows)); inv.append(len({min(orb(m,G)) for m in ms})-rank(rin))
     f1=fact(r); f2=pd(fact(r),pm(fact(b),fact(r-b))); pad=lambda a:a+[0]*(len(full)-len(a))
-    print(f"B: r={r} b={b}: graded dimension {full} = [r]! {full==pad(f1)}; S_a x S_b invariants {inv} = [r,b] {inv==pad(f2)}")
+    print(f"B: r={r} b={b} exponent {EX}: graded dimension {full} = [r]! {full==pad(f1)}; S_a x S_b invariants {inv} = [r,b] {inv==pad(f2)}")

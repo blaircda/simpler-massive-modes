@@ -11,16 +11,13 @@ nu=4.5: irreps 4 (with fermion pairs b>=2: 2), wrong 0, cap too low 0, largest n
 nu=5: irreps 7 (with fermion pairs b>=2: 4), wrong 0, cap too low 0, largest n 14 
 nu=5.5: irreps 5 (with fermion pairs b>=2: 2), wrong 0, cap too low 0, largest n 16 
 nu=6: irreps 11 (with fermion pairs b>=2: 7), wrong 0, cap too low 0, largest n 19 
---- control, hook_poles.py 9 20 mirror
-nu=0.5: irreps 0 (with fermion pairs b>=2: 0), wrong 0, cap too low 0, largest n 0 
-nu=1: irreps 0 (with fermion pairs b>=2: 0), wrong 0, cap too low 0, largest n 0 
-nu=1.5: irreps 1 (with fermion pairs b>=2: 0), wrong 1, cap too low 0, largest n 3 
-nu=2: irreps 0 (with fermion pairs b>=2: 0), wrong 0, cap too low 0, largest n 0 
-nu=2.5: irreps 1 (with fermion pairs b>=2: 0), wrong 1, cap too low 0, largest n 5 
-nu=3: irreps 1 (with fermion pairs b>=2: 2), wrong 1, cap too low 0, largest n 6 
-nu=3.5: irreps 2 (with fermion pairs b>=2: 0), wrong 2, cap too low 0, largest n 8 
-nu=4: irreps 1 (with fermion pairs b>=2: 2), wrong 1, cap too low 0, largest n 9 
-nu=4.5: irreps 4 (with fermion pairs b>=2: 2), wrong 4, cap too low 0, largest n 12 
+--- controls, hook_poles.py 12 30 controls
+unchanged: wrong 0 of 43
+chi weight 1: wrong 28 of 43
+chi weight 3: wrong 28 of 43
+beta not transposed: wrong 17 of 43
+ordinary binomial: wrong 23 of 43
+smallest b only: wrong 10 of 43
 --- full module, hook_module.py (mod p)
 Lam=(1.5,1.5,1.5,0.5,0.5) nu=4.5: (n,module,formula) [(7, 0, 0), (8, 1, 1), (9, 2, 2), (10, 1, 1), (11, 1, 1), (12, 1, 1), (13, 0, 0), (14, 0, 0)] equal True levels skipped for time []  0s
 Lam=(2,1,1,0,0) nu=4: (n,module,formula) [(5, 0, 0), (6, 1, 1), (7, 1, 1), (8, 2, 2), (9, 1, 1), (10, 1, 1), (11, 0, 0), (12, 0, 0)] equal True levels skipped for time []  0s
@@ -55,17 +52,33 @@ c=1 weight (2,1,1; 0): (n-1, invariants, words) [(3, 0, 0), (4, 1, 1), (5, 3, 3)
 c=0 weight (0.5,0.5,0.5; 1): (n-1, invariants, words) [(1, 0, 0), (2, 1, 1), (3, 1, 0), (4, 1, 0)] equal False skipped [] largest basis 18  0s
 c=0 weight (1.5,0.5,0.5; 1): (n-1, invariants, words) [(2, 0, 0), (3, 1, 1), (4, 2, 1), (5, 3, 0), (6, 4, 0)] equal False skipped [] largest basis 89  0s
 c=0 weight (1,1,1; 0): (n-1, invariants, words) [(2, 0, 0), (3, 1, 1), (4, 4, 3), (5, 8, 3), (6, 13, 1), (7, 19, 0), (8, 26, 0)] equal False skipped [] largest basis 600  1s
---- twisted Theorem B
-B: r=2 b=1: graded dimension [1, 1, 0] = [r]! True; S_a x S_b invariants [1, 1, 0] = [r,b] True
-B: r=3 b=1: graded dimension [1, 2, 2, 1, 0] = [r]! True; S_a x S_b invariants [1, 1, 1, 0, 0] = [r,b] True
-B: r=3 b=2: graded dimension [1, 2, 2, 1, 0] = [r]! True; S_a x S_b invariants [1, 1, 1, 0, 0] = [r,b] True
-B: r=3 b=3: graded dimension [1, 2, 2, 1, 0] = [r]! True; S_a x S_b invariants [1, 0, 0, 0, 0] = [r,b] True
-B: r=4 b=1: graded dimension [1, 3, 5, 6, 5, 3, 1, 0] = [r]! True; S_a x S_b invariants [1, 1, 1, 1, 0, 0, 0, 0] = [r,b] True
-B: r=4 b=2: graded dimension [1, 3, 5, 6, 5, 3, 1, 0] = [r]! True; S_a x S_b invariants [1, 1, 2, 1, 1, 0, 0, 0] = [r,b] True
+--- twisted Theorem B (exponent -2 lines agree as they should, threshold is -(a+2))
+B: r=2 b=1 exponent 1: graded dimension [1, 1, 0] = [r]! True; S_a x S_b invariants [1, 1, 0] = [r,b] True
+B: r=3 b=1 exponent 1: graded dimension [1, 2, 2, 1, 0] = [r]! True; S_a x S_b invariants [1, 1, 1, 0, 0] = [r,b] True
+B: r=3 b=2 exponent 1: graded dimension [1, 2, 2, 1, 0] = [r]! True; S_a x S_b invariants [1, 1, 1, 0, 0] = [r,b] True
+B: r=3 b=3 exponent 1: graded dimension [1, 2, 2, 1, 0] = [r]! True; S_a x S_b invariants [1, 0, 0, 0, 0] = [r,b] True
+B: r=4 b=1 exponent 1: graded dimension [1, 3, 5, 6, 5, 3, 1, 0] = [r]! True; S_a x S_b invariants [1, 1, 1, 1, 0, 0, 0, 0] = [r,b] True
+B: r=4 b=2 exponent 1: graded dimension [1, 3, 5, 6, 5, 3, 1, 0] = [r]! True; S_a x S_b invariants [1, 1, 2, 1, 1, 0, 0, 0] = [r,b] True
+B: r=2 b=1 exponent -2: graded dimension [1, 1, 0] = [r]! True; S_a x S_b invariants [1, 1, 0] = [r,b] True
+B: r=3 b=1 exponent -2: graded dimension [1, 2, 2, 1, 0] = [r]! True; S_a x S_b invariants [1, 1, 1, 0, 0] = [r,b] True
+B: r=3 b=2 exponent -2: graded dimension [1, 2, 2, 1, 0] = [r]! True; S_a x S_b invariants [1, 1, 1, 0, 0] = [r,b] True
+--- twisted Theorem B, both sides of the threshold
+B: r=2 b=2 exponent -1: graded dimension [1, 1, 0] = [r]! True; S_a x S_b invariants [1, 0, 0] = [r,b] True
+B: r=2 b=2 exponent -2: graded dimension [1, 2, 1] = [r]! False; S_a x S_b invariants [1, 1, 1] = [r,b] False
+B: r=2 b=1 exponent -2: graded dimension [1, 1, 0] = [r]! True; S_a x S_b invariants [1, 1, 0] = [r,b] True
+B: r=2 b=1 exponent -3: graded dimension [1, 1, 1] = [r]! False; S_a x S_b invariants [1, 1, 1] = [r,b] False
+B: r=3 b=3 exponent -2: graded dimension [1, 3, 3, 2, 0] = [r]! False; S_a x S_b invariants [1, 1, 1, 1, 0] = [r,b] False
+B: r=3 b=2 exponent -2: graded dimension [1, 2, 2, 1, 0] = [r]! True; S_a x S_b invariants [1, 1, 1, 0, 0] = [r,b] True
+B: r=3 b=2 exponent -3: graded dimension [1, 2, 2, 2, 1] = [r]! False; S_a x S_b invariants [1, 1, 1, 1, 1] = [r,b] False
+B: r=3 b=1 exponent -3: graded dimension [1, 2, 2, 1, 0] = [r]! True; S_a x S_b invariants [1, 1, 1, 0, 0] = [r,b] True
+B: r=3 b=1 exponent -4: graded dimension [1, 2, 2, 2, 1] = [r]! False; S_a x S_b invariants [1, 1, 1, 1, 0] = [r,b] False
+B: r=4 b=2 exponent -3: graded dimension [1, 3, 5, 6, 5, 3, 1, 0] = [r]! True; S_a x S_b invariants [1, 1, 2, 1, 1, 0, 0, 0] = [r,b] True
+B: r=4 b=2 exponent -4: graded dimension [1, 3, 5, 7, 6, 4, 3, 1] = [r]! False; S_a x S_b invariants [1, 1, 2, 2, 2, 1, 1, 0] = [r,b] False
 --- Saalschuetz identity
 S: j<= 14: 60 points, wrong 0; control (argument q^2) fails at 56
---- algebra
+--- algebra and closure
 derivation identities wrong: 0 of 180; control with the wrong sign: 48 ; DDD Jacobi violations: 0 of 216
+closure: component identities wrong 0 of 15; control (kappa'' term dropped) equal at 0 of 5 points
 --- holonomy leading terms (c=-2 is a control)
 split endpoint, weight (1,1,0; 0), c=2: words 2 (formula 2); leading terms per level {2: 1, 3: 1}, formula {2: 1, 3: 1}; non-invariant (leading term, kappa mode) pairs 0  0s
 split endpoint, weight (0.5,0.5,0.5; 1), c=2: words 1 (formula 1); leading terms per level {2: 1}, formula {2: 1}; non-invariant (leading term, kappa mode) pairs 0  0s

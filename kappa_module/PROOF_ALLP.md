@@ -13,7 +13,7 @@ Notation as in [`PROOF.md`](PROOF.md) and [`PROOF_P2.md`](PROOF_P2.md). $[a,b]_q
 
 **What it gives.** The first result here for every number of variables $p$, with every term $k\le p+1$ of the pole sum present. It holds at every level $n$.
 
-**Extended** to three rows and fermions in [`PROOF_HOOK.md`](PROOF_HOOK.md) (Theorem C), with a shorter reduction step.
+**Extended** to three rows and fermions in [`PROOF_HOOK.md`](PROOF_HOOK.md) (Theorem C, refereed once), with a shorter reduction step.
 
 **What it does not give.** It covers one $\lambda$ for each $p$, and only the lowest $\nu$-degree at which that $\lambda$ occurs. $A_n(N;\lambda)$ itself is a sum over all $\nu$-degrees, so its positivity is not proved, even for these $\lambda$.
 

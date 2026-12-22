@@ -29,16 +29,14 @@ def monos(cnt,lev):            # cnt: dict type->number, total level lev;  even 
 def basis(w,s,lev):
     out=[]                      # numbers: a_i of x^i, h_{iB} of psi; weight_i = a_i + H/2 - (h_i4+h_i5), H=total psi; nu = sum a + H/2 = sum w
     # nu: A + H/2 = W/2*... with doubled w:  2a_i = w_i - H + 2 h_i
-    for code in range(0,1):
-        pass
     import itertools
-    HM=sum(w)
+    HM=sum(w); assert HM<=10,'more than ten psi: enumeration not written for this size'
     def hs(H):
         for h in itertools.product(range(0,H+1),repeat=6):
             if sum(h)==H and sum(h[0::2])-sum(h[1::2])==s: yield h
     for H in range(0,HM+1):
         if (w[0]-H)%2: continue
-        for h in hs(H) if H<=10 else ():
+        for h in hs(H):
             a=[(w[i]-H+2*(h[2*i]+h[2*i+1])) for i in range(3)]
             if min(a)<0: continue
             if 2*sum(a)//2+H!=sum(w): continue
