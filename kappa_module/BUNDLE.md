@@ -1,6 +1,6 @@
 # One bundle on the quadric for each excess (opened 2026-12-24)
 
-**Status.** New formulation, checked by computer at small excess. No proof for all excesses. Proposed by the direction review ([`review/REVIEW_DIRECTION.md`](review/REVIEW_DIRECTION.md)). Not refereed. Conjecture K and positivity are still open.
+**Status.** New formulation, checked by computer at small excess. No proof for all excesses. Proposed by the direction review ([`review/REVIEW_DIRECTION.md`](review/REVIEW_DIRECTION.md)). Refereed once by an AI agent ([`review/REVIEW_STRATA.md`](review/REVIEW_STRATA.md)); the vanishing was confirmed with independent code, and two statements in §4 were corrected. Conjecture K and positivity are still open.
 
 Tags: [computed], [argument] (written reasoning, not refereed), [observed] (pattern in data, no reason known).
 
@@ -16,6 +16,7 @@ $$\mathcal H_{n,\nu}=H^0(Q^8,\mathcal W_E(\nu)),\qquad E=n-1-\nu .$$
 - Multiplication by $\phi$ is the twist by $\mathcal O(1)$ and has excess 0. So one bundle covers all $\Lambda$ and all $n$ on the line $n-1-\nu=E$, the edge classes included.
 - $\mathfrak u$ acts by the eight commuting operators $f_b$ of `STATUS.md` §1 at $x_1=0$, $\phi=1$.
 - The multiplicity of $V_\Lambda$ in $H^i$ is the cohomology of $(\Lambda^i\mathfrak u^*\otimes V_\Lambda^*\otimes\mathcal W_E(\nu))^{so(8)}$. Equivalently, it is the cohomology of the BGG complex $C^i=\mathrm{Hom}_L(F_{w_i\cdot\Lambda},\mathcal W_E(\nu))$, $i=0,\dots,8$. Put $c_i=\dim C^i$.
+- *Why the differentials of `bundle_bgg.py` are the right ones* [argument, added after review]. Each arrow is a power $\mathfrak u^d$ projected to one $F_{\mu'}$, and $F_{\mu'}$ occurs exactly once in $S^d(\mathbf 8)\otimes F_\mu$. So it is unique up to scale. In the middle, where two terms sit in degree 4, $d^2=0$ fixes the relative scale.
 - The Euler characteristic $\chi=\sum_i(-1)^ic_i$ is a finite Bott sum. If $H^i=0$ for all $i\ge1$, the multiplicity is $\chi$.
 
 **Finite check for each $E$.** For fixed $E$ only finitely many pairs $(\Lambda,\nu)$ have some $c_i\ne0$ with $1\le i\le7$. Everywhere else $H^i=0$ for $1\le i\le7$ automatically. So a finite computation settles all $\Lambda$ and all $\nu$ at that $E$. Vanishing mod $p$ implies vanishing over $\mathbb Q$.
@@ -74,15 +75,17 @@ Scripts in [`bundle_p3/`](bundle_p3/README.md), output in `results/bundle_p3.txt
 - *A smaller test space* [computed]. Restrict $\mathcal W_E$ to an isotropic $\mathbb P^3\subset Q^8$ (lines in a maximal isotropic $U$, one coordinate fixed). Then $H^1(\mathbb P^3,\mathcal W_E(\nu))=0$ for every weight and twist at $\frac32\le E\le\frac92$, and in the part computed at $E=5,\frac{11}2$. It is non-zero at $E=\frac12,1$. With $c=0$ it fails at $E=1,\frac32,2$. **Not shown:** that this vanishing implies the one on $Q^8$, or follows from it. It is a model, not a reduction.
 - *A grading on $\mathbb P^3$* [computed, 3564 terms]. Split the generators by $U$ and $U^*$: $x_n$ into components in $U$ and in $U^*$, and $S_l$ into its two halves of four. The three operators along $\mathbb P^3$ preserve the number of $U^*$ factors. So the $\mathbb P^3$ question splits by that number.
 - *The $U$ half alone* [computed]. The part with no $U^*$ factor consists of $x(t)$ in the isotropic $U$, which is null automatically, and four fermions per mode. Its $H^1$ on $\mathbb P^3$ vanishes for $\frac12\le E\le\frac92$. This is the smallest model found that still has the property. It is a GL(4)-covariant system of four bosons and four fermions per mode. That resembles arcs in the supertwistor space $\mathbb P^{3|4}$ of $\mathcal N=4$ super-Yang–Mills [guess, not examined].
-- *Killed: initial forms* [computed]. About 600 random monomial degenerations of the operators were tried. None keeps the vanishing beyond $E=2$. So the simplest kind of initial-term argument fails.
-- *Killed: a contraction between the two halves* [computed]. There is no gl(5)-equivariant odd derivation from the $U$ half to the $U^*$ half that commutes with the operators (only the zero solution, modes $\le5$).
+- *Initial forms: one small degeneration survives, no useful one found* [computed; corrected after review]. My first version said that about 600 degenerations were tried and none passes beyond $E=2$. That was wrong. The record shows 297, tested only up to $E=2$, and a few pass all of that.
+  - The referee found one that works further: give weight 1 to the single mode $O_1$, which drops $Q_n\to O_1o_{n-1}$ and $O_n\to q_nO_1$ (7 of 128 terms). It keeps $H^1(\mathbb P^3)=0$ for $\frac32\le E\le4$ (rerun here to $E=\frac72$).
+  - In about 3000 random tries to $E=\frac72$ the referee found no other, and none after removing $O_1$. So no degeneration to a simple (nearly monomial) model is known. This is not a proof that none exists.
+- *No contraction of the simplest kind between the two halves* [computed]. The ansatz is an odd derivation from the $U$ half to the $U^*$ half, gl(5)-equivariant, linear on generators, raising the excess by $\frac12$, and commuting with the operators. It has only the zero solution for modes $\le5$. Non-linear maps or other excess shifts were not tried.
 - *Unchanged from above*: the bosonic argument does not carry over, and the ghost complex only rewrites the question.
 
 **Verdict on this session.** No argument uniform in $E$. The leads left are the $U$ half on $\mathbb P^3$ and the pattern $T_E$ of §3. Under the stopping rule, one session on the locus $x_1=0$ remains. Then the positivity proof pauses again.
 
 ### Session on the locus $x_1=0$ (2026-12-24)
 
-See [`STRATA.md`](STRATA.md). It gives an explicit formula for the contribution of $x_1=0$ for every $E$, checked but not proved, and a duality $(q,\nu)\to(-3-q,-4-\nu)$. It gives no argument uniform in $E$ for the vanishing. So the stopping rule applies: the positivity proof pauses.
+See [`STRATA.md`](STRATA.md). It gives an explicit formula for the contribution of $x_1=0$ for every $E$, checked but not proved, and a duality $(q,\nu)\to(-3-q,-4-\nu)$. It gives no argument uniform in $E$ for the vanishing, and the second stratum does not have the same vanishing as the first. So the stopping rule applies: the positivity proof pauses. The review agrees.
 
 **Stopping rule** (set by the review, accepted). If a further session on §4 and one on the locus $x_1=0$ give no argument uniform in $E$, pause the positivity proof again and write up what is proved. Do not go back to further sectors of the type of Theorems C and D.
 
