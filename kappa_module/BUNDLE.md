@@ -67,6 +67,19 @@ $$\sum_\nu u^\nu A_{E,\nu}=\mathrm{ch}(R)\,\big(T_E(u)-u^2\,T_{E-1}(u)\big).$$
 - *Ghost complex* [argument]. For $i\le6$, $H^i(Q^8,\mathcal W_E(\nu))$ equals the cohomology of a finite SO(10)-covariant complex over the arc ring, with ghosts for reparametrisations and for the infinitely reducible $\kappa$. This rewrites the question. It does not answer it.
 - The $T_E$ pattern of §3 is the best lead: an explicit SO(10)-covariant space of generators for each $E$ would prove the vanishing. I have no construction.
 
+### First session on a uniform proof (2026-12-24): no argument
+
+Scripts in [`bundle_p3/`](bundle_p3/README.md), output in `results/bundle_p3.txt`.
+
+- *A smaller test space* [computed]. Restrict $\mathcal W_E$ to an isotropic $\mathbb P^3\subset Q^8$ (lines in a maximal isotropic $U$, one coordinate fixed). Then $H^1(\mathbb P^3,\mathcal W_E(\nu))=0$ for every weight and twist at $\frac32\le E\le\frac92$, and in the part computed at $E=5,\frac{11}2$. It is non-zero at $E=\frac12,1$. With $c=0$ it fails at $E=1,\frac32,2$. **Not shown:** that this vanishing implies the one on $Q^8$, or follows from it. It is a model, not a reduction.
+- *A grading on $\mathbb P^3$* [computed, 3564 terms]. Split the generators by $U$ and $U^*$: $x_n$ into components in $U$ and in $U^*$, and $S_l$ into its two halves of four. The three operators along $\mathbb P^3$ preserve the number of $U^*$ factors. So the $\mathbb P^3$ question splits by that number.
+- *The $U$ half alone* [computed]. The part with no $U^*$ factor consists of $x(t)$ in the isotropic $U$, which is null automatically, and four fermions per mode. Its $H^1$ on $\mathbb P^3$ vanishes for $\frac12\le E\le\frac92$. This is the smallest model found that still has the property. It is a GL(4)-covariant system of four bosons and four fermions per mode. That resembles arcs in the supertwistor space $\mathbb P^{3|4}$ of $\mathcal N=4$ super-Yang–Mills [guess, not examined].
+- *Killed: initial forms* [computed]. About 600 random monomial degenerations of the operators were tried. None keeps the vanishing beyond $E=2$. So the simplest kind of initial-term argument fails.
+- *Killed: a contraction between the two halves* [computed]. There is no gl(5)-equivariant odd derivation from the $U$ half to the $U^*$ half that commutes with the operators (only the zero solution, modes $\le5$).
+- *Unchanged from above*: the bosonic argument does not carry over, and the ghost complex only rewrites the question.
+
+**Verdict on this session.** No argument uniform in $E$. The leads left are the $U$ half on $\mathbb P^3$ and the pattern $T_E$ of §3. Under the stopping rule, one session on the locus $x_1=0$ remains. Then the positivity proof pauses again.
+
 **Stopping rule** (set by the review, accepted). If a further session on §4 and one on the locus $x_1=0$ give no argument uniform in $E$, pause the positivity proof again and write up what is proved. Do not go back to further sectors of the type of Theorems C and D.
 
 ## 5. Scripts

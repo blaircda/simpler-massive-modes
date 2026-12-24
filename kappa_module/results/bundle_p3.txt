@@ -1,0 +1,45 @@
+# bundle_p3/: H^1 of W_E restricted to an isotropic P^3 in Q^8, all weights (p3.py); controls c=0; grading check; odd derivation; plus half (quot.py)
+E=0.5 c=1 part 0/1: weights 1, skipped 0, cells 1, largest weight space 1, d^2=0 True; H^1 non-zero in 1 [((0.5, -0.5, -0.5, 0.5), 1, 'N', -1.5, 'nu', -0.5, 'h1', 1)]  0s
+E=1.0 c=1 part 0/1: weights 5, skipped 0, cells 5, largest weight space 1, d^2=0 True; H^1 non-zero in 1 [((0.0, -1.0, -1.0, 0.0), 2, 'N', -2.0, 'nu', 0.0, 'h1', 1)]  0s
+E=1.5 c=1 part 0/1: weights 13, skipped 0, cells 15, largest weight space 4, d^2=0 True; H^1 non-zero in 0 []  0s
+E=2.0 c=1 part 0/1: weights 27, skipped 0, cells 35, largest weight space 10, d^2=0 True; H^1 non-zero in 0 []  0s
+E=2.5 c=1 part 0/1: weights 51, skipped 0, cells 69, largest weight space 20, d^2=0 True; H^1 non-zero in 0 []  1s
+E=3.0 c=1 part 0/1: weights 86, skipped 0, cells 125, largest weight space 34, d^2=0 True; H^1 non-zero in 0 []  2s
+E=3.5 c=1 part 0/1: weights 136, skipped 0, cells 211, largest weight space 88, d^2=0 True; H^1 non-zero in 0 []  7s
+E=4.0 c=1 part 0/1: weights 212, skipped 0, cells 346, largest weight space 165, d^2=0 True; H^1 non-zero in 0 []  17s
+E=1.0 c=0 part 0/1: weights 5, skipped 0, cells 5, largest weight space 1, d^2=0 True; H^1 non-zero in 5 [((1.0, 0.0, 0.0, 0.0), 1, 'N', -1.0, 'nu', 0.0, 'h1', 1), ((1.0, 0.0, 0.0, -1.0), 2, 'N', -1.0, 'nu', 1.0, 'h1', 1), ((1.0, 0.0, 0.0, 1.0), 2, 'N', -1.0, 'nu', 1.0, 'h1', 1), ((1.0, 0.0, -1.0, 0.0), 2, 'N', -1.0, 'nu', 1.0, 'h1', 1)]  0s
+E=1.5 c=0 part 0/1: weights 13, skipped 0, cells 15, largest weight space 4, d^2=0 True; H^1 non-zero in 11 [((1.5, -0.5, -0.5, 0.5), 2, 'N', -1.5, 'nu', 0.5, 'h1', 1), ((0.5, -0.5, -1.5, 0.5), 2, 'N', -1.5, 'nu', 0.5, 'h1', 1), ((0.5, -0.5, -0.5, 1.5), 2, 'N', -1.5, 'nu', 0.5, 'h1', 1), ((1.5, 0.5, 0.5, -0.5), 3, 'N', -0.5, 'nu', 2.5, 'h1', 1)]  0s
+E=2.0 c=0 part 0/1: weights 27, skipped 0, cells 35, largest weight space 10, d^2=0 True; H^1 non-zero in 24 [((2.0, 0.0, 0.0, 0.0), 2, 'N', -1.0, 'nu', 1.0, 'h1', 1), ((1.0, 0.0, 0.0, 0.0), 1, 'N', -1.0, 'nu', 0.0, 'h1', 1), ((2.0, 0.0, 0.0, -1.0), 3, 'N', -1.0, 'nu', 2.0, 'h1', 1), ((1.0, 0.0, 0.0, -2.0), 3, 'N', -1.0, 'nu', 2.0, 'h1', 1)]  0s
+terms 3564 violating the grading 0
+c=1: + generators 16 up to E=1.5, unknown coefficients 16, equations 224, rank 16, solutions: 0-dimensional
+c=1: + generators 24 up to E=2.5, unknown coefficients 24, equations 498, rank 24, solutions: 0-dimensional
+c=1: + generators 40 up to E=4.5, unknown coefficients 40, equations 1370, rank 40, solutions: 0-dimensional
+E=4.5 c=1 part 0/1: weights 305, skipped 0, cells 525, largest weight space 337, d^2=0 True; H^1 non-zero in 0 []  39s
+# p3.py at E=5, 5.5 (partial: weights skipped for time)
+E=5.0 c=1 part 0/1: weights 447, skipped 206, cells 471, largest weight space 9, d^2=0 True; H^1 non-zero in 0 []  96s
+E=5.5 c=1 part 0/2: weights 304, skipped 212, cells 186, largest weight space 4, d^2=0 True; H^1 non-zero in 0 []  96s
+# plus half only (all U^* generators set to zero; a quotient by the grading)
+t1O1t2O2t3O3t4O4t5O5Q2z2Q3z3Q4z4Q5z5 {0.5: 0, 1.0: 0, 1.5: 0, 2.0: 0, 2.5: 0, 3.0: 0, 3.5: 0, 4.0: 0, 4.5: 0}
+      {}
+# monomial degenerations (trop.py EMAX2 seconds seed [kill] [EMIN2]): which initial forms keep H^1(P^3)=0
+# full model, E<=2:
+variables 6 terms 2
+passing 0 fewest kept:
+degenerations tried 2 largest doubled E passed: Counter({1: 2})
+variables 10 terms 8
+passing 2 fewest kept:
+   kept 7 q2->s1o1 Z2->s1s1 O2->Q2s1 t2->Q2o1 s2->q2s1 s2->Z2o1 o2->q2o1
+   kept 7 q2->s1o1 Z2->s1s1 O2->Q2s1 t2->z2s1 s2->q2s1 s2->Z2o1 o2->q2o1
+degenerations tried 16 largest doubled E passed: Counter({2: 9, 1: 5, 3: 2})
+variables 14 terms 19
+passing 2 fewest kept:
+   kept 16 q2->s1o1 Z2->s1s1 q3->q2q2 q3->s1o2 q3->o1s2 Q3->q2Q2 Q3->s1t2 Q3->o1O2 z3->o1t2 Z3->q2Z2 Z3->s1s2 O2->Q2s1 t2->Q2o1 s2->q2s1 s2->Z2o1 o2->q2o1
+   kept 16 q2->s1o1 Z2->s1s1 q3->q2q2 q3->s1o2 q3->o1s2 Q3->z2Z2 Q3->s1t2 z3->q2z2 z3->o1t2 Z3->q2Z2 Z3->s1s2 O2->Q2s1 t2->z2s1 s2->q2s1 s2->Z2o1 o2->q2o1
+degenerations tried 120 largest doubled E passed: Counter({1: 92, 2: 17, 3: 9, 4: 2})
+variables 15 terms 22
+passing 5 fewest kept:
+   kept 16 q2->s1o1 Z2->s1s1 q3->q2q2 q3->s1o2 q3->o1s2 Q3->z2Z2 Q3->s1t2 z3->q2z2 z3->o1t2 Z3->q2Z2 Z3->s1s2 O2->Q2s1 t2->z2s1 s2->q2s1 s2->Z2o1 o2->q2o1
+   kept 16 q2->s1o1 Z2->s1s1 q3->q2q2 q3->s1o2 q3->o1s2 Q3->q2Q2 Q3->s1t2 Q3->o1O2 z3->o1t2 Z3->q2Z2 Z3->s1s2 O2->Q2s1 t2->Q2o1 s2->q2s1 s2->Z2o1 o2->q2o1
+   kept 18 q2->s1o1 Q2->O1o1 Z2->s1s1 q3->q2q2 q3->s1o2 q3->o1s2 Q3->z2Z2 Q3->s1t2 z3->q2z2 z3->o1t2 Z3->q2Z2 Z3->s1s2 O2->q2O1 O2->Q2s1 t2->z2s1 s2->q2s1 s2->Z2o1 o2->q2o1
+   kept 19 q2->s1o1 Z2->s1s1 q3->q2q2 q3->s1o2 q3->o1s2 Q3->q2Q2 Q3->z2Z2 Q3->s1t2 Q3->o1O2 z3->q2z2 z3->o1t2 Z3->q2Z2 Z3->s1s2 O2->Q2s1 t2->Q2o1 t2->z2s1 s2->q2s1 s2->Z2o1 o2->q2o1
+degenerations tried 159 largest doubled E passed: Counter({1: 123, 2: 19, 3: 12, 4: 5})
