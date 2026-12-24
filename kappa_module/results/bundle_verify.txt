@@ -1,0 +1,16 @@
+E=1.0 c=1: cells 0, skipped 0, mismatches 0; all (Lambda,nu>0), n<=25: 43 non-zero classes, mismatches 0
+E=1.5 c=1: cells 2, skipped 0, mismatches 0; all (Lambda,nu>0), n<=25: 80 non-zero classes, mismatches 0
+E=2.0 c=1: cells 6, skipped 0, mismatches 0; all (Lambda,nu>0), n<=25: 189 non-zero classes, mismatches 0
+E=2.5 c=1: cells 8, skipped 0, mismatches 0; all (Lambda,nu>0), n<=25: 213 non-zero classes, mismatches 0
+E=3.0 c=1: cells 19, skipped 0, mismatches 0; all (Lambda,nu>0), n<=25: 348 non-zero classes, mismatches 0
+E=3.5 c=1: cells 21, skipped 0, mismatches 0; all (Lambda,nu>0), n<=25: 401 non-zero classes, mismatches 0
+E=4.0 c=1: cells 44, skipped 0, mismatches 0; all (Lambda,nu>0), n<=25: 621 non-zero classes, mismatches 0
+E=4.5 c=1: cells 49, skipped 0, mismatches 0; all (Lambda,nu>0), n<=25: 587 non-zero classes, mismatches 0
+E=5.0 c=1: cells 90, skipped 0, mismatches 0; all (Lambda,nu>0), n<=25: 834 non-zero classes, mismatches 0
+E=5.5 c=1: cells 98, skipped 0, mismatches 0; all (Lambda,nu>0), n<=25: 797 non-zero classes, mismatches 0
+E=6.0 c=1: cells 167, skipped 0, mismatches 0; all (Lambda,nu>0), n<=25: 1042 non-zero classes, mismatches 0
+E=1.0 c=0: cells 0, skipped 0, mismatches 0; all (Lambda,nu>0), n<=25: 43 non-zero classes, mismatches 0
+E=1.5 c=0: cells 2, skipped 0, mismatches 1; all (Lambda,nu>0), n<=25: 81 non-zero classes, mismatches 1
+E=2.0 c=0: cells 6, skipped 0, mismatches 2; all (Lambda,nu>0), n<=25: 190 non-zero classes, mismatches 2
+E=2.5 c=0: cells 8, skipped 0, mismatches 2; all (Lambda,nu>0), n<=25: 214 non-zero classes, mismatches 2
+E=3.0 c=0: cells 19, skipped 0, mismatches 4; all (Lambda,nu>0), n<=25: 348 non-zero classes, mismatches 4

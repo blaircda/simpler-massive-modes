@@ -21,11 +21,11 @@ The theorem gives Conjecture K$_\nu$ for these $\Lambda$ at this $\nu$. It also 
 - *The sector of $U(\mathfrak L)$ is the one-relation algebra, for every $\nu$.* Grade by $\langle\Lambda,(1,1,1,1,-1)\rangle-\nu$. All letters have degree $\le0$, with degree 0 exactly for $\nabla_A,\chi^A$. Of the 16 relations at $\nu=\frac52$ exactly one has degree 0, it has weight $(\frac12)^5$. The 10 at $\nu=3$ have degree $\le-2$.
 - *The total is the dimension of the $g=1$ part of this algebra*, by the last lines of §4.
 
-The formula also says how a relation enters the level count. A word with $r$ other letters into which $R$ is put removes $q^3[r+2]_q-q^{2r+5}$, for all $r+1$ positions together. For an ordinary letter it would be $q^3[r+1]_q$.
+The formula also says how the relation enters the level count in this sector. (It is not a word rule for the whole algebra: the trace at $\nu=2$ breaks the word level rule although no relation acts there, `review/REVIEW_DIRECTION.md`.) A word with $r$ other letters into which $R$ is put removes $q^3[r+2]_q-q^{2r+5}$, for all $r+1$ positions together. For an ordinary letter it would be $q^3[r+1]_q$.
 
 **What is new.** The irreps $(l_1,\frac12,\frac12,\frac12,-\frac12)$ have two variables and are in Theorem P2. All others, i.e. those with $l_2+l_3\ge2$, are new for $n>3N+3$: 16 of the 21 irreps with $\nu\le7$.
 
-**What it does not give.** One $\nu$-degree per $\Lambda$, as before. $A_n(\Lambda)$ sums over $\nu$-degrees, so its positivity is not proved. For $g\ge2$ the pole-sum half (§5) and the reduction (Prop. 1, Prop. 2) are done, the counting and the lower bound are not (§7).
+**What it does not give.** One $\nu$-degree per $\Lambda$, as before. So "every $n$" means every $n$ at that one $\nu$, which is finitely many $n$ for each $\Lambda$. The sector $\nu=\langle\Lambda,(1,1,1,1,-1)\rangle$ cannot contain the edge classes for $n\ge7$. $A_n(\Lambda)$ sums over $\nu$-degrees, so its positivity is not proved. For $g\ge2$ the pole-sum half (§5) and the reduction (Prop. 1, Prop. 2) are done, the counting and the lower bound are not (§7).
 
 ## 1. The reduced model
 

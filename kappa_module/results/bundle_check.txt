@@ -1,0 +1,28 @@
+# bundle_check.py, all irreps; E<=4: nu>=-10 (every cell with some c_1..c_7 non-zero); E=4.5..6: nu>0. Then controls c=0.
+self test: d^2=0 and [so(8),d]=0 on 37 random cochains, failures 0
+E=1.0 c=1 nu>=-10.0 part 0/1: cells 10, skipped 0, d^2=0 True, dims != characters 0; cells with H^i!=0, i=0..8: [0, 0, 0, 0, 0, 0, 1, 1, 7]; H^1..H^5 non-zero in 0 []  0s
+E=1.5 c=1 nu>=-10.0 part 0/1: cells 18, skipped 0, d^2=0 True, dims != characters 0; cells with H^i!=0, i=0..8: [0, 0, 0, 0, 0, 0, 0, 2, 14]; H^1..H^5 non-zero in 0 []  0s
+E=2.0 c=1 nu>=-10.0 part 0/1: cells 57, skipped 0, d^2=0 True, dims != characters 0; cells with H^i!=0, i=0..8: [2, 0, 0, 0, 0, 0, 0, 3, 43]; H^1..H^5 non-zero in 0 []  0s
+E=2.5 c=1 nu>=-10.0 part 0/1: cells 64, skipped 0, d^2=0 True, dims != characters 0; cells with H^i!=0, i=0..8: [5, 0, 0, 0, 0, 0, 0, 4, 49]; H^1..H^5 non-zero in 0 []  0s
+E=3.0 c=1 nu>=-10.0 part 0/1: cells 136, skipped 0, d^2=0 True, dims != characters 0; cells with H^i!=0, i=0..8: [10, 0, 0, 0, 0, 0, 0, 9, 99]; H^1..H^5 non-zero in 0 []  0s
+E=3.5 c=1 nu>=-10.0 part 0/1: cells 160, skipped 0, d^2=0 True, dims != characters 0; cells with H^i!=0, i=0..8: [16, 0, 0, 0, 0, 0, 0, 8, 121]; H^1..H^5 non-zero in 0 []  1s
+E=4.0 c=1 nu>=-10.0 part 0/1: cells 306, skipped 0, d^2=0 True, dims != characters 0; cells with H^i!=0, i=0..8: [33, 0, 0, 0, 0, 0, 0, 15, 225]; H^1..H^5 non-zero in 0 []  5s
+E=4.5 c=1 nu>=0.5 part 0/1: cells 49, skipped 0, d^2=0 True, dims != characters 0; cells with H^i!=0, i=0..8: [41, 0, 0, 0, 0, 0, 0, 0, 0]; H^1..H^5 non-zero in 0 []  2s
+E=5.0 c=1 nu>=0.5 part 0/1: cells 90, skipped 0, d^2=0 True, dims != characters 0; cells with H^i!=0, i=0..8: [70, 0, 0, 0, 0, 0, 0, 0, 0]; H^1..H^5 non-zero in 0 []  9s
+E=5.5 c=1 nu>=0.5 part 0/1: cells 98, skipped 0, d^2=0 True, dims != characters 0; cells with H^i!=0, i=0..8: [82, 0, 0, 0, 0, 0, 0, 0, 0]; H^1..H^5 non-zero in 0 []  17s
+E=6.0 c=1 nu>=0.5 part 0/2: cells 84, skipped 0, d^2=0 True, dims != characters 0; cells with H^i!=0, i=0..8: [66, 0, 0, 0, 0, 0, 0, 0, 0]; H^1..H^5 non-zero in 0 []  74s
+E=6.0 c=1 nu>=0.5 part 1/2: cells 83, skipped 0, d^2=0 True, dims != characters 0; cells with H^i!=0, i=0..8: [73, 0, 0, 0, 0, 0, 0, 0, 0]; H^1..H^5 non-zero in 0 []  65s
+E=1.0 c=0 nu>=-10.0 part 0/1: cells 10, skipped 0, d^2=0 True, dims != characters 0; cells with H^i!=0, i=0..8: [0, 1, 1, 0, 0, 0, 1, 1, 7]; H^1..H^5 non-zero in 1 [((0.0, 0.0, 0.0, 0.0, 0.0), 0.0, [0, 1, 1, 0, 0, 0, 0, 0, 0])]  0s
+E=1.5 c=0 nu>=-10.0 part 0/1: cells 18, skipped 0, d^2=0 True, dims != characters 0; cells with H^i!=0, i=0..8: [1, 1, 0, 0, 0, 0, 0, 2, 14]; H^1..H^5 non-zero in 1 [((0.5, 0.5, 0.5, 0.5, -0.5), 2.5, [1, 1, 0, 0, 0, 0, 0, 0, 0])]  0s
+E=2.0 c=0 nu>=-10.0 part 0/1: cells 57, skipped 0, d^2=0 True, dims != characters 0; cells with H^i!=0, i=0..8: [3, 4, 2, 1, 1, 0, 1, 5, 44]; H^1..H^5 non-zero in 4 [((1.0, 0.0, 0.0, 0.0, 0.0), 1.0, [0, 1, 1, 0, 0, 0, 0, 0, 0]), ((1.0, 1.0, 0.0, 0.0, 0.0), 4.0, [1, 1, 0, 0, 0, 0, 0, 0, 0])]  0s
+E=2.5 c=0 nu>=-10.0 part 0/1: cells 64, skipped 0, d^2=0 True, dims != characters 0; cells with H^i!=0, i=0..8: [6, 3, 1, 0, 0, 0, 1, 7, 51]; H^1..H^5 non-zero in 3 [((0.5, 0.5, 0.5, 0.5, -0.5), 4.5, [1, 1, 0, 0, 0, 0, 0, 0, 0]), ((1.5, 0.5, 0.5, 0.5, -0.5), 3.5, [2, 1, 0, 0, 0, 0, 0, 0, 0])]  0s
+E=3.0 c=0 nu>=-10.0 part 0/1: cells 136, skipped 0, d^2=0 True, dims != characters 0; cells with H^i!=0, i=0..8: [10, 7, 3, 1, 1, 1, 3, 16, 103]; H^1..H^5 non-zero in 8 [((0.0, 0.0, 0.0, 0.0, 0.0), 4.0, [0, 1, 1, 0, 0, 0, 0, 0, 0]), ((2.0, 0.0, 0.0, 0.0, 0.0), 2.0, [0, 1, 1, 0, 0, 0, 0, 0, 0])]  1s
+# Earlier run, E=4.5..6, every nu, only cells with some c_1..c_5 non-zero (same code before renaming; the 3 cells skipped for time follow, run separately)
+E=4.5 c=1 part 0/1: cells 52, done 52, not done 0 []; dimensions differ from characters: 0; d^2=0: True; cells with H^1..H^5 not 0: 0 []; with H^6..8 in these cells: []  6s
+E=5.0 c=1 part 0/1: cells 95, done 95, not done 0 []; dimensions differ from characters: 0; d^2=0: True; cells with H^1..H^5 not 0: 0 []; with H^6..8 in these cells: []  29s
+E=5.5 c=1 part 0/1: cells 99, done 99, not done 0 []; dimensions differ from characters: 0; d^2=0: True; cells with H^1..H^5 not 0: 0 []; with H^6..8 in these cells: []  45s
+E=6.0 c=1 part 0/2: cells 85, done 84, not done 1 [((1.0, 0.0, 0.0, 0.0, 0.0), 3.0)]; dimensions differ from characters: 0; d^2=0: True; cells with H^1..H^5 not 0: 0 []; with H^6..8 in these cells: []  93s
+E=6.0 c=1 part 1/2: cells 85, done 83, not done 2 [((1.0, 0.0, 0.0, 0.0, 0.0), 1.0), ((0.0, 0.0, 0.0, 0.0, 0.0), 2.0)]; dimensions differ from characters: 0; d^2=0: True; cells with H^1..H^5 not 0: 0 []; with H^6..8 in these cells: []  91s
+E 6.0 nu 1.0 Lambda (1.0, 0.0, 0.0, 0.0, 0.0) (H^i, c_i, d^2=0) ([0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 3, 12, 26, 38, 40, 27, 9, 1], True) 3s
+E 6.0 nu 2.0 Lambda (0.0, 0.0, 0.0, 0.0, 0.0) (H^i, c_i, d^2=0) ([0, 0, 0, 0, 0, 0, 0, 0, 0], [6, 21, 35, 40, 34, 21, 10, 4, 1], True) 8s
+E 6.0 nu 3.0 Lambda (1.0, 0.0, 0.0, 0.0, 0.0) (H^i, c_i, d^2=0) ([0, 0, 0, 0, 0, 0, 0, 0, 0], [6, 28, 46, 40, 23, 9, 3, 1, 0], True) 3s

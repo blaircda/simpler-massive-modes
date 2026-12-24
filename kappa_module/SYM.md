@@ -60,7 +60,7 @@ A more direct route is to extend the proof of Theorem B. There, exactness for an
 - polynomial coefficients by the dual of $B$ at $\nu$-degree $\nu$;
 - free words by words in $\nabla,\chi$ modulo the relations of $\mathfrak L$, which should come from the diagonals $t_i=t_j$.
 
-If the same argument runs, it gives exactness in all degrees at once, hence Conjecture K, provided the local step (L) also comes out of it. **None of this is done.** Koszulness of the pure spinor algebra, whose dual is $U(\mathfrak L)$ up to the $\nabla_\alpha$, is the natural input for the second item.
+If the same argument runs, it gives exactness in all degrees at once, hence Conjecture K, provided the local step (L) also comes out of it. **None of this is done**, and the most direct version fails: with the zero mode $\kappa_0$ dropped, so that the holonomy is invariant without endpoint terms, the count is 177 against the expected 176 at weight $((\frac12)^4,-\frac12)$, $\nu=\frac52$ (reviewer's computation, `review/REVIEW_DIRECTION.md`, not rerun by me). Koszulness of the pure spinor algebra, whose dual is $U(\mathfrak L)$ up to the $\nabla_\alpha$, is the natural input for the second item.
 
 **The target can be weaker than Conjecture K.** Uplifts are unique only for $n\le6$. Existence needs $\mathrm{Res}\,\mathcal H_n=R^9_n$, not $\mathcal H_n=A_n$ (`STATUS.md` §0). A route that does not mention the pole sum:
 
