@@ -1,0 +1,249 @@
+== gluing.py
+pairs 80 largest |1+R_j/R_k| at distance 1e-14: 2.74e-13 ; control without q^floor(k/2), smallest: 0.69
+== strata_poles.py: pos 25 (two seeds), dual -26 -14, controls 14
+nu>0, n<=25: cells (n,nu) 600, non-zero 427 (1481 irreps in all), mismatches 0 []; cells by highest stratum that contributes {0: 36, 1: 393, 2: 106, 3: 56, 4: 9}
+nu>0, n<=25: cells (n,nu) 600, non-zero 427 (1481 irreps in all), mismatches 0 []; cells by highest stratum that contributes {0: 36, 1: 393, 2: 106, 3: 56, 4: 9}
+nu<0: cells (q,nu) 756, dual entries non-zero 209, mismatches 0 [], strata used 1..22
+control, unchanged: 0 of 182 cells fail; first []
+control, window chirality c->s: 2 of 182 cells fail; first [(13, 0.5)]
+control, 8v+8c at even k: 28 of 182 cells fail; first [(8, 0.5)]
+control, no q^floor(k/2): 36 of 182 cells fail; first [(7, 0.5)]
+control, numerator without nu^2: 28 of 182 cells fail; first [(8, 0.5)]
+control, sign (-1)^(k-1) dropped: 28 of 182 cells fail; first [(8, 0.5)]
+== strata_high.py
+nu=1.0: q-support 1..1 (searched to 59), strata 7; duality True (strata 5); q=1 equals U(L): True, other chirality True  3s
+nu=1.5: q-support 2..2 (searched to 59), strata 7; duality True (strata 6); q=1 equals U(L): True, other chirality False  3s
+nu=2.0: q-support 2..4 (searched to 59), strata 7; duality True (strata 7); q=1 equals U(L): True, other chirality True  4s
+nu=2.5: q-support 3..5 (searched to 59), strata 6; duality True (strata 7); q=1 equals U(L): True, other chirality False  4s
+nu=3.0: q-support 3..7 (searched to 59), strata 6; duality True (strata 8); q=1 equals U(L): True, other chirality False  5s
+nu=3.5: q-support 4..9 (searched to 59), strata 6; duality True (strata 9); q=1 equals U(L): True, other chirality False  6s
+nu=4.0: q-support 4..12 (searched to 59), strata 6; duality True (strata 10); q=1 equals U(L): True, other chirality False  7s
+nu=4.5: q-support 5..14 (searched to 59), strata 5; duality True (strata 11); q=1 equals U(L): True, other chirality False  9s
+nu=5.0: q-support 5..17 (searched to 59), strata 5; duality True (strata 12); q=1 equals U(L): True, other chirality False  11s
+nu=5.5: q-support 6..20 (searched to 59), strata 5; duality True (strata 13); q=1 equals U(L): True, other chirality False  13s
+nu=6.0: q-support 6..24 (searched to 59), strata 5; duality True (strata 13); q=1 equals U(L): True, other chirality False  15s
+nu=6.5: q-support 7..27 (searched to 89), strata 7; duality True (strata 14); q=1 equals U(L): True, other chirality False  10s
+nu=7.5: q-support 8..35 (searched to 89), strata 6; duality True (strata 16); q=1 equals U(L): True, other chirality False  16s
+nu=8.5: q-support 9..44 (searched to 89), strata 6; duality True (strata 18); q=1 equals U(L): True, other chirality False  25s
+nu=7.0: q-support 7..31 (searched to 89), strata 6; duality True (strata 15); q=1 equals U(L): True, other chirality False  8s
+nu=8.0: q-support 8..40 (searched to 89), strata 6; duality True (strata 17); q=1 equals U(L): True, other chirality False  15s
+nu=9.0: q-support 9..49 (searched to 89), strata 6; duality True (strata 19); q=1 equals U(L): True, other chirality False  25s
+== second_signs.py 2 1 8
+nu=0.5 D=6 E=6.5 n=8: irreps with chi2>0 12, <0 0 (of these with a single Bott piece, in degree 1: 0) 
+nu=0.5 D=7 E=7.5 n=9: irreps with chi2>0 32, <0 0 (of these with a single Bott piece, in degree 1: 0) 
+nu=0.5 D=8 E=8.5 n=10: irreps with chi2>0 59, <0 0 (of these with a single Bott piece, in degree 1: 0) 
+nu=1.0 D=6 E=7.0 n=9: irreps with chi2>0 16, <0 0 (of these with a single Bott piece, in degree 1: 0) 
+nu=1.0 D=7 E=8.0 n=10: irreps with chi2>0 42, <0 0 (of these with a single Bott piece, in degree 1: 0) 
+nu=1.0 D=8 E=9.0 n=11: irreps with chi2>0 75, <0 0 (of these with a single Bott piece, in degree 1: 0) 
+nu=1.5 D=6 E=7.5 n=10: irreps with chi2>0 16, <0 0 (of these with a single Bott piece, in degree 1: 0) 
+nu=1.5 D=7 E=8.5 n=11: irreps with chi2>0 42, <0 0 (of these with a single Bott piece, in degree 1: 0) 
+nu=1.5 D=8 E=9.5 n=12: irreps with chi2>0 74, <0 0 (of these with a single Bott piece, in degree 1: 0) 
+nu=2.0 D=6 E=8.0 n=11: irreps with chi2>0 22, <0 0 (of these with a single Bott piece, in degree 1: 0) 
+nu=2.0 D=7 E=9.0 n=12: irreps with chi2>0 55, <0 0 (of these with a single Bott piece, in degree 1: 0) 
+nu=2.0 D=8 E=10.0 n=13: irreps with chi2>0 92, <0 0 (of these with a single Bott piece, in degree 1: 0) 
+nu=2.5 D=6 E=8.5 n=12: irreps with chi2>0 21, <0 0 (of these with a single Bott piece, in degree 1: 0) 
+nu=2.5 D=7 E=9.5 n=13: irreps with chi2>0 50, <0 0 (of these with a single Bott piece, in degree 1: 0) 
+nu=2.5 D=8 E=10.5 n=14: irreps with chi2>0 89, <0 0 (of these with a single Bott piece, in degree 1: 0) 
+nu=3.0 D=6 E=9.0 n=13: irreps with chi2>0 26, <0 0 (of these with a single Bott piece, in degree 1: 0) 
+nu=3.0 D=7 E=10.0 n=14: irreps with chi2>0 65, <0 0 (of these with a single Bott piece, in degree 1: 0) 
+nu=3.0 D=8 E=11.0 n=15: irreps with chi2>0 109, <0 0 (of these with a single Bott piece, in degree 1: 0) 
+nu=3.5 D=6 E=9.5 n=14: irreps with chi2>0 23, <0 0 (of these with a single Bott piece, in degree 1: 0) 
+nu=3.5 D=7 E=10.5 n=15: irreps with chi2>0 58, <0 0 (of these with a single Bott piece, in degree 1: 0) 
+nu=3.5 D=8 E=11.5 n=16: irreps with chi2>0 104, <0 0 (of these with a single Bott piece, in degree 1: 0) 
+nu=4.0 D=6 E=10.0 n=15: irreps with chi2>0 27, <0 0 (of these with a single Bott piece, in degree 1: 0) 
+nu=4.0 D=7 E=11.0 n=16: irreps with chi2>0 75, <0 0 (of these with a single Bott piece, in degree 1: 0) 
+nu=4.0 D=8 E=12.0 n=17: irreps with chi2>0 127, <0 0 (of these with a single Bott piece, in degree 1: 0) 
+== second_signs.py 2 -7 0
+nu=-3.5 D=6 E=2.5 n=0: irreps with chi2>0 1, <0 0 (of these with a single Bott piece, in degree 1: 0) 
+nu=-3.5 D=7 E=3.5 n=1: irreps with chi2>0 4, <0 0 (of these with a single Bott piece, in degree 1: 0) 
+nu=-3.5 D=8 E=4.5 n=2: irreps with chi2>0 5, <0 3 (of these with a single Bott piece, in degree 1: 2) ((1.5, 1.5, 1.5, 1.5, 1.5), [0, 1, 0, 0, 0, 0, 0, 0, 0])
+nu=-3.0 D=6 E=3.0 n=1: irreps with chi2>0 2, <0 0 (of these with a single Bott piece, in degree 1: 0) 
+nu=-3.0 D=7 E=4.0 n=2: irreps with chi2>0 8, <0 0 (of these with a single Bott piece, in degree 1: 0) 
+nu=-3.0 D=8 E=5.0 n=3: irreps with chi2>0 12, <0 2 (of these with a single Bott piece, in degree 1: 0) ((2.0, 2.0, 1.0, 1.0, -1.0), [1, 2, 0, 0, 0, 0, 0, 0, 0])
+nu=-2.5 D=6 E=3.5 n=2: irreps with chi2>0 2, <0 0 (of these with a single Bott piece, in degree 1: 0) 
+nu=-2.5 D=7 E=4.5 n=3: irreps with chi2>0 10, <0 0 (of these with a single Bott piece, in degree 1: 0) 
+nu=-2.5 D=8 E=5.5 n=4: irreps with chi2>0 17, <0 1 (of these with a single Bott piece, in degree 1: 1) ((1.5, 1.5, 1.5, 1.5, -1.5), [0, 1, 0, 0, 0, 0, 0, 0, 0])
+nu=-2.0 D=6 E=4.0 n=3: irreps with chi2>0 3, <0 0 (of these with a single Bott piece, in degree 1: 0) 
+nu=-2.0 D=7 E=5.0 n=4: irreps with chi2>0 15, <0 0 (of these with a single Bott piece, in degree 1: 0) 
+nu=-2.0 D=8 E=6.0 n=5: irreps with chi2>0 25, <0 1 (of these with a single Bott piece, in degree 1: 0) ((0.0, 0.0, 0.0, 0.0, 0.0), [14, 36, 47, 48, 39, 26, 14, 5, 0])
+nu=-1.5 D=6 E=4.5 n=4: irreps with chi2>0 4, <0 0 (of these with a single Bott piece, in degree 1: 0) 
+nu=-1.5 D=7 E=5.5 n=5: irreps with chi2>0 15, <0 0 (of these with a single Bott piece, in degree 1: 0) 
+nu=-1.5 D=8 E=6.5 n=6: irreps with chi2>0 30, <0 0 (of these with a single Bott piece, in degree 1: 0) 
+nu=-1.0 D=6 E=5.0 n=5: irreps with chi2>0 6, <0 0 (of these with a single Bott piece, in degree 1: 0) 
+nu=-1.0 D=7 E=6.0 n=6: irreps with chi2>0 23, <0 0 (of these with a single Bott piece, in degree 1: 0) 
+nu=-1.0 D=8 E=7.0 n=7: irreps with chi2>0 44, <0 0 (of these with a single Bott piece, in degree 1: 0) 
+nu=-0.5 D=6 E=5.5 n=6: irreps with chi2>0 7, <0 0 (of these with a single Bott piece, in degree 1: 0) 
+nu=-0.5 D=7 E=6.5 n=7: irreps with chi2>0 24, <0 0 (of these with a single Bott piece, in degree 1: 0) 
+nu=-0.5 D=8 E=7.5 n=8: irreps with chi2>0 43, <0 0 (of these with a single Bott piece, in degree 1: 0) 
+nu=0.0 D=6 E=6.0 n=7: irreps with chi2>0 10, <0 0 (of these with a single Bott piece, in degree 1: 0) 
+nu=0.0 D=7 E=7.0 n=8: irreps with chi2>0 32, <0 0 (of these with a single Bott piece, in degree 1: 0) 
+nu=0.0 D=8 E=8.0 n=9: irreps with chi2>0 58, <0 1 (of these with a single Bott piece, in degree 1: 0) ((0.0, 0.0, 0.0, 0.0, 0.0), [11, 35, 40, 26, 12, 3, 0, 0, 0])
+== second_signs.py 4 1 2 ; 4 3 4 (nu=1.5, 2.0 and 0.5, 1.0)
+nu=0.5 D=6 E=6.5 n=8: irreps with chi2>0 12, <0 0 (of these with a single Bott piece, in degree 1: 0) 
+nu=0.5 D=7 E=7.5 n=9: irreps with chi2>0 32, <0 0 (of these with a single Bott piece, in degree 1: 0) 
+nu=0.5 D=8 E=8.5 n=10: irreps with chi2>0 59, <0 0 (of these with a single Bott piece, in degree 1: 0) 
+nu=0.5 D=9 E=9.5 n=11: irreps with chi2>0 90, <0 0 (of these with a single Bott piece, in degree 1: 0) 
+nu=0.5 D=10 E=10.5 n=12: irreps with chi2>0 130, <0 0 (of these with a single Bott piece, in degree 1: 0) 
+nu=1.0 D=6 E=7.0 n=9: irreps with chi2>0 16, <0 0 (of these with a single Bott piece, in degree 1: 0) 
+nu=1.0 D=7 E=8.0 n=10: irreps with chi2>0 42, <0 0 (of these with a single Bott piece, in degree 1: 0) 
+nu=1.0 D=8 E=9.0 n=11: irreps with chi2>0 75, <0 0 (of these with a single Bott piece, in degree 1: 0) 
+nu=1.0 D=9 E=10.0 n=12: irreps with chi2>0 116, <0 0 (of these with a single Bott piece, in degree 1: 0) 
+nu=1.0 D=10 E=11.0 n=13: irreps with chi2>0 164, <0 0 (of these with a single Bott piece, in degree 1: 0) 
+nu=1.5 D=6 E=7.5 n=10: irreps with chi2>0 16, <0 0 (of these with a single Bott piece, in degree 1: 0) 
+nu=1.5 D=7 E=8.5 n=11: irreps with chi2>0 42, <0 0 (of these with a single Bott piece, in degree 1: 0) 
+nu=1.5 D=8 E=9.5 n=12: irreps with chi2>0 74, <0 0 (of these with a single Bott piece, in degree 1: 0) 
+nu=1.5 D=9 E=10.5 n=13: irreps with chi2>0 113, <0 0 (of these with a single Bott piece, in degree 1: 0) 
+nu=1.5 D=10 E=11.5 n=14: irreps with chi2>0 164, <0 0 (of these with a single Bott piece, in degree 1: 0) 
+nu=2.0 D=6 E=8.0 n=11: irreps with chi2>0 22, <0 0 (of these with a single Bott piece, in degree 1: 0) 
+nu=2.0 D=7 E=9.0 n=12: irreps with chi2>0 55, <0 0 (of these with a single Bott piece, in degree 1: 0) 
+nu=2.0 D=8 E=10.0 n=13: irreps with chi2>0 92, <0 0 (of these with a single Bott piece, in degree 1: 0) 
+nu=2.0 D=9 E=11.0 n=14: irreps with chi2>0 143, <0 0 (of these with a single Bott piece, in degree 1: 0) 
+nu=2.0 D=10 E=12.0 n=15: irreps with chi2>0 202, <0 0 (of these with a single Bott piece, in degree 1: 0) 
+== h7_compare.py on bundle_check.py output, E<=4
+E=1.0 nu=-3.0 c=1: cells 0, not computed 0; irreps in H^7 0, in H^8 0, in H^1..H^6 0; strata k>=2 contributing []; characters agree: True
+E=1.0 nu=-2.0 c=1: cells 0, not computed 0; irreps in H^7 0, in H^8 0, in H^1..H^6 0; strata k>=2 contributing []; characters agree: True
+E=1.0 nu=-1.0 c=1: cells 0, not computed 0; irreps in H^7 0, in H^8 0, in H^1..H^6 0; strata k>=2 contributing []; characters agree: True
+E=1.0 nu=0.0 c=1: cells 1, not computed 0; irreps in H^7 0, in H^8 0, in H^1..H^6 0; strata k>=2 contributing []; characters agree: True
+E=1.5 nu=-3.5 c=1: cells 0, not computed 0; irreps in H^7 0, in H^8 0, in H^1..H^6 0; strata k>=2 contributing []; characters agree: True
+E=1.5 nu=-2.5 c=1: cells 0, not computed 0; irreps in H^7 0, in H^8 0, in H^1..H^6 0; strata k>=2 contributing []; characters agree: True
+E=1.5 nu=-1.5 c=1: cells 0, not computed 0; irreps in H^7 0, in H^8 0, in H^1..H^6 0; strata k>=2 contributing []; characters agree: True
+E=1.5 nu=-0.5 c=1: cells 0, not computed 0; irreps in H^7 0, in H^8 0, in H^1..H^6 0; strata k>=2 contributing []; characters agree: True
+E=1.5 nu=1.5 c=1: cells 1, not computed 0; irreps in H^7 0, in H^8 0, in H^1..H^6 0; strata k>=2 contributing []; characters agree: True
+E=1.5 nu=2.5 c=1: cells 1, not computed 0; irreps in H^7 0, in H^8 0, in H^1..H^6 0; strata k>=2 contributing []; characters agree: True
+E=2.0 nu=-3.0 c=1: cells 1, not computed 0; irreps in H^7 0, in H^8 0, in H^1..H^6 0; strata k>=2 contributing []; characters agree: True
+E=2.0 nu=-2.0 c=1: cells 1, not computed 0; irreps in H^7 0, in H^8 0, in H^1..H^6 0; strata k>=2 contributing []; characters agree: True
+E=2.0 nu=-1.0 c=1: cells 0, not computed 0; irreps in H^7 0, in H^8 0, in H^1..H^6 0; strata k>=2 contributing []; characters agree: True
+E=2.0 nu=0.0 c=1: cells 1, not computed 0; irreps in H^7 0, in H^8 0, in H^1..H^6 0; strata k>=2 contributing []; characters agree: True
+E=2.0 nu=1.0 c=1: cells 1, not computed 0; irreps in H^7 0, in H^8 0, in H^1..H^6 0; strata k>=2 contributing []; characters agree: True
+E=2.0 nu=2.0 c=1: cells 2, not computed 0; irreps in H^7 0, in H^8 0, in H^1..H^6 0; strata k>=2 contributing []; characters agree: True
+E=2.0 nu=3.0 c=1: cells 2, not computed 0; irreps in H^7 0, in H^8 0, in H^1..H^6 0; strata k>=2 contributing []; characters agree: True
+E=2.0 nu=4.0 c=1: cells 1, not computed 0; irreps in H^7 0, in H^8 0, in H^1..H^6 0; strata k>=2 contributing []; characters agree: True
+E=2.5 nu=-3.5 c=1: cells 2, not computed 0; irreps in H^7 1, in H^8 0, in H^1..H^6 0; strata k>=2 contributing [2]; characters agree: True
+E=2.5 nu=-2.5 c=1: cells 1, not computed 0; irreps in H^7 0, in H^8 0, in H^1..H^6 0; strata k>=2 contributing []; characters agree: True
+E=2.5 nu=-1.5 c=1: cells 0, not computed 0; irreps in H^7 0, in H^8 0, in H^1..H^6 0; strata k>=2 contributing []; characters agree: True
+E=2.5 nu=-0.5 c=1: cells 0, not computed 0; irreps in H^7 0, in H^8 0, in H^1..H^6 0; strata k>=2 contributing []; characters agree: True
+E=2.5 nu=1.5 c=1: cells 1, not computed 0; irreps in H^7 0, in H^8 0, in H^1..H^6 0; strata k>=2 contributing []; characters agree: True
+E=2.5 nu=2.5 c=1: cells 2, not computed 0; irreps in H^7 0, in H^8 0, in H^1..H^6 0; strata k>=2 contributing []; characters agree: True
+E=2.5 nu=3.5 c=1: cells 3, not computed 0; irreps in H^7 0, in H^8 0, in H^1..H^6 0; strata k>=2 contributing []; characters agree: True
+E=2.5 nu=4.5 c=1: cells 2, not computed 0; irreps in H^7 0, in H^8 0, in H^1..H^6 0; strata k>=2 contributing []; characters agree: True
+E=3.0 nu=-3.0 c=1: cells 4, not computed 0; irreps in H^7 2, in H^8 0, in H^1..H^6 0; strata k>=2 contributing [2]; characters agree: True
+E=3.0 nu=-2.0 c=1: cells 2, not computed 0; irreps in H^7 0, in H^8 0, in H^1..H^6 0; strata k>=2 contributing []; characters agree: True
+E=3.0 nu=-1.0 c=1: cells 1, not computed 0; irreps in H^7 0, in H^8 0, in H^1..H^6 0; strata k>=2 contributing []; characters agree: True
+E=3.0 nu=0.0 c=1: cells 1, not computed 0; irreps in H^7 0, in H^8 0, in H^1..H^6 0; strata k>=2 contributing []; characters agree: True
+E=3.0 nu=1.0 c=1: cells 1, not computed 0; irreps in H^7 0, in H^8 0, in H^1..H^6 0; strata k>=2 contributing []; characters agree: True
+E=3.0 nu=2.0 c=1: cells 3, not computed 0; irreps in H^7 0, in H^8 0, in H^1..H^6 0; strata k>=2 contributing []; characters agree: True
+E=3.0 nu=3.0 c=1: cells 4, not computed 0; irreps in H^7 0, in H^8 0, in H^1..H^6 0; strata k>=2 contributing []; characters agree: True
+E=3.0 nu=4.0 c=1: cells 6, not computed 0; irreps in H^7 0, in H^8 0, in H^1..H^6 0; strata k>=2 contributing []; characters agree: True
+E=3.0 nu=5.0 c=1: cells 4, not computed 0; irreps in H^7 0, in H^8 0, in H^1..H^6 0; strata k>=2 contributing []; characters agree: True
+E=3.0 nu=6.0 c=1: cells 1, not computed 0; irreps in H^7 0, in H^8 0, in H^1..H^6 0; strata k>=2 contributing []; characters agree: True
+E=3.5 nu=-3.5 c=1: cells 6, not computed 0; irreps in H^7 4, in H^8 0, in H^1..H^6 0; strata k>=2 contributing [2]; characters agree: True
+E=3.5 nu=-2.5 c=1: cells 4, not computed 0; irreps in H^7 2, in H^8 0, in H^1..H^6 0; strata k>=2 contributing [2]; characters agree: True
+E=3.5 nu=-1.5 c=1: cells 2, not computed 0; irreps in H^7 0, in H^8 0, in H^1..H^6 0; strata k>=2 contributing []; characters agree: True
+E=3.5 nu=-0.5 c=1: cells 1, not computed 0; irreps in H^7 0, in H^8 0, in H^1..H^6 0; strata k>=2 contributing []; characters agree: True
+E=3.5 nu=1.5 c=1: cells 1, not computed 0; irreps in H^7 0, in H^8 0, in H^1..H^6 0; strata k>=2 contributing []; characters agree: True
+E=3.5 nu=2.5 c=1: cells 2, not computed 0; irreps in H^7 0, in H^8 0, in H^1..H^6 0; strata k>=2 contributing []; characters agree: True
+E=3.5 nu=3.5 c=1: cells 4, not computed 0; irreps in H^7 0, in H^8 0, in H^1..H^6 0; strata k>=2 contributing []; characters agree: True
+E=3.5 nu=4.5 c=1: cells 6, not computed 0; irreps in H^7 0, in H^8 0, in H^1..H^6 0; strata k>=2 contributing []; characters agree: True
+E=3.5 nu=5.5 c=1: cells 6, not computed 0; irreps in H^7 0, in H^8 0, in H^1..H^6 0; strata k>=2 contributing []; characters agree: True
+E=3.5 nu=6.5 c=1: cells 2, not computed 0; irreps in H^7 0, in H^8 0, in H^1..H^6 0; strata k>=2 contributing []; characters agree: True
+E=4.0 nu=-3.0 c=1: cells 11, not computed 0; irreps in H^7 8, in H^8 0, in H^1..H^6 0; strata k>=2 contributing [2]; characters agree: True
+E=4.0 nu=-2.0 c=1: cells 7, not computed 0; irreps in H^7 3, in H^8 0, in H^1..H^6 0; strata k>=2 contributing [2]; characters agree: True
+E=4.0 nu=-1.0 c=1: cells 3, not computed 0; irreps in H^7 0, in H^8 0, in H^1..H^6 0; strata k>=2 contributing []; characters agree: True
+E=4.0 nu=0.0 c=1: cells 3, not computed 0; irreps in H^7 0, in H^8 0, in H^1..H^6 0; strata k>=2 contributing []; characters agree: True
+E=4.0 nu=1.0 c=1: cells 1, not computed 0; irreps in H^7 0, in H^8 0, in H^1..H^6 0; strata k>=2 contributing []; characters agree: True
+E=4.0 nu=2.0 c=1: cells 3, not computed 0; irreps in H^7 0, in H^8 0, in H^1..H^6 0; strata k>=2 contributing []; characters agree: True
+E=4.0 nu=3.0 c=1: cells 5, not computed 0; irreps in H^7 0, in H^8 0, in H^1..H^6 0; strata k>=2 contributing []; characters agree: True
+E=4.0 nu=4.0 c=1: cells 8, not computed 0; irreps in H^7 0, in H^8 0, in H^1..H^6 0; strata k>=2 contributing []; characters agree: True
+E=4.0 nu=5.0 c=1: cells 11, not computed 0; irreps in H^7 0, in H^8 0, in H^1..H^6 0; strata k>=2 contributing []; characters agree: True
+E=4.0 nu=6.0 c=1: cells 10, not computed 0; irreps in H^7 0, in H^8 0, in H^1..H^6 0; strata k>=2 contributing []; characters agree: True
+E=4.0 nu=7.0 c=1: cells 5, not computed 0; irreps in H^7 0, in H^8 0, in H^1..H^6 0; strata k>=2 contributing []; characters agree: True
+E=4.0 nu=8.0 c=1: cells 1, not computed 0; irreps in H^7 0, in H^8 0, in H^1..H^6 0; strata k>=2 contributing []; characters agree: True
+total (E,nu): 58 disagree: 0
+== h7_compare.py on h7_direct.py output
+E=4.5 nu=-3.5 c=1: cells 14, not computed 0; irreps in H^7 5, in H^8 3, in H^1..H^6 0; strata k>=2 contributing [2, 3]; characters agree: True
+E=4.5 nu=-2.5 c=1: cells 11, not computed 0; irreps in H^7 10, in H^8 0, in H^1..H^6 0; strata k>=2 contributing [2]; characters agree: True
+E=4.5 nu=-1.5 c=1: cells 7, not computed 0; irreps in H^7 4, in H^8 0, in H^1..H^6 0; strata k>=2 contributing [2]; characters agree: True
+E=4.5 nu=-0.5 c=1: cells 3, not computed 0; irreps in H^7 0, in H^8 0, in H^1..H^6 0; strata k>=2 contributing []; characters agree: True
+E=5.0 nu=-3.0 c=1: cells 20, not computed 0; irreps in H^7 12, in H^8 2, in H^1..H^6 0; strata k>=2 contributing [2, 3]; characters agree: True
+E=5.0 nu=-2.0 c=1: cells 17, not computed 0; irreps in H^7 15, in H^8 0, in H^1..H^6 0; strata k>=2 contributing [2]; characters agree: True
+E=5.0 nu=-1.0 c=1: cells 11, not computed 0; irreps in H^7 6, in H^8 0, in H^1..H^6 0; strata k>=2 contributing [2]; characters agree: True
+E=5.0 nu=0.0 c=1: cells 6, not computed 0; irreps in H^7 0, in H^8 0, in H^1..H^6 0; strata k>=2 contributing []; characters agree: True
+E=5.5 nu=-3.5 c=1: cells 28, not computed 0; irreps in H^7 6, in H^8 21, in H^1..H^6 0; strata k>=2 contributing [2, 3]; characters agree: True
+E=5.5 nu=-2.5 c=1: cells 21, not computed 0; irreps in H^7 17, in H^8 2, in H^1..H^6 0; strata k>=2 contributing [2, 3]; characters agree: True
+E=5.5 nu=-1.5 c=1: cells 18, not computed 0; irreps in H^7 15, in H^8 0, in H^1..H^6 0; strata k>=2 contributing [2]; characters agree: True
+E=5.5 nu=-0.5 c=1: cells 10, not computed 0; irreps in H^7 7, in H^8 0, in H^1..H^6 0; strata k>=2 contributing [2]; characters agree: True
+E=6.0 nu=-3.0 c=1: cells 36, not computed 0; irreps in H^7 16, in H^8 23, in H^1..H^6 0; strata k>=2 contributing [2, 3]; characters agree: True
+E=6.0 nu=-2.0 c=1: cells 31, not computed 0; irreps in H^7 26, in H^8 2, in H^1..H^6 0; strata k>=2 contributing [2, 3]; characters agree: True
+E=6.0 nu=-1.0 c=1: cells 25, not computed 0; irreps in H^7 23, in H^8 0, in H^1..H^6 0; strata k>=2 contributing [2]; characters agree: True
+E=6.0 nu=0.0 c=1: cells 16, not computed 0; irreps in H^7 10, in H^8 0, in H^1..H^6 0; strata k>=2 contributing [2]; characters agree: True
+E=6.5 nu=0.5 c=1: cells 15, not computed 0; irreps in H^7 12, in H^8 0, in H^1..H^6 0; strata k>=2 contributing [2]; characters agree: True
+total (E,nu): 17 disagree: 0
+== control c=0
+E=1.0 nu=-3.0 c=0: cells 0, not computed 0; irreps in H^7 0, in H^8 0, in H^1..H^6 0; strata k>=2 contributing []; characters agree: True
+E=1.0 nu=-2.0 c=0: cells 0, not computed 0; irreps in H^7 0, in H^8 0, in H^1..H^6 0; strata k>=2 contributing []; characters agree: True
+E=1.0 nu=-1.0 c=0: cells 0, not computed 0; irreps in H^7 0, in H^8 0, in H^1..H^6 0; strata k>=2 contributing []; characters agree: True
+E=1.0 nu=0.0 c=0: cells 1, not computed 0; irreps in H^7 0, in H^8 0, in H^1..H^6 1; strata k>=2 contributing []; characters agree: True
+E=1.5 nu=-3.5 c=0: cells 0, not computed 0; irreps in H^7 0, in H^8 0, in H^1..H^6 0; strata k>=2 contributing []; characters agree: True
+E=1.5 nu=-2.5 c=0: cells 0, not computed 0; irreps in H^7 0, in H^8 0, in H^1..H^6 0; strata k>=2 contributing []; characters agree: True
+E=1.5 nu=-1.5 c=0: cells 0, not computed 0; irreps in H^7 0, in H^8 0, in H^1..H^6 0; strata k>=2 contributing []; characters agree: True
+E=1.5 nu=-0.5 c=0: cells 0, not computed 0; irreps in H^7 0, in H^8 0, in H^1..H^6 0; strata k>=2 contributing []; characters agree: True
+E=1.5 nu=1.5 c=0: cells 1, not computed 0; irreps in H^7 0, in H^8 0, in H^1..H^6 0; strata k>=2 contributing []; characters agree: True
+E=1.5 nu=2.5 c=0: cells 1, not computed 0; irreps in H^7 0, in H^8 0, in H^1..H^6 1; strata k>=2 contributing []; characters agree: True
+E=2.0 nu=-3.0 c=0: cells 1, not computed 0; irreps in H^7 1, in H^8 0, in H^1..H^6 1; strata k>=2 contributing []; characters agree: False
+E=2.0 nu=-2.0 c=0: cells 1, not computed 0; irreps in H^7 0, in H^8 0, in H^1..H^6 0; strata k>=2 contributing []; characters agree: True
+E=2.0 nu=-1.0 c=0: cells 0, not computed 0; irreps in H^7 0, in H^8 0, in H^1..H^6 0; strata k>=2 contributing []; characters agree: True
+E=2.0 nu=0.0 c=0: cells 1, not computed 0; irreps in H^7 0, in H^8 0, in H^1..H^6 1; strata k>=2 contributing []; characters agree: True
+E=2.0 nu=1.0 c=0: cells 1, not computed 0; irreps in H^7 0, in H^8 0, in H^1..H^6 1; strata k>=2 contributing []; characters agree: True
+E=2.0 nu=2.0 c=0: cells 2, not computed 0; irreps in H^7 0, in H^8 0, in H^1..H^6 0; strata k>=2 contributing []; characters agree: True
+E=2.0 nu=3.0 c=0: cells 2, not computed 0; irreps in H^7 0, in H^8 0, in H^1..H^6 1; strata k>=2 contributing []; characters agree: True
+E=2.0 nu=4.0 c=0: cells 1, not computed 0; irreps in H^7 0, in H^8 0, in H^1..H^6 1; strata k>=2 contributing []; characters agree: True
+E=2.5 nu=-3.5 c=0: cells 2, not computed 0; irreps in H^7 1, in H^8 0, in H^1..H^6 0; strata k>=2 contributing [2]; characters agree: True
+E=2.5 nu=-2.5 c=0: cells 1, not computed 0; irreps in H^7 1, in H^8 0, in H^1..H^6 1; strata k>=2 contributing []; characters agree: False
+E=2.5 nu=-1.5 c=0: cells 0, not computed 0; irreps in H^7 0, in H^8 0, in H^1..H^6 0; strata k>=2 contributing []; characters agree: True
+E=2.5 nu=-0.5 c=0: cells 0, not computed 0; irreps in H^7 0, in H^8 0, in H^1..H^6 0; strata k>=2 contributing []; characters agree: True
+E=2.5 nu=1.5 c=0: cells 1, not computed 0; irreps in H^7 0, in H^8 0, in H^1..H^6 1; strata k>=2 contributing []; characters agree: True
+E=2.5 nu=2.5 c=0: cells 2, not computed 0; irreps in H^7 0, in H^8 0, in H^1..H^6 0; strata k>=2 contributing []; characters agree: True
+E=2.5 nu=3.5 c=0: cells 3, not computed 0; irreps in H^7 0, in H^8 0, in H^1..H^6 1; strata k>=2 contributing []; characters agree: True
+E=2.5 nu=4.5 c=0: cells 2, not computed 0; irreps in H^7 0, in H^8 0, in H^1..H^6 1; strata k>=2 contributing []; characters agree: True
+E=3.0 nu=-3.0 c=0: cells 4, not computed 0; irreps in H^7 4, in H^8 1, in H^1..H^6 1; strata k>=2 contributing [2]; characters agree: False
+E=3.0 nu=-2.0 c=0: cells 2, not computed 0; irreps in H^7 1, in H^8 0, in H^1..H^6 1; strata k>=2 contributing []; characters agree: False
+E=3.0 nu=-1.0 c=0: cells 1, not computed 0; irreps in H^7 0, in H^8 0, in H^1..H^6 0; strata k>=2 contributing []; characters agree: True
+E=3.0 nu=0.0 c=0: cells 1, not computed 0; irreps in H^7 0, in H^8 0, in H^1..H^6 1; strata k>=2 contributing []; characters agree: True
+E=3.0 nu=1.0 c=0: cells 1, not computed 0; irreps in H^7 0, in H^8 0, in H^1..H^6 1; strata k>=2 contributing []; characters agree: True
+E=3.0 nu=2.0 c=0: cells 3, not computed 0; irreps in H^7 0, in H^8 0, in H^1..H^6 1; strata k>=2 contributing []; characters agree: True
+E=3.0 nu=3.0 c=0: cells 4, not computed 0; irreps in H^7 0, in H^8 0, in H^1..H^6 0; strata k>=2 contributing []; characters agree: True
+E=3.0 nu=4.0 c=0: cells 6, not computed 0; irreps in H^7 0, in H^8 0, in H^1..H^6 4; strata k>=2 contributing []; characters agree: True
+E=3.0 nu=5.0 c=0: cells 4, not computed 0; irreps in H^7 0, in H^8 0, in H^1..H^6 1; strata k>=2 contributing []; characters agree: True
+E=3.0 nu=6.0 c=0: cells 1, not computed 0; irreps in H^7 0, in H^8 0, in H^1..H^6 0; strata k>=2 contributing []; characters agree: True
+E=4.5 nu=-2.5 c=0: cells 10, not computed 1; irreps in H^7 10, in H^8 5, in H^1..H^6 0; strata k>=2 contributing [2]; characters agree: False
+E=4.5 nu=-1.5 c=0: cells 7, not computed 0; irreps in H^7 7, in H^8 3, in H^1..H^6 2; strata k>=2 contributing [2]; characters agree: False
+total (E,nu): 38 disagree: 6
+== h7_direct.py 13 1
+[[1, 1, 1, 1, -1], 1, [0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 5, 21, 34, 25, 7], true] 23s
+[[1, 1, 1, 1, -1], 1, [0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 5, 21, 34, 25, 7], true] 28s
+[[11, 1, 1, 1, 1], 1, [0, 0, 0, 0, 0, 0, 0, 1, 0], [0, 0, 0, 0, 0, 0, 0, 1, 0], true] 7s
+[[11, 1, 1, 1, 1], 1, [0, 0, 0, 0, 0, 0, 0, 1, 0], [0, 0, 0, 0, 0, 0, 0, 1, 0], true] 8s
+[[3, 1, 1, 1, 1], 1, [0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 2, 19, 34, 19, 2], true] 17s
+[[3, 1, 1, 1, 1], 1, [0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 2, 19, 34, 19, 2], true] 20s
+[[3, 3, 1, 1, -1], 1, [0, 0, 0, 0, 0, 0, 0, 1, 0], [0, 0, 0, 0, 0, 2, 5, 6, 2], true] 14s
+[[3, 3, 1, 1, -1], 1, [0, 0, 0, 0, 0, 0, 0, 1, 0], [0, 0, 0, 0, 0, 2, 5, 6, 2], true] 15s
+[[3, 3, 3, 1, 1], 1, [0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 3, 3, 0], true] 13s
+[[3, 3, 3, 1, 1], 1, [0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 3, 3, 0], true] 9s
+[[3, 3, 3, 3, -1], 1, [0, 0, 0, 0, 0, 0, 0, 1, 0], [0, 0, 0, 0, 0, 0, 0, 1, 0], true] 2s
+[[3, 3, 3, 3, -1], 1, [0, 0, 0, 0, 0, 0, 0, 1, 0], [0, 0, 0, 0, 0, 0, 0, 1, 0], true] 3s
+[[5, 1, 1, 1, -1], 1, [0, 0, 0, 0, 0, 0, 0, 1, 0], [0, 0, 0, 0, 1, 5, 12, 9, 0], true] 13s
+[[5, 1, 1, 1, -1], 1, [0, 0, 0, 0, 0, 0, 0, 1, 0], [0, 0, 0, 0, 1, 5, 12, 9, 0], true] 17s
+[[5, 3, 1, 1, 1], 1, [0, 0, 0, 0, 0, 0, 0, 1, 0], [0, 0, 0, 0, 0, 0, 2, 3, 0], true] 11s
+[[5, 3, 3, 1, -1], 1, [0, 0, 0, 0, 0, 0, 0, 1, 0], [0, 0, 0, 0, 0, 0, 1, 2, 0], true] 10s
+[[5, 3, 3, 1, -1], 1, [0, 0, 0, 0, 0, 0, 0, 1, 0], [0, 0, 0, 0, 0, 0, 1, 2, 0], true] 7s
+[[5, 5, 1, 1, -1], 1, [0, 0, 0, 0, 0, 0, 0, 1, 0], [0, 0, 0, 0, 0, 0, 0, 1, 0], true] 3s
+[[7, 1, 1, 1, 1], 1, [0, 0, 0, 0, 0, 0, 0, 1, 0], [0, 0, 0, 0, 0, 0, 5, 6, 0], true] 13s
+[[7, 1, 1, 1, 1], 1, [0, 0, 0, 0, 0, 0, 0, 1, 0], [0, 0, 0, 0, 0, 0, 5, 6, 0], true] 15s
+[[7, 3, 1, 1, -1], 1, [0, 0, 0, 0, 0, 0, 0, 1, 0], [0, 0, 0, 0, 0, 0, 0, 1, 0], true] 3s
+[[7, 3, 1, 1, -1], 1, [0, 0, 0, 0, 0, 0, 0, 1, 0], [0, 0, 0, 0, 0, 0, 0, 1, 0], true] 4s
+[[7, 3, 3, 1, 1], 1, [0, 0, 0, 0, 0, 0, 0, 1, 0], [0, 0, 0, 0, 0, 0, 0, 1, 0], true] 5s
+[[7, 3, 3, 1, 1], 1, [0, 0, 0, 0, 0, 0, 0, 1, 0], [0, 0, 0, 0, 0, 0, 0, 1, 0], true] 7s
+[[9, 1, 1, 1, -1], 1, [0, 0, 0, 0, 0, 0, 0, 1, 0], [0, 0, 0, 0, 0, 0, 1, 2, 0], true] 10s
+[[9, 1, 1, 1, -1], 1, [0, 0, 0, 0, 0, 0, 0, 1, 0], [0, 0, 0, 0, 0, 0, 1, 2, 0], true] 11s
+[[9, 3, 1, 1, 1], 1, [0, 0, 0, 0, 0, 0, 0, 1, 0], [0, 0, 0, 0, 0, 0, 0, 1, 0], true] 6s
+[[9, 3, 1, 1, 1], 1, [0, 0, 0, 0, 0, 0, 0, 1, 0], [0, 0, 0, 0, 0, 0, 0, 1, 0], true] 7s

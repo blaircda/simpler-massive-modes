@@ -5,7 +5,8 @@
 **State (2026-12-24).** Conjecture K, and positivity at the edge classes, are **not proved**. Nothing here extends the proved range of existence ($n\le80$, by the $\mathcal S_k$ computation).
 
 - *Verified, no fitted parameter*: every class for $n\le12$, the edge classes for $n\le16$ (§4).
-- *Current line*: [`BUNDLE.md`](BUNDLE.md). For each excess $E=n-1-\nu$, $\mathcal H$ is the space of sections of one finite homogeneous bundle on the quadric $Q^8$, for all $\Lambda$ and all $n$ together, edge classes included. Its higher cohomology vanishes for every $\Lambda$ at $E\le6$, $\nu>0$ (computed), and $H^0$ equals the refined pole sum there ($n\le25$). No proof for all $E$: a first session on one found none (`BUNDLE.md` §4). Low $\nu$ at large $n$ needs a separate treatment of $x_1=0$; that session, and then a pause, are what the stopping rule leaves.
+- *Current line*: [`BUNDLE.md`](BUNDLE.md). For each excess $E=n-1-\nu$, $\mathcal H$ is the space of sections of one finite homogeneous bundle on the quadric $Q^8$, for all $\Lambda$ and all $n$ together, edge classes included. Its higher cohomology vanishes for every $\Lambda$ at $E\le6$, $\nu>0$ (computed), and $H^0$ equals the refined pole sum there ($n\le25$). No proof for all $E$: a first session on one found none (`BUNDLE.md` §4).
+- *Locus $x_1=0$*: [`STRATA.md`](STRATA.md). The pole sum equals a sum over the orders of vanishing of $x(t)$, up to a dual term at $\nu\le-4$ (checked to $n=25$ for $\nu>0$; not proved). The predicted higher cohomology of the bundle is confirmed directly at $E\le6$, $\nu>-4$ and at $E=\frac{13}2$, $\nu=\frac12$. No argument for the vanishing that is uniform in $E$. **Both sessions allowed by the stopping rule are used, so the positivity proof is paused.**
 - *Sector theorems* (range theorem, P2, C, D, below): real, but this route is **stopped** after the direction review ([`review/REVIEW_DIRECTION.md`](review/REVIEW_DIRECTION.md)). Theorems C and D treat one $\nu$ for each $\Lambda$. The sector they live in cannot contain the edge classes for $n\ge7$. Together the theorems prove no complete level beyond $n=6$; the first gap is $((\frac12)^5)$ at $n=7$, $\nu=\frac72$. Share of $A_n$ they cover:
 
 | $n$ | 10 | 12 | 15 | 20 | 25 |
@@ -90,6 +91,9 @@ So `scs`, the window and the half-integer modding have a reading: $\sum_k$ is a 
 | classes with $p\ge3$ at $\nu\le4$, to $n=18$ ($p=3$) and $n=15$ ($p=4$) | 59 classes, non-zero only at $N=0$, $p=4$, $n=9,11,13$; 0 mismatches | `results/nu4_module.txt` |
 | refined pole sum is a $\Delta$-graded lift, (G) of `GRADED.md` | $n\le18$, exact; controls fail | `results/graded_lift.txt`, `results/graded_window_compare.txt` |
 | $H^i(Q^8,\mathcal W_E(\nu))=0$, $i\ge1$, and $H^0$ = refined pole sum, every $\Lambda$ (`BUNDLE.md`) | $E\le6$, $\nu>0$; pole sum compared for $n\le25$: 5155 classes, 0 mismatches; control $c=0$ fails | `results/bundle_check.txt`, `results/bundle_verify.txt` |
+| $n-1-\nu\le6$, $\nu>0$: module = refined pole sum, every $\Lambda$, **every $n$** (`STRATA.md` §3) | computer-assisted, given `PROOF.md` Prop. 2 | same |
+| strata sum = pole sum + dual, full characters mod $p$ (`STRATA.md`) | $\nu>0$: $n\le25$, 600 cells; $\nu<0$: 756 cells; 0 mismatches; five controls fail | `results/strata.txt` |
+| $H^7-H^8$ of the bundle, from the module, against the strata $k\ge2$ | 75 pairs $(E,\nu)$, $\nu>-4$; 0 mismatches | `results/strata.txt` |
 | free $\mathcal N=4$ SYM spectrum = string spectrum with this lift | full SO(10) characters to $\Delta=12.5$; window lift fails | `results/sym_spectrum_check.txt` |
 | level rule $n-1=\#\nabla+2\#\chi+\mathrm{maj}$ | $\nu\le\frac92$: exact in 20 of the 21 irreps untouched by relations | `results/maj_rule.txt` |
 | Theorem C, $\Lambda=(l_1,l_2,l_3,m,m)$ at lowest $\nu$ | pole sum: 43 irreps, $\nu\le6$; full module: 14 irreps, $n\le23$; 0 mismatches; which steps were tested separately: `PROOF_HOOK.md` §6 | `results/hook_checks.txt` |
@@ -122,7 +126,7 @@ Still open from the first plan:
 
 ## Re-run (from this folder)
 
-The `bundle_*.py` commands are in `BUNDLE.md` §5.
+The `bundle_*.py` commands are in `BUNDLE.md` §5, the `strata/` commands in `STRATA.md` §6.
 
 ```
 python3 algebra_check.py

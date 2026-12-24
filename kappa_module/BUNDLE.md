@@ -30,11 +30,11 @@ $$\mathcal H_{n,\nu}=H^0(Q^8,\mathcal W_E(\nu)),\qquad E=n-1-\nu .$$
 | $E\le6$, $n\le25$ | $\nu>0$ | $H^0$ = refined pole sum for every $\Lambda$: 5155 non-zero classes at $1\le E\le6$, 0 mismatches |
 
 - So for $E\le6$ and $\nu>0$, every irrep and every $n$, $\mathcal H_{n,\nu}$ is given by the finite Bott sum. This is a computer-assisted statement with §1 as input.
-- Agreement with the pole sum was compared only for $n\le25$.
+- Agreement with the pole sum was compared for $n\le25$. On these lines that settles every $n$: for $n\ge3E+5$ the two sides agree trivially ([`STRATA.md`](STRATA.md) §3).
 - All classes with $n\le11$ have $E\le6$. These levels were already verified directly (`STATUS.md` §4), so no new complete level comes out of this.
 - *Controls.* With $c=0$ (no $\kappa$-coupling between $x$ and $S$) the vanishing fails at every $E$ tried ($1,\frac32,2,\frac52,3$), and $H^0$ disagrees with the pole sum at $E=\frac32,2,\frac52,3$. The BGG complex agrees with a direct cochain computation for $V=1,10,16,\overline{16}$. In every cell $d^2=0$ and the dimensions equal the characters.
 
-**Where it must stop being enough.** For $\nu$ small compared with $E$ the pole sum differs from $\chi$, first at $n=8$ (reviewer, `scripts_direction/bott2.py`). They agree in all 429 cells tested with $\nu>\max(0,\frac{n-7}2)$, $n\le25$. That region contains all of $A_n$ for $n\le16$ and 96% of it (by multiplicity) at $n=25$. The edge classes leave the region at large $n$. There $H^7$ and $H^8$ contribute, and the locus $x_1=0$ has to be treated. This fits §2: for $\frac32\le E\le4$ the largest $\nu$ with $H^7\ne0$ is exactly $E-6$ [observed]. If that continues, $H^7$ reaches $\nu=\frac12$ at $E=\frac{13}2$, which is $n=8$.
+**Where it must stop being enough.** For $\nu$ small compared with $E$ the pole sum differs from $\chi$, first at $n=8$ (reviewer, `scripts_direction/bott2.py`). They agree in all 429 cells tested with $\nu>\max(0,\frac{n-7}2)$, $n\le25$. That region contains all of $A_n$ for $n\le16$ and 96% of it (by multiplicity) at $n=25$. The edge classes leave the region at large $n$. There $H^7$ and $H^8$ contribute, and the locus $x_1=0$ has to be treated. This is done, at the level of a checked formula, in [`STRATA.md`](STRATA.md). This fits §2: for $\frac32\le E\le4$ the largest $\nu$ with $H^7\ne0$ is exactly $E-6$ [observed]. If that continues, $H^7$ reaches $\nu=\frac12$ at $E=\frac{13}2$, which is $n=8$.
 
 ## 3. A two-term resolution [observed]
 
@@ -79,6 +79,10 @@ Scripts in [`bundle_p3/`](bundle_p3/README.md), output in `results/bundle_p3.txt
 - *Unchanged from above*: the bosonic argument does not carry over, and the ghost complex only rewrites the question.
 
 **Verdict on this session.** No argument uniform in $E$. The leads left are the $U$ half on $\mathbb P^3$ and the pattern $T_E$ of §3. Under the stopping rule, one session on the locus $x_1=0$ remains. Then the positivity proof pauses again.
+
+### Session on the locus $x_1=0$ (2026-12-24)
+
+See [`STRATA.md`](STRATA.md). It gives an explicit formula for the contribution of $x_1=0$ for every $E$, checked but not proved, and a duality $(q,\nu)\to(-3-q,-4-\nu)$. It gives no argument uniform in $E$ for the vanishing. So the stopping rule applies: the positivity proof pauses.
 
 **Stopping rule** (set by the review, accepted). If a further session on §4 and one on the locus $x_1=0$ give no argument uniform in $E$, pause the positivity proof again and write up what is proved. Do not go back to further sectors of the type of Theorems C and D.
 
