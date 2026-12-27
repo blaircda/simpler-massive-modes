@@ -1,0 +1,38 @@
+%======================================================================
+\section{Computations}\label{app:scripts}
+%======================================================================
+
+Most scripts are in the folder \file{kappa_module/} of the repository. Four were written with this paper and are in \file{paper_module/checks/}: \file{slot_functions.py}, \file{formulas.py}, \file{compare_formulas.py} and \file{level12_cells.py}. Scripts that compute the module or the pole sum read no stored data. Comparisons are separate steps. Output files are in \file{kappa_module/results/}. The folder \file{kappa_module/review/} contains the reports of the reviews and the scripts written for them, with separate code for most of the checks. The commands are listed in \file{kappa_module/STATUS.md}.
+
+{\small
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.42\textwidth}>{\raggedright\arraybackslash}p{0.27\textwidth}>{\raggedright\arraybackslash}p{0.23\textwidth}}
+\toprule
+statement & script & output\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Lemma~\ref{lem:fb}: relations of $\so(10)$ on random monomials & \file{algebra_check.py} & \file{algebra_check.txt}\\
+Lemma~\ref{lem:lagrangian}, $k\le7$ & \file{lagrangian_check.py} & \file{lagrangian_check.txt}\\
+module against $A_n$, $n\le12$; edge classes, $n\le16$ & \file{kappa_module.py}, \file{pole_sum_target.py}, \file{verify.py} & \file{verify_a.txt}, \file{verify_b.txt}\\
+the same, graded by $\nu$ & \file{refined_H.py}, \file{refined_poles.py}, \file{verify_refined.py} & \file{verify_refined.txt}\\
+Lemma~\ref{lem:Z} & \file{d_algebra_check.py} & \file{d_algebra_check.txt}\\
+Lemma~\ref{lem:slot}, eq.~\eqref{eq:ratio}, eq.~\eqref{eq:sumfamilies}, the relations $I_i$ of \S\ref{sec:lower} & \file{slot_functions.py}, \file{function_class_check.py}, \file{missing_families_check.py} & \file{slot_functions.txt}, \file{function_class_check.txt}, \file{missing_families_check.txt}\\
+Lemmas~\ref{lem:I}, \ref{lem:Iplus}, $d\le6$ & \file{slot_lemma_check.py} & \file{slot_lemma_check.txt}\\
+Theorem~\ref{thm:range} & \file{range_H.py}, \file{range_target.py}, \file{verify_range.py}, \file{low_N_exact.py} & \file{verify_range.txt}\\
+$3N+3<n\le4N+5$ & \file{range3_H.py}, \file{range3_target.py}, \file{verify_range3.py} & \file{verify_range3.txt}\\
+Lemma~\ref{lem:purev}, Proposition~\ref{prop:relations}, the identities of \S\ref{sec:mult2} & \file{p2_theorem.py} & \file{p2_theorem.txt}\\
+Theorem~\ref{thm:P2}: $N\le\frac52$ over $\Q$; vanishing for $D\le40$; $N=3$ to $\frac92$ & \file{p2_module_check.py} & \file{p2_lowN.txt}, \file{p2_zero.txt}, \file{p2_high_a.txt}, \file{p2_high_b.txt}\\
+Theorem~\ref{thm:B}: graded dimensions & \file{allp_family.py}, \file{hook_identities.py}, \file{onerel_twist.py} & \file{allp_family.txt}, \file{hook_checks.txt}, \file{onerel_checks.txt}\\
+Theorem~\ref{thm:C} & \file{hook_poles.py}, \file{hook_module.py}, \file{reduced_model.py}, \file{hook_holonomy.py}, \file{hook_algebra.py} & \file{hook_checks.txt}\\
+Theorem~\ref{thm:D}, Proposition~\ref{prop:Tg} & \file{onerel_formula.py}, \file{onerel_module.py}, \file{onerel_reduced.py}, \file{onerel_forms.py}, \file{onerel_holonomy.py}, \file{onerel_allg.py} & \file{onerel_checks.txt}\\
+basic $g$-forms, $g\ge2$ & \file{onerel_gforms.py} & \file{onerel_checks.txt}\\
+Proposition~\ref{prop:vanish}, Theorem~\ref{thm:E} & \file{bundle_check.py}, \file{bundle_bgg.py}, \file{bundle_verify.py} & \file{bundle_check.txt}, \file{bundle_verify.txt}\\
+Corollary~\ref{cor:n12}: the six classes with $E>6$ & \file{level12_cells.py}, \file{review/scripts_strata/coh.py} & \file{level12_cells.txt}\\
+eqs.~\eqref{eq:thmC}, \eqref{eq:thmD}, \eqref{eq:Tg}, coded from the text & \file{formulas.py}, \file{compare_formulas.py} & \file{formulas.txt}\\
+eq.~\eqref{eq:TE} & \file{bundle_numerators.py} & \file{bundle_numerators.txt}\\
+eq.~\eqref{eq:ST}, Lemma~\ref{lem:glue}, Observation~\ref{obs:coh} & folder \file{strata/} & \file{strata.txt}\\
+counting test, independent cohomology code & folder \file{review/scripts_strata/} & \file{strata.txt}\\
+Conjecture~\ref{conj:S} & \file{sym_match.py}, \file{nu4_module_check.py} & \file{sym_match.txt}, \file{nu4_module.txt}\\
+eq.~\eqref{eq:G}, comparison with $\mathcal N=4$ & \file{graded_lift_check.py}, \file{graded_window_compare.py}, \file{sym_spectrum_check.py} & \file{graded_lift.txt}, \file{sym_spectrum_check.txt}\\
+\end{longtable}}

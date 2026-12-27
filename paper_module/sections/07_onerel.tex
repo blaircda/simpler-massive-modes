@@ -1,0 +1,221 @@
+%======================================================================
+\section{One relation, used once}\label{sec:onerel}
+%======================================================================
+
+We continue with the extremal sector and take $g=w_4+w_5=1$. A word in $\nabla_A,\chi^A$ with $g=1$ contains exactly one of the letters $\nabla_4,\nabla_5,\chi^1,\chi^2,\chi^3$, which have $g=1$, and the relation $\mathsf R$ can be used once.
+
+\begin{theorem}[proved]\label{thm:D}
+Let $\Lambda=(l_1,l_2,l_3,m+1,m)$ with $l_1\ge l_2\ge l_3\ge m+1$ and $m\ge-\half$, all integers or all half-integers, and $\nu=l_1+l_2+l_3+1$. For every $n$, the multiplicity of $\Lambda$ in $\HH_{n,\nu}$ and the coefficient $A_{n,\nu}(\Lambda)$ are both equal to the coefficient of $q^{n-1}$ in
+\begin{equation}\label{eq:thmD}
+\mathrm{Free}_w(q)-\sum_b\big(q^3[r+2]_q-q^{2r+5}\big)\,q^{r+b}\qbin rb_q\,f^\alpha(q)\,f^\beta(q),\qquad r=a+b .
+\end{equation}
+Here:
+\begin{itemize}
+\item $\mathrm{Free}_w=\sum_{\sigma\in S_5}\sgn(\sigma)\,\mathcal N(w+\delta-\sigma\delta)$, and $\mathcal N(v)$ is the series $\sum q^{\#\nabla+2\#\chi+\maj}$ over all words of weight $v$ in the letters $\nabla_A,\chi^A$. In $\maj$, two equal neighbouring $\chi$'s count as a descent and two equal $\nabla$'s do not.
+\item The sum over $b$, with $a,\alpha,\beta$, is as in Theorem~\ref{thm:C} for the irrep $(l_1-\half,l_2-\half,l_3-\half,m+\half,m+\half)$, whose weight is $w-\mathsf h$.
+\end{itemize}
+\end{theorem}
+
+The coefficients are non-negative because they are dimensions. The irreps $(l_1,\half,\half,\half,-\half)$ are also covered by Theorem~\ref{thm:P2}. The others are new for $n>3N+3$.
+
+By Proposition~\ref{prop:reduction} and Lemma~\ref{lem:hw} we need the torus characters of $\mathcal A_g^\kappa$ for $g=0$, which are known, and for $g=1$.
+
+\subsection{Upper bound: basic one-forms}\label{sec:Dupper}
+
+Give $x^4,x^5$ filtration degree $2$, $\rho$ and $\psi_{iB}$ degree $1$, and $x^i$ degree $0$. Every term in \eqref{eq:Qred1}, \eqref{eq:Qred2} changes this degree by $\pm1$. The lowering terms are
+\begin{equation}
+Q^-\psi_B=x\times\kappa_B,\quad Q^-\rho=\mu\,x,\quad Q^-x^i=0,\quad Q^-x^B=2\epsilon^{BC}\big[\mu\,\partial\psi_C\cdot x+\partial\rho\cdot(x\times\kappa_C)\big].
+\end{equation}
+So the part of lowest degree of an element of $\mathcal A_1^\kappa$ is killed by $Q^-$ and invariant under $\Diff$. Put $Y_B=x\cdot\psi_B$ and
+\begin{equation}
+P=\partial\rho,\qquad X^B=x^B+2\epsilon^{BC}\,\partial\rho\cdot\psi_C .
+\end{equation}
+$P$ and $X^B$ do not change under $\kappa_4,\kappa_5$, and under $\mu$
+\begin{equation}
+Q^-_\mu P^i=\partial(\mu x^i),\qquad Q^-_\mu X^B=2\epsilon^{BC}\,\partial(\mu Y_C).
+\end{equation}
+So $(P^i,X^B)$ transforms like a tangent vector $(dx^i,dY_C)$ to the arc $(x^i,Y_C)$ in $\C^{3|2}$, and $\mu$ is the contraction with an infinitesimal reparametrisation, including its zero mode.
+
+\begin{proposition}[proved]\label{prop:Dupper}
+Taking the part of lowest degree embeds the associated graded space of $\mathcal A_1^\kappa$ into the space $\Omega$ of expressions that are linear in $P^i_n,X^B_n$ ($n\ge1$) over $\C[x^i_n]\otimes\Lambda(Y_{B,n}:n\ge2)$ and are killed by the Lie derivatives along $t^{j+1}\partial_t$, $j\ge1$, and by the contractions $\mu=t^j$, $j\ge0$.
+\end{proposition}
+
+\begin{proof}
+Use $x^i,\psi_B,\rho,X^B$ as free variables. The coefficients of $X^B_n$ and $\rho^k_n$ are invariant under $\psi_B\to\psi_B+x\times\kappa_B$. By the proof of Proposition~\ref{prop:Cupper} they lie in $\C[x]\otimes\Lambda(Y)$.
+\end{proof}
+
+The \emph{content} $c=(n_1,n_2,n_3,b_4,b_5)$ of an element of $\Omega$ counts the fields of type $x^i$ or $P^i$, and of type $Y_B$ or its tangent. The weight is $w=\mathsf S+\sum n_ie_i+\sum b_B(\mathsf h-e_B)$ with $\mathsf S=(-\half,-\half,-\half,\half,\half)$. Several contents have the same weight. Let $M(c)$ be as in \eqref{eq:Mc}, and let $e_\tau$ be the content with one field of type $\tau$.
+
+\begin{proposition}[proved]\label{prop:count}
+Let $\ell=\sum_\tau c_\tau\ge1$. The elements of $\Omega$ of content $c$ are counted by
+\begin{equation}\label{eq:Dc}
+\mathsf D(c)=\frac1{1-q}\Big(q\sum_\tau M(c-e_\tau)-M(c)\Big),
+\end{equation}
+with $\tau$ running over the five types.
+\end{proposition}
+
+\begin{proof}
+\emph{The dual space.} Let $\mathcal R=\C[t_1,\dots,t_\ell]$, $J$ the set of slots of type $Y$, $\pi=\prod_{l\in J}t_l$ and $\pi_m=\prod_{l\in J,\,l\ne m}t_l$. A background slot is dual to one-forms in $dt_l$. A tangent slot $m$ is dual to exact forms $d_mh_m$ with $h_m$ divisible by $t_m$. So the expressions with one tangent slot are dual to
+\begin{equation}
+\mathcal X=\Big\{X=\sum_mh_m\partial_m:\ h_m\in t_m\pi_m\mathcal R\Big\},
+\end{equation}
+read as $(\ell-1)$-forms $\iota_Xdt_1\cdots dt_\ell$. The Lie derivatives act on these as on forms. The contractions are dual to $p\mapsto\pi p\,v_j$, $p\in\mathcal R$, $j\ge0$, $v_j=\sum_lt_l^{j+1}\partial_l$. So $\Omega$ is dual to $C/\sum_{j\ge1}L_{v_j}C$ with
+\begin{equation}
+C=\mathcal X\Big/\sum_{j\ge0}\pi\mathcal R\,v_j=\mathcal X\Big/\bigoplus_{j=0}^{\ell-1}\pi\mathcal R\,v_j,
+\end{equation}
+where for $j\ge\ell$ we reduced modulo $\prod_l(z-t_l)$. Contents are recovered by taking coinvariants under permutations of equal slots, with a sign for $Y$.
+
+\emph{$C$ lives on hyperplanes.} The pull-back of $\iota_Xdt$ to $\{t_m=t_l\}$ is $(h_m-h_l)|_{t_m=t_l}$ up to sign. For $m\in J$ take also $(h_m/t_m)|_{t_m=0}$, a top form on $\{t_m=0\}$. These maps commute with $L_{v_j}$, $j\ge1$, and kill all $\pi p\,v_j$. Together they are injective on $C$: if all vanish, then $h_m=t_m\pi k_m$ with $k_m-k_l$ divisible by $t_m-t_l$, and Newton interpolation gives $k_m=\sum_{j<\ell}p_jt_m^j$ with $p_j\in\mathcal R$.
+
+\emph{The complex.} Let $z$ act on $\mathcal X$ by $h_m\mapsto t_mh_m$. This preserves the submodule. On $\{t_m=t_l\}$, $z$ is the common value of $t_m$ and $t_l$, and on $\{t_m=0\}$ it is $0$. Each of these hyperplanes has $\ell-1$ coordinates. The operators $\hat e_k$ defined by $\sum_k(-1)^k\hat e_ky^k=\prod_l(1-t_ly)/(1-zy)$ act on $C$, and on each hyperplane they are the elementary symmetric functions of those coordinates. So on $C$ every $v_j$, $j\ge1$, is a combination of $v_1,\dots,v_{\ell-1}$ with coefficients in $\mathcal R[z]$. Hence
+\begin{equation}
+\mathcal K(C)=C\otimes\Lambda(v_1,\dots,v_{\ell-1}),\qquad\omega\otimes u\mapsto\iota_u\omega,
+\end{equation}
+is a complex, a subcomplex of the forms on the hyperplanes, and its $H_0$ is the dual of $\Omega$.
+
+\emph{A filtration.} Number the slots. Let $C_p\subset C$ be the classes that have a representative with $h_1=\dots=h_p=0$. If a field $\pi\sum p_jv_j$ has $h_1=\dots=h_{p-1}=0$, its $h_p$ is divisible by $t_p\pi\prod_{a<p}(t_p-t_a)$. So
+\begin{equation}
+C_{p-1}/C_p=t_p\pi_p\mathcal R\Big/t_p\pi_p\,t_p^{\epsilon_p}\prod_{a<p}(t_p-t_a)\mathcal R,\qquad\epsilon_p=1\text{ if }p\in J,\ 0\text{ otherwise}.
+\end{equation}
+Filter further by the factors $t_p^{\epsilon_p},t_p-t_1,\dots,t_p-t_{p-1}$ in this order. All steps are stable under $z$ and $L_{v_j}$. The pieces are $\Pi\,\C[\text{hyperplane}]$, read as top forms in the $\ell-1$ variables $t_l$, $l\ne p$, where
+\begin{itemize}
+\item $\Pi=\pi_p$ on $\{t_p=0\}$;
+\item $\Pi=t_i^{1+\epsilon_i+\epsilon_p}\prod_{l\in J,\,l\ne p,i}t_l\prod_{a<i}(t_i-t_a)$ on $\{t_p=t_i\}$.
+\end{itemize}
+These are of the form \eqref{eq:Pi}. By Theorem~\ref{thm:B} with $r=\ell-1$ and the long exact sequences, $\mathcal K(C)$ has homology only in degree $0$. The $v_j$ are symmetric in the slots, so $\ch H_0=\ch C\cdot\prod_{j=1}^{\ell-1}(1-q^j)$ for the permutations of equal slots.
+
+\emph{The count.} Let $H(c)=M(c)/\qq\ell$, the series of all functions of content $c$. The modes of a tangent field are $\ge1$, so $\mathcal X$ has the series $\frac q{1-q}\sum_\tau H(c-e_\tau)$, and the submodule has $\frac{1-q^\ell}{1-q}H(c)$. Multiplying by $\qq{\ell-1}$ gives \eqref{eq:Dc}.
+\end{proof}
+
+\subsection{The count in terms of words}
+
+Let $T_1(w)=\sum_c\mathsf D(c)$ over the contents of weight $w$. By Propositions~\ref{prop:reduction} and~\ref{prop:Dupper} it bounds the multiplicity of the weight $w$ in $\mathcal A^\kappa_1$ from above, level by level.
+
+\begin{lemma}[proved]\label{lem:words}
+For a weight $w$ with $g=1$ and $w_1>0$,
+\begin{equation}\label{eq:T1}
+T_1(w)=\mathcal N(w)-\sum_r\big(q^3[r+2]_q-q^{2r+5}\big)M_r(w-\mathsf h),
+\end{equation}
+where $M_r$ is the count \eqref{eq:Mc} restricted to $r$ letters.
+\end{lemma}
+
+\begin{proof}
+Put $X_i=q^{n_i}$, $U_B=q^{b_B}$ and $\mathsf Z=q^\ell$. Then
+\begin{equation}
+\frac{\mathsf D(c)}{M(c)}=\frac{U_4^{-1}+U_5^{-1}+\mathsf Z-X_1-X_2-X_3}{(1-q)(1-\mathsf Z)} .
+\end{equation}
+By \eqref{eq:majwords}, inserting one letter with $g=1$ into the words with $r$ letters of $g=0$ gives a factor $q[r+1]_q$ for $\nabla_B$ and $q^2[r+1]_q$ for $\chi^i$. Attribute $\nabla_4$ to the content that has one more $Y_5$, $\nabla_5$ to the one with one more $Y_4$, and $\chi^i$ to the one with one more $x^j$ and one more $x^k$, $\{i,j,k\}=\{1,2,3\}$. Relative to $M(c)$ these contributions are
+\begin{equation}
+\frac{U_4^{-1}+U_5^{-1}-2}{1-q}+\sum_{j<k}\frac{(1-X_j)(1-X_k)}{(1-q)(1-\mathsf Z)} .
+\end{equation}
+The difference is
+\begin{equation}
+-\frac{\prod_i(1-X_i)+\mathsf Z\,(U_4^{-1}-1)(U_5^{-1}-1)}{(1-q)(1-\mathsf Z)} .
+\end{equation}
+The first term belongs to the word content $c-e_{x^1}-e_{x^2}-e_{x^3}$ and the second to $c-e_{Y_4}-e_{Y_5}$. Both have weight $w-\mathsf h$, and each content of that weight occurs once in each way. For content $d$ with $r$ letters the two terms are
+\begin{equation}
+-\frac{q^3(1-q^{r+1})(1-q^{r+2})}{1-q}M(d),\qquad-\frac{q^{r+4}(1-q^{r+1})}{1-q}M(d),
+\end{equation}
+with sum $-(q^3[r+2]_q-q^{2r+5})M(d)$.
+\end{proof}
+
+At $q=1$, \eqref{eq:T1} is the number of words of weight $w$ minus the number of ways to insert $\mathsf R$ into a word of weight $w-\mathsf h$. Taking highest weights by \eqref{eq:hwext} gives \eqref{eq:thmD}, since for $g=0$ only $S_3\times S_2$ contributes and $M_r$ becomes $q^{r+b}\qbin rb_qf^\alpha f^\beta$.
+
+\subsection{Lower bound}\label{sec:Dlower}
+
+Let $\QD_k=\half\epsilon_{kij}\QD^{ij}$. By Lemma~\ref{lem:alg}
+\begin{equation}
+\{\QD_k,\QD_l\}=0,\qquad\{\QD_k,\QD^{i5}\}\propto\delta^i_k\nabla_4,\qquad\{\QD_k,\QD^{i4}\}\propto\delta_k^i\nabla_5 .
+\end{equation}
+Let $U_0,U_1$ be the parts of $U(\mathfrak g)$ with $g=0,1$. The span $\mathfrak a$ of $\QD^{i5},\QD_k,\nabla_4$ is a subalgebra of $\mathfrak g_{\rm ext}$, and so is the span of the $\QD^{i4}$. Since $\nabla_4\propto\{\QD_k,\QD^{k5}\}$, the right ideal generated by $\QD^{\cdot5}$ and $\QD_k$ is $\mathfrak a\,U(\mathfrak g_{\rm ext})$. Choose a complement of $\nabla_4$ in $\mathfrak g$ and order a PBW basis as $\mathfrak a$, complement, $\QD^{i4}$. It follows that in degree $g=1$
+\begin{equation}\label{eq:quot1}
+U(\mathfrak g_{\rm ext})\big/\big(\QD^{\cdot5}U+\QD_kU+U\QD^{\cdot4}\big)\cong U_1/\nabla_4U_0,\qquad U=U(\mathfrak g_{\rm ext}).
+\end{equation}
+The words that begin with $\nabla_4$ are lost. They are recovered by a second family below.
+
+\paragraph{Deformation.} Let $u=1-\frac st$. Multiply $x^4,\psi_5,\rho,\kappa_5$ and $\mu$ by $u$, and leave $x^i,x^5,\psi_4$ and $\kappa_4$ alone. The induced transformation $Q^s$ of the fields is regular:
+\begin{align}
+Q^sx^4&=2\big[\partial(u\psi_5)\cdot Q\rho+\partial(u\rho)\cdot(x\times\kappa_5)\big],\\
+Q^sx^5&=-2\big[\partial\psi_4\cdot u\,Q\rho+\partial(u\rho)\cdot(x\times\kappa_4)\big],
+\end{align}
+$Q^s\rho=Q\rho$, $Q^s\psi_B=Q\psi_B$, and $Q^sx^i$ is as in \S\ref{sec:Clower}. In the first formula a common factor $u$ has cancelled, which is why $x^4$ is deformed and $x^5$ is not. All coefficients are polynomial in $s$, all modes are $\ge1$, and $Q^s=Q+O(s)$. So the leading coefficient in $s$ of a $Q^s$-invariant power series is $Q$-invariant. Moreover
+\begin{equation}
+Q^sx^4_1=0,
+\end{equation}
+because both factors of each product in $Q^sx^4$ have modes $\ge1$.
+
+\paragraph{Family I.} Let $\mathsf W(\eta,s)$ be the path-ordered exponential from $t=\eta$ to $t=s$ of the deformed connection $x^A\nabla_A+\partial\psi_{iB}\QD^{iB}+\partial\rho^k\QD_k$. Let $f\in U_1^*$ with $f(\nabla_4U_0)=0$, extended to $U(\mathfrak g_{\rm ext})$ by \eqref{eq:quot1}, and put $\Phi_f(s)=\lim_{\eta\to0}f(\mathsf W(\eta,s))$.
+\begin{itemize}
+\item \emph{The limit exists.} The only constant term of the deformed fields in the connection is $-s\,x^4_1\nabla_4$. It gives a logarithm at $t=0$ whose coefficient is $f(\nabla_4\mathsf W_0)=0$, where $\mathsf W_0$ is the part with $g=0$.
+\item \emph{$\Phi_f$ is $Q^s$-invariant.} As in Lemma~\ref{lem:inv}, $Q^s\mathsf W=-\mathsf E(0)\mathsf W+\mathsf W\mathsf E(s)$ with $\mathsf E=\varepsilon_{iB}\QD^{iB}+\varepsilon_\rho^k\QD_k$, where $\varepsilon_4=x\times\kappa_4$, $\varepsilon_5=u\,x\times\kappa_5$ and $\varepsilon_\rho=u\,Q\rho$. The bracket of $x^A\nabla_A$ with $\mathsf E$ vanishes because $x^A\epsilon_{ABCDE}x^C\kappa^{DE}=0$, and the bracket of $\partial\psi\,\QD$ with $\mathsf E$ gives $Q^sx$. At $t=0$ $\varepsilon_4$ vanishes, so $\mathsf E(0)$ contains only $\QD^{\cdot5}$ and $\QD_k$. At $t=s$ $\varepsilon_5$ and $\varepsilon_\rho$ vanish, so $\mathsf E(s)$ contains only $\QD^{\cdot4}$. At $t=\eta$ there is also a term with $\varepsilon_4(\eta)$, which is $O(\eta\log\eta)$ and goes to zero.
+\end{itemize}
+
+\paragraph{Family II.} For $f'\in U_0^*$ let $\Phi_{f'}(s)$ be the invariant of \S\ref{sec:Clower}. Then $s\,x_1^4\,\Phi_{f'}(s)$ is $Q^s$-invariant.
+
+\begin{lemma}[proved]\label{lem:indep2}
+If $\Phi_f+s\,x_1^4\,\Phi_{f'}=0$, then $f=0$ and $f'=0$.
+\end{lemma}
+
+\begin{proof}
+Write $\mathsf W_0(t,t')$ for the exponential with $g=0$ between two times. The coefficient of $x_n^4$ in $\Phi_f$ is $\int_0^s(t-s)\,t^{n-2}G(t)\,dt$ with $G(t)=f\big(\mathsf W_0(0,t)\nabla_4\mathsf W_0(t,s)\big)$ and $G(0)=0$. For $n\ge2$ it must vanish, so $G=0$. For $n=1$ this leaves $\Phi_{f'}=0$, hence $f'=0$ by Lemma~\ref{lem:inj}. In the same way the coefficients of $x^5_n$ and $\rho^k_n$ give $f\big(\mathsf W_0(0,t)\,y\,\mathsf W_0(t,s)\big)=0$ for $y=\nabla_5$ and $y=\QD_k$; for $\rho$ note that the functions $\frac d{dt}(ut^n)$, $n\ge1$, span all polynomials. By the argument of Lemma~\ref{lem:inj}, applied to the two intervals $(0,t)$ and $(t,s)$, $f(v\,y\,v')=0$ for all words $v,v'$ in $\nabla_i,\QD^{iB}$ and all $y\in\{\nabla_4,\nabla_5,\QD_k\}$. These words span $U(\mathfrak g_{\rm ext})$ in degree $g=1$, because $\chi^B$ is a bracket of $\nabla_i$ and $\QD^{iB}$, and $\chi^i$ one of $\nabla_j$ and $\QD_k$. So $f=0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:D}, module half]
+At weight $w$ the two families together have dimension
+\begin{equation}
+\big(\dim U_1(w)-\dim U_0(w-e_4)\big)+\dim U_0(w-e_4)=\dim U_1(w)\ge T_1(w)|_{q=1}.
+\end{equation}
+The inequality is \eqref{eq:T1} at $q=1$, since $U_1$ is the space of words modulo the span of all $v\,\mathsf R\,v'$. As in the proof of Theorem~\ref{thm:C}, the multiplicity of $w$ in $\mathcal A_1^\kappa$, summed over levels, is at least $T_1(w)|_{q=1}$, and at each level it is at most the coefficient in $T_1(w)$. So all of these are equal.
+\end{proof}
+
+\subsection{The pole sum in the extremal sector}\label{sec:Dpole}
+
+This part works for every $g$. Let $y_A$ mark $w_A$, $A=2,\dots,5$, and put $Y=(y_2y_3y_4y_5)^{1/2}$, $\mathsf K=\lceil\frac k2\rceil-1$.
+
+\emph{Extremal part.} At $\nu=\sum_Aw_A$ the value of $\Lambda_2+\Lambda_3+\Lambda_4-\Lambda_5$ minus the $u$-degree of $F_k$ and of $\prod(1-u^2q^j)$ has to be $k-1$. This is the largest possible value: the factors with $u$ contribute $0$ or $-2$, and the window at most $2\mathsf K+[k\text{ even}]=k-1$. So every factor is extremal, only the $\gl_4$ part of the Weyl numerator matters, and $F_k$ becomes
+\begin{equation}
+\prod_{n\ne k,A}\frac1{1-q^ny_A}\prod_{i\ge1,A}\Big(1+q^{\frac k2+i}\frac Y{y_A}\Big)\prod_{m<k/2}q^{\frac k2-m}Y\prod_{A<B}\Big(1+q^{\frac k2-m}\frac{y_Ay_B}Y\Big)\Big[\sum_Ay_A+\frac Y{y_A}\Big]_{k\ \rm even}.
+\end{equation}
+
+\emph{Dependence on $g$.} Put $y_4=\tau/\mathsf z$, $y_5=\tau\mathsf z$, $Y_0=(y_2y_3)^{1/2}$, $\omega=(y_2/y_3)^{1/2}$. Then $\tau$ counts $g$ and $Y=\tau Y_0$. For the pair of window factors with $c=\frac k2-m$,
+\begin{equation}
+q^cY\big(1+q^c\tfrac{Y_0}\tau\big)\big(1+q^c\tfrac\tau{Y_0}\big)=q^{2c}Y_0^2\big(1+q^{-c}\tfrac\tau{Y_0}\big)\big(1+q^c\tfrac\tau{Y_0}\big),
+\end{equation}
+and for even $k$ the bracket is $\big(1+\frac\tau{Y_0}\big)\big[y_2+y_3+Y_0(\mathsf z+\mathsf z^{-1})\big]$. So $F_k$ is its value at $\tau=0$, which was computed in \S\ref{sec:Cpole}, times
+\begin{equation}
+\frac{\big(-\tfrac\tau{Y_0}q^{1-k/2}\big)_\infty\big(-\tau\omega q^{k/2+1}\big)_\infty\big(-\tfrac\tau\omega q^{k/2+1}\big)_\infty}{\big(-\tfrac\tau{Y_0}q^{k/2}\big)_\infty(q\tau\mathsf z)_\infty(q\tau/\mathsf z)_\infty}\,(1-q^ky_4)(1-q^ky_5).
+\end{equation}
+The last two factors are the Weyl numerators $1-y_B/y_1$, as for $y_2,y_3$.
+
+\emph{Shifts.} The $k$-th pole term depends on $w_1$ only through $q^{kw_1}$, so a factor $q^{ck}$ shifts $w_1$ by $c$. Expanding by Euler's formulas and using \S\ref{sec:Cpole} for $\tau=0$, the pole sum before the extraction of highest weights is
+\begin{equation}\label{eq:Tg}
+T_g(w)=\sum(-1)^p\,\prod_{i=1}^3\frac{q^{m_i(m_i+1)/2}}{\qq{m_i}}\ \prod_B\frac{q^{j_B}}{\qq{j_B}}\ \frac1{\qq p}\,M(c),
+\end{equation}
+summed over $m_i,j_B,p\ge0$ with $\sum m_i+\sum j_B+p=g$ and over $c$ with
+\begin{equation}
+w=g\,\mathsf S+\sum_i(n_i+m_i)e_i+\sum_B(b_B+j_B)(\mathsf h-e_B).
+\end{equation}
+For $g=1$ the three kinds of terms are $\frac q{1-q}M(c-e_\tau)$ for $\tau=x^i$ and $\tau=Y_B$, and $-\frac1{1-q}M(c)$. This is Proposition~\ref{prop:count}, term by term.
+
+\emph{Negative $n_1$.} The identity of \S\ref{sec:Cpole} holds for the continuation in $n_1$, where $M(c)$ contains the product $\prod_{i=1}^{p'}(1-q^{n_1+i})$ with $p'=n_2+n_3+b$. This vanishes for $-p'\le n_1\le-1$. For a weight $v=w+\delta-\sigma\delta$ used in \eqref{eq:hwext},
+\begin{equation}
+-n_1=v_3-v_1+m_1-m_3-n_3,\qquad b=2v_3+g(v)-2m_3-2n_3-\sum_Bj_B,\qquad\sum_Bj_B\le g(v)-m_1-m_3 .
+\end{equation}
+So $p'\ge n_3+b\ge2v_3+m_1-m_3-n_3=-n_1+(v_1+v_3)$, and $v_1+v_3\ge w_1+w_3-1\ge g-1\ge0$ for $g\ge1$. So negative $n_1$ do not contribute.
+
+\begin{proposition}[proved]\label{prop:Tg}
+For every irrep of the extremal sector,
+\begin{equation}
+\sum_nq^{n-1}A_{n,\nu}(\Lambda)=\sum_{\sigma\in S_5}\sgn(\sigma)\,T_{g(v)}(v),\qquad v=w+\delta-\sigma\delta .
+\end{equation}
+\end{proposition}
+
+For $g=1$ this is the pole-sum half of Theorem~\ref{thm:D}, which completes its proof.
+
+\begin{remark}[Independent checks]
+The formula \eqref{eq:thmD} was compared with \eqref{eq:refined} for all 75 irreps of this form with $\nu\le10$, and with the module (mod $p$) for 21 irreps with $\nu\le\frac{15}2$, for a few of them not at all levels. Proposition~\ref{prop:Tg} was compared with \eqref{eq:refined} for 110 irreps with $\nu\le\frac{15}2$. There was no mismatch. A changed relation term fails in all 21 cases tried.
+\end{remark}
+
+\begin{remark}[$g\ge2$]
+Propositions~\ref{prop:reduction} and~\ref{prop:Dupper} extend to every $g$: level by level the module is bounded by the number of basic $g$-forms on arcs in $\C^{3|2}$, that is, of $g$-forms that are killed by the Lie derivatives and contractions of Proposition~\ref{prop:Dupper}. In the cases that were computed, this number equals $T_g$. Three of these weights, all with $g=2$, are not permutations of weights with $g\le1$: $(1,1,1,1,1)$ at all levels, and $(2,1,1,1,1)$ and $(\frac32,\frac32,\frac32,\frac32,\half)$ for $n-1\le16$. The count for general $g$, the lower bound and the positivity of the highest-weight part of $T_g$ are open.
+\end{remark}

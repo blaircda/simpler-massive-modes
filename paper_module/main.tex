@@ -1,0 +1,93 @@
+\documentclass[11pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage[hyphens]{url}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=green!40!black,urlcolor=blue!50!black]{hyperref}
+\usepackage{xcolor}
+
+\urlstyle{tt}
+\setlist{itemsep=2pt,topsep=4pt}
+\allowdisplaybreaks[2]
+
+% ---------- theorem environments ----------
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{observation}[theorem]{Observation}
+
+% ---------- notation ----------
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\mult}{\operatorname{mult}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\Div}{\operatorname{div}}
+\newcommand{\maj}{\operatorname{maj}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\half}{\tfrac12}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\B}{\mathcal B}
+\newcommand{\M}{\mathcal M}
+\newcommand{\V}{\mathcal V}
+\newcommand{\W}{\mathcal W}
+\newcommand{\Diff}{\mathrm{Diff}_+}
+\newcommand{\so}{\mathfrak{so}}
+\newcommand{\gl}{\mathfrak{gl}}
+\newcommand{\sla}[1]{\slashed{#1}}
+\newcommand{\slashed}[1]{\mathrlap{\hspace{0.08em}/}#1}
+\newcommand{\qq}[1]{(q)_{#1}}
+\newcommand{\qbin}[2]{\genfrac{[}{]}{0pt}{}{#1}{#2}}
+\newcommand{\Svv}{8_v}
+\newcommand{\Sss}{8_s}
+\newcommand{\Scc}{8_c}
+\newcommand{\QD}{\mathsf D}
+\newcommand{\Fock}{\mathcal F}
+\DeclareRobustCommand{\file}[1]{\path{#1}}
+\newcommand{\TODO}[1]{\textcolor{red}{[TODO: #1]}}
+
+\title{A module of $\kappa$-invariant functions on null superarcs\\
+and the cumulative type IIA massive spectrum}
+\author{Author TBD}
+\date{Draft, 27 December 2026}
+
+\begin{document}
+\maketitle
+
+\input{sections/00_abstract}
+\input{sections/01_intro}
+\input{sections/02_module}
+\input{sections/03_range}
+\input{sections/04_twovar}
+\input{sections/05_coinvariants}
+\input{sections/06_free}
+\input{sections/07_onerel}
+\input{sections/08_bundle}
+\input{sections/09_outlook}
+
+\bibliographystyle{unsrt}
+\bibliography{refs}
+
+\appendix
+\input{sections/A_scripts}
+
+\end{document}

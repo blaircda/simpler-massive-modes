@@ -1,0 +1,9 @@
+(a) closed forms, no linear term in omega, theta identities: failures 0
+(b) ratio formula: failures 0
+(c) b=0 families: [(Fraction(0, 1), 0, 0, 0)]
+(c) dimension identity b=1..11: failures 0
+(d) gamma algebra True
+    v^2=0 True ; leads cancel (8c,1): True True
+    8c: I1=-3 I2 True nonzero True
+    1: I1=-I2 True nonzero True
+    8v: lead cancels True I1=-6 I2 True I3=I2 True nonzero True

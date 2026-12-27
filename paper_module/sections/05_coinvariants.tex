@@ -1,0 +1,74 @@
+%======================================================================
+\section{Polynomials modulo reparametrisations}\label{sec:coinv}
+%======================================================================
+
+The counts in \S\S\ref{sec:free} and~\ref{sec:onerel} rest on the following statement about polynomial vector fields. Let $v_j=\sum_{l=1}^rt_l^{j+1}\partial_l$ for $j\ge1$, and let
+\begin{equation}\label{eq:Pi}
+\Pi=\prod_{l=1}^rt_l^{e_l}\prod_{a<l}(t_l-t_a)^{e_{al}},\qquad e_l,e_{al}\in\Z_{\ge0}.
+\end{equation}
+We regard $\Pi\,\C[t_1,\dots,t_r]$ as a space of top forms $\omega=\Pi g\,dt_1\cdots dt_r$, on which $v_j$ acts by the Lie derivative, $L_{v_j}\omega=\sum_l\partial_l(t_l^{j+1}\Pi g)\,dt_1\cdots dt_r$.
+
+\begin{theorem}[proved]\label{thm:B}
+The complex $\Pi\,\C[t]\otimes\Lambda(v_1,\dots,v_r)$, mapped to differential forms by $\omega\otimes u\mapsto\iota_u\omega$, has homology only in degree $0$. If a subgroup $G\subset S_r$ preserves $\Pi$, then as graded $G$-modules
+\begin{equation}\label{eq:thmB}
+\ch\,\Pi\,\C[t]\Big/\sum_{j\ge1}L_{v_j}\big(\Pi\,\C[t]\big)=q^{\deg\Pi}\,\ch\C[t]\cdot\prod_{i=1}^r(1-q^i).
+\end{equation}
+\end{theorem}
+
+For $\Pi=1$ the quotient has the character of the coinvariant algebra $\C[t]/(p_1,\dots,p_r)$, where $p_i$ are the power sums. In particular its dimension is $r!$.
+
+\begin{proof}
+\emph{Set-up.} Add a variable $s$ of degree $1$. Let $\mathcal R=\C[s,t_1,\dots,t_r]$, $\mathcal R_m=\C[s,t_1,\dots,t_m]$,
+\begin{equation}
+W_i(x)=x(x-s)\prod_{a<i}(x-t_a),\qquad\zeta_i=\sum_{l\ge i}W_i(t_l)\,\partial_l\quad(1\le i\le r),
+\end{equation}
+and let $\mathcal D$ be the $\mathcal R$-module of fields $\sum w_l\partial_l$ tangent to all hyperplanes $t_l=0$, $t_l=s$, $t_l=t_a$. Then $\mathcal D=\bigoplus_i\mathcal R\zeta_i$: for $\eta\in\mathcal D$, $w_1$ is divisible by $W_1(t_1)$; subtract a multiple of $\zeta_1$; then $w_2$ is divisible by $W_2(t_2)$; and so on. $\mathcal D$ is closed under brackets. Hence $\Lambda_{\mathcal R}\mathcal D$, mapped to forms by $u\mapsto\Pi^{-1}\iota_u(\Pi\,dt_1\cdots dt_r)$ with the differential $\Pi^{-1}d\,\Pi$, is a complex. On $\mathcal D$ the differential is
+\begin{equation}
+\Delta(\eta)=\Pi^{-1}\Div(\Pi\eta),
+\end{equation}
+which is polynomial because the fields in $\mathcal D$ are tangent to all hyperplanes in $\Pi$.
+
+For $0\le m\le r$ let $\mathcal D^{(m)}=\bigoplus_{i>m}\mathcal R\zeta_i$, the fields in $\mathcal D$ without $\partial_l$ for $l\le m$. It is closed under brackets, and $[\zeta_m,\mathcal D^{(m)}]\subset\mathcal D^{(m)}$. Let $\mathcal K^{(m)}=\Lambda\mathcal D^{(m)}$ and $\mathcal N_m=\mathcal R/\Delta(\mathcal D^{(m)})$, an $\mathcal R_m$-module.
+
+\emph{Claim.} $\mathcal K^{(m)}$ has homology only in degree $0$, and $\mathcal N_m$ is a free graded $\mathcal R_m$-module of rank $r!/m!$ with generators of degree series $\prod_{i>m}[i]_q$.
+
+This is trivial for $m=r$. Assume it for some $m\ge1$. The quotient $\mathcal K^{(m-1)}/\mathcal K^{(m)}$ is $\mathcal K^{(m)}$ shifted by one, and the connecting map on $H_0$ is, up to sign,
+\begin{equation}
+\nabla:\mathcal N_m\to\mathcal N_m,\qquad\nabla[g]=[\Delta(g\zeta_m)].
+\end{equation}
+It is $\mathcal R_{m-1}$-linear of degree $m$, and $\mathcal N_{m-1}$ is its cokernel. Suppose that
+\begin{equation}\label{eq:star}
+\nabla\text{ is injective modulo the ideal }(s,t_1,\dots,t_{m-1})\text{ of }\mathcal R_{m-1}.
+\end{equation}
+Since $\mathcal N_m$ is graded, bounded below and free over $\mathcal R_{m-1}$, \eqref{eq:star} implies that $\nabla$ is injective and has a free cokernel. The degree series of the generators over $\mathcal R_{m-1}$ becomes $\prod_{i>m}[i]_q\cdot\frac{1-q^m}{1-q}$. This is the claim for $m-1$.
+
+\emph{Integrals.} Write $\Pi=\Pi_{\le m}\Pi_{>m}$, where $\Pi_{\le m}$ collects the factors that contain only $t_1,\dots,t_m$. For $c=(c(l))_{l>m}$ with $c(l)\in\{s,1,\dots,l-1\}$ put, with $t_s:=s$,
+\begin{equation}
+\psi_c(g)=\int_{\{0<t_l<t_{c(l)},\ l>m\}}g\,\Pi_{>m}\,dt_{m+1}\cdots dt_r\ \in\mathcal R_m .
+\end{equation}
+This is an $\mathcal R_m$-linear functional, and there are $r!/m!$ of them.
+\begin{enumerate}[label=(\arabic*)]
+\item $\psi_c$ vanishes on $\Delta(\mathcal D^{(m)})$, and
+\begin{equation}
+\psi_c(\nabla n)=\Theta^{-1}\partial_m\big(\Theta\,W_m(t_m)\,\psi_c(n)\big),\qquad\Theta=t_m^{e_m}\prod_{a<m}(t_m-t_a)^{e_{am}}.
+\end{equation}
+Indeed the fields are tangent to the boundary of the region of integration. On $t_l=0$ and $t_l=s$ this holds because $W_i(0)=W_i(s)=0$. On $t_l=t_{c(l)}$ the components for $l$ and $c(l)$ agree: both are $W_i(t_l)$ if $c(l)\ge i$, and $W_i(t_{c(l)})=0$ if $c(l)<i$.
+\item At real, positive, distinct values of $s,t_1,\dots,t_m$ the $\psi_c$ are linearly independent. The indicator functions of the regions are independent, by induction: fix $t_{m+1},\dots,t_{r-1}$ generic and use that indicator functions of distinct intervals $(0,u)$ are independent. The weight $\Pi_{>m}$ is non-zero almost everywhere. A bounded function of compact support that is orthogonal to all polynomials vanishes almost everywhere. So at such points the $\psi_c$ form a basis of the dual of the fibre of $\mathcal N_m$.
+\end{enumerate}
+
+\emph{Proof of \eqref{eq:star}.} Restrict to the line $t_a=a\varepsilon$ ($a<m$), $s=m\varepsilon$. Then $\mathcal N_m$ becomes a free module $\mathcal N_\varepsilon$ over $\C[\varepsilon,t_m]$ of rank $\varrho=r!/m!$, and by (2) the matrix $M$ of the $\psi_c$ on a basis has non-zero determinant. Let $\mathcal O=\C[\varepsilon]_{(\varepsilon)}$, and let $L$ be the set of $\psi\in\bigoplus_c\C(\varepsilon)\psi_c$ with $\psi(\mathcal N_\varepsilon)\subset\mathcal O[t_m]$. It contains $\bigoplus_c\mathcal O\psi_c$. If $\sum\alpha_c\psi_c\in L$, then $\alpha_c\det M\in\mathcal O[t_m]$, so $\alpha_c\in\varepsilon^{-e}\mathcal O$, where $\varepsilon^e$ is the exact power of $\varepsilon$ dividing $\det M$. So $L$ is a free $\mathcal O$-module of rank $\varrho$. If $\psi\in L$ has $\psi(\mathcal N_\varepsilon)\subset\varepsilon\,\mathcal O[t_m]$, then $\psi/\varepsilon\in L$. So $L/\varepsilon L$ is a $\varrho$-dimensional space of $\C[t_m]$-linear functionals $\bar\psi:\bar{\mathcal N}\to\C[t_m]$ on $\bar{\mathcal N}=\mathcal N_\varepsilon/\varepsilon\mathcal N_\varepsilon$, and
+\begin{equation}\label{eq:fibre}
+\bar\psi(\bar\nabla n)=t_m^{-E}\,\partial_m\big(t_m^{m+1+E}\,\bar\psi(n)\big),\qquad E=e_m+\sum_{a<m}e_{am}\ge0 .
+\end{equation}
+The $\bar\psi$ are linearly independent over $\C(t_m)$. To see this, take a shortest relation $\sum u_i\bar\psi_i=0$ with $u_1=1$. Applied to $\bar\nabla n$ it gives $\sum u_i'\bar\psi_i=0$, which is shorter. So all $u_i$ are constant, which contradicts the independence over $\C$. Since $\bar{\mathcal N}$ is free of rank $\varrho$ over $\C[t_m]$, the $\bar\psi$ separate its points. Now let $\bar\nabla n=0$. By \eqref{eq:fibre}, $t_m^{m+1+E}\bar\psi(n)$ is constant for every $\bar\psi$. Since $\bar\psi(n)$ is a polynomial, it is zero. So $n=0$.
+
+\emph{End of the proof.} For $m=0$ the claim says that $\Lambda\mathcal D$ has homology only in degree $0$, equal to $\mathcal N_0$, which is free over $\C[s]$. So $\Lambda\mathcal D/s\Lambda\mathcal D$ has homology only in degree $0$, equal to $\mathcal N_0/s\mathcal N_0$. $\mathcal D$ also has the basis $\eta_j=\sum_lt_l(t_l-s)t_l^{j-1}\partial_l$, $1\le j\le r$, because $\prod_{a<i}(x-t_a)$ is monic of degree $i-1$ in $x$. At $s=0$, $\eta_j=v_j$. For $j>r$, $v_j$ is a combination of $v_1,\dots,v_r$ with coefficients in $\C[t]$, by reducing modulo $\prod_l(x-t_l)$; since $L_{fv}\omega=L_v(f\omega)$ for top forms, it adds nothing. This proves the first statement. The $v_j$ are invariant under $S_r$ and have degree $j$, so \eqref{eq:thmB} is the equivariant Euler characteristic of the complex.
+\end{proof}
+
+\begin{remark}
+For $\Pi=\prod_{l\in J}t_l^e$ with $J$ the last $b$ of $r=a+b$ slots and negative $e$, the last step breaks down when $m+1+e\le0$ for some $m\in J$, that is, for $e\le-(a+2)$. In the 11 cases that were computed ($r\le4$, on both sides of the bound) the graded dimension \eqref{eq:thmB} fails exactly there.
+\end{remark}
+
+\begin{remark}
+For $\Pi=1$, Theorem~\ref{thm:B} describes the polynomial invariants of arcs $x(t)=\sum_{n\ge1}x_nt^n$ in $\C^d$, with $x$ of worldsheet weight one, under $\Diff$: in degree $r$ they are $\bigoplus_\mu V_\mu\otimes f^\mu(q)$, with $V_\mu$ the irreducible $GL_d$-modules and $f^\mu(q)$ the graded multiplicity of the Specht module $\mu$ in the coinvariant algebra. By a theorem of Lusztig and Stanley~\cite{Stanley1979}, $f^\mu(q)=\sum_Tq^{\maj(T)}$ over standard tableaux of shape $\mu$.
+\end{remark}

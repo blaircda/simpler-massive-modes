@@ -1,0 +1,191 @@
+%======================================================================
+\section{Two variables, at every level}\label{sec:twovar}
+%======================================================================
+
+\begin{theorem}[proved; computer-assisted for $N\le\frac52$]\label{thm:P2}
+Let $(N;\lambda)$ be Spin(10)-dominant and $p\in\{0,1,2\}$. For every $n$ the multiplicity of $(N;\lambda)$ in $\HH_{n,N+p}$ equals $A_{n,N+p}(N;\lambda)$. At $p=2$ only the terms $k=1,2,3$ of \eqref{eq:refined} contribute.
+\end{theorem}
+
+This is the first case beyond $n\le3N+3$ in which $k=3$ enters. The map $\rho$ is then no longer onto the space of families, and the failure can be found in closed form: it is the $k=3$ term. The theorem covers a small part of the character. For $N\ge3$ the $p=2$ multiplicities vanish for $n\ge3N+6$. For the edge classes they consist of one singlet at $n=5$ and one $\Scc$ at $n=6$. For weights that are not dominant the multiplicity is zero, but \eqref{eq:refined} need not vanish.
+
+We use the notation of \S\ref{sec:range}, with $\phi=1$, $z=2$, $c=1$, and put
+\begin{equation}
+D=n-1-N,\qquad h=D-2N,\qquad R=D-N-1 .
+\end{equation}
+Until \S\ref{sec:lowN} let $N\ge3$. If $h\ge1$ then $R\ge3$.
+
+\subsection{The conditions for $F\in\ker\rho$}
+
+\begin{lemma}[proved]\label{lem:rows}
+For $F\in E_1$ with $p=2$, $F\in\ker\rho$ if and only if the coefficients of the following structures in the expansion of $F$ vanish at every level $r\le R$.
+\begin{center}
+\begin{tabular}{clll}
+\toprule
+$T$-degree & structure & Spin(8) types & level\\
+\midrule
+0 & $v\,v$ & $35_v$ & $2$\\
+0 & $v\,y_m$ & $1,28,35_v$ & $m+1$\\
+0 & $v\,S_l$ & $\Scc,56$ & $l+2$\\
+1 & $v\,(\sla vT)$ & $56$ & $2$\\
+1 & $y_m\,(\sla vT)$ & $\Scc,56$ & $m+1$\\
+1 & $(\sla vT)\,S_l$ & $1,28,35_s$ & $l+2$\\
+2, 3, 4 & $\Gamma_{2,2},\Gamma_{3,2},\Gamma_{4,2}$ & $28$, $\Scc$, $1$ & $2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:families}, which holds for every $N$ and $n$, the part $g$ of lowest $T$-degree of the leading polar coefficient is a sum of products of some $\Gamma_{f,b}$, $b\ge1$, with polynomials in $y,S$. For $p=2$ the table lists all possibilities. If the listed coefficients vanish, then $g=0$. The converse is clear.
+\end{proof}
+
+In $\Scc$ and $56$ at $T$-degree $1$ there are two structures, $y_m(\sla vT)$ and $v(\sla y_mT)$, and in $28$ there are $(\sla vT)S_l$ and $v\,(T\gamma S_l)$. The condition is the vanishing of the coefficient of the first. The second cannot be the lowest part of an invariant, so it gives no further condition.
+
+We need the terms with only $v$ and $T$ exactly, i.e.\ up to $T^4$.
+
+\begin{lemma}[proved]\label{lem:purev}
+At $y=S=0$ the flow of Lemma~\ref{lem:change} gives $x_\perp=\sum_nf_nP^nv$, $S=\sum_ng_n(P^nv)\!\!\sla{\phantom{x}}\,T$. In the slot with mode number $k$, relative to the leads,
+\begin{equation}
+\frac{f_1}{f_0}=\half(k-1),\qquad\frac{f_2}{f_0}=\tfrac1{24}(k-1)(k-2)\qquad(x),\qquad\frac{g_1}{g_0}=\tfrac16(k-2)\qquad(S).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The flow equations are $g_n'=-\omega^{-1}f_n$ and $f_{n+1}'=t\,\partial g_n-t(1-\sigma)\omega^{-1}f_n$ with $f_0=t$. Integration to $\sigma=1$ gives
+\begin{equation}
+f_1=-\frac{t^2(1+t)}{\omega^2},\qquad f_2=\frac{t^3(1+t)^2}{2\,\omega^4},\qquad g_0=-\frac t\omega,\qquad g_1=\frac{t^2(3+4t)}{6\,\omega^3}.
+\end{equation}
+With $X_n=\frac{1+t}\omega f_n$ and $\vartheta=s\frac d{ds}$, which acts as multiplication by $k$ on $s^k$, one checks the identities of rational functions $X_1=\half(\vartheta-1)X_0$, $X_2=\frac1{24}(\vartheta-1)(\vartheta-2)X_0$, $g_1=\frac16(\vartheta-1)g_0$. An $S$ slot with mode number $k$ reads $[s^{k-1}]g_n$.
+\end{proof}
+
+\subsection{Relations among the conditions}
+
+There are two slots with $k_1+k_2=K=D+\frac e2$, $k_i\ge2$. Let $U_x(M)$, $U_S(M)$ be the spaces $U(M)$ of \S\ref{sec:slots} for the two types of slot. By Lemma~\ref{lem:slot}, $y_3,\dots,y_M$ give exactly $U_x(M)$ and $S_1,\dots,S_{M-1}$ give exactly $U_S(M)$. No constant occurs. In the sector with given slots and given type, $F$ is a symmetric or antisymmetric function on the points $(k_1,k_2)$, and the conditions are its pairings with the following functions, where $u\in U_x(R-1)$ and $w\in U_S(R-1)$.
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+sector & $F$ & functions\\
+\midrule
+$xx$: $1$ & symmetric & $u(k)+u(K-k)$\\
+$xx$: $28$ & antisymmetric & $u(k)-u(K-k)$\\
+$xx$: $35_v$ & symmetric & $1$, $u(k)+u(K-k)$\\
+$xS$: $\Scc$ & & $u(k_x)$, $w(k_S)$, $\ell=-3(k_x-1)+(k_S-2)$\\
+$xS$: $56$ & & $1$, $u(k_x)$, $w(k_S)$\\
+$SS$: $1$ & antisymmetric & $w(k)-w(K-k)$, $2k-K$\\
+$SS$: $28$ & symmetric & $1$, $w(k)+w(K-k)$\\
+$SS$: $35_s$ & antisymmetric & $w(k)-w(K-k)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The products of two leads vanish in $\Scc$ and in both singlets. There $\Gamma_{3,2}$ and $\Gamma_{4,2}$ take their place, and Lemma~\ref{lem:purev} with the relations $I_1=-3I_2$ and $I_1=-I_2$ of \S\ref{sec:lower} gives $\ell$ and $2k-K$. For $1$ and $28$, the conditions of $T$-degree $0$ involve only the $xx$ part of $F$; the others involve the $SS$ part and possibly the $xx$ part.
+
+\begin{proposition}[proved]\label{prop:relations}
+For $R\ge3$ the number of linear relations among the functions of each sector is ($\max(0,\cdot)$ understood)
+\begin{center}
+\begin{tabular}{cccccccc}
+\toprule
+$xx$: $1$ & $xx$: $28$ & $xx$: $35_v$ & $SS$: $1$ & $SS$: $28$ & $SS$: $35_s$ & $xS$: $56$ & $xS$: $\Scc$\\
+\midrule
+$\lfloor\frac{h-5}2\rfloor$ & $\lfloor\frac{h-4}2\rfloor$ & $\lfloor\frac{h-3}2\rfloor$ & $\lfloor\frac{h-1}2\rfloor$ & $\lfloor\frac{h-2}2\rfloor$ & $\lfloor\frac{h-3}2\rfloor$ & $h-\frac72$ & $h-\frac72$\\
+\bottomrule
+\end{tabular}
+\end{center}
+except that in $xS$: $\Scc$ there is one relation at $h=\frac72$.
+\end{proposition}
+
+\begin{proof}
+Let $P_x=\lfloor\frac{R-2}2\rfloor$ and $J_x=\lfloor\frac{R-1}2\rfloor$ be the largest $p$ and $j$ in $U_x(R-1)$, and $P_S=\lfloor\frac{R-1}2\rfloor$ and $J_S=\lfloor\frac R2\rfloor$ those in $U_S(R-1)$. Note that
+\begin{equation}\label{eq:interleave}
+P_S=J_x,\qquad P_x=J_S-1 .
+\end{equation}
+The supports of the $\delta$'s are distinct points near the two ends, and the poles are distinct. So a relation is the same thing as a rational function $G$ of the allowed shape that vanishes on the set $I$ of the remaining points; the coefficients of the $\delta$'s are then determined.
+
+\emph{$xx$ and $SS$.} Write $G=\mathrm{Num}/\mathrm{Den}$ with $\mathrm{Den}=\prod_{p\le P}(k-p-\half)(K-k-p-\half)$. Then $\mathrm{Num}=Q\prod_{i\in I}(k-i)$ with a polynomial $Q$ that is even or odd under $k\to K-k$. The bound on $\deg\mathrm{Num}$ is $2P-2$ for symmetric functions without a constant, $2P-1$ for antisymmetric ones, $2P$ with the constant and $2P+1$ with $2k-K$, and every $\mathrm{Num}$ of the right parity is allowed. Here $|I|=K-2J-1$, and $K=2R+2-h$ ($xx$) or $2R+3-h$ ($SS$). So $\deg Q$ is at most
+\begin{equation}
+h-7,\ h-6,\ h-5\quad(xx),\qquad h-3,\ h-4,\ h-5\quad(SS),
+\end{equation}
+in the order of the table, and the parity of $Q$ is that of this bound. Counting gives the table.
+
+\emph{$xS$: $56$.} $\deg\mathrm{Num}\le P_x+P_S=R-2$ and $|I|=K-R$ with $K=2R+\frac52-h$, so $\deg Q\le h-\frac92$.
+
+\emph{$xS$: $\Scc$.} If a free linear part is allowed, $\deg Q\le h-\frac72$. The polynomial part of $G$ must be proportional to $\ell=-4\big(k_x-\frac{K+1}4\big)$, which is one linear condition on $Q$. For $h\ge\frac92$ this condition is not trivial, since a $Q$ of one degree less gives a non-zero constant at infinity. This leaves $h-\frac72$ relations. For $h=\frac72$, $Q$ is constant and $G=C\,(k_x-(\Sigma_0-\Sigma_\infty)+O(1/k_x))$, where $\Sigma_0$ and $\Sigma_\infty$ are the sums of the zeros and of the poles. By \eqref{eq:interleave}, $J_x+J_S=R-1$ and $K=2R-1$,
+\begin{equation}
+\Sigma_0-\Sigma_\infty=K\Big(\frac{K-1}2-(R-1)\Big)+\frac{J_x+J_S+1}2=\frac R2=\frac{K+1}4 .
+\end{equation}
+So the condition holds, and there is exactly one relation.
+\end{proof}
+
+\subsection{The relations are the $k=3$ term}
+
+At $u^{N+2}$ only $u^0$ of $F_3$ contributes to the $k=3$ term, which is therefore
+\begin{equation}
+q^{3N+3}\ \frac{\sum_{f=0}^8q^{f/2}\,\Lambda^f(\Scc)}{(1-q)(1-q^2)},\qquad\Lambda^\bullet(\Scc)=1,\Scc,28,56,35_v+35_s,56,28,\Scc,1 .
+\end{equation}
+In terms of $h$, the summand $f$ starts at $h=3+\frac f2$, and the coefficient of $q^j$ in $\frac1{(1-q)(1-q^2)}$ is $\lfloor\frac{j+2}2\rfloor$. Comparing with Proposition~\ref{prop:relations} type by type: $1$ at $f=0,8$ is $SS$ and $xx$; $28$ at $f=2,6$ is $SS$ and $xx$; $35_v+35_s$ at $f=4$; $56$ at $f=3,5$; and $\Scc$ at $f=1,7$, where $\max(0,\lfloor\frac{h-3/2}2\rfloor)+\max(0,\lfloor\frac{h-9/2}2\rfloor)=1,1,2,3,\dots$ at $h=\frac72,\frac92,\frac{11}2,\frac{13}2,\dots$ So the $k=3$ term is the number of relations. The number of conditions is minus the $k=2$ term, by the proof of Proposition~\ref{prop:upper}, and $\dim E_1$ is the $k=1$ term. The terms $k\ge4$ carry at least $u^{N+3}$.
+
+\subsection{The multiplicities for $N\ge3$}\label{sec:mult2}
+
+Let $m_0=\dim E_1-\#\text{conditions}+\#\text{relations}$ in each sector. Its sum over the sectors of a type is the $p=2$ part of \eqref{eq:refined}. For $h\ge1$ one finds
+\begin{center}
+\begin{tabular}{lcccccclcccc}
+\toprule
+$h$ & 1 & 2 & 3 & 4 & $\ge5$ &\quad& $h$ & $\frac32$ & $\frac52$ & $\frac72$ & $\ge\frac92$\\
+\midrule
+$1$ & 2 & 2 & 1 & 1 & 0 && $\Scc$ & 2 & 1 & 1 & 0\\
+$28$ & 3 & 1 & 1 & 0 & 0 && $56$ & 2 & 1 & 0 & 0\\
+$35_v$ & 1 & 1 & 0 & 0 & 0\\
+$35_s$ & 1 & 1 & 0 & 0 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $h<1$ there are no relations: the bounds on $\deg Q$ are negative, and for $R\le2$ there is at most one condition per sector.
+\begin{itemize}
+\item The types $\Scc,56,35_v,35_s$ occur in one sector each, so the multiplicity is $m_0$.
+\item For the types $1$ and $28$ the matrix of conditions is block triangular in $(xx,SS)$. Its rank is at least the sum of the ranks of the blocks, so the multiplicity is at most $m_0$. It equals $m_0$ if $m_0=0$ or if there are no relations. This leaves only the singlet at $h=3$ and $h=4$, where $m_0=1$ and the sector $SS$: $1$ has one relation.
+\end{itemize}
+
+\begin{proposition}[proved]
+For $N\ge3$ and $h\in\{3,4\}$ there is a non-zero singlet in $\ker\rho$ with $p=2$.
+\end{proposition}
+
+\begin{proof}
+Write $F=\sum F_{xx}(k_1,k_2)\,\hat x_{k_1}\!\cdot\hat x_{k_2}+\sum F_{SS}(k_1,k_2)\,\hat S_{k_1-1}\!\cdot\hat S_{k_2-1}$. Multiplying by the lead coefficients gives a symmetric $a_k$ on $k_1+k_2=D$ and an antisymmetric $b_k$ on $k_1+k_2=K=D+1$.
+
+\emph{The equations.} The structures $v\cdot y_m$ give $\sum_ka_ku(k)=0$ for $u\in U_x(R-1)$. For $(\sla vT)\cdot S_l$, $\hat x$ contributes through its term $T\gamma\,\partial S$, with $f=l\,t^l/\omega$. This lies in $l\tau^l+U_x(l+1)$, so $a$ enters only through $\alpha=\sum_ka_k$, multiplied by $l\tau^l$. The function $w_l$ of $S_l$ in an $S$ slot satisfies $\lim_kk\,w_l(k)=l\tau^l$ as well. With $[w]_\infty=\lim_kk\,w(k)$ and a suitable normalisation, the equations are $\sum_kb_kw(k)=\alpha\,[w]_\infty$ for all $w\in U_S(R-1)$. Finally $\Gamma_{4,2}$ gives $\sum_ka_kH(k)+\frac13\sum_kb_kk=0$, where by Lemma~\ref{lem:purev} and $v\cdot P^2v=-(Pv)^2$
+\begin{equation}
+H=\tfrac14(k_1-1)(k_2-1)-\tfrac1{24}\sum_i(k_i-1)(k_i-2)=\tfrac{(D-2)(D-1)}{24}-\tfrac13\kappa^2,\qquad\kappa=k_1-\tfrac D2 .
+\end{equation}
+
+\emph{Solving for $a$.} Let $I=[J_x+1,D-J_x-1]$. Put $a_k=0$ off $I$ and, for $k\in I$,
+\begin{equation}
+a_k=\kappa^\varepsilon\,\frac{\prod_{p\le P_x}(k-p-\half)(D-k-p-\half)}{\prod_{i\in I,\,i\ne k}(k-i)},\qquad\varepsilon=1\ (h=3),\quad\varepsilon=0\ (h=4).
+\end{equation}
+This is symmetric. It is orthogonal to $U_x(R-1)$, because the sums are divided differences of polynomials of degree at most $|I|-2$. Expanding at infinity,
+\begin{equation}
+\alpha=(-1)^{P_x},\qquad\sum_ka_k\kappa^2=\alpha\,g_x,\qquad g_x=\sum_{J_x<i<D/2}\Big(\frac D2-i\Big)^2-\sum_{p=1}^{P_x}\Big(\frac D2-p-\half\Big)^2 .
+\end{equation}
+
+\emph{Solving for $b$.} The functions paired with $b$ satisfy exactly one relation, so there is one condition of solvability. The relation has the form $2\beta\kappa'+w(k)-w(K-k)=0$ for $2\le k\le K-2$, with $\kappa'=k-\frac K2$ and $w\in U_S(R-1)$. Here $\beta\ne0$, since otherwise it would be a relation in $SS$: $35_s$, which has none for $h<5$. By the proof of Proposition~\ref{prop:relations}, its part without $\delta$'s is
+\begin{equation}
+2\beta\kappa'\,\frac{\prod_{J_S<i<K/2}\big(\kappa'^2-(\frac K2-i)^2\big)}{\prod_{p\le P_S}\big(\kappa'^2-(\frac K2-p-\half)^2\big)} .
+\end{equation}
+Expanding at infinity gives $[w]_\infty=\beta g_S$ with $g_S=\sum_{p\le P_S}(\frac K2-p-\half)^2-\sum_{J_S<i<K/2}(\frac K2-i)^2$. Pairing $b$ with the relation, the condition becomes $\sum_ka_kH=\frac13\alpha g_S$, that is
+\begin{equation}
+g_x+g_S=\tfrac18(D-1)(D-2).
+\end{equation}
+With $K=D+1$ the terms of $g_S$ are $(\frac D2-p)^2$ and $(\frac{D+1}2-i)^2$. By \eqref{eq:interleave} the poles of one sector continue the zeros of the other, and
+\begin{align}
+g_x+g_S&=\sum_{1\le j<D/2}\Big(\frac D2-j\Big)^2-\sum_{2\le j<(D+1)/2}\Big(\frac{D+1}2-j\Big)^2\notag\\
+&=\frac14\sum_{i=0}^{D-2}(-1)^i(D-2-i)^2=\frac{(D-2)(D-1)}8 .\qedhere
+\end{align}
+\end{proof}
+
+\subsection{The remaining cases}\label{sec:lowN}
+
+For $p=0$ the only vector is $\phi^N$, at $D=0$. For $p=1$ and $N\ge3$, $E_1$ is spanned by $\hat x_D$ ($\Svv$, $D\ge2$) or $\hat S_{D-1/2}$ ($\Sss$), and the only condition is the vanishing of the lead, at level $1$. So the multiplicity is $1$ for $D\le N+1$ and $0$ otherwise, which is the sum of the terms $k=1,2$.
+
+Let $N\le\frac52$ and $p\in\{1,2\}$. By Proposition~\ref{prop:consequences}(i), multiplication by $\phi$ embeds the vectors of weight $(N;\lambda)$ at given $D$ and $p$ into those of $(N+1;\lambda)$ at the same $D$ and $p$. So the multiplicities vanish for $D\ge11$ (integer $N$) or $D\ge\frac{23}2$ (half-integer $N$), by the results for $N=3,\frac72$. Below that, all 198 classes were computed over $\Q$ and agree with \eqref{eq:refined}. For larger $D$, \eqref{eq:refined} vanishes: this was computed for $D\le40$ (532 classes), and for $D\ge2N+5$ each of the three pole terms is a linear function of $D$ plus a function of period $2$, so it vanishes for all larger $D$. This completes the proof of Theorem~\ref{thm:P2}.\hfill$\square$
+
+\begin{remark}
+The interleaving \eqref{eq:interleave} of the poles of one type of slot with the zeros of the other makes both identities work. It relates $x$ to $S$, so it is where supersymmetry enters. For $p\ge3$ the relations are again given by rational functions with prescribed poles and zeros, but we have not carried this out. The first case is $\Svv$ at $p=3$, $h=4$.
+\end{remark}

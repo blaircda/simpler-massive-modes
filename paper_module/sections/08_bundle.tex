@@ -1,0 +1,139 @@
+%======================================================================
+\section{One bundle on the quadric for each excess}\label{sec:bundle}
+%======================================================================
+
+The theorems so far treat families of irreps. This section treats all irreps together, one value of the \emph{excess}
+\begin{equation}
+E=n-1-\nu
+\end{equation}
+at a time. It reduces Conjecture~\ref{conj:K} at each $E$ to a finite computation, but gives no argument that is uniform in $E$.
+
+\subsection{Formulation}
+
+Let $Q^8\subset\PP^9$ be the quadric of null lines $[x_1]$. It is $\mathrm{Spin}(10)/\mathsf P$, where $\mathsf P$ has the Levi factor $\mathsf L=\mathrm{Spin}(8)\times\C^*$ (up to a finite group) and an abelian unipotent radical with Lie algebra $\mathfrak u\cong\C^8$.
+
+\begin{proposition}[proved]\label{prop:bundle}
+For every half-integer $E\ge0$ there is a homogeneous vector bundle $\W_E$ of finite rank on $Q^8$ such that for all $\nu$
+\begin{equation}
+\HH_{n,\nu}\cong H^0\big(Q^8,\W_E(\nu)\big),\qquad n-1=E+\nu .
+\end{equation}
+The fibre of $\W_E$ is the part of excess $E$ of the Fock space of $x_m\in\Svv$ ($m\ge2$, excess $m-1$) and $S_l\in\Sss$ ($l\ge1$, excess $l-\half$). $\mathfrak u$ acts on it by the operators $f_b$ of Lemma~\ref{lem:fb} at $x_1=0$, $\phi=1$.
+\end{proposition}
+
+\begin{proof}
+By the proof of Proposition~\ref{prop:finite}, $\HH$ is the space of functions on $\{x_1\ne0\}$, polynomial in the modes, that are invariant under $\kappa$. The map $x\mapsto[x_1]$ is equivariant, so these are sections of a homogeneous bundle. By Lemma~\ref{lem:slice} the $\kappa$-invariant functions on the fibre over $x_1=\phi e_+$, with $x_{\perp1}=0$, are $\C[\phi^{\pm1},x_m,S_l]$ with $m\ge2$, $l\ge1$. Multiplication by $\phi$ has excess $0$ and is the twist by $\mathcal O(1)$. The generators have positive excess, so each excess gives finite rank.
+\end{proof}
+
+One bundle covers all irreps and all $n$ on the line $n-1-\nu=E$, the edge classes included.
+
+By the theorem of Bott~\cite{Bott1957}, the multiplicity of $\Lambda$ in $H^i(Q^8,\W_E(\nu))$ is the $i$-th cohomology of $\mathfrak u$ with values in $\Hom(V_\Lambda,\W_E(\nu))$, taken $\mathsf L$-invariant. By the parabolic BGG resolution~\cite{Lepowsky1977} it is the cohomology of a complex
+\begin{equation}\label{eq:bgg}
+C^0\to C^1\to\dots\to C^8,\qquad C^i=\bigoplus_{\ell(w)=i}\Hom_{\mathsf L}\big(F_{w\cdot\Lambda},\W_E(\nu)\big),
+\end{equation}
+where $w$ runs over the ten minimal coset representatives, two of them of length $4$, and $F_\mu$ is the irreducible $\mathsf L$-module of highest weight $\mu$. Each arrow is a power of $\mathfrak u$ projected to one irreducible component that occurs with multiplicity one, so it is unique up to scale. Let $c_i=\dim C^i$ and
+\begin{equation}\label{eq:chi}
+\chi_{E,\nu}(\Lambda)=\sum_i(-1)^ic_i .
+\end{equation}
+If $H^i=0$ for $i\ge1$, then the multiplicity of $\Lambda$ in $\HH_{n,\nu}$ is $\chi_{E,\nu}(\Lambda)$, a finite alternating sum. For given $E$ only finitely many pairs $(\Lambda,\nu)$ have $c_i\ne0$ for some $1\le i\le7$. So the vanishing of $H^1,\dots,H^7$ for all $\Lambda$ and $\nu$ is a finite computation at each $E$.
+
+\subsection{Small excess}
+
+\begin{proposition}[computer-assisted]\label{prop:vanish}
+Let $\nu>0$ and $\half\le E\le6$. Then $H^i(Q^8,\W_E(\nu))=0$ for all $i\ge1$.
+\end{proposition}
+
+The ranks of the maps in \eqref{eq:bgg} were computed modulo a prime. Vanishing modulo $p$ implies vanishing over $\Q$. The computation was repeated with independent code. For $E=\half$ no $c_i$ with $i\ge1$ occurs. For all $\nu$, including $\nu\le0$, $H^1=\dots=H^5=0$ for $E\le6$.
+
+\begin{lemma}[proved]\label{lem:finite}
+Let $\nu>0$. If $N\ge E$, then the multiplicity of $(N;\lambda)$ in $\HH_{n,\nu}$ and $A_{n,\nu}(N;\lambda)$ are both equal to the $k=1$ term of \eqref{eq:refined}. If $N<E$ and one of the two is non-zero, or some $c_i$ is, then $n<3E+5$.
+\end{lemma}
+
+\begin{proof}
+\emph{$N\ge E$.} The $k$-th term of \eqref{eq:refined} has excess at least $(k-1)N+\lfloor\frac k2\rfloor>E$ for $k\ge2$, since every other factor has non-negative excess. In \eqref{eq:bgg}, a non-zero $c_i$ with $1\le i\le7$ needs a Spin(8)-weight in the fibre whose first entry is $N+1$. In the fibre the first entry is at most $E$. A non-zero $c_8$ needs $p=\nu+N+8$ variables, and $p\le E+4$, because at most eight variables, the $S_1$'s, have excess $\half$ and all others have at least $1$. So $c_i=0$ for $i\ge1$, and $c_0$ is the $k=1$ term.
+
+\emph{$N<E$.} In the bundle and in the term $k=1$, $\nu=N+p$ with $p\le E+4$ (for $c_i$ with $i\ge1$, $\nu$ is smaller). So $\nu<2E+4$. In the terms $k\ge2$ the factor $(1-u^2q^2)/\det_{\Svv}(1-uqg)=\sum_a(uq)^a\ch[a,0,0,0]$ has excess $0$, and we show $\nu\le2E$. If it contributes $[a,0,0,0]$, then $a\le\lambda_1+\mu_1\le N+\mu_1$, where $\mu_1$ is the largest first weight in the contribution of the remaining factors. Let $p'$ be the $u$-degree of that contribution and $\mathsf e$ its excess. For every factor, $p'+\mu_1$ is at most twice the excess, except for $\Svv+\Sss$ at even $k$, which adds $1$. So
+\begin{equation}
+\nu=N+(k-1)+a+p'\le2N+k-1+2\mathsf e+\delta_{k\,\rm even},\qquad E\ge(k-1)N+\lfloor\tfrac k2\rfloor+\mathsf e,
+\end{equation}
+and $2E-\nu\ge2(k-2)N\ge0$.
+\end{proof}
+
+\begin{theorem}[computer-assisted]\label{thm:E}
+Let $\nu>0$ and $n-1-\nu\le6$. For every $\Lambda$ and every $n$, the multiplicity of $\Lambda$ in $\HH_{n,\nu}$ is $A_{n,\nu}(\Lambda)=\chi_{E,\nu}(\Lambda)$.
+\end{theorem}
+
+\begin{proof}
+For $E=0$ and $E=\half$ only classes with $N\ge E$ occur, and Lemma~\ref{lem:finite} applies. For $1\le E\le6$ the multiplicity is $\chi_{E,\nu}(\Lambda)$ by Proposition~\ref{prop:vanish}. By Lemma~\ref{lem:finite} it remains to compare it with $A_{n,\nu}$ for $n<3E+5\le23$. This was done for all $\Lambda$ and all $n\le25$: 5155 non-zero classes, no mismatch.
+\end{proof}
+
+\begin{corollary}[computer-assisted]\label{cor:n12}
+$\ch\HH_n=A_n$ for $n\le12$, with the grading by $\nu$.
+\end{corollary}
+
+\begin{proof}
+For $n\le12$ the module was computed directly for every $\Lambda$ and $\nu$, by finding the kernels modulo a prime. These are upper bounds for the multiplicities, and they agree with $A_{n,\nu}$ in every class. So only the classes with $A_{n,\nu}\ne0$ remain. For $\nu=0$ there is one, the constant function at $n=1$. If $\nu>0$ and $n-1-\nu\le6$, Theorem~\ref{thm:E} gives equality. This covers all of them except six at $n=12$: five with $E=\frac{13}2$, $\nu=\frac92$ and one with $E=7$, $\nu=4$. For these six the complex \eqref{eq:bgg} was computed with two independent programs. $H^i=0$ for all $i\ge1$, so the multiplicity is $\chi$, and it equals $A_{12,\nu}$.
+\end{proof}
+
+With $c=0$ in \eqref{eq:fb2} the vanishing fails at every excess that was tried ($1\le E\le3$). So an argument has to use the coupling between $x$ and $S$.
+
+\subsection{Beyond the vanishing region: the locus $x_1=0$}\label{sec:strata}
+
+For $\nu$ small compared with $E$ the pole sum is no longer $\chi$. For $\nu>0$ the first difference is at $n=8$, $\nu=\half$, $E=\frac{13}2$. There $H^7$ is one copy each of $12$ irreps, $H^i=0$ for all other $i\ge1$, and $\HH_{8,1/2}=0=A_{8,1/2}$. The edge classes at large $n$ lie in this region. The difference between $A$ and $\chi$ should come from the arcs with $x_1=0$. There is an explicit formula for it, for every $E$, which we have checked but not proved.
+
+An arc $x(t)=x_kt^k+\cdots$ with $x_k\ne0$ has \emph{order of vanishing} $k\ge1$. The arcs of order $k$ lie over a copy of $Q^8$, and $x_1=0$ is the union of the strata $k\ge2$, of codimension $8(k-1)$. Let $a_k(N;\lambda)$ be the $k$-th term of \eqref{eq:refined} with its sign, a virtual homogeneous bundle on $Q^8$. In \eqref{eq:refined} it is expanded in the region $|uq^j|<1$ for all $j$. Let $\tilde a_k$ be the same rational function expanded in $|uq^j|>1$ for $j<k$ and $|uq^j|<1$ for $j>k$. This is the expansion for local cohomology along $x_1=\dots=x_{k-1}=0$. Put
+\begin{equation}
+\chi^{(k)}(\Lambda)=\sum_w(-1)^{\ell(w)}\,\tilde a_k(w\cdot\Lambda),
+\end{equation}
+the sum over the ten coset representatives, as in \eqref{eq:chi}. Then $\chi^{(1)}=\chi$.
+
+\begin{observation}[Strata formula; computed]\label{obs:ST}
+Let $A_{[m,\nu]}$ be the coefficient of $q^mu^\nu$ of the refined pole sum as a Spin(10) character, dominant weights only, and $\chi^{(k)}_{[m,\nu]}$ that of $\chi^{(k)}$. Then
+\begin{equation}\label{eq:ST}
+\sum_{k\ge1}\chi^{(k)}_{[m,\nu]}=A_{[m,\nu]}+\big(A_{[-3-m,\,-4-\nu]}\big)^* .
+\end{equation}
+This holds for all $0<\nu$, $n=m+1\le25$ (600 pairs) and for $-14\le\nu<0$, $-26\le m\le0$ (756 pairs), where both sides were evaluated at random torus points modulo $2^{61}-1$. For $n\le17$ and $\nu>0$ it was also checked irrep by irrep.
+\end{observation}
+
+The second term vanishes for $\nu>-4$. If one ingredient of $a_k$ is changed on both sides, \eqref{eq:ST} fails. The formula is special to this pole sum.
+
+The stratum $k$ contributes only for $m-k\nu\ge\frac{k^2}2+3k-\frac72$ ($k$ odd) or $\frac{k^2}2+3k-2$ ($k$ even), by inspection of $\tilde a_k$. For $k=2$ this is $\nu\le E-6$. So \eqref{eq:ST} would imply $A=\chi$ for all $\nu>\max(0,E-6)$, for every $E$.
+
+\begin{lemma}[Gluing; proved]\label{lem:glue}
+Fix $\nu$ and let $R_k(t_1;t_2,\dots,t_5)$ be the $k$-th term at the fixed point $x=t^ke_1$ of the torus: $u=1/(q^kt_1)$, $g=(t_2,\dots,t_5)$, with the tangent factor of $Q^8$ included. For $j\ge1$, $j\ne k$, the function $(q^kt_1)^\nu R_k$ has a simple pole at $t_1=q^{j-k}t_2$, and its residue cancels that of $(q^jt_2)^\nu R_j(t_2;t_1,t_3,t_4,t_5)$. Here $R_k$ stands for its projection to weights with $\lambda_i\equiv\nu$ modulo $1$. The same holds at $t_1=q^{j-k}t_i^{\pm1}$.
+\end{lemma}
+
+\begin{proof}
+On the pole $u=1/(q^kt_1)=1/(q^jt_2)$, so the prefactors agree. We compare the factors, on the branch $t_1^{1/2}=q^{(j-k)/2}t_2^{1/2}$.
+
+\emph{Bosons.} The six weights of $\Svv$ other than $t_2^{\pm1}$ give the same factor in both terms. The weight $t_2$ gives $\prod_{i\ne j}(1-q^{i-j})^{-1}=(-1)^{j-1}q^{j(j-1)/2}/(\qq{j-1}\qq\infty)$, and $1/t_2$ gives $\prod_{i\ge1}(1-u^2q^{i+j})^{-1}$. With the scalar factor of \eqref{eq:refined} the total is $(-1)^{k+j}q^{j(j-1)/2}$ times
+\begin{equation}
+\frac{\prod_{i=2}^k(1-u^2q^i)\,\prod_{i=2}^j(1-u^2q^i)}{\qq{k-1}\,\qq{j-1}\,\qq\infty\,\prod_{i\ge2}(1-u^2q^i)},
+\end{equation}
+which is symmetric in $k,j$.
+
+\emph{Fermions.} Split $\Sss=t_2^{1/2}4+t_2^{-1/2}\bar4$ and $\Scc=t_2^{1/2}\bar4+t_2^{-1/2}4$. The factor $\prod_i\prod_{\bar a\in\bar4}(1+u^{3/2}q^{(k+j)/2+i}\bar a)$ is symmetric. For the rest use $\prod_{\bar4}(1+z\bar a)=z^4\prod_4(1+z^{-1}a)$ and, for even $k$, $\Svv+\Sss=t_2\prod_4(1+t_2^{-1/2}a)$. Everything becomes $\prod_{\mathsf m}\prod_{a\in4}(1+u^{1/2}q^{\mathsf m}a)$, where $\mathsf m$ runs over $\frac{k-j}2+i$ ($i\ge1$) and over the $k-1$ values from $\frac{j-k}2+1$ to $\frac{j+k}2-1$. As a multiset this is symmetric in $k,j$. The monomial pulled out is $u^{-(k-1)}$ times a power of $q$.
+
+\emph{Powers and sign.} The factor $u^{k-1}$ cancels. The total power of $q$ is $\half(k-j)^2+\half(k+j)-1$ for both parities of $k$, which is symmetric. The pole factors are $(1-q^{j-k}t_2/t_1)^{-1}$ and $(1-q^{k-j}t_1/t_2)^{-1}$, which are opposite at leading order. After the projection the statement holds on both branches of the square root. The last statement follows by Weyl symmetry.
+\end{proof}
+
+So the chiralities, the exponent $\lfloor k/2\rfloor$ and the factor $u^{k-1}$ in \eqref{eq:refined} are what gluing requires. A proof of \eqref{eq:ST} from Lemma~\ref{lem:glue} would deform the contours of the strata to the region of the pole sum. Terms at infinity and the contributions of negative entries of $\Lambda+\rho$ are not under control.
+
+\subsection{What the cohomology looks like}
+
+\begin{observation}[computed]\label{obs:coh}
+For $\nu>-4$ and $E\le7$, and for $E=\frac{15}2$ with $\nu\ne0$, $H^1=\dots=H^6=0$ for every $\Lambda$. The groups $H^7$ and $H^8$ can be non-zero, for $\nu>0$ first at $E=\frac{13}2$. Beyond $E=6$ most of this was computed with one program only.
+\end{observation}
+
+Given \eqref{eq:ST}, Conjecture~\ref{conj:K} for $\nu>0$ would follow if $H^1=\dots=H^6=0$ in general and $H^7-H^8=\sum_{k\ge2}\chi^{(k)}$. Three further facts are relevant.
+
+\begin{itemize}
+\item \emph{A counting test} [computed]. If $H^0=A$ and $H^1=\dots=H^6=0$, then all ranks in \eqref{eq:bgg} are determined by $A$ and the $c_i$, and they have to be non-negative. For $\nu>0$, $n\le18$ this holds in all 15\,704 cells. This is the cheapest way we know to refute the conjecture.
+\item \emph{A recursion over strata does not work} [computed]. One might hope that every stratum has cohomology only in degrees $0$ and $7$, and that these cancel between neighbours. The second stratum has $H^1\ne0$, for $\nu>0$ first at $n=14$, $\nu=\half$, where for example $\Lambda=(\frac{15}2,(\half)^4)$ has $\chi^{(2)}=-2$. There the first bundle has $H^8\ne0$, if $\HH=A$ at this place.
+\item \emph{A pattern in the characters} [computed]. Let $\C[x_1]/(x_1^2)$ have the character $\ch R$, with $x_1$ of weight $u$. For $\frac32\le E\le10$, $n\le25$,
+\begin{equation}\label{eq:TE}
+\sum_\nu u^\nu A_{E+\nu+1,\nu}=\ch(R)\,\big(T_E(u)-u^2\,T_{E-1}(u)\big),
+\end{equation}
+where $T_E$ has no negative coefficient; for instance $T_{3/2}=144\,u^{5/2}$, $T_2=u^2+(126+320)\,u^3$. This looks as if the module without the constraint $x_1\cdot x_2=0$ were free over $R$ on generators $T_E$. A construction of $T_E$ for every $E$ would be progress, but we have none. $T_E\ge0$ alone does not give $A\ge0$, because of the subtraction.
+\end{itemize}
+
+We found no argument for the vanishing that is uniform in $E$. For bosonic null arcs without gauge symmetry, $H^i=0$ for $1\le i\le6$ follows from Lemma~\ref{lem:codim}, since $x_1=0$ has codimension $8$ in a complete intersection. This does not carry over: the quotient by reparametrisations alone has $H^1\ne0$ (a singlet at $E=1$, $\nu=0$), and only the supersymmetric coupling removes it.

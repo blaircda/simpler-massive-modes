@@ -1,0 +1,4 @@
+C irreps 63 cells 756 non-zero 172 mismatches 0
+D irreps 21 cells 252 non-zero 73 mismatches 0
+T irreps 89 cells 1068 non-zero 260 mismatches 0
+formulas C and D against T_g at all computed q-powers: 0 different

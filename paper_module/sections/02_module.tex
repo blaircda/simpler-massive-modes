@@ -1,0 +1,151 @@
+%======================================================================
+\section{The module}\label{sec:module}
+%======================================================================
+
+\subsection{Fields and symmetry}
+
+Let $x(t)=\sum_{n\ge1}x_nt^n$ with $x_n\in\C^{10}$ and $\theta(t)=\sum_{n\ge1}\theta_nt^n$ with $\theta_n$ in the chiral spinor representation $16$, anticommuting. Put
+\begin{equation}
+\B=\C[x_n^m,\theta_n^\alpha:n\ge1]\big/\big(x(t)^2\big),
+\end{equation}
+where $(x(t)^2)$ is the ideal of all coefficients of $x(t)^2$. We grade $\B$ by the mode number ($q$-degree, $n$ for $x_n$ and $\theta_n$) and by $\nu$, with $\nu(x)=1$, $\nu(\theta)=\half$. For each $q$-degree $\B$ is finite-dimensional. The gauge transformations are \eqref{eq:intro-fields}, with $\kappa(t)$ in the other spinor representation $16'$ and regular at $t=0$. Different values of $c\ne0$ are related by rescaling $\theta$.
+
+\begin{lemma}[Closure; proved]\label{lem:closure}
+Let $\kappa(t)\in16'$ be commuting, and let $Q$ be the odd derivation $Q\theta=\sla x\kappa$, $Qx^m=-c\,(\sla x\kappa)\gamma^m\partial\theta$. Then $Q$ preserves $x^2=0$. On $x^2=0$, $Q^2$ is the sum of $-c$ times the reparametrisation with parameter $\xi=\kappa\sla x\kappa$ (weight $0$ on $\theta$, weight $1$ on $x$) and of a $\kappa$-transformation with a field-dependent parameter $\kappa''$.
+\end{lemma}
+
+\begin{proof}
+First, $x_mQx^m=-c\,\kappa\sla x\sla x\,\partial\theta=0$. On $\theta$ we have $Q^2\theta=-c\,(\kappa\sla x\gamma_m\partial\theta)\gamma^m\kappa$. Write $\sla x\gamma_m=2x_m-\gamma_m\sla x$ and use the cyclic identity $2(\kappa\gamma_m\chi)\gamma^m\kappa=-(\kappa\gamma_m\kappa)\gamma^m\chi$ with $\chi=\sla x\partial\theta$. This gives $Q^2\theta=-c\,(\xi\,\partial\theta+\sla x\kappa'')$ with $\kappa''=2\kappa(\kappa\partial\theta)-\half(\kappa\gamma_m\kappa)\gamma^m\partial\theta$. On $x$, put $\zeta=\sla x\kappa$, which is even. Up to the sign convention for moving $Q$ past $\zeta$, $Q^2x^m=-c\,(Q^2\theta)\gamma^m\partial\theta-c\,\zeta\gamma^m\partial\zeta$, and $\zeta\gamma^m\partial\zeta=\half\partial(\kappa\sla x\gamma^m\sla x\kappa)=\partial(\xi x^m)$. In the first term $\xi\,\partial\theta\gamma^m\partial\theta=0$, because $\gamma^m$ is symmetric and $\partial\theta$ is odd. What is left is the $\kappa''$-transformation of $x^m$.
+\end{proof}
+
+Polarisation gives closure for two parameters. So a function that is invariant under all modes of $\kappa$ is also invariant under the reparametrisations $t^{j+1}d/dt$, $j\ge1$.
+
+\begin{definition}\label{def:H}
+$\HH=\B^\kappa$ is the space of $\kappa$-invariant elements of $\B$, $\HH_n$ its part of $q$-degree $n-1$, and $\HH_{n,\nu}$ the part of $\HH_n$ of degree $\nu$.
+\end{definition}
+
+Spin(10) commutes with the gauge symmetry, so $\HH_{n,\nu}$ is a finite-dimensional Spin(10)-module.
+
+\subsection{The light-cone slice}\label{sec:slice}
+
+Write $x^\pm$ and $x_\perp\in\Svv$ for the light-cone components, normalised so that $x_\perp^2=2x^+x^-$, and split $\theta=(S,T)$ and $\kappa=(\kappa_1,\kappa_2)$ into Spin(8) spinors such that
+\begin{equation}\label{eq:kappa1}
+\delta T=x^+\kappa_1,\qquad\delta S=\sla x_\perp\kappa_1,\qquad S\in\Sss,\quad T,\kappa_1\in\Scc
+\end{equation}
+under $\kappa_1$. Here $\gamma^i:\Scc\to\Sss$ or $\Sss\to\Scc$. The weights under the generator of rotations in the light-cone plane are $1$ for $x^+$, $\half$ for $T$, $0$ for $x_\perp$ and $-\half$ for $S$. Put $\phi=x_1^+$.
+
+\begin{lemma}[Slice; proved]\label{lem:slice}
+$\B[\phi^{-1}]^\kappa\cong\M:=\C[\phi^{\pm1},x_n^i,S_n^a:n\ge1]$, by restriction to the slice $x^+(t)=\phi t$, $T=0$.
+\end{lemma}
+
+\begin{proof}
+If $\kappa=\sla x\chi$, then $\delta\theta=x^2\chi=0$ and $\delta x=0$. Where $\phi\ne0$, take $\chi=\kappa_2/x^+$; its simple pole at $t=0$ is harmless, since $x_\perp=O(t)$. This removes the component $\kappa_2$, so only $\kappa_1$ acts. By Lemma~\ref{lem:closure} the modes of $\kappa_1$ and the reparametrisations span an involutive distribution on $\{\phi\ne0\}$. The modes $\kappa_{1,j}$ ($j\ge0$) and $t^{j+1}d/dt$ ($j\ge1$) move $T_{j+1}$ and $x^+_{j+1}$ triangularly, with leading coefficient a non-zero multiple of $\phi$. So every leaf meets the slice exactly once, and the map to the slice is polynomial in $\phi^{-1}$. On the slice $x^-$ is determined by $x^2=0$.
+\end{proof}
+
+Since $\so(10)$ commutes with the gauge symmetry, it acts on $\M$ by derivations. The raising operators outside $\so(8)$ are the translations $\phi\,\partial/\partial x_1^i$. The lowering operators $f_b$, $b\in\Svv$, are a rotation followed by the gauge transformation that restores the slice.
+
+\begin{lemma}[Lowering operators; proved]\label{lem:fb}
+With $\xi=-\phi^{-1}\sum_{n\ge2}(b\cdot x_n)\,t^{n-1}/n$, and writing $x$ for $x_\perp$,
+\begin{align}
+f_b\phi&=b\cdot x_1, &
+f_bS&=-\frac{\sla x\sla bS}{2\phi t}+\xi\,\partial S,\label{eq:fb1}\\
+f_bx&=\frac{b\,(x\cdot x)}{2\phi t}+\partial(\xi x)+c'\langle S,\sla b\gamma\,\partial S\rangle,\label{eq:fb2}
+\end{align}
+where $c'$ is a non-zero multiple of $c$. For fields on the slice, the eight operators $f_b$ commute.
+\end{lemma}
+
+\begin{proof}
+The rotation is $\delta x^+=b\cdot x$, $\delta x=b\,x^-=b\,x^2/(2x^+)$, $\delta T=\half\sla bS$, $\delta S=0$. The reparametrisation that restores $x^+=\phi t$ satisfies $\partial(\xi\phi t)=-\sum_{n\ge2}(b\cdot x_n)t^n$. The parameter $\kappa_1=-\sla bS/(2\phi t)$ restores $T=0$ and gives $\delta S=\sla x\kappa_1$ and a shift of $x$ proportional to $(\sla bS)\gamma\,\partial S$. The $f_b$ commute because the corresponding elements of $\so(10)$ do.
+\end{proof}
+
+\subsection{Finite vectors}
+
+\begin{lemma}[proved]\label{lem:codim}
+Let $J_m$ be the scheme of $x\in t\C^{10}[t]/t^{m+2}$ with $x^2=0$ modulo $t^{m+3}$. $J_m$ is an irreducible normal complete intersection of dimension $9(m+1)$, and its closed subset $\{x_1=0\}$ has codimension at least $8$. The same holds with $10$ replaced by $d\ge4$, dimension $(d-1)(m+1)$ and codimension at least $d-2$.
+\end{lemma}
+
+\begin{proof}
+$J_m$ is given by $m+1$ equations in $\C^{10(m+1)}$, whose differentials are independent where $x_1\ne0$. The open set $x_1\ne0$ is an iterated affine bundle over the smooth part of the null cone, so it is irreducible of dimension $9(m+1)$. If $x_1=0$, then $x=tx'$ with $x'\in J_{m-2}\times\C^{10}$ (for $m\ge2$; the last mode of $x'$ is free). By induction this set has dimension $9(m-1)+10=9(m+1)-8$. For $m=0,1$ it has dimension $0$ and $10$. So $J_m$ has the expected dimension, $x_1\ne0$ is dense, and the scheme is Cohen--Macaulay and regular in codimension one, hence reduced and normal. For the quadratic cone of a general complete intersection see~\cite{Mustata2001}.
+\end{proof}
+
+\begin{proposition}[proved]\label{prop:finite}
+$\HH$ is the space of $\so(10)$-finite vectors of $\M$. Each $\HH_n$ is a finite-dimensional Spin(10)-module.
+\end{proposition}
+
+\begin{proof}
+An element of $\B^\kappa$ restricts to $\M$ injectively, and it is $\so(10)$-finite because $\B$ is locally finite. Conversely, let $f\in\M$ be finite. All its Spin(10)-translates lie in $\M=\B[\phi^{-1}]^\kappa$, so $f$ is regular on every translate of $\{\phi\ne0\}$. These cover $\{x_1\ne0\}$. By Lemma~\ref{lem:codim}, $f$ extends to an element of $\B$. It is $\kappa$-invariant because it is so on a dense open set.
+\end{proof}
+
+A highest-weight vector of $\M$ is killed by the translations $\phi\,\partial/\partial x_1^i$, so it does not depend on $x_1$. A highest-weight vector of weight $(N;\lambda)$ is therefore a power of $\phi$ times a Spin(8)-highest-weight vector of weight $\lambda$ in the Fock space of $x_n$, $n\ge2$, and $S_n$, $n\ge1$. If it has $p$ variables, $e$ of them $S$'s, then its power of $\phi$ is $N+\frac e2$, so
+\begin{equation}\label{eq:nuNp}
+\nu=N+p,\qquad n-1=N+D,\qquad D=\sum_xk+\sum_S\big(k+\half\big).
+\end{equation}
+
+\begin{proposition}[proved]\label{prop:consequences}
+\begin{enumerate}[label=(\roman*)]
+\item $\HH$ is an algebra. Multiplication by $\phi$ embeds the highest-weight vectors of weight $(N-1;\lambda)$ in $\HH_{n-1}$ into those of weight $(N;\lambda)$ in $\HH_n$.
+\item The multiplicity of $(N;\lambda)$ in $\HH_n$ is at most $\mult_\lambda$ of the coefficient of $q^{n-1-N}$ in the Fock space character $F_1$ of \eqref{eq:Fk} at $u=1$.
+\item Let $X$ be the component of $x_1$ along a fixed non-null direction. $X$ is a Spin(9)-invariant element of $\HH_2$ and not a zero divisor in $\HH$. So $\HH_{n-1}\cong X\HH_{n-1}\subset\HH_n$ as Spin(9)-modules, and $\HH_n/X\HH_{n-1}$ is a Spin(9)-module.
+\item If $\Res\HH_n=R^9_n$, then $R^9_n$ is the restriction of a genuine representation of Spin(10).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+$\so(10)$ acts on $\M$ by derivations and $\phi=x_1^+$ is a highest-weight vector, which gives (i). (ii) restates \eqref{eq:nuNp}. For (iii), $x_1$ is $\kappa$-invariant, because $\sla x\kappa$ and $\partial\theta$ both start at order $t$. $\B$ is a free module over $\C[x_n]/(x^2)$, which is a domain by Lemma~\ref{lem:codim}. (iv) is clear.
+\end{proof}
+
+By (iii), an SO(9)-content that is summed over levels, as in Bars' proposal, is what one should expect from this module. If $\Res\HH_n=R^9_n$ for every $n$, then the content of level $n$ is the genuine quotient $\HH_n/X\HH_{n-1}$.
+
+\subsection{The refined pole sum}\label{sec:polesum}
+
+\begin{definition}\label{def:refined}
+For $k\ge1$ let
+\begin{equation}\label{eq:Fk}
+F_k=\prod_{j\ge1,\,j\ne k}\frac1{\det_{\Svv}(1-uq^jg)}\ \prod_{1\le m<k/2}\det{}_{\Scc}(1+q^{k/2-m}g)\ [\Svv+\Sss]_{k\,\mathrm{even}}\ \prod_{i\ge1}\det{}_{\Sss}(1+uq^{k/2+i}g),
+\end{equation}
+where the factor $[\Svv+\Sss]$ is present for even $k$ only. The \emph{refined pole sum} is
+\begin{equation}\label{eq:refined}
+A(N;\lambda;q,u)=(uq)^N\sum_{k\ge1}(-1)^{k-1}(uq^{N+1})^{k-1}\,q^{\lfloor k/2\rfloor}\,\frac{\prod_{j=2}^k(1-u^2q^j)}{\qq{k-1}}\ \mult_\lambda F_k .
+\end{equation}
+\end{definition}
+
+The $k$-th term starts at $q^{N+(k-1)(N+1)+\lfloor k/2\rfloor}$, so the sum is finite at each order. For $u=1$ it is the closed form of the companion paper.
+
+\begin{proposition}[proved in \cite{PartI}]
+$A(N;\lambda;q,1)=\sum_{n\ge1}q^{n-1}A_n(N;\lambda)$ for every Spin(10)-dominant $(N;\lambda)$.
+\end{proposition}
+
+\begin{proof}
+In the notation of~\cite{PartI}, $A_n(N;\lambda)=[q^{n-N}]H_{N+1}(\lambda)$ with $H_j=\sum_{k\ge1}(-1)^{k-1}q^{(k-1)j}\widehat{\mathcal S}_k$, and $\widehat{\mathcal S}_k=q^{\lfloor k/2\rfloor+1}\prod_{j=2}^k(1-q^j)\,F_k|_{u=1}/\qq{k-1}$ by the definition of $\mathcal S_k$ there.
+\end{proof}
+
+We write $A_{n,\nu}(N;\lambda)$ for the coefficient of $q^{n-1}u^\nu$. The term $k=1$ is the character of the space of all functions on $\{\phi\ne0\}$ that do not depend on $x_1$, that is, of the candidates \eqref{eq:nuNp} for highest-weight vectors.
+
+\subsection{Where the pole terms come from}\label{sec:poles}
+
+This subsection is motivation and is not used in the proofs, except for the case $k=2$, which is treated in full in \S\ref{sec:range}.
+
+For $k\ge1$ let $Y_k$ be the locus $x_1^+=\dots=x_{k-1}^+=0$, $x_k^+\ne0$, of codimension $k-1$. We consider functions invariant under translations $x_\perp\to x_\perp+a\,x^+$. On $Y_k$ the reparametrisations set $x^+=x_k^+t^k$, the translation removes $x_{\perp k}$, and $\kappa_1$ removes $T_m$ for $m\ge k$. What is left is $x_\perp$ with $[t^n]x_\perp^2=0$ for $2\le n\le k$, the $S$'s, and $T_1,\dots,T_{k-1}\in\Scc$. On these, $\kappa_2$ acts by $\delta T=\sla x_\perp\kappa_2$ modulo $t^k$. Let $V_k=\Scc\otimes\langle t,\dots,t^{k-1}\rangle$ with the symmetric form $[t^k]\langle T,T'\rangle$.
+
+\begin{lemma}[proved]\label{lem:lagrangian}
+The image $W_x$ of $\sla x_\perp$ in $V_k$ is isotropic. It is Lagrangian when $x_{\perp1}\ne0$.
+\end{lemma}
+
+\begin{proof}
+$[t^k]\langle\sla x\kappa,\sla x\kappa'\rangle=[t^k]\langle\kappa,x_\perp^2\kappa'\rangle=0$, because $x_\perp^2=O(t^{k+1})$. Write $x_\perp=ty$ with $y(0)\ne0$. Then $\sla y^2=0$ modulo $t^{k-1}$, and there is $z(t)$ with $\{\sla y,\sla z\}=1$. So kernel and image of $\sla y$ coincide, and the rank is $4(k-1)=\half\dim V_k$.
+\end{proof}
+
+\begin{lemma}[proved]\label{lem:purespinor}
+Let $\mathbb S(V_k)$ be the spinor module of the Clifford algebra of $V_k$, and let $R_k$ be the coordinate ring of the scheme of $x_\perp$ above. The $R_k$-module $\{s\in\mathbb S(V_k)\otimes R_k:W_xs=0\}$ is free of rank one, with a generator of weight $(uq)^{k-1}$.
+\end{lemma}
+
+\begin{proof}
+It is a kernel, hence reflexive, and it has rank one by Lemma~\ref{lem:lagrangian}. By Lemma~\ref{lem:codim} with $d=8$, $R_k$ is a complete intersection, and its singular locus has codimension at least $6$. So $R_k$ is factorial (Grothendieck; see~\cite{CallLyubeznik1994}), and the module is free. For the weight take $x_\perp=x_1t$ with $x_1$ of weight $y$. Then $W_x$ has weights $y^{1/2}w\,q^{m-k/2}$ with $w$ in a four-dimensional spinor of Spin(6) and $1\le m\le k-1$. The pure spinor has weight $y^{k-1}$, and $y=(uq)^{-1}$ on the stabiliser of the point.
+\end{proof}
+
+The reading of \eqref{eq:refined} is as follows [argument]. $V_k$ carries the Clifford algebra of the $\kappa$-covariant derivatives $\partial_T+cT\partial_{x^+}$, as soon as $\partial_{x_k^+}$ is inverted. Functions of $T$ then form $\mathbb S\otimes\mathbb S^*$, the $\kappa_2$-invariance acts on one factor, and Lemma~\ref{lem:purespinor} leaves one copy of $\mathbb S(V_k)$, which is the product of the second and third factors in \eqref{eq:Fk}. The local cohomology of the $k-1$ normal directions gives the sign and $1/\qq{k-1}$. Two things are missing.
+\begin{itemize}
+\item[(L)] $\partial_{x_k^+}$ is not invertible on functions of degree zero in $x_k^+$, and the derivatives $\partial_{x_j^+}$ with $j\ne k$ were dropped.
+\item[(V)] The strata give a complex $E_1\to E_2\to E_3\to\cdots$ with $\ker(E_1\to E_2)$ the space of highest-weight vectors of $\HH$ and Euler characteristic \eqref{eq:refined}. One needs that it is exact at $E_k$ for $k\ge2$.
+\end{itemize}
+(L) and (V) would imply Conjecture~\ref{conj:K}. Statement (V) cannot be a formal fact: it fails for the model with $c=0$, first at $n=5$, and for the bosonic arcs, where functions linear in $x$ modulo reparametrisations have the character $u\frac q{1-q}\prod_{j\ge1}(1-q^j)=u(q-q^3-\cdots)$ per vector component.

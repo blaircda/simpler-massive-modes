@@ -1,0 +1,103 @@
+%======================================================================
+\section{Introduction}\label{sec:intro}
+%======================================================================
+
+\subsection{The question}
+
+The massive states of the type IIA superstring at level $n\ge1$ form $256\otimes r^9_n$ on each side of the closed string, where $256=44+84+128$ is the massive supergravity multiplet and $r^9_n$ is a Spin(9) character. Bars~\cite{Bars1995} proposed that the cumulative content
+\begin{equation}
+R^9_n=\sum_{i=1}^nr^9_i
+\end{equation}
+is the restriction of a representation of Spin(10), as an eleven-dimensional origin of the spectrum would require. The same cumulative structure was found independently in the AdS/CFT spectrum by Beisert, Bianchi, Morales and Samtleben~\cite{BBMS2003,Bianchi2004}.
+
+In the companion paper~\cite{PartI} we defined an explicit virtual character $A_n$ of Spin(10) for every $n$ and proved
+\begin{equation}\label{eq:restriction}
+\Res^{\mathrm{Spin}(10)}_{\mathrm{Spin}(9)}A_n=R^9_n\qquad\text{for every }n .
+\end{equation}
+An exact computation shows that no coefficient of $A_n$ is negative for $n\le80$, so Bars' proposal holds for these $n$. For general $n$ positivity is open. $A_n$ is an alternating sum of Fock-space characters, and such sums do not show their sign. All proof attempts recorded in~\cite{PartI} fail at two \emph{edge classes}, the singlet and the spinor with highest weight $((\half)^5)$ or $((\half)^4,-\half)$. The conclusion there was that a proof needs a genuine Spin(10)-module.
+
+This paper constructs such a module and proves part of what one wants to know about it.
+
+\subsection{The module}
+
+Consider arcs $x(t)=\sum_{n\ge1}x_nt^n$ in $\C^{10}$ and $\theta(t)=\sum_{n\ge1}\theta_nt^n$ in a chiral spinor representation, with $\theta$ anticommuting, subject to
+\begin{equation}\label{eq:intro-fields}
+x(t)^2=0,\qquad\delta\theta=\sla x\kappa,\qquad\delta x^m=-c\,(\sla x\kappa)\gamma^m\partial\theta,\qquad\partial=t\tfrac{d}{dt},\quad c\ne0 .
+\end{equation}
+This is a classical chiral version of the Green--Schwarz string~\cite{GreenSchwarz1984} with its $\kappa$-symmetry~\cite{Siegel1983}: $x$ stands for the chiral momentum current, the parameter $\kappa(t)$ is regular at $t=0$, and the commutator of two $\kappa$-transformations contains reparametrisations. Let $\HH$ be the space of polynomials in the modes $x_n,\theta_n$, modulo $x(t)^2=0$, that are invariant under all modes of $\kappa$, and let $\HH_n$ be the part of mode number $n-1$. The second grading is $\nu$, with $\nu(x)=1$ and $\nu(\theta)=\half$.
+
+Each $\HH_n$ is a finite-dimensional module of Spin(10) (Proposition~\ref{prop:finite}). Hence:
+\begin{equation}\label{eq:target}
+\text{if }\Res\HH_n=R^9_n\text{ for every }n,\text{ then Bars' proposal holds for every }n .
+\end{equation}
+The model also explains why the sum over levels is \emph{cumulative}: the component $X$ of $x_1$ along the eleventh direction is invariant and not a zero divisor, so $X\cdot:\HH_{n-1}\hookrightarrow\HH_n$ is an embedding of Spin(9)-modules.
+
+\begin{conjecture}[K]\label{conj:K}
+$\ch\HH_n=A_n$ for every $n$. In refined form (K$_\nu$): the multiplicity of $(N;\lambda)$ in $\HH_n$ at degree $\nu$ is the coefficient of $q^{n-1}u^\nu$ in the refined pole sum $A(N;\lambda;q,u)$ of Definition~\ref{def:refined}.
+\end{conjecture}
+
+By \eqref{eq:restriction}, Conjecture~\ref{conj:K} implies the hypothesis of \eqref{eq:target}. It is stronger than needed, since lifts of $R^9_n$ are not unique for $n\ge7$. We work with it because $A_n$ is the only lift known for all $n$.
+
+\subsection{Results}\label{sec:results}
+
+We say that K$_\nu$ \emph{holds at} $(n,\Lambda,\nu)$ if the multiplicity of the irrep $\Lambda$ in $\HH_n$ at degree $\nu$ equals the coefficient in the refined pole sum. An irrep is written $\Lambda=(l_1,\dots,l_5)=(N;\lambda)$, $N=l_1$.
+
+\begin{theorem}[Range theorem, \S\ref{sec:range}]\label{thm:intro-range}
+K$_\nu$ holds for every $\Lambda=(N;\lambda)$, every $\nu$ and every $n\le3N+3$. In particular $A_n(N;\lambda)\ge0$ there.
+\end{theorem}
+
+\begin{theorem}[Two variables, \S\ref{sec:twovar}]\label{thm:intro-p2}
+K$_\nu$ holds for every $\Lambda=(N;\lambda)$ and every $n$ at $\nu=N$, $N+1$ and $N+2$.
+\end{theorem}
+
+The degree $\nu$ of a vector of highest weight $(N;\lambda)$ is at least $N$, and $\nu-N$ is the number of transverse oscillators in it.
+
+\begin{theorem}[Letters without relations, \S\ref{sec:free}]\label{thm:intro-C}
+Let $l_1\ge l_2\ge l_3\ge m\ge0$, all integers or all half-integers. K$_\nu$ holds for $\Lambda=(l_1,l_2,l_3,m,m)$ at $\nu=l_1+l_2+l_3$ and every $n$. The multiplicity is the coefficient of $q^{n-1}$ in
+\begin{equation}\label{eq:introC}
+\sum_b q^{a+2b}\qbin{a+b}{b}_q f^\alpha(q)\,f^\beta(q),\qquad\alpha=\big(l_1-\tfrac b2,l_2-\tfrac b2,l_3-\tfrac b2\big),\quad\beta=\big(\tfrac b2+m,\tfrac b2-m\big)^T,\quad a=|\alpha|,
+\end{equation}
+summed over $b=2m,2m+2,\dots,2l_3$. Here $f^\mu(q)=\sum_Tq^{\maj(T)}$ over standard tableaux of shape $\mu$, and $\qbin{\cdot}{\cdot}_q$ is the $q$-binomial.
+\end{theorem}
+
+\begin{theorem}[One relation, \S\ref{sec:onerel}]\label{thm:intro-D}
+Let $l_1\ge l_2\ge l_3\ge m+1$, $m\ge-\half$, all integers or all half-integers. K$_\nu$ holds for $\Lambda=(l_1,l_2,l_3,m+1,m)$ at $\nu=l_1+l_2+l_3+1$ and every $n$, with an explicit formula (Theorem~\ref{thm:D}).
+\end{theorem}
+
+\begin{theorem}[Small excess, \S\ref{sec:bundle}; computer-assisted]\label{thm:intro-E}
+K$_\nu$ holds for every $\Lambda$, every $\nu>0$ and every $n$ with $n-1-\nu\le6$. Together with a direct computation for each level, this gives $\ch\HH_n=A_n$ for $n\le12$.
+\end{theorem}
+
+The first four theorems are proved by hand, except that Theorem~\ref{thm:intro-p2} uses a finite computation over $\Q$ for $N\le\frac52$. Theorem~\ref{thm:intro-E} rests on the ranks of finitely many explicit matrices.
+
+\paragraph{Where the words come from.} The sums in Theorems~\ref{thm:intro-C} and~\ref{thm:intro-D} count words in the letters $\nabla_m$ and $\chi$ of the ten-dimensional super-Yang--Mills algebra of Movshev and Schwarz~\cite{MovshevSchwarz2004,MovshevSchwarz2006}, graded by $\#\nabla+2\#\chi+\maj$. This is a special case of an observation about the whole module: summed over $n$ at fixed $\nu$, the refined pole sum agrees with the graded dual of the enveloping algebra of that Lie superalgebra (\S\ref{sec:sym}). The proofs use this. Lower bounds for the module come from path-ordered exponentials along the arc, and upper bounds from the coinvariants of a polynomial ring under polynomial vector fields (Theorem~\ref{thm:B}).
+
+\subsection{What is not proved}\label{sec:notproved}
+
+\begin{itemize}
+\item \emph{Positivity of $A_n$ is not proved for any $n>80$}, and Conjecture~\ref{conj:K} is open. Theorems~\ref{thm:intro-p2}--\ref{thm:intro-D} are statements about one or a few degrees $\nu$ for each $\Lambda$, while $A_n(\Lambda)$ is a sum over all $\nu$. For fixed $\Lambda$, one degree $\nu$ means finitely many $n$.
+\item \emph{The edge classes are out of reach of Theorems~\ref{thm:intro-range}--\ref{thm:intro-D} for $n\ge7$.} In Theorems~\ref{thm:intro-C} and~\ref{thm:intro-D} $\nu=\langle\Lambda,(1,1,1,1,-1)\rangle$. This is $0$ for the singlet and $\frac32,\frac52$ for the two spinors, where only $n\le6$ occurs. Theorem~\ref{thm:intro-E} does contain them, but only as long as $n-1-\nu\le6$.
+\item Table~\ref{tab:coverage} gives the share of $A_n$ that is covered by Theorems~\ref{thm:intro-range}--\ref{thm:intro-D}. It decreases with $n$.
+\end{itemize}
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{lccccc}
+\toprule
+$n$ & 10 & 12 & 15 & 20 & 25\\
+\midrule
+share of $A_n$, by multiplicity & 75\% & 65\% & 48\% & 24\% & 13\%\\
+share of $A_n$, by dimension & 99\% & 99\% & 97\% & 88\% & 80\%\\
+edge classes & 0 & 0 & 0 & 0 & 0\\
+\bottomrule
+\end{tabular}
+\caption{Part of $A_n$ covered by Theorems~\ref{thm:intro-range}--\ref{thm:intro-D} (computed).}\label{tab:coverage}
+\end{table}
+
+The evidence for Conjecture~\ref{conj:K} beyond the theorems is computational (\S\ref{sec:evidence}): for instance, the computed multiplicities agree at the edge classes for $n\le16$. We do not consider this conclusive. Patterns in this problem have held to $n=32$ and failed at $n=34$~\cite{PartI}.
+
+\subsection{Conventions and provenance}
+
+Statements are tagged \emph{proved}, \emph{computer-assisted} (a proof that uses a finite exact computation), \emph{computed} (an exact computation over a stated range, evidence for a more general statement), \emph{observation}, or \emph{argument} (reasoning with a named gap). All representations are of spin groups; $\so(10)$ acts through Spin(10). We write $\qq m=\prod_{i=1}^m(1-q^i)$ and $[m]_q=(1-q^m)/(1-q)$. Weights of Spin(10) are written $(N;\lambda)$, where $\lambda$ is a weight of the subgroup Spin(8) acting on coordinates $3,\dots,10$. $\Svv,\Sss,\Scc$ are the vector and the half-spin representations of Spin(8); $\Sss$ has the weights $(\pm\half)^4$ with an even number of minus signs.
+
+The results were developed in the public repository \url{https://github.com/blaircda/simpler-massive-modes} \TODO{archived version (commit hash / Zenodo DOI) at release}. Appendix~\ref{app:scripts} lists the scripts behind the computations and the numerical checks of the proofs. The proofs were written, and reviewed once, by AI agents working in that repository. No human expert has checked them yet.

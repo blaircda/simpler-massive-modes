@@ -1,0 +1,79 @@
+%======================================================================
+\section{Relation to super-Yang--Mills theory, evidence, and open problems}\label{sec:outlook}
+%======================================================================
+
+\subsection{The super-Yang--Mills algebra}\label{sec:sym}
+
+Let $\mathfrak L$ be the ten-dimensional super-Yang--Mills algebra of Movshev and Schwarz~\cite{MovshevSchwarz2004,MovshevSchwarz2006}: generators $\nabla_m$ (vector, degree $1$) and $\chi$ (16-component spinor, degree $\frac32$), with the field equations reduced to a point as relations. These are a spinor in degree $\frac52$ (Dirac) and a vector in degree $3$ (Yang--Mills), with one identity among them in degree $4$. So the graded dual of the enveloping algebra has the character
+\begin{equation}\label{eq:UL}
+\sum_\nu u^\nu\ch U(\mathfrak L)^*_\nu=\frac1{1-10\,u-16\,u^{3/2}+\overline{16}\,u^{5/2}+10\,u^3-u^4},
+\end{equation}
+where $16$ has the highest weight $(\half)^5$. The denominator is a function of Morales and Samtleben~\cite{MoralesSamtleben2004} and the numerator of the partition function of pure spinors~\cite{BerkovitsNekrasov2005}.
+
+\begin{conjecture}[S]\label{conj:S}
+For every $\nu$, $\bigoplus_n\HH_{n,\nu}\cong U(\mathfrak L)^*_\nu$ as Spin(10)-modules.
+\end{conjecture}
+
+\emph{Evidence} [computed]. For the refined pole sum, summed over $n$ on dominant weights, the equality holds for all irreps with $\nu\le\frac{15}2$ (171 irreps); for each $\nu$ this is a finite sum, by a degree bound. If one relation or the identity is dropped, or a chirality is changed, it fails. For the strata sum of \eqref{eq:ST} it was checked for $\nu\le9$. For the module itself it holds for $\nu\le4$, as far as the module was computed. Theorems~\ref{thm:C} and~\ref{thm:D} prove it for the irreps and degrees that they treat. In the extremal sector the relations of $\mathfrak L$ reduce to \eqref{eq:R}: grade by $\sum_Aw_A-\nu$; the letters have degree $\le0$, with degree $0$ only for $\nabla_A,\chi^A$; one of the $16$ relations in degree $\frac52$ has degree $0$, and those in degree $3$ have degree at most $-2$.
+
+\emph{Why it might be true} [argument]. The $\kappa$-symmetry on null arcs is the symmetry of a superparticle. A path-ordered exponential along a null superpath is $\kappa$-invariant, up to endpoint terms, when the background solves the super-Yang--Mills equations~\cite{Witten1986}. So functionals of the exponential should give elements of $\HH$, with $n$ given by the order of vanishing in $t$. \S\S\ref{sec:Clower} and~\ref{sec:Dlower} make this precise in the extremal sector, where the endpoint terms can be removed by splitting the boundary conditions. This breaks part of the symmetry. An equivariant construction for the whole algebra is missing. One can avoid the endpoint terms by dropping the zero mode of $\kappa$. The space of invariants should then be $\Lambda(16)\otimes U(\mathfrak L)^*$. This holds for $\nu\le2$ where it was computed, but fails at $\nu=\frac52$: the weight $((\half)^4,-\half)$ occurs $177$ times instead of $176$ (computed once, modulo a prime).
+
+Conjecture~\ref{conj:S} says nothing about $n$. In the extremal sector with $g=0$ the level is $n-1=\#\nabla+2\#\chi+\maj$, and with $g=1$ the correction for the relation is explicit in \eqref{eq:thmD}. We do not know a rule for all words. The first failure of the simple rule is the singlet $\nabla\cdot\nabla$, which appears at $n=5$ instead of $n=3$.
+
+If the conjecture holds, it suggests the reading that the SO(10) of the cumulative spectrum is the rotation group of ten-dimensional super-Yang--Mills theory.
+
+\subsection{The graded restriction and $\mathcal N=4$ super-Yang--Mills theory}
+
+Beisert, Bianchi, Morales and Samtleben~\cite{BBMS2003} lifted the chiral string spectrum to SO(10) level by level for $n\le10$, with a grading by a quantity $\Delta$. In our notation their condition is
+\begin{equation}\label{eq:G}
+\varphi\Big(u\big(A_n(u)-u^2A_{n-1}(u)\big)\Big)=r_n(u),
+\end{equation}
+where $A_n(u)=\sum_\nu u^\nu A_{n,\nu}$, $\varphi$ restricts from SO(10) to $\mathrm{SO}(8)\times\mathrm{SO}(2)$ and sets the SO(2)-fugacity to $u^{-1}$, and $r_n(u)$ is the content of level $n$ without the factor $\Svv+\Sss$, graded by the number of oscillators. So their $\Delta$ is our $\nu$, up to an overall factor $u$. At $u=1$ \eqref{eq:G} is the restriction theorem \eqref{eq:restriction}.
+
+\begin{observation}[computed]\label{obs:graded}
+The refined pole sum satisfies \eqref{eq:G} for $n\le18$, and all its coefficients on dominant weights are non-negative there. For $n\le10$ it equals the tables of~\cite{BBMS2003}, up to one choice of chirality. With this lift for both chiral halves, the conjecture of~\cite{BBMS2003} that the single-trace spectrum of free $\mathcal N=4$ super-Yang--Mills theory equals the string spectrum holds, as an identity of SO(10) characters, up to $\Delta=12.5$.
+\end{observation}
+
+The kernel of $\varphi$ is generated by $\sum_k(-1)^k\Lambda^k(10)u^k$. A non-zero multiple of it covers at least ten units of $\nu$. Since $0\le\nu\le n-1$ at level $n$, a lift with the property \eqref{eq:G} is unique for $n\le10$. Lifts of $R^9_n$ without the grading are unique only for $n\le6$~\cite{PartI}. The grading also selects among lifts: another lift that satisfies \eqref{eq:G} for $n\le18$ differs from the pole sum from $n=14$ on, and with it the comparison with the $\mathcal N=4$ spectrum fails. So the pole sum is not an arbitrary choice among the lifts, as far as this was tested. The appearance of \eqref{eq:UL} is then less surprising: its denominator factorises as
+\begin{equation}
+\prod_{\mu=1}^4(1-u\,v_\mu)\cdot\big(1-f(u)\big),
+\end{equation}
+where $f$ is the one-letter partition function of free $\mathcal N=4$ super-Yang--Mills theory and $v_\mu$ are the weights of the four-dimensional vector~\cite{MoralesSamtleben2004}. So $U(\mathfrak L)$ counts open words in the $\mathcal N=4$ letters, together with four translations, while single-trace operators are cyclic words. For the higher-spin interpretation see~\cite{BBMS2004,Bianchi2004}.
+
+\subsection{Computational evidence}\label{sec:evidence}
+
+Table~\ref{tab:evidence} lists the comparisons of the module with the refined pole sum. $c\ne0$ in \eqref{eq:intro-fields} is forced by the symmetry, and the model has no parameter to adjust. The two sides were computed by programs that share no input. Ranks were computed modulo a prime unless stated otherwise, so a computed multiplicity in the module can only be too large.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.62\textwidth}>{\raggedright\arraybackslash}p{0.3\textwidth}}
+\toprule
+comparison & result\\
+\midrule
+all $(N;\lambda)$, $n\le12$ (22\,386 classes at $n=11,12$) & no mismatch (now Corollary~\ref{cor:n12})\\
+the same, graded by $\nu$, $n\le12$ & 507 non-zero entries, no mismatch\\
+singlet and both spinors, $n\le16$ & no mismatch\\
+$n=12$ to $17$, the range $n\le3N+3$ with $D\in\{\frac{15}2,8,\frac{17}2,9\}$ & 238 non-zero classes, no mismatch\\
+$3N+3<n\le4N+5$, $13\le n\le15$, $N\ge\frac32$ & 176 non-zero classes, 45 with a $k=3$ term, no mismatch\\
+$n\le3N+3$, $N\le\frac52$, over $\Q$ & 59 non-zero classes, no mismatch\\
+excess $\le6$, $\nu>0$, $n\le25$, all $\Lambda$ (\S\ref{sec:bundle}) & 5155 non-zero classes, no mismatch\\
+$c=0$ instead of $c\ne0$ & fails at $n=5,8,9$\\
+\bottomrule
+\end{tabular}
+\caption{Comparison of the module with the refined pole sum.}\label{tab:evidence}
+\end{table}
+
+These ranges are short compared with $n\le80$ for the positivity of $A_n$. At $n=8$ and at the edge classes, contributions of the strata $k\ge2$ are essential, so the test is not trivial there.
+
+\subsection{Open problems}
+
+\begin{enumerate}[label=(\arabic*)]
+\item \emph{Conjecture~\ref{conj:K}}, and with it the positivity of $A_n$ for all $n$. By \S\ref{sec:bundle} it would follow for $\nu>\max(0,E-6)$ from \eqref{eq:ST} and the vanishing of $H^1,\dots,H^8$ of the bundles $\W_E(\nu)$. For the edge classes at large $n$ one also needs control of $H^7$ and $H^8$.
+\item \emph{A weaker statement} suffices for Bars' proposal: $\Res\HH_n=R^9_n$. If Conjecture~\ref{conj:K} failed at some level, this could still hold, and the module would be a different lift. A direct comparison of $\HH_n/X\HH_{n-1}$ with the string states of level $n$ would not mention the pole sum. We do not know how to do it without the exactness statement (V) of \S\ref{sec:poles}. By the grading, \eqref{eq:G} for $\HH$ at all levels up to some $n\le14$ is equivalent to $\HH_m=A_m$ for $m\le n$, given Theorem~\ref{thm:P2}.
+\item \emph{The strata formula} \eqref{eq:ST} is a statement about explicit series and looks provable.
+\item \emph{A uniform argument for the vanishing}, for instance through a construction of the generators $T_E$ in \eqref{eq:TE}, or through a vanishing theorem on the space of null superarcs. The symmetry $\nu\to-4-\nu$ of \eqref{eq:ST} resembles Serre duality with a canonical bundle $\mathcal O(-4)$.
+\item \emph{An equivariant map} $U(\mathfrak L)^*_\nu\to\bigoplus_n\HH_{n,\nu}$.
+\item \emph{The extremal sector} for $g\ge2$: the number of basic $g$-forms, and the lower bound.
+\end{enumerate}
+
+Extending the sector theorems of \S\S\ref{sec:twovar}--\ref{sec:onerel} to further families of irreps would not, by itself, lead to the edge classes. We regard (1) and (4) as the main problems.
