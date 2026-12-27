@@ -34,7 +34,7 @@ The $x^i$ and $\psi_{iB}$ have $g=0$, the $x^4,x^5$ and $\rho^k$ have $g=1$, and
 \end{equation}
 with no constraint. $\mathcal A_0=\C[x^i_n]\otimes\Lambda(\psi_{iB,n})$, and $\mathcal A_1$ is linear in $x^B,\rho^k$ over $\mathcal A_0$.
 
-\paragraph{Symmetries.} The components of $\kappa$ are ten $\kappa^{DE}$ of degree $0$, five of degree $+2$ and one of degree $-2$. Seven of them act on $\mathcal A$ non-trivially, $\kappa^{iB}$ and $\kappa^{45}$. We write them as $\kappa_4,\kappa_5\in\C^3[[t]]$ and $\mu\in\C[[t]]$. By $\gl_5$-covariance and after a rescaling of $\theta$, with $\epsilon^{45}=1$ and commuting parameters, the odd derivation $Q$ acts by
+\paragraph{Symmetries.} The components of $\kappa$ are ten $\kappa^{DE}$ of degree $0$, five of degree $+2$ and one of degree $-2$. We use only seven of them, $\kappa^{iB}$ and $\kappa^{45}$. They preserve $I$ and so act on $\mathcal A$. The others either act by zero on $\mathcal A$ or do not preserve $I$; for instance $Q\psi_{45}$ contains $x^k\kappa^{ij}$. Proposition~\ref{prop:reduction} shows that they give no further condition. We write the seven as $\kappa_4,\kappa_5\in\C^3[[t]]$ and $\mu\in\C[[t]]$. By $\gl_5$-covariance and after a rescaling of $\theta$, with $\epsilon^{45}=1$ and commuting parameters, the odd derivation $Q$ acts by
 \begin{gather}
 Q\psi_B=x\times\kappa_B,\qquad Q\rho=\mu\,x-x^4\kappa_4-x^5\kappa_5,\label{eq:Qred1}\\
 Qx^l=2\epsilon^{ijl}\epsilon^{BC}\,\partial\psi_{iB}\,(x\times\kappa_C)_j,\qquad Qx^B=2\epsilon^{BC}\big[\partial\psi_C\cdot Q\rho+\partial\rho\cdot(x\times\kappa_C)\big],\label{eq:Qred2}
@@ -42,12 +42,12 @@ Qx^l=2\epsilon^{ijl}\epsilon^{BC}\,\partial\psi_{iB}\,(x\times\kappa_C)_j,\qquad
 where $x=(x^1,x^2,x^3)$. These formulas come from $Q\psi_{AB}=\sum_{D<E}\epsilon_{ABCDE}x^C\kappa^{DE}$ and $Qx^E=-2\sum_{A<B,\,C<D}\epsilon^{ABCDE}\partial\psi_{AB}\,Q\psi_{CD}$.
 
 \begin{lemma}[proved]\label{lem:closred}
-Let $\xi=x\cdot(\kappa_4\times\kappa_5)$. On $\mathcal A$, $Q^2$ is $2$ times the reparametrisation with parameter $\xi$ plus the transformation \eqref{eq:Qred1}, \eqref{eq:Qred2} with parameters
+Let $\xi=x\cdot(\kappa_4\times\kappa_5)$. On $\mathcal A$, $Q^2$ is $2$ times the reparametrisation with parameter $\xi$ plus the transformation \eqref{eq:Qred1}, \eqref{eq:Qred2} with the odd parameters
 \begin{align}
 \kappa''_D&=2\big[\epsilon^{BC}(\partial\psi_B\cdot\kappa_C)\,\kappa_D-\partial\psi_D\times(\kappa_4\times\kappa_5)\big],\\
 \mu''&=2\big[\epsilon^{BC}(\partial\psi_B\cdot\kappa_C)\,\mu-\partial\rho\cdot(\kappa_4\times\kappa_5)\big].
 \end{align}
-So the invariants $\mathcal A_g^\kappa$ of the seven symmetries are invariant under $\Diff$.
+In \eqref{eq:Qred2} odd parameters stand to the left of $\partial\psi$ and $\partial\rho$. So the invariants $\mathcal A_g^\kappa$ of the seven symmetries are invariant under $\Diff$.
 \end{lemma}
 
 \begin{proof}
@@ -186,11 +186,11 @@ With both flavours fixed at $t=0$, the term $\mathsf W\,\mathsf E(s)$ contains $
 
 \subsection{The pole sum}\label{sec:Cpole}
 
-Put $j=k-1$, $\mathsf K=\lceil\frac k2\rceil-1$, let $y_2,y_3$ mark $\Lambda_2,\Lambda_3$ and $\mathsf z^{\pm1}$ the weights $\pm\half(1,1)$ in $(\Lambda_4,\Lambda_5)$, and put $Y=(y_2y_3)^{1/2}$, $\omega=(y_2/y_3)^{1/2}$, $(a)_s=\prod_{i=0}^{s-1}(1-aq^i)$.
+Put $j=k-1$, $\mathsf K=\lceil\frac k2\rceil-1$, let $y_2,y_3$ mark $\Lambda_2,\Lambda_3$ and $\mathsf z^{\pm1}$ the weights $\pm\half(1,1)$ in $(\Lambda_4,\Lambda_5)$, and put $Y=(y_2y_3)^{1/2}$, $\varpi=(y_2/y_3)^{1/2}$, $(a)_s=\prod_{i=0}^{s-1}(1-aq^i)$.
 
 \emph{Extremal part.} At $\nu=\sum w_A$ and $g=0$ one needs $F_k$ at the largest possible value of $2(\Lambda_2+\Lambda_3)+(\Lambda_4-\Lambda_5)$ minus twice the $u$-degree, which is $2j$: the bosons, the fermions with $uq^{k/2+i}$ and the factors $u^2q^n$ contribute at most $0$, and the window $\prod_m\det_{\Scc}(1+q^{k/2-m}g)[\Svv+\Sss]$ at most $2j$. So every factor is extremal. The bosons are $x^2,x^3$; the fermions are the two with weights $\half(1,1),\pm\half(1,1)$; the factors $1-u^2q^n$ contribute $1$; and the window contributes
 \begin{equation}
-\prod_{i<k/2}q^{2(k/2-i)}\,y_2y_3\prod_{\sigma,\tau=\pm}(1+q^{k/2-i}\omega^\sigma\mathsf z^\tau)\cdot\big[y_2+y_3+Y(\mathsf z+\mathsf z^{-1})\big]_{k\ \rm even}.
+\prod_{i<k/2}q^{2(k/2-i)}\,y_2y_3\prod_{\sigma,\tau=\pm}(1+q^{k/2-i}\varpi^\sigma\mathsf z^\tau)\cdot\big[y_2+y_3+Y(\mathsf z+\mathsf z^{-1})\big]_{k\ \rm even}.
 \end{equation}
 
 \emph{The count.} In \eqref{eq:Mc} the weight is $w_i=n_i+\frac b2$. Put $p'=n_2+n_3+b$, so $r=n_1+p'$. For $n_1\ge0$
@@ -207,7 +207,7 @@ With $q^{(j+1)n_1}=q^{(j+1)w_1}q^{-(j+1)b/2}$ the sums over $n_2,n_3,b_4,b_5$ ar
 \emph{Comparison.} The $k$-th pole term is $(-1)^jq^{(j+1)l_1}\,q^{j+\lfloor k/2\rfloor}/\qq j$ times the extremal part of $F_k$, whose fermions are $(d_\pm)_\infty/(d_\pm)_j$. So the $j$-th part and the $k$-th pole term agree if
 \begin{multline}\label{eq:saal}
 q^{\frac{j(j+1)}2}(d_+)_j(d_-)_j\sum_{s=0}^j\frac{(q^{-j})_s(qy_2)_s(qy_3)_s}{(q)_s(d_+)_s(d_-)_s}q^s\\
-=q^{\,j+\lfloor\frac k2\rfloor+2\sum_{i<k/2}(\frac k2-i)}\,Y^{2\mathsf K}\prod_{i<k/2}\prod_{\sigma,\tau}(1+q^{\frac k2-i}\omega^\sigma\mathsf z^\tau)\cdot\big[y_2+y_3+Y(\mathsf z+\mathsf z^{-1})\big]_{k\ \rm even}.
+=q^{\,j+\lfloor\frac k2\rfloor+2\sum_{i<k/2}(\frac k2-i)}\,Y^{2\mathsf K}\prod_{i<k/2}\prod_{\sigma,\tau}(1+q^{\frac k2-i}\varpi^\sigma\mathsf z^\tau)\cdot\big[y_2+y_3+Y(\mathsf z+\mathsf z^{-1})\big]_{k\ \rm even}.
 \end{multline}
 
 \begin{proof}[Proof of \eqref{eq:saal}]
@@ -215,7 +215,7 @@ The sum is balanced, $q\cdot q^{-j}\cdot qy_2\cdot qy_3=d_+d_-$. By the $q$-Pfaf
 \begin{equation}
 \frac{(d_+/qy_2)_j\,(d_+/qy_3)_j}{(d_+)_j\,(d_+/q^2y_2y_3)_j},\qquad(d_+/q^2y_2y_3)_j=(\mathsf z/Y)^jq^{-j}(d_-)_j .
 \end{equation}
-So the left side is $q^{j(j+1)/2+j}\,Y^j\mathsf z^{-j}\prod_{i=0}^{j-1}(1+q^{i+\frac{1-j}2}\omega^{-1}\mathsf z)(1+q^{i+\frac{1-j}2}\omega\mathsf z)$. The exponents run symmetrically from $-\frac{j-1}2$ to $\frac{j-1}2$. Rewrite each factor with a negative exponent as $1+q^{-c}X=q^{-c}X(1+q^cX^{-1})$. This gives the product on the right. For even $k$ the exponent $0$ occurs once and gives $Y\mathsf z^{-1}(1+\omega\mathsf z)(1+\omega^{-1}\mathsf z)=y_2+y_3+Y(\mathsf z+\mathsf z^{-1})$. The powers of $q$ agree because $4\sum_{i<k/2}(\frac k2-i)=\frac{j(j+1)}2-\lfloor\frac k2\rfloor$.
+So the left side is $q^{j(j+1)/2+j}\,Y^j\mathsf z^{-j}\prod_{i=0}^{j-1}(1+q^{i+\frac{1-j}2}\varpi^{-1}\mathsf z)(1+q^{i+\frac{1-j}2}\varpi\mathsf z)$. The exponents run symmetrically from $-\frac{j-1}2$ to $\frac{j-1}2$. Rewrite each factor with a negative exponent as $1+q^{-c}X=q^{-c}X(1+q^cX^{-1})$. This gives the product on the right. For even $k$ the exponent $0$ occurs once and gives $Y\mathsf z^{-1}(1+\varpi\mathsf z)(1+\varpi^{-1}\mathsf z)=y_2+y_3+Y(\mathsf z+\mathsf z^{-1})$. The powers of $q$ agree because $4\sum_{i<k/2}(\frac k2-i)=\frac{j(j+1)}2-\lfloor\frac k2\rfloor$.
 \end{proof}
 
 This proves Theorem~\ref{thm:C}. In this sector the spinor window, the extra factor $\Svv+\Sss$ at even $k$ and the exponent $\lfloor k/2\rfloor$ all come from one classical summation formula, separately for each $k$.

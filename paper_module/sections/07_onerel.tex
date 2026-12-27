@@ -177,17 +177,21 @@ This part works for every $g$. Let $y_A$ mark $w_A$, $A=2,\dots,5$, and put $Y=(
 \prod_{n\ne k,A}\frac1{1-q^ny_A}\prod_{i\ge1,A}\Big(1+q^{\frac k2+i}\frac Y{y_A}\Big)\prod_{m<k/2}q^{\frac k2-m}Y\prod_{A<B}\Big(1+q^{\frac k2-m}\frac{y_Ay_B}Y\Big)\Big[\sum_Ay_A+\frac Y{y_A}\Big]_{k\ \rm even}.
 \end{equation}
 
-\emph{Dependence on $g$.} Put $y_4=\tau/\mathsf z$, $y_5=\tau\mathsf z$, $Y_0=(y_2y_3)^{1/2}$, $\omega=(y_2/y_3)^{1/2}$. Then $\tau$ counts $g$ and $Y=\tau Y_0$. For the pair of window factors with $c=\frac k2-m$,
+\emph{Dependence on $g$.} Put $y_4=\tau/\mathsf z$, $y_5=\tau\mathsf z$, $Y_0=(y_2y_3)^{1/2}$, $\varpi=(y_2/y_3)^{1/2}$. Then $\tau$ counts $g$ and $Y=\tau Y_0$. For the pair of window factors with $\mathsf c=\frac k2-m$,
 \begin{equation}
-q^cY\big(1+q^c\tfrac{Y_0}\tau\big)\big(1+q^c\tfrac\tau{Y_0}\big)=q^{2c}Y_0^2\big(1+q^{-c}\tfrac\tau{Y_0}\big)\big(1+q^c\tfrac\tau{Y_0}\big),
+q^{\mathsf c}Y\big(1+q^{\mathsf c}\tfrac{Y_0}\tau\big)\big(1+q^{\mathsf c}\tfrac\tau{Y_0}\big)=q^{2\mathsf c}Y_0^2\big(1+q^{-\mathsf c}\tfrac\tau{Y_0}\big)\big(1+q^{\mathsf c}\tfrac\tau{Y_0}\big),
 \end{equation}
 and for even $k$ the bracket is $\big(1+\frac\tau{Y_0}\big)\big[y_2+y_3+Y_0(\mathsf z+\mathsf z^{-1})\big]$. So $F_k$ is its value at $\tau=0$, which was computed in \S\ref{sec:Cpole}, times
 \begin{equation}
-\frac{\big(-\tfrac\tau{Y_0}q^{1-k/2}\big)_\infty\big(-\tau\omega q^{k/2+1}\big)_\infty\big(-\tfrac\tau\omega q^{k/2+1}\big)_\infty}{\big(-\tfrac\tau{Y_0}q^{k/2}\big)_\infty(q\tau\mathsf z)_\infty(q\tau/\mathsf z)_\infty}\,(1-q^ky_4)(1-q^ky_5).
+\frac{\big(-\tfrac\tau{Y_0}q^{1-k/2}\big)_\infty\big(-\tau\varpi q^{k/2+1}\big)_\infty\big(-\tfrac\tau\varpi q^{k/2+1}\big)_\infty}{\big(-\tfrac\tau{Y_0}q^{k/2}\big)_\infty(q\tau\mathsf z)_\infty(q\tau/\mathsf z)_\infty}\,(1-q^ky_4)(1-q^ky_5).
 \end{equation}
 The last two factors are the Weyl numerators $1-y_B/y_1$, as for $y_2,y_3$.
 
-\emph{Shifts.} The $k$-th pole term depends on $w_1$ only through $q^{kw_1}$, so a factor $q^{ck}$ shifts $w_1$ by $c$. Expanding by Euler's formulas and using \S\ref{sec:Cpole} for $\tau=0$, the pole sum before the extraction of highest weights is
+\emph{Shifts.} The $k$-th pole term depends on $w_1$ only through $q^{kw_1}$, so a factor $q^{ks}$ replaces $w_1$ by $w_1+s$. By Euler's formula
+\begin{equation}
+\big(-\tfrac\tau{Y_0}q^{1-k/2}\big)_\infty=\sum_{m\ge0}\frac{q^{m(m+1)/2}}{\qq m}\Big(\frac\tau{Y_0}\Big)^mq^{-km/2}.
+\end{equation}
+The $m$-th term adds $m$ to $g$, takes the weight $-\frac m2$ in each of $w_2,w_3$, and replaces $w_1$ by $w_1-\frac m2$. Together this is the weight $m(\mathsf S+e_1)$, with $\mathsf S$ as in \S\ref{sec:Dupper}. In the same way $(-\tau\varpi^{\pm1}q^{k/2+1})_\infty$ gives the weights $m(\mathsf S+e_2)$ and $m(\mathsf S+e_3)$ with the same coefficient; $1/(-\frac\tau{Y_0}q^{k/2})_\infty$ gives $p\,\mathsf S$ with coefficient $(-1)^p/\qq p$; and $1/(q\tau\mathsf z^{\pm1})_\infty$ gives $j(\mathsf S+\mathsf h-e_B)$ with coefficient $q^j/\qq j$. What is left has $g=0$. By \S\ref{sec:Cpole} its sum over $k$ is $M(c)$, summed over the contents $c$ of the weight that remains. So the pole sum before the extraction of highest weights is
 \begin{equation}\label{eq:Tg}
 T_g(w)=\sum(-1)^p\,\prod_{i=1}^3\frac{q^{m_i(m_i+1)/2}}{\qq{m_i}}\ \prod_B\frac{q^{j_B}}{\qq{j_B}}\ \frac1{\qq p}\,M(c),
 \end{equation}

@@ -2,7 +2,7 @@
 \section{Computations}\label{app:scripts}
 %======================================================================
 
-Most scripts are in the folder \file{kappa_module/} of the repository. Four were written with this paper and are in \file{paper_module/checks/}: \file{slot_functions.py}, \file{formulas.py}, \file{compare_formulas.py} and \file{level12_cells.py}. Scripts that compute the module or the pole sum read no stored data. Comparisons are separate steps. Output files are in \file{kappa_module/results/}. The folder \file{kappa_module/review/} contains the reports of the reviews and the scripts written for them, with separate code for most of the checks. The commands are listed in \file{kappa_module/STATUS.md}.
+Most scripts are in the folder \file{kappa_module/} of the repository. Four were written with this paper and are, with their output, in \file{paper_module/checks/}: \file{slot_functions.py}, \file{formulas.py}, \file{compare_formulas.py} and \file{level12_cells.py}. Scripts that compute the module or the pole sum read no stored data. Comparisons are separate steps. Output files are in \file{kappa_module/results/}. The folder \file{kappa_module/review/} contains the reports of the reviews and the scripts written for them, with separate code for most of the checks. The commands are listed in \file{kappa_module/STATUS.md}. The refined pole sum to $n=25$, which Theorem~\ref{thm:E} and eq.~\eqref{eq:TE} use, is not stored; \file{refined_poles.py} regenerates it in several minutes. The folder \file{paper_module/review/} contains the review of this paper, with separate code.
 
 {\small
 \begin{longtable}{>{\raggedright\arraybackslash}p{0.42\textwidth}>{\raggedright\arraybackslash}p{0.27\textwidth}>{\raggedright\arraybackslash}p{0.23\textwidth}}
@@ -16,6 +16,7 @@ Lemma~\ref{lem:fb}: relations of $\so(10)$ on random monomials & \file{algebra_c
 Lemma~\ref{lem:lagrangian}, $k\le7$ & \file{lagrangian_check.py} & \file{lagrangian_check.txt}\\
 module against $A_n$, $n\le12$; edge classes, $n\le16$ & \file{kappa_module.py}, \file{pole_sum_target.py}, \file{verify.py} & \file{verify_a.txt}, \file{verify_b.txt}\\
 the same, graded by $\nu$ & \file{refined_H.py}, \file{refined_poles.py}, \file{verify_refined.py} & \file{verify_refined.txt}\\
+the same for $n=13,14$ & \file{t_poles16.py}, \file{t_module.py} in \file{paper_module/review/scripts/} & \file{level13_14.txt}\\
 Lemma~\ref{lem:Z} & \file{d_algebra_check.py} & \file{d_algebra_check.txt}\\
 Lemma~\ref{lem:slot}, eq.~\eqref{eq:ratio}, eq.~\eqref{eq:sumfamilies}, the relations $I_i$ of \S\ref{sec:lower} & \file{slot_functions.py}, \file{function_class_check.py}, \file{missing_families_check.py} & \file{slot_functions.txt}, \file{function_class_check.txt}, \file{missing_families_check.txt}\\
 Lemmas~\ref{lem:I}, \ref{lem:Iplus}, $d\le6$ & \file{slot_lemma_check.py} & \file{slot_lemma_check.txt}\\
@@ -27,7 +28,7 @@ Theorem~\ref{thm:B}: graded dimensions & \file{allp_family.py}, \file{hook_ident
 Theorem~\ref{thm:C} & \file{hook_poles.py}, \file{hook_module.py}, \file{reduced_model.py}, \file{hook_holonomy.py}, \file{hook_algebra.py} & \file{hook_checks.txt}\\
 Theorem~\ref{thm:D}, Proposition~\ref{prop:Tg} & \file{onerel_formula.py}, \file{onerel_module.py}, \file{onerel_reduced.py}, \file{onerel_forms.py}, \file{onerel_holonomy.py}, \file{onerel_allg.py} & \file{onerel_checks.txt}\\
 basic $g$-forms, $g\ge2$ & \file{onerel_gforms.py} & \file{onerel_checks.txt}\\
-Proposition~\ref{prop:vanish}, Theorem~\ref{thm:E} & \file{bundle_check.py}, \file{bundle_bgg.py}, \file{bundle_verify.py} & \file{bundle_check.txt}, \file{bundle_verify.txt}\\
+Proposition~\ref{prop:vanish}, Theorem~\ref{thm:E} & \file{bundle_check.py}, \file{bundle_bgg.py}, \file{bundle_verify.py}, \file{refined_poles.py} & \file{bundle_check.txt}, \file{bundle_verify.txt}\\
 Corollary~\ref{cor:n12}: the six classes with $E>6$ & \file{level12_cells.py}, \file{review/scripts_strata/coh.py} & \file{level12_cells.txt}\\
 eqs.~\eqref{eq:thmC}, \eqref{eq:thmD}, \eqref{eq:Tg}, coded from the text & \file{formulas.py}, \file{compare_formulas.py} & \file{formulas.txt}\\
 eq.~\eqref{eq:TE} & \file{bundle_numerators.py} & \file{bundle_numerators.txt}\\

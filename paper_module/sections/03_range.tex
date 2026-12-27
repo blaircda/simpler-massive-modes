@@ -59,7 +59,7 @@ $D_a^2T=D_aa=0$. Next, $D_a^2z=-2c\,a\cdot a=-2c$. Modulo $T$ and with the trial
 \end{proof}
 
 \begin{lemma}[Families; proved]\label{lem:families}
-Let $F\in E_1$ have a pole, let $a\ge N+1$ be the largest index with $G_a\ne0$, and let $g$ be the part of $G_a|_{\phi=0}$ of lowest $T$-degree $f$. Then $g$ is a sum of products of a polynomial in $y,S,z^{\pm1}$ with elements of the irreducible Spin(8)-modules $\Gamma_{f,b}$ of highest weight $(b-\frac f2,\mu_f)$, where
+Let $F\in E_1$ have a pole of order $a-N\ge1$ along $\phi=0$, so that $G_a|_{\phi=0}\ne0$, and let $g$ be the part of $G_a|_{\phi=0}$ of lowest $T$-degree $f$. Then $g$ is a sum of products of a polynomial in $y,S,z^{\pm1}$ with elements of the irreducible Spin(8)-modules $\Gamma_{f,b}$ of highest weight $(b-\frac f2,\mu_f)$, where
 \begin{equation}
 \mu_0=(0,0,0),\quad\mu_1=(\half,\half,\half),\quad\mu_2=(1,0,0),\quad\mu_3=(\half,\half,-\half),\quad\mu_4=(0,0,0),
 \end{equation}
@@ -115,7 +115,7 @@ Flow to $T=0$ with $T(\sigma)=(1-\sigma)Tt$, $0\le\sigma\le1$. By \eqref{eq:kapp
 $x^+$ does not change, because $T\cdot T=0$. Integrating twice gives the brackets. At $T=0$, the reparametrisation to $x^+=s$ acts on $x_\perp$, which has weight one, by the factor $\frac st\frac{dt}{ds}=\frac{1+t}\omega$, and on $S$ by substitution. The translation that removes the first mode of $\hat x$ does not act on $S$ at $T=0$.
 \end{proof}
 
-For an element of $E_1$ we treat each variable $\hat x_k$ ($k\ge2$) or $\hat S_{k-1}$ ($k\ge2$) as a \emph{slot} with mode number $k$. In both types of slot, the coefficient functions are $[s^k](s\,f)$ for functions $f$ of $t$, since $\hat S_{k-1}=[s^k](s\hat S)$ and $\frac{1+t}\omega t=\frac s\omega$. The variables $v$ (in $\hat x$) and $\sla vT$ (in $\hat S$) are called \emph{leads}. By \eqref{eq:xhat} and \eqref{eq:Shat} they come with $f=1/\omega$ and $f=-t/\omega=\half(\frac1\omega-1)$, and $[s^k]s=0$ for $k\ge2$. We divide every slot by $[s^k](s/\omega)\ne0$, so that the leads have the constant function $1$. Put
+For an element of $E_1$ we treat each variable $\hat x_k$ ($k\ge2$) or $\hat S_{k-1}$ ($k\ge2$) as a \emph{slot} with mode number $k$. In both types of slot, the coefficient functions are $[s^k](s\,f)$ for functions $f$ of $t$, since $\hat S_{k-1}=[s^k](s\hat S)$ and $\frac{1+t}\omega t=\frac s\omega$. The variables $v$ (in $\hat x$) and $\sla vT$ (in $\hat S$) are called \emph{leads}. By \eqref{eq:xhat} and \eqref{eq:Shat} they come with $f=1/\omega$ and $f=-t/\omega=\half(\frac1\omega-1)$, and $[s^k]s=0$ for $k\ge2$. We divide every slot by $[s^k](s/\omega)\ne0$, so that the leads have constant functions, $1$ in an $x$ slot and $\half$ in an $S$ slot. We rescale the second to $1$. Put
 \begin{equation}
 e_p(k)=\frac1{k-p-\half}\quad(p\ge1),\qquad\delta_j(k)=\delta_{k,j}\quad(j\ge2).
 \end{equation}
@@ -190,13 +190,15 @@ C_h(\kappa)=\sum_uc_{h\otimes u}\,u(\kappa)+\sum_{h'}\frac{c_{h'\otimes1}}{\kapp
 \end{equation}
 where $h'$ runs over the products without a $1$ such that $h=h'(e_p\to1)$ for one factor of $h'$. The second sum is present only if $|B(h)|=1$.
 
-We go down in $\omega=r(h)$. Assume that all coefficients in $C_h$ are known to vanish for $r(h)>\omega$, and put $V=R-\omega\ge1$. In \eqref{eq:Ch} with $r(h)=\omega$, $u$ has level at most $V$, and so has the factor $e_p$ that is replaced in $h'$. By induction the products $h$ with $r(h)\le\omega$ are independent on $\Delta_{K-\kappa}$ if $2\omega+\frac{e''}2\le K-\kappa$, in particular for $2\le\kappa\le2V$.
+We go down in $r_0=r(h)$. Assume that all coefficients in $C_h$ are known to vanish for $r(h)>r_0$, and put $V=R-r_0\ge1$. In \eqref{eq:Ch} with $r(h)=r_0$, $u$ has level at most $V$, and so has the factor $e_p$ that is replaced in $h'$. By induction the products $h$ with $r(h)\le r_0$ are independent on $\Delta_{K-\kappa}$ if $2r_0+\frac{e''}2\le K-\kappa$, in particular for $2\le\kappa\le2V$.
 
-\emph{Exceptional values of $\kappa$.} Let $h'$ be a product without a $1$ whose coefficient is not yet known to vanish, and suppose $\kappa=\kappa_*(h')$ is in the range used. If $h'$ has exactly one factor $e_p$, then $\kappa_*(h')$ is not an integer. If it has at least two, all $h'(e_{p_i}\to1)$ have level at most $\omega$, since otherwise the coefficient was treated at an earlier stage. Adding two of these inequalities gives $r(h')+2\le2\omega$, and $\kappa_*(h')-(K-2\omega-\frac{e''}2)=2\omega-\half r(h')>0$, so $\kappa_*(h')$ is not in the range used. If $h'$ has only $\delta$'s, it is zero for $\kappa\ne\kappa_*(h')$. From $\kappa_*(h')\le2V$ and $K\ge2R+\frac e2$ one gets $4\omega\le r(h')\le\omega+V-1$. Since $\omega\ge2$ and $r(h')$ has a fixed parity, this excludes at most $\max(0,\frac{V-5}2)$ values of $\kappa$. Call this number $X$.
+\emph{Exceptional values of $\kappa$.} At $\kappa=\kappa_*(h')$ one cannot solve \eqref{eq:red2} for $h'$, so $h'$ stays in the relation and the argument does not apply. We show that this costs at most a few values. Let $h'$ be a product without a $1$ whose coefficient is not yet known to vanish, and suppose $\kappa=\kappa_*(h')$ is in the range used. If $h'$ has exactly one factor $e_p$, then $\kappa_*(h')$ is not an integer. If it has at least two, all $h'(e_{p_i}\to1)$ have level at most $r_0$, since otherwise the coefficient was treated at an earlier stage. Adding two of these inequalities gives $r(h')+2\le2r_0$, and $\kappa_*(h')-(K-2r_0-\frac{e''}2)=2r_0-\half r(h')>0$, so $\kappa_*(h')$ is not in the range used. If $h'$ has only $\delta$'s, it is zero for $\kappa\ne\kappa_*(h')$. From $\kappa_*(h')\le2V$ and $K\ge2R+\frac e2$ one gets $4r_0\le r(h')\le r_0+V-1$. Since $r_0\ge2$ and $r(h')$ has a fixed parity, this excludes at most $\max(0,\frac{V-5}2)$ values of $\kappa$. Call this number $X$.
 
-\emph{Count.} There are $2V-1-X$ usable values of $\kappa$. The slot functions $u\ne1$ in \eqref{eq:Ch} number at most $V-1$, and the poles from the second sum at most $\lfloor\frac V2\rfloor$. All poles are distinct from each other and from the supports of the $\delta$'s, because $\kappa_*(h')\ge\frac32(\omega+V)+\half$ while the half-weights in slot $d$ are at most $\half(V+1)$. Leave out the supports of the $\delta$'s. The number of remaining zeros exceeds the number of poles by at least $\lceil\frac V2\rceil-X\ge1$. So all coefficients in $C_h$ vanish.
+\emph{Count.} There are $2V-1-X$ usable values of $\kappa$. The slot functions $u\ne1$ in \eqref{eq:Ch} number at most $V-1$, and the poles from the second sum at most $\lfloor\frac V2\rfloor$. All poles are distinct from each other and from the supports of the $\delta$'s, because $\kappa_*(h')\ge\frac32(r_0+V)+\half$ while the half-weights in slot $d$ are at most $\half(V+1)$. Leave out the supports of the $\delta$'s. The number of remaining zeros exceeds the number of poles by at least $\lceil\frac V2\rceil-X\ge1$. So all coefficients in $C_h$ vanish.
 
-When all $\omega$ are done, only the products $h'\otimes1$ with $h'$ consisting of $\delta$'s are left. Each is supported at one point of $\Delta_K$, and these points are different.
+\emph{Example.} Let $d=3$ with three $x$ slots, and $V=3$. In slot $d$ the functions of level at most $3$ are $1$ and $e_1$. In the second sum $h'$ has $e_1$ where $h$ has $1$. So $C_h(\kappa)=\alpha+\beta\,e_1(\kappa)+\gamma/(\kappa_*(h')-\kappa)$, whose numerator has degree at most $2$, and which vanishes at the five points $\kappa=2,\dots,6$.
+
+When all $r_0$ are done, only the products $h'\otimes1$ with $h'$ consisting of $\delta$'s are left. Each is supported at one point of $\Delta_K$, and these points are different.
 \end{proof}
 
 \begin{proof}[Proof of Lemma~\ref{lem:Iplus}]
@@ -204,7 +206,7 @@ We use the same scheme and count one more zero. By \eqref{eq:reduce}, $\sum_{B(g
 
 \emph{$d=2$.} There are at most $2(R-2)$ functions $u\ne1$, a constant and a linear term, and at least $2R-2$ points. The numerator has degree at most one more than the number of poles, so the argument of Lemma~\ref{lem:I} applies.
 
-\emph{$d\ge3$; the induction hypothesis.} The condition $2r(h)+1\le K-\kappa$ holds for $\kappa\le2V$, $r(h)\le\omega$: if $e''\ge1$, it follows from $2\omega+\frac{e''}2\le K-\kappa$; if $e''=0$, it follows from $K\ge2R+1$.
+\emph{$d\ge3$; the induction hypothesis.} The condition $2r(h)+1\le K-\kappa$ holds for $\kappa\le2V$, $r(h)\le r_0$: if $e''\ge1$, it follows from $2r_0+\frac{e''}2\le K-\kappa$; if $e''=0$, it follows from $K\ge2R+1$.
 
 \emph{Top level.} Let $r(g)=R$ and $|B(g)|\ge2$. Peel any slot $i\in B(g)$ and use only $k_i=2$, i.e.\ $V=1$, where only $u=1$ occurs. Then $\mathsf a_g$, restricted to $k_i=2$, vanishes on the plane $\sum_{B(g)}k_j=C_g$. So on this plane $\mathsf a_g$ is a multiple of $k_i-2$ for every $i\in B(g)$. This forces $\mathsf a_g=0$ if $|B(g)|\ge3$, and also if $|B(g)|=2$ unless $C_g=4$. But $C_g\ge\frac32R+1>4$, since $R\ge d\ge3$.
 
@@ -218,7 +220,7 @@ In the last case with $V=2$, let $i$ be the slot with $B(h)=\{i\}$ and $C=C_{h\o
 \begin{equation}
 C_h(\kappa)+\beta\kappa=\alpha+\beta\kappa+\gamma\,e_1(\kappa)+\gamma'\,e_1(C-\kappa),
 \end{equation}
-which vanishes at $\kappa=2,3,4$. Peeling slot $i$ instead of slot $d$ gives the same function with $\kappa$ replaced by $C-\kappa$, so it also vanishes at $\kappa=C-2,C-3,C-4$. Here $\omega\ge2d-3$, hence $R\ge2d-1$, and $C\ge\frac32R+\frac52\ge10$. So there are six distinct zeros and the numerator has degree at most $3$.
+which vanishes at $\kappa=2,3,4$. We may peel slot $i$ instead of slot $d$. For $V=2$ this needs the case $V=1$ for slot $i$. That case uses only $k_i=2$ and constant coefficients, and slot $i$ is also an $S$ slot, so it holds. The result is the same function with $\kappa$ replaced by $C-\kappa$, so it also vanishes at $\kappa=C-2,C-3,C-4$. Here $r_0\ge2d-3$, hence $R\ge2d-1$, and $C\ge\frac32R+\frac52\ge10$. So there are six distinct zeros and the numerator has degree at most $3$.
 \end{proof}
 
 \subsection{Lower bound on the rank}\label{sec:lower}

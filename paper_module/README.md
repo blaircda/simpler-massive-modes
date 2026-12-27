@@ -2,7 +2,7 @@
 
 `main.tex` writes up what `kappa_module/` proves and what it only checks. Companion to `paper/`.
 
-**Status (2026-12-27).** First complete draft. Author TBD. The proofs come from the notes below, each refereed once by an AI agent. The text of this draft has not been refereed, and no human expert has checked it. Conjecture K and positivity for all n are open.
+**Status (2026-12-27).** First complete draft. Author TBD. The proofs come from the notes below, each refereed once by an AI agent. The draft itself was refereed once by an AI agent ([`review/REFEREE_REPORT.md`](review/REFEREE_REPORT.md)) and repaired; the repairs were not re-refereed. No human expert has checked it. Conjecture K and positivity for all n are open.
 
 Build: `latexmk -pdf main.tex` (build files and the PDF are not committed).
 
@@ -18,7 +18,7 @@ Build: `latexmk -pdf main.tex` (build files and the PDF are not committed).
 | 8 | one bundle per excess; strata | `BUNDLE.md`, `STRATA.md` |
 | 9 | super-Yang-Mills algebra, N=4, evidence, open problems | `SYM.md`, `GRADED.md`, `STATUS.md` §4 |
 
-**New in the draft, not in the notes, so not refereed at all:**
+**New in the draft, not in the notes** (covered by the review of the draft only):
 - Section 3: the family count gives the upper bound for every N. The range theorem no longer needs the rational computation at N <= 5/2.
 - Section 3: shorter proof of the slot-function lemma, with Laurent polynomials in sqrt(1+4s).
 - Section 2: direct proof of normality for the arc spaces.
@@ -29,5 +29,6 @@ Build: `latexmk -pdf main.tex` (build files and the PDF are not committed).
 - `slot_functions.py`: the lemma of section 3 and the exceptional families, exact.
 - `formulas.py`, then `compare_formulas.py`: the printed formulas of Theorems C and D and of T_g, coded from the text, against the pole sum for n <= 12. 0 mismatches.
 - `level12_cells.py j` (j = 0..5): the six classes above.
+- `level13_14.txt`: rerun of the referee's code (`review/scripts/`), module against pole sum in every class at n = 13, 14, mod a prime. 0 mismatches.
 
 **To do:** exact place in Stanley's paper for the major-index statement; title and author of the companion paper; archived version of the code.
