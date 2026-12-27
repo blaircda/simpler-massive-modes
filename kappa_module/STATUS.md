@@ -2,12 +2,12 @@
 
 **Claim under test (Conjecture K).** The closed-form lift $A_n$ is the character of an explicit genuine Spin(10)-module $\mathcal H_n$: the $\kappa$-invariant functions on a chiral Green–Schwarz arc space over the null cone of $\mathbb C^{10}$. If true, $A_n\ge0$ for every $n$.
 
-**State (2026-12-24).** Conjecture K, and positivity at the edge classes, are **not proved**. Nothing here extends the proved range of existence ($n\le80$, by the $\mathcal S_k$ computation).
+**State (2026-12-27).** Conjecture K, and positivity at the edge classes, are **not proved**. Nothing here extends the proved range of existence ($n\le80$, by the $\mathcal S_k$ computation).
 
-- *Verified, no fitted parameter*: every class for $n\le12$, the edge classes for $n\le16$ (§4).
+- *Verified mod $p$, no fitted parameter*: every class for $n\le14$, the edge classes for $n\le16$ (§4). With the bundle vanishing, $\mathrm{ch}\,\mathcal H_n=A_n$ is computer-assisted for $n\le12$ ([`../paper_module/`](../paper_module/README.md), Corollary 8.5).
 - *Current line*: [`BUNDLE.md`](BUNDLE.md). For each excess $E=n-1-\nu$, $\mathcal H$ is the space of sections of one finite homogeneous bundle on the quadric $Q^8$, for all $\Lambda$ and all $n$ together, edge classes included. Its higher cohomology vanishes for every $\Lambda$ at $E\le6$, $\nu>0$ (computed), and $H^0$ equals the refined pole sum there ($n\le25$). No proof for all $E$: a first session on one found none (`BUNDLE.md` §4).
 - *Locus $x_1=0$*: [`STRATA.md`](STRATA.md). The pole sum equals a sum over the orders of vanishing of $x(t)$, up to a dual term at $\nu\le-4$ (checked to $n=25$ for $\nu>0$; not proved). The cohomology of the bundle is concentrated in degrees 0, 7 and 8 wherever computed with $\nu>-4$ (up to $E=\frac{13}2$, and by the referee's code to $E=\frac{15}2$ except $\nu=0$). The hoped-for recursion over the orders of vanishing fails: the second stratum has $H^1\ne0$, first at $n=14$, $\nu=\frac12$. No argument for the vanishing that is uniform in $E$. Refereed once and corrected ([`review/REVIEW_STRATA.md`](review/REVIEW_STRATA.md)). **Both sessions allowed by the stopping rule are used, so the positivity proof is paused.**
-- *Sector theorems* (range theorem, P2, C, D, below): real, but this route is **stopped** after the direction review ([`review/REVIEW_DIRECTION.md`](review/REVIEW_DIRECTION.md)). Theorems C and D treat one $\nu$ for each $\Lambda$. The sector they live in cannot contain the edge classes for $n\ge7$. Together the theorems prove no complete level beyond $n=6$; the first gap is $((\frac12)^5)$ at $n=7$, $\nu=\frac72$. Share of $A_n$ they cover:
+- *Sector theorems* (range theorem, P2, C, D, below): real, but this route is **stopped** after the direction review ([`review/REVIEW_DIRECTION.md`](review/REVIEW_DIRECTION.md)). Theorems C and D treat one $\nu$ for each $\Lambda$. The sector they live in cannot contain the edge classes for $n\ge7$. By themselves these theorems prove no complete level beyond $n=6$; the first gap is $((\frac12)^5)$ at $n=7$, $\nu=\frac72$. Share of $A_n$ they cover:
 
 | $n$ | 10 | 12 | 15 | 20 | 25 |
 |---|---|---|---|---|---|

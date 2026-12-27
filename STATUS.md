@@ -6,7 +6,7 @@ $$R^{10}_n \downarrow_{SO(9)} = R^9_n := \sum_{i=1}^{n} r^9_i ,$$
 
 where the physical IIA level-$n$ (one-sided) states are $r^9_n \otimes (44+84+128)$, and $n=1$ is the first massive level ($r^9_1=1$).
 
-## Headline (updated 2026-12-24)
+## Headline (updated 2026-12-27)
 
 We have an explicit closed-form SO(10) virtual character $A_n$: the pole-sum uplift of Conjecture C, the cumulative Regge sum of truncated pole-sum heads ([`pole_sum/`](pole_sum/SUMMARY.md)).
 
@@ -14,9 +14,18 @@ We have an explicit closed-form SO(10) virtual character $A_n$: the pole-sum upl
 - **Verified for $n\le80$:** $A_n\ge0$, so $A_n$ is a genuine uplift and **existence holds for every $n\le80$**, in closed form with no choices. The coefficients are integers by construction; only non-negativity is in question. The two tightest series are positive further out: the spinor to $n=160$, the singlet line to $n=130$.
 - **Open:** $A_n\ge0$ for all $n$. The crux is the two Weyl-tight edge classes, the singlet line $(0;0)$ and the spinor $(\tfrac12;\tfrac12^4)$ (the tight \"spinor\" series is the chirality-merged class $(\tfrac12;\tfrac12^3,\pm\tfrac12)$; both chiralities are separately non-negative to $n=80$). Every proof attempt reduces to these two all-pole alternating sums.
 
-**State of the proof search: paused (2026-12-02).** Every route with a cheap falsifier has been killed: termwise/involution arguments, the sign rule (S), honest sheaves on $\mathrm{Fl}(1,2;V)$, Regge differentials graded by SO(8)$'$-invariant charges (fermion, boson, occupation; $N_2$-gradings are *not* excluded by counting, correction 2026-12-04), a pure-spinor (AABN) module, and manifestly positive constructive modules over the SO(10) null cone. Witnesses and scopes are in [`pole_sum/SUMMARY.md`](pole_sum/SUMMARY.md) §4 and [`constructive/`](constructive/STATUS.md). Do not open a new route without an idea that handles the two edge classes a priori.
+**State of the proof search: paused (2026-12-02).** Every route with a cheap falsifier has been killed: termwise/involution arguments, the sign rule (S), honest sheaves on $\mathrm{Fl}(1,2;V)$, Regge differentials graded by SO(8)$'$-invariant charges (fermion, boson, occupation; $N_2$-gradings are *not* excluded by counting, correction 2026-12-04), a pure-spinor (AABN) module, and manifestly positive constructive modules over the SO(10) null cone. Witnesses and scopes are in [`pole_sum/SUMMARY.md`](pole_sum/SUMMARY.md) §4 and [`constructive/`](constructive/STATUS.md). Do not open a new route without an idea that handles the two edge classes a priori. One route was opened after this, on 2026-12-22; it is described next.
 
-**Reopened in part (2026-12-22): [`kappa_module/`](kappa_module/STATUS.md).** Conjecture K: $A_n$ is the character of an explicit genuine Spin(10)-module, the $\kappa$-invariant functions on a Green–Schwarz arc space. It would give $A_n\ge0$ for every $n$. Verified for every class to $n=12$ and at the edge classes to $n=16$; proved only for $n\le3N+3$ and in sectors that do not contain the edge classes for $n\ge7$. The current formulation ([`kappa_module/BUNDLE.md`](kappa_module/BUNDLE.md)) does include them, but has no proof. It gives module = pole sum for every $n$ on the lines $n-1-\nu\le6$ (computer-assisted), and [`kappa_module/STRATA.md`](kappa_module/STRATA.md) gives a checked formula for the locus $x_1=0$. Two sessions found no uniform argument (independent review agrees), so by its stopping rule this route is **paused again (2026-12-24)**. Existence is still established only for $n\le80$.
+### The $\kappa$-module approach (2026-12-22 to 2026-12-27)
+
+The idea is to replace the alternating sum by a space whose dimensions are $\ge0$ by construction. Details: [`kappa_module/STATUS.md`](kappa_module/STATUS.md). Write-up: [`paper_module/`](paper_module/README.md).
+
+- **The module.** Take arcs $x(t)=\sum_{n\ge1}x_nt^n$ on the null cone of $\mathbb C^{10}$ and an anticommuting spinor $\theta(t)$, with the $\kappa$-symmetry of a chiral Green–Schwarz string. $\mathcal H_n$ is the space of $\kappa$-invariant polynomials of mode number $n-1$. It is a genuine finite-dimensional Spin(10)-module (proved). A second grading $\nu$ counts $x$ with 1 and $\theta$ with $\frac12$.
+- **Conjecture K:** $\mathrm{ch}\,\mathcal H_n=A_n$. It would give $A_n\ge0$ for every $n$. Existence needs less, only $\mathrm{Res}\,\mathcal H_n=R^9_n$. If K ever failed, the direct SO(9) comparison would tell whether $\mathcal H_n$ is a different valid uplift.
+- **Proved.** Multiplicity in $\mathcal H_n$ = pole sum for every irrep $(N;\lambda)$ at $n\le3N+3$; for every irrep and every $n$ at $\nu=N,N+1,N+2$; and for two families of irreps at one $\nu$ each. In the two families it is a count of words in super-Yang–Mills letters.
+- **Computer-assisted.** For each excess $E=n-1-\nu$, $\mathcal H$ is the space of sections of one finite bundle on an 8-dimensional quadric. Its higher cohomology vanishes at $E\le6$, $\nu>0$. This gives module = pole sum there for every irrep and every $n$, and $\mathrm{ch}\,\mathcal H_n=A_n$ for $n\le12$.
+- **Link to gauge theory** (checked, not proved). Summed over $n$ at fixed $\nu$, the pole sum equals the character of the (dual) enveloping algebra of ten-dimensional super-Yang–Mills theory, for $\nu\le\frac{15}2$. With the $\nu$-grading it equals the SO(10) lift of Beisert, Bianchi, Morales and Samtleben (hep-th/0310292) at all the levels they give, $n\le10$.
+- **What is missing.** K for all $n$. The proofs do not reach the two edge classes at large $n$. The bundle formulation contains them, but there is no argument for the vanishing that is uniform in $E$. After two sessions without one the route was **paused by its stopping rule (2026-12-24)**. Existence is still established only for $n\le80$.
 
 ## Proved, verified, open
 
@@ -33,6 +42,14 @@ We have an explicit closed-form SO(10) virtual character $A_n$: the pole-sum upl
 | verified | $r^9_n$ closed form for $n\le70$, equal to the data and to GMSZ | `pole_sum/data_run/` |
 | verified | $W_d\ge0$ for $8\le d\le39$ | `uplift_structure/` S19 |
 | proved | physics context: 256 has no one-sided SO(10) lift; the level-matched closed-string target has no non-negative uplift (exact Farkas certificate at $n=2$), so Bars' scheme needs $N_L\ne N_R$ states; III.C follows from III.B | [`PHYSICS.md`](PHYSICS.md) |
+| proved | $\kappa$-module: each $\mathcal H_n$ is a genuine finite-dimensional Spin(10)-module, and $\mathcal H_{n-1}$ embeds in $\mathcal H_n$ over Spin(9) | `kappa_module/PROOF.md`; `paper_module/` §2 |
+| proved | $\kappa$-module: multiplicity = pole sum for every $(N;\lambda)$ at $n\le3N+3$ | `kappa_module/PROOF_RANGE.md`; `paper_module/` §3 |
+| proved (finite computation for $N\le\frac52$) | the same for every $(N;\lambda)$ and every $n$ at $\nu=N,N+1,N+2$ | `kappa_module/PROOF_P2.md`; `paper_module/` §4 |
+| proved | the same for $\Lambda=(l_1,l_2,l_3,m,m)$ at $\nu=l_1+l_2+l_3$ and $(l_1,l_2,l_3,m+1,m)$ at $\nu=l_1+l_2+l_3+1$, every $n$ (Theorems C, D) | `kappa_module/PROOF_HOOK.md`, `PROOF_ONEREL.md`; `paper_module/` §§6, 7 |
+| computer-assisted | the same for every irrep and every $n$ with $\nu>0$, $n-1-\nu\le6$; and $\mathrm{ch}\,\mathcal H_n=A_n$ for $n\le12$ | `kappa_module/BUNDLE.md`, `STRATA.md`; `paper_module/` §8 |
+| verified mod $p$ (upper bounds for the module) | $\mathrm{ch}\,\mathcal H_n=A_n$ in every class for $n\le14$, at the edge classes for $n\le16$ | `kappa_module/STATUS.md` §4 |
+| verified | strata formula for the locus $x_1=0$ ($\nu>0$, $n\le25$); super-Yang–Mills count ($\nu\le\frac{15}2$); graded lift ($n\le18$) and its fit to free $\mathcal N=4$ SYM ($\Delta\le12.5$) | `kappa_module/STRATA.md`, `SYM.md`, `GRADED.md` |
+| open | Conjecture K for all $n$; vanishing of the bundle cohomology for all $E$; a proof of the strata formula | `paper_module/` §9.4 |
 | open | $A_n\ge0$ for all $n$ (equivalently, positivity at the two edge classes) | `pole_sum/SUMMARY.md` §1, §6 |
 
 ## Research directions
@@ -52,10 +69,11 @@ Each folder keeps its own detailed STATUS. Root entries stay short.
 
 ## Open / next
 
-1. **Positivity of $A_n$.** Paused lead: `kappa_module/BUNDLE.md` and `STRATA.md` (vanishing for all excesses; a proof of the strata formula). Other leads, none with a cheap falsifier: a Kostant cubic Dirac operator for $SO(8)'\times SO(2)\subset SO(10)$ (literature first); crystals (low prior); the analytic route, which gives a side theorem only. Details: `pole_sum/SUMMARY.md` §6.
-2. **Half (a) fallback.** Prove $W_d\ge0$ for $d\ge8$ (`uplift_structure/` S19). Not sufficient for existence on its own: half (b), liftability, is also open.
-3. **$\mathrm{PE}(q\cdot10)$ tower.** A pre-registered test to $n=40$ of wiser's second closed-form candidate ([`IDEAS_FROM_WISER_MASSIVE_MODES.md`](IDEAS_FROM_WISER_MASSIVE_MODES.md) §3.3). Low priority.
-4. **Parked: unimodularity/Farkas route.** Needs a structural reason for the facets; see [`STATUS_HISTORY.md`](STATUS_HISTORY.md), "Open / next" item 4.
+1. **Positivity of $A_n$.** Paused lead: `kappa_module/BUNDLE.md` and `STRATA.md`. Restart only with an idea for the vanishing that works for all excesses at once; do not add further families of irreps. A proof of the strata formula looks possible but gives no positivity by itself. Cheapest way to refute the conjecture: the counting test (`kappa_module/STRATA.md` §3), 0 violations to $n=18$. Other leads, none with a cheap falsifier: a Kostant cubic Dirac operator for $SO(8)'\times SO(2)\subset SO(10)$ (literature first); crystals (low prior); the analytic route, which gives a side theorem only. Details: `pole_sum/SUMMARY.md` §6.
+2. **Finish [`paper_module/`](paper_module/README.md).** Check by a human expert; author line; title of the companion paper; archived version of the code; one exact citation (Stanley 1979).
+3. **Half (a) fallback.** Prove $W_d\ge0$ for $d\ge8$ (`uplift_structure/` S19). Not sufficient for existence on its own: half (b), liftability, is also open.
+4. **$\mathrm{PE}(q\cdot10)$ tower.** A pre-registered test to $n=40$ of wiser's second closed-form candidate ([`IDEAS_FROM_WISER_MASSIVE_MODES.md`](IDEAS_FROM_WISER_MASSIVE_MODES.md) §3.3). Low priority.
+5. **Parked: unimodularity/Farkas route.** Needs a structural reason for the facets; see [`STATUS_HISTORY.md`](STATUS_HISTORY.md), "Open / next" item 4.
 
 ## Baseline pipeline (2026-09-30)
 
